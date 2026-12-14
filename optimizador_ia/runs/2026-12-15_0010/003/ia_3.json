@@ -1,0 +1,140 @@
+{
+ "analisis": "La zona [-15.36, -111.72, 20.54] tiene un espesor de 26.1 mm y requiere refuerzo. Las zonas [7, -161, 13] y [5, 14, 17] tienen material en capas que permiten aligeramiento sin afectar la estructura crítica.",
+ "operaciones": [
+  {
+   "tipo": "sumar",
+   "formas": [
+    {
+     "forma": "extrusion",
+     "origen": [
+      -15,
+      -112,
+      30.5
+     ],
+     "normal": [
+      0,
+      0,
+      1
+     ],
+     "eje_x": [
+      1,
+      0,
+      0
+     ],
+     "puntos": [
+      [
+       0,
+       0
+      ],
+      [
+       5,
+       0
+      ],
+      [
+       0,
+       5
+      ]
+     ],
+     "profundidad": 10
+    }
+   ],
+   "zona": "[-15.36, -111.72, 20.54], tension media 190.6 MPa",
+   "porque": "Reforzar la zona de alta tensión para bajar el valor máximo de von Mises",
+   "efecto_esperado": {
+    "masa_g": 15.2,
+    "tension": "baja",
+    "explicacion": "Añadir un nervio triangular reduce la concentración de tensiones"
+   }
+  },
+  {
+   "tipo": "restar",
+   "formas": [
+    {
+     "forma": "extrusion",
+     "origen": [
+      7,
+      -161,
+      8
+     ],
+     "normal": [
+      0,
+      0,
+      1
+     ],
+     "eje_x": [
+      1,
+      0,
+      0
+     ],
+     "puntos": [
+      [
+       0,
+       0
+      ],
+      [
+       10,
+       0
+      ],
+      [
+       0,
+       10
+      ]
+     ],
+     "profundidad": 5
+    }
+   ],
+   "zona": "[7, -161, 13], tension media 0 MPa",
+   "porque": "Quitar material en una zona de baja tensión para reducir la masa",
+   "efecto_esperado": {
+    "masa_g": -0.5,
+    "tension": "igual",
+    "explicacion": "No afecta la estructura crítica"
+   }
+  },
+  {
+   "tipo": "restar",
+   "formas": [
+    {
+     "forma": "extrusion",
+     "origen": [
+      5,
+      14,
+      12
+     ],
+     "normal": [
+      0,
+      0,
+      1
+     ],
+     "eje_x": [
+      1,
+      0,
+      0
+     ],
+     "puntos": [
+      [
+       0,
+       0
+      ],
+      [
+       10,
+       0
+      ],
+      [
+       0,
+       10
+      ]
+     ],
+     "profundidad": 5
+    }
+   ],
+   "zona": "[5, 14, 17], tension media 1 MPa",
+   "porque": "Quitar material en una zona de baja tensión para reducir la masa",
+   "efecto_esperado": {
+    "masa_g": -0.2,
+    "tension": "igual",
+    "explicacion": "No afecta la estructura crítica"
+   }
+  }
+ ]
+}

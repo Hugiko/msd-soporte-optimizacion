@@ -195,10 +195,22 @@ def remallar_superficie(P, T, h=3.5, refinos=(), angulo_aristas=30.0):
         if n_mal == 0:
             # refinos por subdivision de los triangulos grandes dentro de cada zona (no mueve vertices: la forma no
             # cambia y el numero de triangulos es predecible; el remallado por zonas de pymeshlab era erratico)
+            if not ms.get_topological_measures().get("is_mesh_two_manifold", False):
+                # alguna arista o vertice no manifold (pocos triangulos): se reparan y se cierra lo que quede abierto
+                ms.meshing_repair_non_manifold_edges(method=0)
+                ms.meshing_repair_non_manifold_vertices()
+                ms.meshing_remove_unreferenced_vertices()
+                ms.meshing_close_holes(maxholesize=2000, selfintersection=False)
+                tq = ms.get_topological_measures()
+                if not tq.get("is_mesh_two_manifold", False) or tq.get("boundary_edges", 1) != 0:
+                    raise RuntimeError("la superficie remallada no queda cerrada (aristas no manifold sin arreglo)")
             for p, hs, rad in sorted(refinos, key=lambda r: -r[1]):
                 ms.compute_selection_by_condition_per_face(
                     condselect=f"((x0-({p[0]}))^2+(y0-({p[1]}))^2+(z0-({p[2]}))^2) < {rad * rad}")
-                ms.meshing_surface_subdivision_midpoint(iterations=3, threshold=PV(hs * 1.15), selected=True)
+                try:
+                    ms.meshing_surface_subdivision_midpoint(iterations=3, threshold=PV(hs * 1.15), selected=True)
+                except pymeshlab.PyMeshLabException:
+                    pass                                         # ese refino se queda sin subdividir (gmsh refina igual el volumen)
                 ms.set_selection_none()
             m = ms.current_mesh()
             return m.vertex_matrix(), m.face_matrix()
@@ -483,6 +495,15 @@ def _remallar_proceso_nuevo(P, T, h, refinos, carpeta):
     return P2, T2
 
 
+def _error_de_forma(carpeta):
+    """True si MAPDL paro porque algun elemento no pasa el control de forma."""
+    try:
+        with open(os.path.join(carpeta, "solve.out"), encoding="latin-1", errors="ignore") as f:
+            return "violate shape error limits" in f.read()
+    except OSError:
+        return False
+
+
 def evaluar(pieza, carpeta, h=3.5, fina=False, punto_max=None, logfile=None, timeout=1800, calibrar=True):
     """Calcula una pieza (Manifold de manifold3d). fina=True: malla mas fina y refinamiento de ~1 mm en el maximo
     anterior (punto_max), como la esfera de 1 mm de Workbench."""
@@ -543,6 +564,19 @@ def evaluar(pieza, carpeta, h=3.5, fina=False, punto_max=None, logfile=None, tim
     inp = os.path.join(carpeta, "model.inp")
     escribir_inp(inp, nodes, tets, tris, sel)
     r = run_mapdl.run(carpeta, "model.inp", timeout=timeout, logfile=logfile)
+    for k, fh in enumerate((0.97, 1.03)):
+        if r["status"] == "ok" or not _error_de_forma(carpeta):
+            break
+        # algun tetraedro sale deformado (MAPDL rechaza su forma): se cambia un poco la triangulacion y se repite
+        log(f"  MAPDL rechaza la forma de algun elemento; se remalla con h x{fh} y se repite", logfile)
+        P, T = remallar_superficie(P0, T0, hh * fh, ref)
+        nodes, tets, tris, cara_de, caras = mallar_superficie(P, T, hh, ref, logfile, alg3d=1 if k else 10)
+        if len(nodes) > NODOS_MAX:
+            log(f"  {len(nodes)} nodos > {NODOS_MAX}: no vale este remallado", logfile)
+            continue
+        sel = selecciones_geom(nodes, tris)
+        escribir_inp(inp, nodes, tets, tris, sel)
+        r = run_mapdl.run(carpeta, "model.inp", timeout=timeout, logfile=logfile)
     if r["status"] != "ok":
         raise RuntimeError(f"MAPDL: {r['status']}")
     nod = np.loadtxt(os.path.join(carpeta, "res_nod.txt"))[: len(nodes)]

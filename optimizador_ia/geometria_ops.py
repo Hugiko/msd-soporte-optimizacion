@@ -658,12 +658,39 @@ def ajustar(M, op, ref, max_pasos=8):
       3. encoger la seccion (85 %, 70 %, 55 %) y volver a alargar.
     Devuelve (operacion_final, pieza, errores, notas). Si ninguna funciona, devuelve el primer intento con sus errores
     y una nota de lo que se probo, para que la IA cambie de forma o de zona."""
-    op1, s1, err1, notas1 = _ajustar_barrido(M, op, ref, max_pasos)
+    try:
+        op1, s1, err1, notas1 = _ajustar_barrido(M, op, ref, max_pasos)
+    except OperacionInvalida as e:
+        if op.get("tipo") != "sumar" or "superficies separadas" not in str(e):
+            raise
+        op1, s1, err1, notas1 = op, None, [str(e)], []
     if err1 and op.get("tipo") == "sumar":
         # el aviso de techo esta pensado para huecos: para material anadido se explica de otra forma
         err1 = [re.sub(r": el hueco no atraviesa.*$", ": es una cara de ABAJO de lo que anades, casi horizontal y en el aire; "
                        "apoyala sobre el material o inclinala a 45 grados o mas (perfil triangular, como una cartela)", e)
                 for e in err1]
+    if err1 and op.get("tipo") == "sumar" and any("superficies separadas" in e for e in err1):
+        # lo anadido queda suelto o solo apoyado en una cara (contacto sin volumen comun): se hunde un poco en la pieza
+        dirs = [np.array([0.0, 0.0, -1.0])]
+        for f in op.get("formas", []):
+            if f.get("normal") is not None:
+                n = np.asarray(f["normal"], float)
+                if np.linalg.norm(n) > 0:
+                    dirs += [-n / np.linalg.norm(n), n / np.linalg.norm(n)]
+        for dv in dirs:
+            for paso in (0.6, 1.5, 3.0):
+                try:
+                    o2, s2, err2, n2 = _ajustar_barrido(M, _mover(op, dv * paso), ref, 4)
+                except OperacionInvalida:
+                    continue
+                if not err2:
+                    return o2, s2, [], [f"ajuste automatico: lo anadido quedaba suelto; se desplaza {paso} mm en la "
+                                        f"direccion {np.round(dv, 2).tolist()} para que se una a la pieza"] + n2
+        if s1 is None:
+            raise OperacionInvalida(err1[0] + ": el programa intento unir lo anadido a la pieza desplazandolo y no lo "
+                                    "consiguio; colocalo de forma que se solape unos mm con el material (usa medir_material)")
+        notas1 = notas1 + ["el programa intento unir lo anadido a la pieza desplazandolo y no lo consiguio: "
+                           "colocalo de forma que se solape unos mm con el material (usa medir_material)"]
     if not err1 or op.get("tipo") != "restar" or not _arreglable(err1):
         return op1, s1, err1, notas1
     probadas = ["alargar la forma"]
