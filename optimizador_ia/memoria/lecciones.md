@@ -1,4 +1,4 @@
-# Lecciones de Qwen (actualizado 2026-12-15 00:51, ejecucion 2026-12-15_0043, iteracion 1)
+# Lecciones de Qwen (actualizado 2026-12-15 00:56, ejecucion 2026-12-15_0043, iteracion 2)
 
 - Evitar restar material en zonas de alta tensión, como en (61, -63, 4) donde la tensión subió a 932 MPa al quitar material que trabajaba a 73 MPa.
 - Evitar restar cilindros en (59, -61, 14) con espesor de 2.2 mm si la tensión media es baja pero hay zonas cercanas con alta tensión.
@@ -9,4 +9,4 @@
 - Evitar ajustes automáticos que eliminen láminas muy delgadas, como en (54, -61, 30) donde se eliminó una lámina de 0.1 mm.
 - Evitar alargar extrusiones para apoyar sobre la pieza si hay aire debajo, como en (54, -61, 30) donde se alargo 27.8 mm en [0.0, 0.0, -1.0].
 - Evitar huecos con techo a menos de 45 grados, por ejemplo en [-18.3, -111.3, 20.0]; inclinar a 45 grados o mas o hacerlos pasantes.
-- Restar cilindros en (49, -64, 30) con radio 2 y altura 30 reduce masa en -2.8 g sin afectar la tensión (180.6 -> 181.4 MPa), aunque se esperaba una reducción mayor de -10 g.
+- Restar cilindros en (54, -61, 30) radio 2.5 altura 10 reduce masa en -0.3 g sin afectar la tensión (181.4 -> 180.8 MPa), aunque se esperaba una reducción mayor de -3 g.

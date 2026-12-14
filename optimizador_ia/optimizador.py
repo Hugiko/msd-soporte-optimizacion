@@ -685,7 +685,9 @@ def sugerencia_diseno(resultados_g, tipos_usados, m0):
         # ya se reforzo y hay margen: toca cobrarlo quitando material, no seguir sumando
         return (f"\nSUGERENCIA DEL PROGRAMA: ahora hay {margen:.0f} MPa de "
                 "margen hasta 215 (quiza porque un refuerzo anterior alivio la pieza). Esta vuelta aprovechalo: QUITA material (huecos, adelgazar placas, rebajar nervios) en las "
-                "zonas de baja tension, sobre todo las que el refuerzo alivio. No sigas anadiendo.\n")
+                "zonas de baja tension, sobre todo las que el refuerzo alivio. No sigas anadiendo. Con este margen no te "
+                "limites a recortes de 1 g: atrevete con huecos o rebajes GRANDES (10-30 g, muchas formas a la vez) y "
+                "comprueba la masa con probar_cambio; si se pasa de 215 el calculo lo descarta sin dano.\n")
     solo_restar = len(tipos_usados) >= 2 and all(t <= {"restar"} for t in tipos_usados[-3:])
     agotado = len(resultados_g) >= 2 and all(-3.0 < g <= 0.0 for g in resultados_g[-2:])
     if not (solo_restar or agotado):
