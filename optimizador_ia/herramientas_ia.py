@@ -94,6 +94,8 @@ class Herramientas:
             return "NO VALIDO: 'operacion' tiene que ser un objeto JSON"
         try:
             op2, s2, err, notas = go.ajustar(self.solido, operacion, self.ref)
+            if not err:
+                err = go.validar(s2, self.ref)      # la pieza entera contra la J, como hara el programa
         except go.OperacionInvalida as e:
             return f"NO VALIDO: {e}"
         except Exception as e:
@@ -119,6 +121,9 @@ class Herramientas:
               json.dumps({c: v for c, v in op2.items()}, ensure_ascii=False) + "]") if notas else ""
         if err:
             return f"NO VALIDO ({dm:+.1f} g): " + "; ".join(err) + aj
+        if abs(dm) < 0.1:
+            return (f"VALIDO PERO SIN EFECTO ({dm:+.2f} g): la forma apenas toca material, queda casi toda fuera de la "
+                    f"pieza. Muevela con medir_material hasta donde hay material.{aj}")
         return f"VALIDO: {dm:+.1f} g{tens}{aj}"
 
     # ------------------------------------------------------------------ despacho

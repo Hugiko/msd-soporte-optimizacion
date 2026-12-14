@@ -326,6 +326,9 @@ def n_superficies(M):
 
 
 # ---------------------------------------------------------------- validaciones
+R_MACIZO = [13.5, 17.0, 13.5, 17.0]   # radio protegido alrededor de cada perno: zona excluida de la metrica + 3 mm
+
+
 class Referencia:
     """Datos de la pieza J que se protegen: taladros, asientos de arandela, orificios del bulon y caja envolvente."""
 
@@ -356,8 +359,13 @@ class Referencia:
         def cil(c, eje, r, h):
             return mf.Manifold.cylinder(h, r, r, SEGMENTOS, True).transform(_marco(np.asarray(c, float), eje))
         res, lib = [], []
-        for (x, y, r), za in zip(pernos, z_asientos):
-            res.append(cil([x, y, (za - 1.0) / 2], [0, 0, 1], 10.6, za + 1.0))      # collar y material bajo la arandela
+        zt = float(self.bb[5])
+        for k, ((x, y, r), za) in enumerate(zip(pernos, z_asientos)):
+            # todo el macizo del perno: material bajo la arandela y, por encima del asiento, el collar que rodea la
+            # cabeza (de r 10,6 a R_MACIZO[k]); asi ningun corte llega a la zona excluida de la metrica alrededor del perno
+            rm = R_MACIZO[k] if k < len(R_MACIZO) else 14.0
+            res.append(cil([x, y, (za - 1.0) / 2], [0, 0, 1], rm, za + 1.0))
+            res.append(cil([x, y, (za + zt) / 2], [0, 0, 1], rm, zt - za + 2.0) - cil([x, y, (za + zt) / 2], [0, 0, 1], 10.6, zt - za + 4.0))
             lib.append(cil([x, y, za + 12.5], [0, 0, 1], 10.6, 25.0))            # arandela y cabeza del perno
             lib.append(cil([x, y, za / 2], [0, 0, 1], r, za + 2.0))              # taladro
         for c in bulon_c:
@@ -427,8 +435,10 @@ def _validar_superficie_nueva(M, ref, base=None):
         Pr, Tr = a_malla(B)
         muestras = [Pr, Pr[Tr].mean(1)] + [(Pr[Tr[:, a]] + Pr[Tr[:, b]]) / 2 for a, b in ((0, 1), (1, 2), (2, 0))]
         loc = vtk.vtkStaticCellLocator(); loc.SetDataSet(a_polydata(B)); loc.BuildLocator()
-        ref._cache_base = (B, cKDTree(np.vstack(muestras)), loc)
-    _, kd, loc_base = ref._cache_base
+        nb = np.cross(Pr[Tr[:, 1]] - Pr[Tr[:, 0]], Pr[Tr[:, 2]] - Pr[Tr[:, 0]])
+        nb /= np.linalg.norm(nb, axis=1)[:, None] + 1e-30
+        ref._cache_base = (B, cKDTree(np.vstack(muestras)), loc, nb)
+    _, kd, loc_base, nrm_base = ref._cache_base
     m = a_polydata(M)
     P, T = a_malla(M)
     a, b, c = P[T[:, 0]], P[T[:, 1]], P[T[:, 2]]
@@ -439,12 +449,17 @@ def _validar_superficie_nueva(M, ref, base=None):
     d, _ = kd.query(cen)
     # las muestras solo dan una cota: un trozo de un triangulo grande de J re-triangulado por la operacion booleana
     # queda lejos de ellas aunque este SOBRE J -> para esos se calcula la distancia exacta a la superficie de J
+    # un triangulo es de la superficie VIEJA solo si esta sobre la de la base (< 0,05 mm) y mira hacia el mismo lado.
+    # (antes bastaba con estar a menos de 0,6 mm: una cara de corte paralela a otra a 0,2 mm pasaba por vieja y la
+    # lamina que forman no se comprobaba)
     nueva = d > 0.6
     pc, cid, sid, d2 = [0.0, 0.0, 0.0], vtk.reference(0), vtk.reference(0), vtk.reference(0.0)
-    for i in np.flatnonzero(nueva):
-        loc_base.FindClosestPoint(cen[i].tolist(), pc, cid, sid, d2)
-        if float(d2) <= 0.6 ** 2:
-            nueva[i] = False
+    for i in range(len(T)):
+        if nueva[i] or d[i] > 0.05:
+            loc_base.FindClosestPoint(cen[i].tolist(), pc, cid, sid, d2)
+            cerca = float(d2) <= 0.6 ** 2
+            # cerca de la base pero mirando al lado contrario = cara de un corte paralela a una cara vieja: es nueva
+            nueva[i] = (not cerca) or (float(d2) > 0.01 ** 2 and float(nrm[i] @ nrm_base[int(cid)]) < -0.5)
     if not nueva.any():
         return err
     obb = vtk.vtkOBBTree(); obb.SetDataSet(m); obb.BuildLocator()
@@ -471,7 +486,8 @@ def _validar_superficie_nueva(M, ref, base=None):
         obb.IntersectWithLine(tuple(cen[i] - nrm[i] * 0.02), tuple(cen[i] - nrm[i] * 80.0), pts, None)
         if pts.GetNumberOfPoints():
             e = float(np.linalg.norm(np.array(pts.GetPoint(0)) - cen[i]))
-            if e < ESPESOR_MIN - 0.05:
+            # < 0,05 mm no es una pared: es el rayo chocando con la cara vecina en una esquina interior viva
+            if 0.05 <= e < ESPESOR_MIN - 0.05:
                 finos.append((e, cen[i], area[i], np.array(pts.GetPoint(0)), -nrm[i]))
     if sum(f[2] for f in finos) > 3.0:
         e, p, _, q, dvec = min(finos, key=lambda f: f[0])

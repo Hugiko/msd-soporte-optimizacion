@@ -1,0 +1,1021 @@
+{
+ "partida": "pieza J (Workbench SYS-9)",
+ "pasos": [
+  {
+   "iteracion": 1,
+   "operaciones": [
+    {
+     "tipo": "restar",
+     "formas": [
+      {
+       "forma": "extrusion",
+       "origen": [
+        5,
+        14,
+        17
+       ],
+       "normal": [
+        0,
+        0,
+        1
+       ],
+       "eje_x": [
+        1,
+        0,
+        0
+       ],
+       "puntos": [
+        [
+         0,
+         0
+        ],
+        [
+         10,
+         0
+        ],
+        [
+         10,
+         5
+        ],
+        [
+         0,
+         5
+        ]
+       ],
+       "profundidad": 20
+      }
+     ],
+     "zona": "centro (5; 14; 17), vm medio 1 MPa",
+     "porque": "Esta zona tiene una tensión muy baja (1 MPa) y está alejada del camino de la carga. Se elimina material mediante una extrusión con perfil en forma de gota, que atraviesa completamente la placa, garantizando espesor mínimo y imprimibilidad.",
+     "efecto_esperado": {
+      "masa_g": -40,
+      "tension": "igual",
+      "explicacion": "Se elimina material en una zona no crítica, logrando una reducción de masa sin afectar las zonas de mayor esfuerzo ni violar las restricciones de espesor o imprimibilidad."
+     }
+    }
+   ],
+   "masa_kg": 2.1868478909864373,
+   "metrica_MPa": 191.7929660557853,
+   "ejecucion": "2026-12-14_1723"
+  },
+  {
+   "iteracion": 2,
+   "operaciones": [
+    {
+     "tipo": "restar",
+     "formas": [
+      {
+       "forma": "extrusion",
+       "origen": [
+        -20,
+        -165,
+        6
+       ],
+       "normal": [
+        0,
+        0,
+        1
+       ],
+       "eje_x": [
+        1,
+        0,
+        0
+       ],
+       "puntos": [
+        [
+         0,
+         0
+        ],
+        [
+         5,
+         0
+        ],
+        [
+         5,
+         3
+        ],
+        [
+         0,
+         3
+        ]
+       ],
+       "profundidad": 20
+      }
+     ],
+     "zona": "centro (-17; -159; 6) vm medio 1 MPa",
+     "porque": "Se elige una zona cercana pero con suficiente margen para evitar paredes finas. Se elimina material mediante una extrusión rectangular pasante, con profundidad mayor que el espesor de la placa y respetando el margen de 4 mm respecto a otras caras.",
+     "efecto_esperado": {
+      "masa_g": -25,
+      "tension": "igual",
+      "explicacion": "La eliminación de material en esta zona no afecta la tensión crítica, ya que está lejos del camino de la carga y no compromete la rigidez estructural."
+     }
+    }
+   ],
+   "masa_kg": 2.186820633159152,
+   "metrica_MPa": 190.85674854326598,
+   "ejecucion": "2026-12-14_1723"
+  },
+  {
+   "iteracion": 3,
+   "operaciones": [
+    {
+     "tipo": "restar",
+     "formas": [
+      {
+       "forma": "extrusion",
+       "origen": [
+        -15,
+        14,
+        6
+       ],
+       "normal": [
+        0,
+        0,
+        1
+       ],
+       "eje_x": [
+        1,
+        0,
+        0
+       ],
+       "puntos": [
+        [
+         0,
+         0
+        ],
+        [
+         10,
+         0
+        ],
+        [
+         10,
+         5
+        ],
+        [
+         0,
+         5
+        ]
+       ],
+       "profundidad": 20,
+       "barrido": [
+        [
+         -2.21,
+         -0.0,
+         -0.0
+        ]
+       ]
+      }
+     ],
+     "zona": "centro (-15; 14; 6) vm medio 1 MPa",
+     "porque": "Esta zona tiene una tensión muy baja y está lejos del camino de la carga. Se puede aligerar con una extrusión rectangular pasante, que atraviesa completamente la placa y no afecta la estructura crítica.",
+     "efecto_esperado": {
+      "masa_g": -10,
+      "tension": "igual",
+      "explicacion": "Se elimina material de una zona con tensión muy baja, sin afectar las zonas críticas."
+     }
+    }
+   ],
+   "masa_kg": 2.1852427538246557,
+   "metrica_MPa": 191.67267682306462,
+   "ejecucion": "2026-12-14_1723"
+  },
+  {
+   "ejecucion": "2026-12-14_1833",
+   "iteracion": 2,
+   "operaciones": [
+    {
+     "tipo": "restar",
+     "formas": [
+      {
+       "forma": "extrusion",
+       "origen": [
+        -1,
+        -157,
+        6
+       ],
+       "normal": [
+        0,
+        0,
+        1
+       ],
+       "eje_x": [
+        1,
+        0,
+        0
+       ],
+       "puntos": [
+        [
+         0,
+         -10
+        ],
+        [
+         10,
+         0
+        ],
+        [
+         0,
+         10
+        ],
+        [
+         -10,
+         0
+        ]
+       ],
+       "profundidad": 20,
+       "barrido": [
+        [
+         5.87,
+         -5.87,
+         -0.0
+        ]
+       ]
+      }
+     ],
+     "zona": "centro (-1; -157; 6) vm medio 1 MPa, placa de 21 mm normal Z",
+     "porque": "Zona de tension muy baja (1 MPa) en placa de 21 mm normal Z, lejos del camino de carga. Quitar material aqui no sobrecarga la estructura principal. El hueco pasante vertical (eje Z) cumple techo >= 45 grados al ser vertical.",
+     "efecto_esperado": {
+      "masa_g": -20,
+      "tension": "igual",
+      "explicacion": "Quitar 20g de material en zona de tension 1 MPa; tension esperada igual o levemente baja."
+     }
+    },
+    {
+     "tipo": "restar",
+     "formas": [
+      {
+       "forma": "extrusion",
+       "origen": [
+        5,
+        14,
+        17
+       ],
+       "normal": [
+        0,
+        0,
+        1
+       ],
+       "eje_x": [
+        1,
+        0,
+        0
+       ],
+       "puntos": [
+        [
+         0,
+         -8
+        ],
+        [
+         6,
+         0
+        ],
+        [
+         0,
+         8
+        ],
+        [
+         -6,
+         0
+        ]
+       ],
+       "profundidad": 15
+      }
+     ],
+     "zona": "centro (5; 14; 17) vm medio 1 MPa, placa de 8 mm normal Y",
+     "porque": "Zona de tension baja (1 MPa) en placa de 8 mm normal Y, lateral de la pieza, lejos del camino de carga principal. El hueco pasante horizontal con techo en punta (perfil rombo) cumple 45 grados.",
+     "efecto_esperado": {
+      "masa_g": -15,
+      "tension": "igual",
+      "explicacion": "Quitar 15g en zona de tension 1 MPa lateral; tension esperada igual."
+     }
+    },
+    {
+     "tipo": "restar",
+     "formas": [
+      {
+       "forma": "extrusion",
+       "origen": [
+        -17,
+        -159,
+        6
+       ],
+       "normal": [
+        0,
+        0,
+        1
+       ],
+       "eje_x": [
+        1,
+        0,
+        0
+       ],
+       "puntos": [
+        [
+         0,
+         -5
+        ],
+        [
+         5,
+         0
+        ],
+        [
+         0,
+         5
+        ],
+        [
+         -5,
+         0
+        ]
+       ],
+       "profundidad": 12
+      }
+     ],
+     "zona": "centro (-17; -159; 6) vm medio 1 MPa, placa de 21 mm normal Z",
+     "porque": "Zona de tension muy baja (1 MPa) en placa de 21 mm normal Z, extremo trasero inferior. Material sobrante lejos del camino de carga. Hueco pasante vertical cumple techo >= 45 grados.",
+     "efecto_esperado": {
+      "masa_g": -12,
+      "tension": "igual",
+      "explicacion": "Quitar 12g en zona de tension 1 MPa extremo; tension esperada igual."
+     }
+    }
+   ],
+   "masa_kg": 2.176264856213042,
+   "metrica_MPa": 190.67003223973677
+  },
+  {
+   "ejecucion": "2026-12-14_1956",
+   "iteracion": 1,
+   "operaciones": [
+    {
+     "tipo": "restar",
+     "formas": [
+      {
+       "forma": "extrusion",
+       "origen": [
+        13,
+        -156,
+        14
+       ],
+       "normal": [
+        0,
+        0,
+        1
+       ],
+       "eje_x": [
+        1,
+        0,
+        0
+       ],
+       "puntos": [
+        [
+         0,
+         -5
+        ],
+        [
+         5,
+         0
+        ],
+        [
+         0,
+         5
+        ],
+        [
+         -5,
+         0
+        ]
+       ],
+       "profundidad": 20,
+       "barrido": [
+        [
+         -1.89,
+         1.89,
+         -0.0
+        ]
+       ]
+      }
+     ],
+     "zona": "centro (13; -156; 14) vm medio 1 MPa, max 5 MPa",
+     "porque": "Esta zona tiene una tensión baja y está lejos del camino de la carga. Restar material aquí no comprometerá la integridad estructural y permitirá reducir la masa de la pieza.",
+     "efecto_esperado": {
+      "masa_g": -1.5,
+      "tension": "baja",
+      "explicacion": "La tensión en esta zona es baja, por lo que la eliminación de material no afectará significativamente la estructura."
+     }
+    },
+    {
+     "tipo": "restar",
+     "formas": [
+      {
+       "forma": "extrusion",
+       "origen": [
+        -18,
+        -157,
+        4
+       ],
+       "normal": [
+        0,
+        0,
+        1
+       ],
+       "eje_x": [
+        1,
+        0,
+        0
+       ],
+       "puntos": [
+        [
+         0,
+         -5
+        ],
+        [
+         5,
+         0
+        ],
+        [
+         0,
+         5
+        ],
+        [
+         -5,
+         0
+        ]
+       ],
+       "profundidad": 20,
+       "barrido": [
+        [
+         -1.66,
+         -1.66,
+         0.0
+        ]
+       ]
+      }
+     ],
+     "zona": "centro (-18; -157; 4) vm medio 1 MPa, max 12 MPa",
+     "porque": "Esta zona también tiene una tensión baja y se encuentra lejos de los puntos críticos. Eliminar material aquí permitirá reducir la masa sin comprometer la integridad estructural.",
+     "efecto_esperado": {
+      "masa_g": -1.5,
+      "tension": "baja",
+      "explicacion": "La tensión en esta zona es baja, por lo que la eliminación de material no afectará significativamente la estructura."
+     }
+    },
+    {
+     "tipo": "restar",
+     "formas": [
+      {
+       "forma": "extrusion",
+       "origen": [
+        -15,
+        13,
+        4
+       ],
+       "normal": [
+        0,
+        0,
+        1
+       ],
+       "eje_x": [
+        1,
+        0,
+        0
+       ],
+       "puntos": [
+        [
+         0,
+         -5
+        ],
+        [
+         5,
+         0
+        ],
+        [
+         0,
+         5
+        ],
+        [
+         -5,
+         0
+        ]
+       ],
+       "profundidad": 20,
+       "barrido": [
+        [
+         3.98,
+         3.98,
+         0.0
+        ],
+        [
+         -1.43,
+         1.43,
+         -0.0
+        ]
+       ]
+      }
+     ],
+     "zona": "centro (-15; 13; 4) vm medio 1 MPa, max 11 MPa",
+     "porque": "Esta zona tiene una tensión baja y está lejos del camino de la carga. Restar material aquí no comprometerá la integridad estructural y permitirá reducir la masa de la pieza.",
+     "efecto_esperado": {
+      "masa_g": -1.5,
+      "tension": "baja",
+      "explicacion": "La tensión en esta zona es baja, por lo que la eliminación de material no afectará significativamente la estructura."
+     }
+    }
+   ],
+   "masa_kg": 2.1705007592939314,
+   "metrica_MPa": 196.74951508264735
+  },
+  {
+   "ejecucion": "2026-12-14_2007",
+   "iteracion": 1,
+   "operaciones": [
+    {
+     "tipo": "restar",
+     "formas": [
+      {
+       "forma": "extrusion",
+       "origen": [
+        14,
+        -157,
+        12
+       ],
+       "normal": [
+        0,
+        0,
+        1
+       ],
+       "eje_x": [
+        1,
+        0,
+        0
+       ],
+       "puntos": [
+        [
+         0,
+         0
+        ],
+        [
+         8,
+         0
+        ],
+        [
+         0,
+         8
+        ]
+       ],
+       "profundidad": 10,
+       "barrido": [
+        [
+         -5.8,
+         -0.0,
+         -0.0
+        ]
+       ]
+      }
+     ],
+     "zona": "centro (14; -157; 12) vm medio 0 MPa, max 4 MPa",
+     "porque": "Esta zona tiene una tension muy baja y esta lejos del camino de la carga, por lo que es adecuado aligerarla sin afectar la integridad estructural.",
+     "efecto_esperado": {
+      "masa_g": -10,
+      "tension": "igual",
+      "explicacion": "Se espera que la masa disminuya en 10 gramos sin que haya un aumento significativo en la tension."
+     }
+    },
+    {
+     "tipo": "restar",
+     "formas": [
+      {
+       "forma": "extrusion",
+       "origen": [
+        -2,
+        13,
+        12
+       ],
+       "normal": [
+        0,
+        0,
+        1
+       ],
+       "eje_x": [
+        1,
+        0,
+        0
+       ],
+       "puntos": [
+        [
+         0,
+         0
+        ],
+        [
+         8,
+         0
+        ],
+        [
+         0,
+         8
+        ]
+       ],
+       "profundidad": 10
+      }
+     ],
+     "zona": "centro (-2; 13; 12) vm medio 1 MPa, max 11 MPa",
+     "porque": "Esta zona tiene una tension baja y esta lejos del camino de la carga, por lo que es adecuado aligerarla sin afectar la integridad estructural.",
+     "efecto_esperado": {
+      "masa_g": -10,
+      "tension": "igual",
+      "explicacion": "Se espera que la masa disminuya en 10 gramos sin que haya un aumento significativo en la tension."
+     }
+    },
+    {
+     "tipo": "restar",
+     "formas": [
+      {
+       "forma": "extrusion",
+       "origen": [
+        7,
+        13,
+        13
+       ],
+       "normal": [
+        0,
+        0,
+        1
+       ],
+       "eje_x": [
+        1,
+        0,
+        0
+       ],
+       "puntos": [
+        [
+         0,
+         0
+        ],
+        [
+         8,
+         0
+        ],
+        [
+         0,
+         8
+        ]
+       ],
+       "profundidad": 10
+      }
+     ],
+     "zona": "centro (7; 13; 13) vm medio 1 MPa, max 9 MPa",
+     "porque": "Esta zona tiene una tension baja y esta lejos del camino de la carga, por lo que es adecuado aligerarla sin afectar la integridad estructural.",
+     "efecto_esperado": {
+      "masa_g": -10,
+      "tension": "igual",
+      "explicacion": "Se espera que la masa disminuya en 10 gramos sin que haya un aumento significativo en la tension."
+     }
+    },
+    {
+     "tipo": "restar",
+     "formas": [
+      {
+       "forma": "extrusion",
+       "origen": [
+        -14,
+        4,
+        12
+       ],
+       "normal": [
+        0,
+        0,
+        1
+       ],
+       "eje_x": [
+        1,
+        0,
+        0
+       ],
+       "puntos": [
+        [
+         0,
+         0
+        ],
+        [
+         8,
+         0
+        ],
+        [
+         0,
+         8
+        ]
+       ],
+       "profundidad": 10,
+       "barrido": [
+        [
+         -5.82,
+         -0.0,
+         -0.0
+        ]
+       ]
+      }
+     ],
+     "zona": "centro (-14; 4; 12) vm medio 1 MPa, max 12 MPa",
+     "porque": "Esta zona tiene una tension baja y esta lejos del camino de la carga, por lo que es adecuado aligerarla sin afectar la integridad estructural.",
+     "efecto_esperado": {
+      "masa_g": -10,
+      "tension": "igual",
+      "explicacion": "Se espera que la masa disminuya en 10 gramos sin que haya un aumento significativo en la tension."
+     }
+    },
+    {
+     "tipo": "restar",
+     "formas": [
+      {
+       "forma": "extrusion",
+       "origen": [
+        -12,
+        7,
+        12
+       ],
+       "normal": [
+        0,
+        0,
+        1
+       ],
+       "eje_x": [
+        1,
+        0,
+        0
+       ],
+       "puntos": [
+        [
+         0,
+         0
+        ],
+        [
+         8,
+         0
+        ],
+        [
+         0,
+         8
+        ]
+       ],
+       "profundidad": 10,
+       "barrido": [
+        [
+         -2.33,
+         -0.0,
+         -0.0
+        ]
+       ]
+      }
+     ],
+     "zona": "centro (-12; 7; 12) vm medio 1 MPa, max 15 MPa",
+     "porque": "Esta zona tiene una tension baja y esta lejos del camino de la carga, por lo que es adecuado aligerarla sin afectar la integridad estructural.",
+     "efecto_esperado": {
+      "masa_g": -10,
+      "tension": "igual",
+      "explicacion": "Se espera que la masa disminuya en 10 gramos sin que haya un aumento significativo en la tension."
+     }
+    }
+   ],
+   "masa_kg": 2.1655779427994486,
+   "metrica_MPa": 198.1364877185101
+  },
+  {
+   "ejecucion": "2026-12-14_2007",
+   "iteracion": 2,
+   "operaciones": [
+    {
+     "tipo": "restar",
+     "formas": [
+      {
+       "forma": "extrusion",
+       "origen": [
+        14,
+        -157,
+        12
+       ],
+       "normal": [
+        0,
+        1,
+        0
+       ],
+       "eje_x": [
+        1,
+        0,
+        0
+       ],
+       "puntos": [
+        [
+         0,
+         0
+        ],
+        [
+         10,
+         0
+        ],
+        [
+         0,
+         10
+        ]
+       ],
+       "profundidad": 20,
+       "barrido": [
+        [
+         0.0,
+         0.0,
+         10.0
+        ]
+       ]
+      }
+     ],
+     "zona": "centro (14; -157; 12) vm medio 0 MPa, max 4 MPa",
+     "porque": "Esta zona tiene una tension muy baja y esta lejos del camino de la carga, por lo que es adecuado aligerarla sin afectar la integridad estructural.",
+     "efecto_esperado": {
+      "masa_g": -10,
+      "tension": "igual",
+      "explicacion": "La tension no se espera que cambie significativamente ya que el material quitado esta en una zona de baja tension."
+     },
+     "operaciones": [
+      {
+       "tipo": "restar",
+       "formas": [
+        {
+         "forma": "extrusion",
+         "origen": [
+          10,
+          -161,
+          12
+         ],
+         "normal": [
+          0,
+          1,
+          0
+         ],
+         "eje_x": [
+          1,
+          0,
+          0
+         ],
+         "puntos": [
+          [
+           0,
+           0
+          ],
+          [
+           10,
+           0
+          ],
+          [
+           0,
+           10
+          ]
+         ],
+         "profundidad": 20
+        }
+       ],
+       "zona": "centro (10; -161; 12) vm medio 0 MPa, max 13 MPa",
+       "porque": "Esta zona tiene una tension baja y esta lejos del camino de la carga, por lo que es adecuado aligerarla sin afectar la integridad estructural.",
+       "efecto_esperado": {
+        "masa_g": -10,
+        "tension": "igual",
+        "explicacion": "La tension no se espera que cambie significativamente ya que el material quitado esta en una zona de baja tension."
+       }
+      }
+     ]
+    }
+   ],
+   "masa_kg": 2.1548097123390937,
+   "metrica_MPa": 194.09708917458346
+  },
+  {
+   "ejecucion": "2026-12-14_2007",
+   "iteracion": 3,
+   "operaciones": [
+    {
+     "tipo": "restar",
+     "formas": [
+      {
+       "forma": "extrusion",
+       "origen": [
+        8,
+        -161,
+        19
+       ],
+       "normal": [
+        0,
+        1,
+        0
+       ],
+       "eje_x": [
+        1,
+        0,
+        0
+       ],
+       "puntos": [
+        [
+         0,
+         0
+        ],
+        [
+         5,
+         0
+        ],
+        [
+         0,
+         5
+        ],
+        [
+         -5,
+         0
+        ]
+       ],
+       "profundidad": 10,
+       "barrido": [
+        [
+         0.0,
+         0.0,
+         3.0
+        ],
+        [
+         2.08,
+         -0.0,
+         -2.08
+        ]
+       ]
+      }
+     ],
+     "zona": "centro (8; -161; 19) vm medio 0 MPa, max 8 MPa",
+     "porque": "Esta zona tiene una tensión muy baja y está lejos del camino de la carga, por lo que es adecuado aligerarla sin afectar la integridad estructural.",
+     "efecto_esperado": {
+      "masa_g": -10,
+      "tension": "igual",
+      "explicacion": "Se espera que la masa disminuya en 10 gramos sin afectar significativamente la tensión en la estructura crítica."
+     }
+    }
+   ],
+   "masa_kg": 2.154776073899012,
+   "metrica_MPa": 193.87083294795397
+  },
+  {
+   "ejecucion": "2026-12-14_2124",
+   "iteracion": 0,
+   "operaciones": [
+    {
+     "tipo": "restar",
+     "formas": [
+      {
+       "forma": "extrusion",
+       "origen": [
+        7,
+        -161,
+        13
+       ],
+       "normal": [
+        0,
+        1,
+        0
+       ],
+       "eje_x": [
+        1,
+        0,
+        0
+       ],
+       "puntos": [
+        [
+         0,
+         0
+        ],
+        [
+         5,
+         0
+        ],
+        [
+         0,
+         5
+        ]
+       ],
+       "profundidad": 10,
+       "barrido": [
+        [
+         -0.0,
+         -0.0,
+         3.33
+        ],
+        [
+         -3.33,
+         -0.0,
+         -0.0
+        ]
+       ]
+      }
+     ],
+     "zona": "centro (7; -161; 13) vm medio 0 MPa, max 9 MPa",
+     "porque": "Esta zona tiene una tensión muy baja y está lejos del camino de la carga, por lo que es adecuado aligerarla sin afectar la integridad estructural.",
+     "efecto_esperado": {
+      "masa_g": -10,
+      "tension": "igual",
+      "explicacion": "Se espera que la masa disminuya en 10 gramos sin afectar la tensión en la zona crítica."
+     }
+    }
+   ],
+   "masa_kg": 2.1547413716648807,
+   "metrica_MPa": 189.67345044461769
+  }
+ ]
+}

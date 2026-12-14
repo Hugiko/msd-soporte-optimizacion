@@ -61,8 +61,9 @@ probar, el programa los prueba y le devuelve los fallos para que los corrija (ha
 JSON válido, se le pide que la repita en modo JSON forzado; también se aceptan las operaciones bajo otra clave
 (`propuesta`, `cambios`) o una operación suelta.
 
-**Zonas protegidas por construcción.** Los taladros de los pernos, el cilindro de r 10 mm bajo cada asiento de
-arandela, el espacio libre encima de cada asiento y los orificios y el anillo del bulón se respetan solos: lo que la
+**Zonas protegidas por construcción.** Los taladros de los pernos, todo el macizo de cada perno (r 13,5 mm en los
+pernos 1 y 3 y 17 mm en los 2 y 4, a cualquier altura: material bajo la arandela y collar alrededor de la cabeza; es la
+zona excluida de la métrica más 3 mm, para que ningún corte deje una entalla que la métrica no ve), el espacio libre encima de cada asiento y los orificios y el anillo del bulón se respetan solos: lo que la
 IA reste nunca quita material de ahí y lo que sume nunca invade el espacio libre. La IA puede cortar o añadir pegado a
 ellos sin preocuparse; su forma se recorta automáticamente. Las coordenadas de los pernos no cambian nunca.
 
@@ -91,6 +92,21 @@ restar en otro sitio en la misma propuesta (cuenta la masa neta), reforzar ahora
 material o mover caras. Lo que suma también tiene que ser imprimible (caras de abajo a 45° o más). `probar_cambio`
 le dice a qué tensión trabaja la zona donde añade. Si lo que suma queda con la cara de abajo en el aire, el programa lo prolonga hacia
 abajo hasta apoyarlo en la pieza (y elimina las láminas finas igual que en los huecos).
+
+**Comprobación de la pieza entera.** Cada cambio se valida contra la pieza actual y además la pieza entera contra
+la J, para que la combinación de varios cortes no deje restos. Una cara de corte paralela a otra a menos de 0,6 mm cuenta
+como superficie nueva (antes se colaba y dejaba láminas de 0,1-0,3 mm). Si la receta de la ejecución anterior no cumple
+las reglas actuales, el programa la reconstruye cambio a cambio, quita los que no se pueden arreglar y calcula la pieza
+resultante (iteración 000) antes de seguir.
+
+## Copia en GitHub (automática)
+
+Tras cada iteración y al terminar, el programa sube `optimizador_ia/` al repositorio del proyecto
+(`Hugiko/msd-soporte-optimizacion`, rama `main`) a modo de almacenamiento: código, memoria, registros, recetas y la
+mejor pieza de cada ejecución. Solo hace commit de esa carpeta y de `.gitignore`, así que no arrastra otros cambios del
+proyecto. No se suben los secretos (`discord_webhooks.json`, `discord_bot.json`) ni los ficheros pesados que se pueden
+regenerar: resultados brutos de MAPDL, `campos.npz` y el STL de cada iteración, que se reconstruye con la receta. Va en
+segundo plano, y si falla se reintenta en la siguiente subida. Para no subir nada: `--sin-github`.
 
 ## Memoria y continuidad (todo automático)
 

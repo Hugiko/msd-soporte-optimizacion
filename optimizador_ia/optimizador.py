@@ -1,7 +1,7 @@
 """Optimizador del Soporte 6 guiado por una IA local (Qwen 3 14B en Ollama).
 
 Bucle: la IA recibe el resumen fisico, el estado de la pieza, las zonas que mas y menos trabajan y el historial,
-y propone LIBREMENTE de 1 a 6 operaciones geometricas (lenguaje abierto de geometria_ops.py) con su porque (zona y dato, razon fisica y efecto esperado).
+y propone LIBREMENTE las operaciones geometricas que quiera (sin limite de numero) (lenguaje abierto de geometria_ops.py) con su porque (zona y dato, razon fisica y efecto esperado).
 El programa las aplica, comprueba las restricciones fijas del encargo, calcula con MAPDL (evaluador.py) y le
 devuelve el resultado. Se acepta si la metrica es <= 215 MPa y (la masa baja, o la tension baja mas de 8 MPa y la
 masa sube como mucho 2 g por MPa ganado, con un tope de 40 g).
@@ -48,8 +48,9 @@ zonas macizas con tension media baja). Quitar poco material en zonas muy cargada
 
 REGLAS = """RESTRICCIONES FIJAS (lo que el programa no puede arreglar solo se rechaza sin calcular):
 - INTOCABLE (el programa lo respeta solo, por construccion: no tienes que esquivarlo): los 4 pernos no se mueven;
-  el material en un radio de 10 mm alrededor de cada perno por debajo de su asiento, el espacio encima de cada asiento
-  (arandela y cabeza), los 2 orificios del bulon y el anillo de las orejetas a su alrededor. Puedes cortar o anadir
+  todo el macizo de cada perno (radio 13,5 mm en los pernos 1 y 3 y 17 mm en los 2 y 4, a cualquier altura: material
+  bajo la arandela y collar alrededor de la cabeza), el espacio encima de cada asiento (arandela y cabeza), los 2
+  orificios del bulon y el anillo de las orejetas a su alrededor. No gastes cambios ahi: no quitan nada. Puedes cortar o anadir
   pegado a ellos: tu forma se recorta automaticamente contra esas zonas.
 - La caja envolvente no puede crecer en X ni en Z y no puede pasar de 180 mm en Y.
 - Trozos sueltos y cavidades cerradas: no te preocupes, el programa quita solo el trozo que quede suelto tras un corte
@@ -64,7 +65,7 @@ LIBERTADES:
 - No hay minimo de masa: un cambio que quita poco pero BAJA la tension tambien vale.
 - Usa las herramientas todas las veces que necesites.
 ERES UN DISENADOR, NO SOLO ALGUIEN QUE QUITA MATERIAL. Cualquier modificacion vale si al final hay menos masa o menos
-tension. Ideas (combinalas como quieras, hasta 6 operaciones por propuesta):
+tension. Ideas (combinalas como quieras; NO hay limite de operaciones por propuesta: las que hagan falta):
 - Reforzar y aligerar a la vez: "sumar" un nervio, cartela o redondeo donde la tension es alta y, en la MISMA
   propuesta, "restar" mas material en otro sitio que ahora trabaja menos. Cuenta la masa neta.
 - Reforzar ahora para aligerar despues: un nervio que baja el maximo te da margen para quitar mas en las siguientes vueltas.
@@ -131,7 +132,9 @@ HERRAMIENTAS (si estan disponibles, USALAS antes de responder; no cuestan calcul
     trabajaba ese material. Mide primero, prueba despues y entrega SOLO cambios que hayan salido VALIDOS.
 RESPONDE SOLO con un JSON:
 {"analisis": "2-4 frases: que ves en los datos (y en la descripcion del mapa de tensiones) y que estrategia sigues",
- "operaciones": [ {"tipo": ..., ...geometria..., "zona": "...", "porque": "...", "efecto_esperado": {...}}, ... ]}   (de 1 a 6)"""
+ "operaciones": [ {"tipo": ..., ...geometria..., "zona": "...", "porque": "...", "efecto_esperado": {...}}, ... ]}   (todas las que quieras, minimo 1)
+ Para muchos cambios iguales con la misma razon (por ejemplo 20 taladros de aligeramiento en una placa) pon una sola
+ operacion con muchas formas en "formas": se unen entre si y comparten el porque. Escribe el porque corto y concreto."""
 
 
 # ---------------------------------------------------------------- utilidades
@@ -274,7 +277,7 @@ def chat_con_herramientas(mensajes, log, herr, max_usos=40):
     Todo se ve en directo: lo que pide, lo que contesta el programa y su respuesta."""
     import herramientas_ia
     msgs = list(mensajes)
-    opciones = dict(num_ctx=CTX, temperature=0.6, top_p=0.9, num_predict=3000)   # tope: que no escriba sin fin
+    opciones = dict(num_ctx=CTX, temperature=0.6, top_p=0.9, num_predict=-2)     # puede escribir hasta llenar el contexto
     t_inicio = time.time()
     while True:
         t0 = time.time()
@@ -392,8 +395,8 @@ def preguntar_ia(mensajes, log, herr=None):
         d["operaciones"] = ops
         if not isinstance(d.get("analisis"), str):
             d["analisis"] = str(d.get("analisis", ""))
-    if not isinstance(ops, list) or not (1 <= len(ops) <= 6):
-        raise go.OperacionInvalida("'operaciones' debe ser una lista de 1 a 6 operaciones")
+    if not isinstance(ops, list) or not ops:
+        raise go.OperacionInvalida("'operaciones' debe ser una lista con al menos una operacion")
     for k, o in enumerate(ops):
         if not isinstance(o, dict):
             raise go.OperacionInvalida(f"la operacion {k + 1} no es un objeto JSON")
@@ -533,9 +536,16 @@ def pieza_de_partida(pieza_J, val, base_actual, log, ref):
                 for o in p["operaciones"]:
                     s = go.aplicar(s, o, ref)
             ult = pasos[-1]
+            problema = None
             if abs(go.masa_kg(s) - ult["masa_kg"]) > 0.0005:
-                log(f"  (la receta de {d} no reproduce su masa: {go.masa_kg(s):.4f} frente a {ult['masa_kg']:.4f} kg; se ignora)")
-                continue
+                problema = f"no reproduce su masa ({go.masa_kg(s):.4f} frente a {ult['masa_kg']:.4f} kg)"
+            else:
+                err = go.validar(s, ref)          # contra la J: las reglas de AHORA sobre la pieza entera
+                if err:
+                    problema = "no cumple las reglas actuales: " + "; ".join(err)[:300]
+            if problema:
+                log(f"  la mejor pieza de {d} {problema}: se reconstruye aplicando sus cambios con las reglas actuales")
+                return reconstruir(pieza_J, pasos, ref, log)
             it_dir = os.path.join(runs, ult["ejecucion"], f"{ult['iteracion']:03d}")
             carpeta = os.path.join(it_dir, "calculo_fino" if os.path.isdir(os.path.join(it_dir, "calculo_fino")) else "calculo")
             m = json.load(open(os.path.join(it_dir, "metricas.json")))
@@ -549,6 +559,35 @@ def pieza_de_partida(pieza_J, val, base_actual, log, ref):
             log(f"  (no se puede continuar desde {d}: {type(e).__name__}: {e})")
     log("Se parte de la pieza J")
     return pieza_J, os.path.dirname(VALIDACION), val, []
+
+
+def reconstruir(pieza_J, pasos, ref, log):
+    """Vuelve a aplicar sobre la J, uno a uno y con el ajuste automatico, los cambios de una receta que no cumple las
+    reglas actuales; los que no se pueden arreglar se quitan. La pieza resultante hay que calcularla (carpeta None)."""
+    s, nuevos, quitados = pieza_J, [], 0
+    for p in pasos:
+        ops = []
+        for o in p["operaciones"]:
+            try:
+                o2, s2, err, _ = go.ajustar(s, o, ref)
+                if not err:
+                    err = go.validar(s2, ref)      # la pieza ENTERA contra la J: que no quede ningun resto heredado
+            except Exception as e:
+                err = [str(e)]
+            if err:
+                quitados += 1
+            else:
+                s = s2
+                ops.append(o2)
+        if ops:
+            nuevos.append(dict(p, operaciones=ops, masa_kg=go.masa_kg(s)))
+    err = go.validar(s, ref)
+    if err or not nuevos:
+        log(f"  (no se puede reconstruir una pieza valida: {'; '.join(err)[:200] or 'ningun cambio cumple'}); se parte de la J")
+        return pieza_J, os.path.dirname(VALIDACION), json.load(open(VALIDACION)), []
+    log(f"  reconstruida: {go.masa_kg(s):.4f} kg con {sum(len(p['operaciones']) for p in nuevos)} cambios "
+        f"({quitados} no se pudieron arreglar y se quitan); hay que calcularla")
+    return s, None, None, nuevos
 
 
 # ---------------------------------------------------------------- memoria entre ejecuciones
@@ -946,6 +985,24 @@ def main():
             solido0, carpeta0, met0, receta = pieza, os.path.dirname(VALIDACION), val, []
         else:
             solido0, carpeta0, met0, receta = pieza_de_partida(pieza, val, base, log, ref)
+            if carpeta0 is None:
+                # pieza reconstruida con las reglas actuales: se calcula antes de seguir (iteracion 000)
+                it0 = os.path.join(base, "000"); os.makedirs(it0, exist_ok=True)
+                go.a_polydata(solido0).save(os.path.join(it0, "pieza.stl"))
+                try:
+                    m_r = ev.evaluar(solido0, os.path.join(it0, "calculo"), logfile=log.path)
+                except Exception as e:
+                    m_r = None
+                    log(f"  fallo el calculo de la pieza reconstruida ({e})")
+                if m_r is not None and m_r["metrica_MPa"] <= ev.LIMITE:
+                    json.dump(m_r, open(os.path.join(it0, "metricas.json"), "w"), indent=1)
+                    receta[-1] = dict(receta[-1], ejecucion=os.path.basename(base), iteracion=0,
+                                      masa_kg=m_r["masa_cad_kg"], metrica_MPa=m_r["metrica_MPa"])
+                    solido0, carpeta0, met0 = solido0, os.path.join(it0, "calculo"), m_r
+                    log(f"Se continua desde la pieza reconstruida: {m_r['masa_cad_kg']:.4f} kg, {m_r['metrica_MPa']:.1f} MPa")
+                else:
+                    log("  la pieza reconstruida no vale (supera el limite o no se pudo calcular): se parte de la J")
+                    solido0, carpeta0, met0, receta = pieza, os.path.dirname(VALIDACION), val, []
         actual = dict(solido=solido0, carpeta=carpeta0, metricas=met0, n=0)
         mejor_masa = val["masa_cad_kg"]
         historial, sin_mejora, n = [], 0, 0
@@ -1036,6 +1093,8 @@ def main():
                                     continue
                                 try:
                                     op, s2, e_op, notas_aj = go.ajustar(s, op, ref)
+                                    if not e_op:
+                                        e_op = go.validar(s2, ref)     # la pieza entera contra la J (restos por combinacion de cortes)
                                     if notas_aj:
                                         log.bloque(f"AJUSTE AUTOMATICO DEL CAMBIO {k + 1}", "\n".join(notas_aj) +
                                                    ("\n-> ahora cumple" if not e_op else "\n-> sigue sin cumplir"), "36")
@@ -1139,7 +1198,7 @@ def main():
                     json.dump(m, open(os.path.join(it, "metricas.json"), "w"), indent=1)
                     dm_g = (m["masa_cad_kg"] - actual["metricas"]["masa_cad_kg"]) * 1000
                     dt_mpa = m["metrica_MPa"] - actual["metricas"]["metrica_MPa"]
-                    baja_masa = dm_g < -0.01
+                    baja_masa = dm_g < -0.1          # menos de 0,1 g es ruido numerico de la geometria, no un cambio real
                     baja_tension = dt_mpa < -RUIDO_MPA and dm_g <= min(G_POR_MPA * -dt_mpa, MAX_MASA_POR_TENSION_G)
                     acepta = m["metrica_MPa"] <= ev.LIMITE and (baja_masa or baja_tension)
                     dm = m["masa_cad_kg"] - m0["masa_cad_kg"]
