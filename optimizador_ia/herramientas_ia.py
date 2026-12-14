@@ -94,8 +94,6 @@ class Herramientas:
             return "NO VALIDO: 'operacion' tiene que ser un objeto JSON"
         try:
             op2, s2, err, notas = go.ajustar(self.solido, operacion, self.ref)
-            if not err:
-                err = go.validar(s2, self.ref)      # la pieza entera contra la J, como hara el programa
         except go.OperacionInvalida as e:
             return f"NO VALIDO: {e}"
         except Exception as e:

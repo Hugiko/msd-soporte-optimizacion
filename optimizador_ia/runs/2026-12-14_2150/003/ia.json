@@ -1,0 +1,128 @@
+{
+ "analisis": "La zona con maxima tension esta en [-15.36, -111.72, 20.54] con una tension media de 85 MPa y maxima de 190 MPa. Esta zona es importante para la estructura y debe reforzarse. Por otro lado, hay zonas con tension baja, como en (54; -61; 30) y (58; -61; 23), donde se puede aligerar la pieza sin afectar la estructura critica.",
+ "operaciones": [
+  {
+   "tipo": "sumar",
+   "formas": [
+    {
+     "forma": "extrusion",
+     "origen": [
+      -15.36,
+      -111.72,
+      20.54
+     ],
+     "normal": [
+      0,
+      0,
+      1
+     ],
+     "eje_x": [
+      1,
+      0,
+      0
+     ],
+     "puntos": [
+      [
+       0,
+       0
+      ],
+      [
+       5,
+       0
+      ],
+      [
+       0,
+       5
+      ]
+     ],
+     "profundidad": 10
+    }
+   ],
+   "zona": "[-15.36, -111.72, 20.54], tension media 85 MPa, maximo 190 MPa",
+   "porque": "Esta zona tiene alta tension y es importante para la estructura, por lo que se debe reforzar",
+   "efecto_esperado": {
+    "masa_g": 10,
+    "tension": "sube poco",
+    "explicacion": "El reforzamiento incrementa la masa y puede elevar ligeramente la tension, pero no supera el limite de 215 MPa"
+   }
+  },
+  {
+   "tipo": "restar",
+   "formas": [
+    {
+     "forma": "extrusion",
+     "origen": [
+      54,
+      -61,
+      30
+     ],
+     "normal": [
+      0,
+      1,
+      0
+     ],
+     "eje_x": [
+      1,
+      0,
+      0
+     ],
+     "puntos": [
+      [
+       0,
+       0
+      ],
+      [
+       5,
+       0
+      ],
+      [
+       0,
+       5
+      ]
+     ],
+     "profundidad": 10
+    },
+    {
+     "forma": "extrusion",
+     "origen": [
+      58,
+      -61,
+      23
+     ],
+     "normal": [
+      0,
+      1,
+      0
+     ],
+     "eje_x": [
+      1,
+      0,
+      0
+     ],
+     "puntos": [
+      [
+       0,
+       0
+      ],
+      [
+       5,
+       0
+      ],
+      [
+       0,
+       5
+      ]
+     ],
+     "profundidad": 10
+    }
+   ],
+   "zona": "(54; -61; 30) y (58; -61; 23), tension media < 25 MPa",
+   "porque": "Estas zonas tienen baja tension y no son criticas para la estructura, por lo que se puede aligerar la pieza",
+   "efecto_esperado": {
+    "masa_g": -10,
+    "tension": "baja",
+    "explicacion": "El aligeramiento reduce la masa y disminuye la tension en estas zonas, sin afectar la estructura critica"
+   }
+  }
+ ]
+}

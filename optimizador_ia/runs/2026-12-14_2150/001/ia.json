@@ -1,0 +1,50 @@
+{
+ "analisis": "La zona con el maximo de tension esta en [-15.36, -111.72, 20.54] con una tension de 190 MPa. Esta zona esta en una placa de 10 mm de espesor con normal X. La medición del material indica que hay material desde [-25.9, -111.7, 20.5] hasta [-22.6, -111.7, 20.5] (3.3 mm), desde [-15.4, -111.7, 20.5] hasta [-15.4, -111.7, 20.5] (0.0 mm), desde [10.5, -111.7, 20.5] hasta [19.5, -111.7, 20.5] (9.1 mm), desde [35.7, -111.7, 20.5] hasta [47.7, -111.7, 20.5] (12.0 mm) y desde [52.4, -111.7, 20.5] hasta [55.7, -111.7, 20.5] (3.3 mm). La estrategia sera aligerar la pieza en zonas de baja tension y reforzar la zona de alta tension.",
+ "operaciones": [
+  {
+   "tipo": "restar",
+   "formas": [
+    {
+     "forma": "extrusion",
+     "origen": [
+      10.5,
+      -111.7,
+      20.5
+     ],
+     "normal": [
+      0,
+      0,
+      1
+     ],
+     "eje_x": [
+      1,
+      0,
+      0
+     ],
+     "puntos": [
+      [
+       0,
+       0
+      ],
+      [
+       9.1,
+       0
+      ],
+      [
+       0,
+       9.1
+      ]
+     ],
+     "profundidad": 10
+    }
+   ],
+   "zona": "centro (-15.36, -111.72, 20.54) vm medio 85 MPa, maximo 190 MPa",
+   "porque": "Esta zona tiene alta tension y es importante para la estructura, por lo que se debe reforzar.",
+   "efecto_esperado": {
+    "masa_g": -0.5,
+    "tension": "sube poco",
+    "explicacion": "Aligerar esta zona reducira la masa, pero no afectara significativamente la tension."
+   }
+  }
+ ]
+}

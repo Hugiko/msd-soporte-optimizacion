@@ -1,0 +1,50 @@
+{
+ "analisis": "La zona del maximo de tension esta en [-15.36, -111.72, 20.54] con una tension de 191 MPa. Para reducir esta tension, se puede considerar sumar un nervio o una cartela en esta zona. Ademas, hay zonas con baja tension donde se puede restar material para reducir la masa sin afectar la estructura critica.",
+ "operaciones": [
+  {
+   "tipo": "sumar",
+   "formas": [
+    {
+     "forma": "extrusion",
+     "origen": [
+      -15,
+      -111,
+      20
+     ],
+     "normal": [
+      0,
+      0,
+      1
+     ],
+     "eje_x": [
+      1,
+      0,
+      0
+     ],
+     "puntos": [
+      [
+       0,
+       0
+      ],
+      [
+       5,
+       0
+      ],
+      [
+       0,
+       5
+      ]
+     ],
+     "profundidad": 10
+    }
+   ],
+   "zona": "[-15.36, -111.72, 20.54], vm medio 90 MPa, maximo 191 MPa",
+   "porque": "Esta zona tiene una alta tension y es el punto maximo. Sumar un nervio aqui puede ayudar a redistribuir la tension y reducir la tension maxima.",
+   "efecto_esperado": {
+    "masa_g": 1.2,
+    "tension": "baja",
+    "explicacion": "El nervio sumado aqui ayudara a redistribuir la tension y reducir la tension maxima."
+   }
+  }
+ ]
+}

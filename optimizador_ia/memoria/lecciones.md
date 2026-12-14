@@ -1,12 +1,12 @@
-# Lecciones de Qwen (actualizado 2026-12-14 21:16, ejecucion 2026-12-14_2007, iteracion 8)
+# Lecciones de Qwen (actualizado 2026-12-15 00:19, ejecucion 2026-12-15_0010, iteracion 1)
 
-- Evitar huecos con techo a menos de 45 grados, por ejemplo en [-18.3, -111.3, 20.0]; inclinar a 45 grados o mas o hacerlos pasantes.
-- Extrusiones pasantes con profundidad mayor que el espesor de la placa funcionan, por ejemplo en (7, -161, 13) con -0.5 g de masa real.
+- Evitar restar material en zonas de alta tensión, como en (61, -63, 4) donde la tensión subió a 932 MPa al quitar material que trabajaba a 73 MPa.
+- Evitar restar cilindros en (59, -61, 14) con espesor de 2.2 mm si la tensión media es baja pero hay zonas cercanas con alta tensión.
 - Zona (7, -161, 13) es de tensión muy baja (0 MPa) en placa de 8 mm normal Y; restar material aquí reduce masa en -0.5 g sin afectar la estructura crítica.
-- Extrusiones con perfil en forma de gota o rombo permiten aligerar sin afectar la tensión, por ejemplo en (5, 14, 17) con 1 MPa.
 - Zona (5, 14, 17) es de tensión baja (1 MPa) en placa de 8 mm normal Y; restar material aquí reduce masa sin afectar la estructura crítica.
 - Zona (59, -11, 22) es de tensión muy baja (0 MPa) en placa de 20 mm normal Z; restar material aquí reduce masa en -4.2 g sin afectar la estructura crítica.
-- Evitar huecos que no atraviesan la placa, por ejemplo en [-7.8, -160.2, 21.0]; hacerlos pasantes o verticales.
-- No usar formas que dejan techo plano; hacerlos pasantes o con ángulo mayor de 45 grados, por ejemplo en [-12.7, -152.8, 16.0].
-- Extrusiones con perfil rectangular pasante en zonas de baja tensión, como en (-17, -159, 6), permiten ahorrar masa sin afectar la estructura crítica.
-- Zona (5, -162, 19) es de tensión muy baja (0 MPa) en placa de 8 mm normal Y; restar material aquí reduce masa en -0 g sin afectar la estructura crítica.
+- Sumar nervios en zonas de alta tensión, como en [-15.36, -111.72, 20.54], reduce la tensión máxima de 191 MPa a 180.6 MPa con un aumento de masa de +15.2 g.
+- Evitar ajustes automáticos que eliminen láminas muy delgadas, como en (54, -61, 30) donde se eliminó una lámina de 0.1 mm.
+- Evitar alargar extrusiones para apoyar sobre la pieza si hay aire debajo, como en (54, -61, 30) donde se alargo 27.8 mm en [0.0, 0.0, -1.0].
+- Evitar huecos con techo a menos de 45 grados, por ejemplo en [-18.3, -111.3, 20.0]; inclinar a 45 grados o mas o hacerlos pasantes.
+- Extrusiones pasantes con profundidad mayor que el espesor de la placa funcionan, por ejemplo en (7, -161, 13) con -0.5 g de masa real.

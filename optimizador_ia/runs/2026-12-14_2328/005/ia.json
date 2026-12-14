@@ -1,0 +1,62 @@
+{
+ "analisis": "La zona con el maximo de tension esta en [-16.22, -35.54, 18.03] con una tension media de 64 MPa y maxima de 181 MPa. La estrategia sera reforzar esta zona con un nervio y al mismo tiempo quitar material de una zona de baja tension para compensar la masa añadida por el nervio.",
+ "operaciones": [
+  {
+   "tipo": "sumar",
+   "formas": [
+    {
+     "forma": "extrusion",
+     "origen": [
+      -16.22,
+      -35.54,
+      18.03
+     ],
+     "normal": [
+      0,
+      0,
+      1
+     ],
+     "eje_x": [
+      1,
+      0,
+      0
+     ],
+     "puntos": [
+      [
+       0,
+       0
+      ],
+      [
+       5,
+       0
+      ],
+      [
+       0,
+       5
+      ]
+     ],
+     "profundidad": 10,
+     "barrido": [
+      [
+       0.0,
+       0.0,
+       -15.76
+      ],
+      [
+       -1.89,
+       -1.89,
+       0.0
+      ]
+     ]
+    }
+   ],
+   "zona": "[-16.22, -35.54, 18.03], vm medio 64 MPa, maximo 181 MPa",
+   "porque": "Esta zona tiene una alta tension y es el punto maximo. Sumar un nervio aqui puede ayudar a redistribuir la tension y reducir la tension maxima.",
+   "efecto_esperado": {
+    "masa_g": 3.9,
+    "tension": "baja",
+    "explicacion": "Se espera que la tension maxima baje al reforzar esta zona con un nervio."
+   }
+  }
+ ]
+}

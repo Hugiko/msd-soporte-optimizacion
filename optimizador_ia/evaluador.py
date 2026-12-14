@@ -151,8 +151,10 @@ def remallar_superficie(P, T, h=3.5, refinos=(), angulo_aristas=30.0):
         hg = h * (1.0 - 0.03 * intento_global)           # si no se arregla, se repite con un tamano un 3 % distinto
         ms = pymeshlab.MeshSet()
         ms.add_mesh(pymeshlab.Mesh(np.asarray(P, float), np.asarray(T, np.int32)))
+        # selectedonly=False EXPLICITO: pymeshlab recuerda el ultimo valor usado en el proceso, y tras un remallado
+        # parcial (selectedonly=True, mas abajo) el remallado completo no hacia nada y la malla de volumen se disparaba
         ms.meshing_isotropic_explicit_remeshing(iterations=6, targetlen=PV(hg), featuredeg=angulo_aristas,
-                                                adaptive=False, checksurfdist=True, maxsurfdist=PV(0.1))
+                                                adaptive=False, selectedonly=False, checksurfdist=True, maxsurfdist=PV(0.1))
         # el remallado isotropo puede plegar algun triangulo en zonas delgadas: se remallan solo esos y un anillo
         # alrededor, con el mismo tamano (remallar mas fino una zona grande disparaba los nodos)
         for _ in range(4):
@@ -167,6 +169,29 @@ def remallar_superficie(P, T, h=3.5, refinos=(), angulo_aristas=30.0):
             ms.meshing_isotropic_explicit_remeshing(iterations=3, targetlen=PV(tam_local(c)), featuredeg=angulo_aristas,
                                                     adaptive=False, selectedonly=True, checksurfdist=True, maxsurfdist=PV(0.05))
             ms.set_selection_none()
+        if n_mal:
+            # ultimo recurso: se borran los triangulos que se cortan (y un anillo), se cierra el agujero y se remalla
+            # solo ese parche. Cambia la superficie en una zona de pocos mm2: despreciable para el calculo
+            for _ in range(3):
+                ms.compute_selection_by_self_intersections_per_face()
+                if ms.current_mesh().selected_face_number() == 0:
+                    n_mal = 0
+                    break
+                ms.apply_selection_dilatation()
+                ms.meshing_remove_selected_faces()
+                ms.meshing_remove_unreferenced_vertices()
+                ms.meshing_close_holes(maxholesize=2000, newfaceselected=True, selfintersection=False)
+                ms.meshing_isotropic_explicit_remeshing(iterations=3, targetlen=PV(hg), featuredeg=angulo_aristas,
+                                                        adaptive=False, selectedonly=True, checksurfdist=False)
+                ms.set_selection_none()
+            else:
+                ms.compute_selection_by_self_intersections_per_face()
+                n_mal = ms.current_mesh().selected_face_number()
+                ms.set_selection_none()
+            if n_mal == 0:
+                tq = ms.get_topological_measures()
+                if not tq.get("is_mesh_two_manifold", False) or tq.get("boundary_edges", 1) != 0:
+                    n_mal = -1                                   # el parche no quedo cerrado: no vale
         if n_mal == 0:
             # refinos por subdivision de los triangulos grandes dentro de cada zona (no mueve vertices: la forma no
             # cambia y el numero de triangulos es predecible; el remallado por zonas de pymeshlab era erratico)
@@ -177,7 +202,7 @@ def remallar_superficie(P, T, h=3.5, refinos=(), angulo_aristas=30.0):
                 ms.set_selection_none()
             m = ms.current_mesh()
             return m.vertex_matrix(), m.face_matrix()
-    raise RuntimeError(f"la superficie remallada sigue con {n_mal} triangulos que se cortan")
+    raise RuntimeError(f"la superficie remallada sigue con triangulos que se cortan ({n_mal})")
 
 
 def mallar_superficie(P, T, h=3.5, refinos=(), logfile=None, angulo_caras=30.0, alg3d=10):

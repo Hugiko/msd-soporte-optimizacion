@@ -1,0 +1,50 @@
+{
+ "analisis": "La zona de mayor tensión se encuentra en [-16.22, -35.54, 18.03] con una tensión máxima de 181 MPa. Esta zona se encuentra en una placa de 19 mm de espesor con normal Z. Dado que la tensión es alta, es importante reforzar esta zona para reducir la tensión y permitir la eliminación de material en otras zonas de baja tensión. Las zonas de baja tensión, como (54, -61, 30), ofrecen la oportunidad de aligerar la pieza sin comprometer su integridad estructural. La estrategia será reforzar la zona de alta tensión y aligerar las zonas de baja tensión en la misma operación.",
+ "operaciones": [
+  {
+   "tipo": "sumar",
+   "formas": [
+    {
+     "forma": "extrusion",
+     "origen": [
+      54,
+      -61,
+      30
+     ],
+     "normal": [
+      0,
+      0,
+      1
+     ],
+     "eje_x": [
+      1,
+      0,
+      0
+     ],
+     "puntos": [
+      [
+       0,
+       0
+      ],
+      [
+       5,
+       0
+      ],
+      [
+       0,
+       5
+      ]
+     ],
+     "profundidad": 10
+    }
+   ],
+   "zona": "[54, -61, 30] (vm medio 0 MPa, maximo 0 MPa)",
+   "porque": "Esta zona tiene una baja tensión y es posible aligerar la pieza sin comprometer su integridad estructural.",
+   "efecto_esperado": {
+    "masa_g": -5,
+    "tension": "igual",
+    "explicacion": "La eliminación de material en esta zona debe reducir la masa sin afectar la tensión en la estructura crítica."
+   }
+  }
+ ]
+}

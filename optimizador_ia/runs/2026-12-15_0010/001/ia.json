@@ -1,0 +1,32 @@
+{
+ "analisis": "La operación propuesta no es válida debido a que genera un techo plano en ciertas zonas, lo que no cumple con el requisito de tener un ángulo de al menos 45 grados. Para corregir esto, se deben evitar las extrusiones con secciones planas y, en su lugar, se pueden utilizar formas con perfiles en punta (como un rombo o una gota) o taladros verticales pasantes. La zona (59; -61; 14) tiene un espesor de 2.2 mm, lo que permite la creación de un hueco vertical pasante sin comprometer la integridad estructural.",
+ "operaciones": [
+  {
+   "tipo": "restar",
+   "formas": [
+    {
+     "forma": "cilindro",
+     "centro": [
+      59,
+      -61,
+      14
+     ],
+     "eje": [
+      0,
+      0,
+      1
+     ],
+     "radio": 2.2,
+     "altura": 30
+    }
+   ],
+   "zona": "centro (59; -61; 14)",
+   "porque": "Esta zona tiene un espesor de 2.2 mm y una tensión media baja, lo que permite la creación de un taladro vertical pasante sin comprometer la integridad estructural. El taladro vertical pasante cumple con el requisito de tener un techo a 90 grados, lo que es válido para la impresión 3D.",
+   "efecto_esperado": {
+    "masa_g": -0.5,
+    "tension": "igual",
+    "explicacion": "Se espera una reducción de masa de 0.5 g sin afectar significativamente la tensión, ya que esta zona no está sometida a altas tensiones."
+   }
+  }
+ ]
+}

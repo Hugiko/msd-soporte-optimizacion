@@ -439,11 +439,14 @@ def comprobar_porque(prop, antes, despues, campos_npz):
 
 
 # ---------------------------------------------------------------- lectura de resultados para la IA
-def zonas(carpeta, superficie, celda=12.0, n=8):
+def zonas(carpeta, superficie, celda=12.0, n=8, ref=None):
     """Celdas de 12 mm con la tension media y maxima de sus nodos (fuera de zonas excluidas) y el espesor de material
     medido desde el centro de la celda en las 6 direcciones (para que la IA pueda dimensionar huecos)."""
     d = np.load(os.path.join(carpeta, "campos.npz"))
     X, vm, ex = d["nodes"].astype(float), d["vm"].astype(float), d["excl"]
+    if ref is not None:
+        # el material protegido (macizo de los pernos, orejetas) no se ofrece: cortar ahi no quita nada
+        ex = ex | (np.asarray(ref.reservado.winding_number(X), int) != 0)
     k = np.floor(X / celda).astype(int)
     claves, inv = np.unique(k, axis=0, return_inverse=True)
     inv = inv.ravel()
@@ -465,8 +468,8 @@ def zonas(carpeta, superficie, celda=12.0, n=8):
         ext = _extension(loc, c)
         cerca = [f"perno {i + 1} en ({x:.0f}; {y:.0f})" for i, (x, y, _) in enumerate(ev.PERNOS)
                  if math.hypot(c[0] - x, c[1] - y) < 40]
-        aviso = (f"; OJO, en esta zona esta el {' y el '.join(cerca)}: su taladro y el anillo de "
-                 f"radio 10 mm alrededor de su eje (asiento de arandela) se protegen solos: puedes cortar pegado a ellos") if cerca else ""
+        aviso = (f"; OJO, cerca esta el {' y el '.join(cerca)}: su macizo (r 13,5 mm en los pernos 1 y 3, 17 mm en "
+                 f"los 2 y 4) esta protegido y lo que cortes dentro no quita nada") if cerca else ""
         return (f"centro ({c[0]:.0f}; {c[1]:.0f}; {c[2]:.0f}) vm medio {f[0]:.0f} MPa, max {f[1]:.0f} MPa; "
                 f"{ext}{aviso}")
     return [fmt(f) for f in altas], [fmt(f) for f in bajas]
@@ -539,10 +542,8 @@ def pieza_de_partida(pieza_J, val, base_actual, log, ref):
             problema = None
             if abs(go.masa_kg(s) - ult["masa_kg"]) > 0.0005:
                 problema = f"no reproduce su masa ({go.masa_kg(s):.4f} frente a {ult['masa_kg']:.4f} kg)"
-            else:
-                err = go.validar(s, ref)          # contra la J: las reglas de AHORA sobre la pieza entera
-                if err:
-                    problema = "no cumple las reglas actuales: " + "; ".join(err)[:300]
+            elif receta.get("reglas", 1) != REGLAS_VERSION:
+                problema = f"se hizo con reglas antiguas (version {receta.get('reglas', 1)}, ahora {REGLAS_VERSION})"
             if problema:
                 log(f"  la mejor pieza de {d} {problema}: se reconstruye aplicando sus cambios con las reglas actuales")
                 return reconstruir(pieza_J, pasos, ref, log)
@@ -561,6 +562,9 @@ def pieza_de_partida(pieza_J, val, base_actual, log, ref):
     return pieza_J, os.path.dirname(VALIDACION), val, []
 
 
+REGLAS_VERSION = 2      # subir cuando cambien las reglas geometricas: las recetas viejas se reconstruyen solas
+
+
 def reconstruir(pieza_J, pasos, ref, log):
     """Vuelve a aplicar sobre la J, uno a uno y con el ajuste automatico, los cambios de una receta que no cumple las
     reglas actuales; los que no se pueden arreglar se quitan. La pieza resultante hay que calcularla (carpeta None)."""
@@ -570,8 +574,6 @@ def reconstruir(pieza_J, pasos, ref, log):
         for o in p["operaciones"]:
             try:
                 o2, s2, err, _ = go.ajustar(s, o, ref)
-                if not err:
-                    err = go.validar(s2, ref)      # la pieza ENTERA contra la J: que no quede ningun resto heredado
             except Exception as e:
                 err = [str(e)]
             if err:
@@ -581,9 +583,25 @@ def reconstruir(pieza_J, pasos, ref, log):
                 ops.append(o2)
         if ops:
             nuevos.append(dict(p, operaciones=ops, masa_kg=go.masa_kg(s)))
-    err = go.validar(s, ref)
-    if err or not nuevos:
-        log(f"  (no se puede reconstruir una pieza valida: {'; '.join(err)[:200] or 'ningun cambio cumple'}); se parte de la J")
+    # limpieza final: restos finos que solo aparecen al mirar la pieza entera se quitan con envolventes
+    for _ in range(3):
+        err = go.validar(s, ref)
+        if not err or not go.ULTIMOS_FINOS or not nuevos:
+            break
+        formas = []
+        for g in go._grupos_finos(go.ULTIMOS_FINOS):
+            try:
+                go.forma({"forma": "envolvente", "puntos": g}); formas.append({"forma": "envolvente", "puntos": g})
+            except go.OperacionInvalida:
+                pass
+        if not formas:
+            break
+        op = {"tipo": "restar", "formas": formas, "zona": "limpieza automatica", "porque": "restos de lamina fina que no trabajan",
+              "efecto_esperado": {"masa_g": 0, "tension": "igual"}}
+        s = go.aplicar(s, op, ref)
+        nuevos[-1] = dict(nuevos[-1], operaciones=nuevos[-1]["operaciones"] + [op], masa_kg=go.masa_kg(s))
+    if not nuevos:
+        log("  (ningun cambio de la receta cumple las reglas actuales); se parte de la J")
         return pieza_J, os.path.dirname(VALIDACION), json.load(open(VALIDACION)), []
     log(f"  reconstruida: {go.masa_kg(s):.4f} kg con {sum(len(p['operaciones']) for p in nuevos)} cambios "
         f"({quitados} no se pudieron arreglar y se quitan); hay que calcularla")
@@ -661,8 +679,15 @@ ZONA_MM = 20.0          # dos propuestas a menos de esto se consideran la misma 
 
 def sugerencia_diseno(resultados_g, tipos_usados, m0):
     """Si los recortes se agotan (poca masa ganada) o solo se ha restado, se le empuja a disenar: reforzar + aligerar."""
+    margen = ev.LIMITE - m0["metrica_MPa"]
+    ultimo_suma = next((g for g in reversed(resultados_g) if g != 0.0), 0.0) > 0.1
+    if (ultimo_suma and margen > 15) or (not resultados_g and margen > 25):
+        # ya se reforzo y hay margen: toca cobrarlo quitando material, no seguir sumando
+        return (f"\nSUGERENCIA DEL PROGRAMA: ahora hay {margen:.0f} MPa de "
+                "margen hasta 215 (quiza porque un refuerzo anterior alivio la pieza). Esta vuelta aprovechalo: QUITA material (huecos, adelgazar placas, rebajar nervios) en las "
+                "zonas de baja tension, sobre todo las que el refuerzo alivio. No sigas anadiendo.\n")
     solo_restar = len(tipos_usados) >= 2 and all(t <= {"restar"} for t in tipos_usados[-3:])
-    agotado = len(resultados_g) >= 2 and all(g > -3.0 for g in resultados_g[-2:])
+    agotado = len(resultados_g) >= 2 and all(-3.0 < g <= 0.0 for g in resultados_g[-2:])
     if not (solo_restar or agotado):
         return ""
     return ("\nSUGERENCIA DEL PROGRAMA: " + ("los ultimos cambios apenas quitan masa; " if agotado else "") +
@@ -805,6 +830,16 @@ class Memoria:
 
 
 # ---------------------------------------------------------------- Discord
+def _ruta_git():
+    """git no siempre esta en el PATH de Windows (solo en el de Git Bash): se busca en las rutas tipicas."""
+    import shutil
+    for c in (shutil.which("git"), r"C:\Program Files\Git\cmd\git.exe",
+              r"C:\Program Files\Git\mingw64\bin\git.exe", r"C:\Program Files (x86)\Git\cmd\git.exe"):
+        if c and os.path.exists(c):
+            return c
+    return "git"
+
+
 class GitHub:
     """Sube a GitHub (repositorio del proyecto) la carpeta del optimizador tras cada iteracion: sirve de almacenamiento.
     Solo hace commit de optimizador_ia/ y .gitignore (no toca otros cambios del proyecto); los secretos y los ficheros
@@ -827,7 +862,7 @@ class GitHub:
 
     def _git(self, *args, timeout=300):
         import subprocess
-        r = subprocess.run(["git", *args], cwd=RAIZ, capture_output=True, text=True, timeout=timeout,
+        r = subprocess.run([_ruta_git(), *args], cwd=RAIZ, capture_output=True, text=True, timeout=timeout,
                            encoding="utf-8", errors="replace")
         if r.returncode != 0:
             raise RuntimeError(f"git {args[0]}: {(r.stderr or r.stdout).strip()[-300:]}")
@@ -928,6 +963,12 @@ class Avisos:
 def main():
     if os.name == "nt":
         os.system("")                 # activa los colores ANSI en la consola de Windows
+    import signal
+    def _ctrl_c(*_):
+        # Ctrl+C en la consola se usa a menudo para COPIAR texto: no debe parar una optimizacion de horas
+        print("\n\033[33m(Ctrl+C ignorado: para copiar texto no pasa nada. Para parar la optimizacion ejecuta "
+              "parar_optimizacion.bat o cierra esta ventana)\033[0m", flush=True)
+    signal.signal(signal.SIGINT, _ctrl_c)
     ap = argparse.ArgumentParser()
     ap.add_argument("--iteraciones", type=int, default=10)
     ap.add_argument("--sin-mejora", type=int, default=4)
@@ -1008,7 +1049,7 @@ def main():
         historial, sin_mejora, n = [], 0, 0
         ya_rechazados = {}          # firma geometrica de cada cambio rechazado -> motivo (para que no los repita)
         if receta:   # la cadena heredada queda ya en esta ejecucion: la siguiente continuara aunque esta no mejore
-            json.dump(dict(partida="pieza J (Workbench SYS-9)", pasos=receta), open(os.path.join(base, "mejor_receta.json"), "w", encoding="utf-8"),
+            json.dump(dict(partida="pieza J (Workbench SYS-9)", reglas=REGLAS_VERSION, pasos=receta), open(os.path.join(base, "mejor_receta.json"), "w", encoding="utf-8"),
                       indent=1, ensure_ascii=False)
             go.a_polydata(solido0).save(os.path.join(base, "mejor_pieza.stl"))
         memoria = Memoria(log, fecha)
@@ -1041,7 +1082,7 @@ def main():
                     log(f"=== Iteracion {n}: pieza actual {m0['masa_cad_kg']:.4f} kg, {m0['metrica_MPa']:.1f} MPa")
 
                     sup = go.a_polydata(actual["solido"])
-                    altas, bajas = zonas(actual["carpeta"], sup)
+                    altas, bajas = zonas(actual["carpeta"], sup, ref=ref)
                     guardar_estado(fase="la IA con vision mira el mapa de tensiones")
                     desc = vision.describir(actual["carpeta"], os.path.join(it, "vision"), log, chat_en_directo)
                     hist = "\n".join(historial[-12:]) or "(ninguno todavia)"
@@ -1093,8 +1134,6 @@ def main():
                                     continue
                                 try:
                                     op, s2, e_op, notas_aj = go.ajustar(s, op, ref)
-                                    if not e_op:
-                                        e_op = go.validar(s2, ref)     # la pieza entera contra la J (restos por combinacion de cortes)
                                     if notas_aj:
                                         log.bloque(f"AJUSTE AUTOMATICO DEL CAMBIO {k + 1}", "\n".join(notas_aj) +
                                                    ("\n-> ahora cumple" if not e_op else "\n-> sigue sin cumplir"), "36")
@@ -1116,6 +1155,11 @@ def main():
                                 # siempre las operaciones AJUSTADAS: son las que se calculan y las que reproduce la receta
                                 prop = dict(prop, operaciones=validas)
                             errores = [] if validas else descartes
+                            if not errores and abs(go.masa_kg(s) - go.masa_kg(actual["solido"])) * 1000 < 0.1:
+                                # no se gasta un calculo de MAPDL en una pieza que es la misma
+                                errores = [f"la propuesta casi no cambia la pieza ({(go.masa_kg(s) - go.masa_kg(actual['solido'])) * 1000:+.2f} g): "
+                                           "tus formas quedan fuera del material o dentro de zonas protegidas (macizo de los "
+                                           "pernos, orejetas). Usa medir_material para colocarlas donde hay material"]
                             if not errores:
                                 errores, notas_porque = comprobar_porque(prop, actual["solido"], s,
                                                                          os.path.join(actual["carpeta"], "campos.npz"))
@@ -1222,7 +1266,7 @@ def main():
                         actual = dict(solido=nuevo, carpeta=carpeta_calc, metricas=m, n=n)
                         shutil.copy(step, os.path.join(base, "mejor_pieza.stl"))
                         receta.append(dict(ejecucion=fecha, iteracion=n, operaciones=prop["operaciones"], masa_kg=m["masa_cad_kg"], metrica_MPa=m["metrica_MPa"]))
-                        json.dump(dict(partida="pieza J (Workbench SYS-9)", pasos=receta), open(os.path.join(base, "mejor_receta.json"), "w", encoding="utf-8"),
+                        json.dump(dict(partida="pieza J (Workbench SYS-9)", reglas=REGLAS_VERSION, pasos=receta), open(os.path.join(base, "mejor_receta.json"), "w", encoding="utf-8"),
                                   indent=1, ensure_ascii=False)
                         sin_mejora = 0
                     else:

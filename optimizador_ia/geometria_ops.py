@@ -28,7 +28,7 @@ TOL_BBOX = 0.05
 ESPESOR_MIN = 1.5      # no hay espesor minimo de pared: solo se quitan los restos que no se pueden mallar
 TAM_MIN = 1.5            # ninguna cota de una primitiva por debajo de esto (formas puras, nada de virutas)
 SEGMENTOS = 64           # segmentos de un circulo completo
-FORMAS = ("cilindro", "cono", "caja", "ranura", "esfera", "extrusion", "revolucion")
+FORMAS = ("cilindro", "cono", "caja", "ranura", "esfera", "extrusion", "revolucion", "envolvente")
 TIPOS = ("restar", "sumar", "desplazar_cara")
 
 
@@ -144,6 +144,18 @@ def _forma_base(d):
         f = d.get("forma") if isinstance(d, dict) else d
         raise OperacionInvalida(f"forma desconocida {f!r}; usa una de {', '.join(FORMAS)}")
     f = d["forma"]
+    if f == "envolvente":
+        # envolvente convexa de unos puntos 3D (la usa el ajuste automatico para quitar una lamina fina entera)
+        try:
+            P = np.asarray(d.get("puntos"), float).reshape(-1, 3)
+        except Exception:
+            raise OperacionInvalida("'envolvente' necesita 'puntos': lista de [x, y, z]")
+        if len(P) < 4 or len(P) > 400:
+            raise OperacionInvalida("'envolvente' necesita entre 4 y 400 puntos")
+        h = mf.Manifold.hull_points([tuple(map(float, q)) for q in P])
+        if h.is_empty() or h.volume() < 1e-3:
+            raise OperacionInvalida("'envolvente' sin volumen")
+        return h
     if f in ("cilindro", "cono"):
         h = _num(d, "altura")
         if f == "cilindro":
@@ -186,8 +198,8 @@ def _forma_base(d):
 
 
 def _union(formas):
-    if not isinstance(formas, list) or not formas or len(formas) > 8:
-        raise OperacionInvalida("'formas' debe ser una lista de 1 a 8 formas")
+    if not isinstance(formas, list) or not formas or len(formas) > 500:
+        raise OperacionInvalida("'formas' debe ser una lista con al menos una forma (como mucho 500)")
     return mf.Manifold.batch_boolean([forma(d) for d in formas], mf.OpType.Add)
 
 
@@ -415,6 +427,7 @@ def validar(M, ref, base=None):
 
 ULTIMA_LAMINA = None
 ULTIMO_TECHO = None
+ULTIMOS_FINOS = []          # (espesor, punto, area, punto de la otra cara, direccion) de cada triangulo de lamina
 ULTIMO_TECHO_BAJA = None     # aire bajo el techo hasta el material de abajo (para apoyar lo que se suma)
 
 
@@ -424,8 +437,9 @@ def _validar_superficie_nueva(M, ref, base=None):
     import pyvista as pv
     import vtk
     from scipy.spatial import cKDTree
-    global ULTIMA_LAMINA, ULTIMO_TECHO, ULTIMO_TECHO_BAJA
+    global ULTIMA_LAMINA, ULTIMO_TECHO, ULTIMO_TECHO_BAJA, ULTIMOS_FINOS
     ULTIMA_LAMINA = ULTIMO_TECHO = ULTIMO_TECHO_BAJA = None
+    ULTIMOS_FINOS = []
     err = []
     B = base if base is not None else getattr(ref, "_M", None)
     if B is None:
@@ -492,11 +506,36 @@ def _validar_superficie_nueva(M, ref, base=None):
     if sum(f[2] for f in finos) > 3.0:
         e, p, _, q, dvec = min(finos, key=lambda f: f[0])
         ULTIMA_LAMINA = (e, p, q, dvec)
+        ULTIMOS_FINOS = finos
         dd = np.round(dvec, 2).tolist()
         err.append(f"queda una lamina de {e:.1f} mm (un resto de menos de {ESPESOR_MIN:.1f} mm que no se puede mallar) "
                    f"en {np.round(p, 1).tolist()}: amplia el hueco en la direccion {dd} hasta pasar de "
                    f"{np.round(q, 1).tolist()} para quitarlo, o alejalo de esa cara")
     return err
+
+
+def _grupos_finos(finos, sep=3.0, margen=0.4, max_pts=120):
+    """Agrupa los triangulos de lamina por cercania y devuelve, para cada grupo, los puntos de una envolvente que la
+    abarca de cara a cara con un pequeno margen (para restarla)."""
+    from scipy.cluster.hierarchy import fcluster, linkage
+    C = np.array([f[1] for f in finos])
+    lab = np.ones(len(C), int) if len(C) == 1 else fcluster(linkage(C, "single"), sep, "distance")
+    grupos = []
+    for g in np.unique(lab):
+        pts = []
+        for (e, p, _, q, dvec), l in zip(finos, lab):
+            if l != g:
+                continue
+            dvec = np.asarray(dvec, float)
+            pts += [np.asarray(p) - dvec * margen, np.asarray(q) + dvec * margen]
+        pts = np.array(pts)
+        if len(pts) > max_pts:
+            pts = pts[np.linspace(0, len(pts) - 1, max_pts).astype(int)]
+        if len(pts) < 4:                          # pocos puntos: se ensancha un poco para que tenga volumen
+            c = pts.mean(0)
+            pts = np.vstack([pts] + [c + np.array(v) * 0.6 for v in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, 0, 1))])
+        grupos.append(np.round(pts, 2).tolist())
+    return grupos
 
 
 def _ajustar_barrido(M, op, ref, max_pasos=8):
@@ -506,6 +545,7 @@ def _ajustar_barrido(M, op, ref, max_pasos=8):
     import copy
     op = copy.deepcopy(op)
     notas = []
+    quitar_laminas = 0
     global ULTIMA_LIMPIEZA
     for paso in range(max_pasos + 1):
         ULTIMA_LIMPIEZA = None
@@ -533,6 +573,21 @@ def _ajustar_barrido(M, op, ref, max_pasos=8):
             p, sube = ULTIMO_TECHO
             e, dvec = sube - 2.0, np.array([0.0, 0.0, 1.0])
             motivo = f"abrir hacia arriba un techo plano (quedaban {sube:.1f} mm de material encima)"
+        elif ULTIMA_LAMINA is not None and op.get("tipo") == "restar" and ULTIMOS_FINOS and quitar_laminas < 3:
+            # la lamina no trabaja (es casi nada de material): se quita entera con una envolvente que la abarca de
+            # cara a cara, y se anade a la operacion para que la receta la reproduzca
+            quitar_laminas += 1
+            n_antes = len(op["formas"])
+            for grupo in _grupos_finos(ULTIMOS_FINOS):
+                try:
+                    forma({"forma": "envolvente", "puntos": grupo})     # descarta grupos planos (sin volumen)
+                except OperacionInvalida:
+                    continue
+                op["formas"].append({"forma": "envolvente", "puntos": grupo})
+            notas.append(f"ajuste automatico: queda una lamina de {ULTIMA_LAMINA[0]:.1f} mm cerca de "
+                         f"{np.round(ULTIMA_LAMINA[1], 1).tolist()}; no trabaja, asi que se quita entera "
+                         f"({len(op['formas']) - n_antes} zona(s))")
+            continue
         elif ULTIMA_LAMINA is not None:
             e, p, q, dvec = ULTIMA_LAMINA
             motivo = f"eliminar una lamina de {e:.1f} mm"
