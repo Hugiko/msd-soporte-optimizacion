@@ -1,0 +1,152 @@
+{
+ "analisis": "La pieza actual tiene masa 2.1853 kg y tension 191.7 MPa (margen 23.3 MPa). El maximo de tension [-15.36, -111.72, 20.54] esta en una zona critica. Las zonas con tension alta (12-18 MPa) estan en las orejetas y placas de conexion con la base. Las zonas candidatas a aligerar son las de tension < 25 MPa, especialmente las de 1 MPa o menos en las areas distantes del camino de carga. El historial muestra que restar en zonas de tension media 10 MPa (placa normal Y en [-1; -89; 31]) sobrecargó la tension (subió a 239.7 MPa). Necesito quitar material en zonas de tension muy baja (< 5 MPa) lejos del camino de carga, respetando las restricciones de pernos y orificios.",
+ "operaciones": [
+  {
+   "tipo": "restar",
+   "formas": [
+    {
+     "forma": "extrusion",
+     "origen": [
+      -1,
+      -157,
+      6
+     ],
+     "normal": [
+      0,
+      0,
+      1
+     ],
+     "eje_x": [
+      1,
+      0,
+      0
+     ],
+     "puntos": [
+      [
+       0,
+       -10
+      ],
+      [
+       10,
+       0
+      ],
+      [
+       0,
+       10
+      ],
+      [
+       -10,
+       0
+      ]
+     ],
+     "profundidad": 20
+    }
+   ],
+   "zona": "centro (-1; -157; 6) vm medio 1 MPa, placa de 21 mm normal Z",
+   "porque": "Zona de tension muy baja (1 MPa) en placa de 21 mm normal Z, lejos del camino de carga. Quitar material aqui no sobrecarga la estructura principal. El hueco pasante vertical (eje Z) cumple techo >= 45 grados al ser vertical.",
+   "efecto_esperado": {
+    "masa_g": -20,
+    "tension": "igual",
+    "explicacion": "Quitar 20g de material en zona de tension 1 MPa; tension esperada igual o levemente baja."
+   }
+  },
+  {
+   "tipo": "restar",
+   "formas": [
+    {
+     "forma": "extrusion",
+     "origen": [
+      5,
+      14,
+      17
+     ],
+     "normal": [
+      0,
+      0,
+      1
+     ],
+     "eje_x": [
+      1,
+      0,
+      0
+     ],
+     "puntos": [
+      [
+       0,
+       -8
+      ],
+      [
+       6,
+       0
+      ],
+      [
+       0,
+       8
+      ],
+      [
+       -6,
+       0
+      ]
+     ],
+     "profundidad": 15
+    }
+   ],
+   "zona": "centro (5; 14; 17) vm medio 1 MPa, placa de 8 mm normal Y",
+   "porque": "Zona de tension baja (1 MPa) en placa de 8 mm normal Y, lateral de la pieza, lejos del camino de carga principal. El hueco pasante horizontal con techo en punta (perfil rombo) cumple 45 grados.",
+   "efecto_esperado": {
+    "masa_g": -15,
+    "tension": "igual",
+    "explicacion": "Quitar 15g en zona de tension 1 MPa lateral; tension esperada igual."
+   }
+  },
+  {
+   "tipo": "restar",
+   "formas": [
+    {
+     "forma": "extrusion",
+     "origen": [
+      -17,
+      -159,
+      6
+     ],
+     "normal": [
+      0,
+      0,
+      1
+     ],
+     "eje_x": [
+      1,
+      0,
+      0
+     ],
+     "puntos": [
+      [
+       0,
+       -5
+      ],
+      [
+       5,
+       0
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       -5,
+       0
+      ]
+     ],
+     "profundidad": 12
+    }
+   ],
+   "zona": "centro (-17; -159; 6) vm medio 1 MPa, placa de 21 mm normal Z",
+   "porque": "Zona de tension muy baja (1 MPa) en placa de 21 mm normal Z, extremo trasero inferior. Material sobrante lejos del camino de carga. Hueco pasante vertical cumple techo >= 45 grados.",
+   "efecto_esperado": {
+    "masa_g": -12,
+    "tension": "igual",
+    "explicacion": "Quitar 12g en zona de tension 1 MPa extremo; tension esperada igual."
+   }
+  }
+ ]
+}

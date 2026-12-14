@@ -1,0 +1,152 @@
+{
+ "analisis": "La zona de mayor tensión está en las orejetas cerca de (-15.36, -111.72, 20.54), lo que sugiere que las orejetas están cargadas. Sin embargo, hay zonas con tensión muy baja, como en (5, 14, 17), (-14, -157, 6), y (-13, -156, 13), que son candidatas para aligerar sin afectar la estructura crítica. La estrategia será quitar material en estas zonas de baja tensión, asegurando que los huecos sean pasantes y cumplan con los requisitos de impresión 3D (ángulo de techo > 45° y espesor mínimo de 4 mm).",
+ "operaciones": [
+  {
+   "tipo": "restar",
+   "formas": [
+    {
+     "forma": "extrusion",
+     "origen": [
+      -14,
+      -157,
+      6
+     ],
+     "normal": [
+      0,
+      0,
+      1
+     ],
+     "eje_x": [
+      1,
+      0,
+      0
+     ],
+     "puntos": [
+      [
+       0,
+       0
+      ],
+      [
+       10,
+       0
+      ],
+      [
+       10,
+       5
+      ],
+      [
+       0,
+       5
+      ]
+     ],
+     "profundidad": 25
+    }
+   ],
+   "zona": "centro (-14; -157; 6) vm medio 1 MPa",
+   "porque": "Esta zona tiene una tensión muy baja (1 MPa) y está alejada del camino de la carga. Al quitar material aquí, se reduce la masa sin comprometer la integridad estructural.",
+   "efecto_esperado": {
+    "masa_g": -1.2,
+    "tension": "baja",
+    "explicacion": "La extrusión pasante no afecta las zonas críticas y reduce la masa."
+   }
+  },
+  {
+   "tipo": "restar",
+   "formas": [
+    {
+     "forma": "extrusion",
+     "origen": [
+      -13,
+      -156,
+      13
+     ],
+     "normal": [
+      0,
+      0,
+      1
+     ],
+     "eje_x": [
+      1,
+      0,
+      0
+     ],
+     "puntos": [
+      [
+       0,
+       0
+      ],
+      [
+       10,
+       0
+      ],
+      [
+       10,
+       5
+      ],
+      [
+       0,
+       5
+      ]
+     ],
+     "profundidad": 25
+    }
+   ],
+   "zona": "centro (-13; -156; 13) vm medio 1 MPa",
+   "porque": "Esta zona también tiene una tensión baja (1 MPa) y está alejada del camino de la carga. La extrusión pasante permite aligerar sin comprometer la estructura.",
+   "efecto_esperado": {
+    "masa_g": -1.0,
+    "tension": "baja",
+    "explicacion": "La extrusión pasante no afecta las zonas críticas y reduce la masa."
+   }
+  },
+  {
+   "tipo": "restar",
+   "formas": [
+    {
+     "forma": "extrusion",
+     "origen": [
+      5,
+      14,
+      17
+     ],
+     "normal": [
+      0,
+      0,
+      1
+     ],
+     "eje_x": [
+      1,
+      0,
+      0
+     ],
+     "puntos": [
+      [
+       0,
+       0
+      ],
+      [
+       10,
+       0
+      ],
+      [
+       10,
+       5
+      ],
+      [
+       0,
+       5
+      ]
+     ],
+     "profundidad": 20
+    }
+   ],
+   "zona": "centro (5; 14; 17) vm medio 1 MPa",
+   "porque": "Esta zona tiene una tensión muy baja (1 MPa) y está lejos del camino de la carga. El hueco pasante no afecta las zonas críticas y reduce la masa.",
+   "efecto_esperado": {
+    "masa_g": -0.8,
+    "tension": "baja",
+    "explicacion": "La extrusión pasante no afecta las zonas críticas y reduce la masa."
+   }
+  }
+ ]
+}

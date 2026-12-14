@@ -1,0 +1,59 @@
+{
+ "analisis": "Las zonas propuestas aún no cumplen con las restricciones de imprimibilidad y espesor mínimo. Es necesario evitar huecos con techo plano o inclinado menos de 45 grados, y asegurar que los huecos pasantes atraviesan completamente la pieza sin dejar paredes finas. La estrategia ahora se enfoca en hacer huecos verticales pasantes en zonas con tensión muy baja, garantizando que no interfieran con el camino de la carga ni con las zonas críticas.",
+ "operaciones": [
+  {
+   "tipo": "restar",
+   "formas": [
+    {
+     "forma": "cilindro",
+     "centro": [
+      -17,
+      -159,
+      6
+     ],
+     "eje": [
+      0,
+      0,
+      1
+     ],
+     "radio": 3,
+     "altura": 15
+    }
+   ],
+   "zona": "centro (-17; -159; 6) vm medio 1 MPa",
+   "porque": "Esta zona tiene tensión muy baja y está en la parte trasera inferior de la pieza, lejos del camino de la carga. Se elimina material mediante un cilindro vertical pasante, con altura mayor que el espesor de la placa, garantizando que el hueco atraviese completamente la pieza y que no deje paredes finas.",
+   "efecto_esperado": {
+    "masa_g": -15,
+    "tension": "igual",
+    "explicacion": "La eliminación de material en esta zona no afecta la tensión crítica, ya que está lejos del camino de la carga y no compromete la rigidez estructural."
+   }
+  },
+  {
+   "tipo": "restar",
+   "formas": [
+    {
+     "forma": "cilindro",
+     "centro": [
+      5,
+      14,
+      17
+     ],
+     "eje": [
+      0,
+      0,
+      1
+     ],
+     "radio": 3,
+     "altura": 15
+    }
+   ],
+   "zona": "centro (5; 14; 17) vm medio 1 MPa",
+   "porque": "Esta zona tiene tensión muy baja y está en la parte frontal derecha de la pieza, lejos del camino de la carga. Se elimina material mediante un cilindro vertical pasante, con altura mayor que el espesor de la placa, garantizando que el hueco atraviese completamente la pieza y que no deje paredes finas.",
+   "efecto_esperado": {
+    "masa_g": -15,
+    "tension": "igual",
+    "explicacion": "La eliminación de material en esta zona no afecta la tensión crítica, ya que está lejos del camino de la carga y no compromete la rigidez estructural."
+   }
+  }
+ ]
+}

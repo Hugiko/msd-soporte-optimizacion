@@ -1,0 +1,54 @@
+{
+ "analisis": "La operación propuesta genera una cavidad cerrada debido a la forma del hueco y la posición del material. Para evitar esto, se propone ajustar la profundidad de la extrusión para que atraviese completamente la placa, asegurando que no se forme una cavidad cerrada. La operación se realizará en una zona de baja tensión, lo que minimiza el impacto en la estructura crítica.",
+ "operaciones": [
+  {
+   "tipo": "restar",
+   "formas": [
+    {
+     "eje_x": [
+      1,
+      0,
+      0
+     ],
+     "forma": "extrusion",
+     "normal": [
+      0,
+      1,
+      0
+     ],
+     "origen": [
+      -10,
+      -161,
+      12
+     ],
+     "profundidad": 20,
+     "puntos": [
+      [
+       0,
+       -2.5
+      ],
+      [
+       5,
+       0
+      ],
+      [
+       0,
+       2.5
+      ],
+      [
+       -5,
+       0
+      ]
+     ]
+    }
+   ],
+   "zona": "centro (-10; -161; 12) vm medio 1 MPa",
+   "porque": "Esta zona tiene una tensión muy baja y está lejos del camino de la carga; al quitar material aquí se reduce la masa sin afectar la estructura crítica.",
+   "efecto_esperado": {
+    "masa_g": -5.0,
+    "tension": "igual",
+    "explicacion": "La extrusión se realiza en una zona de baja tensión y no afectará significativamente el estado de tensión general."
+   }
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "analisis": "La zona en (59, -11, 10) tiene una tensión media muy baja (1 MPa) y está lejos del camino de la carga. Es una placa de 22 mm de espesor con normal Z, lo que permite la creación de un hueco pasante sin comprometer la estructura. Se puede aligerar esta zona sin afectar la tensión crítica en otras áreas.",
+ "operaciones": [
+  {
+   "tipo": "restar",
+   "formas": [
+    {
+     "eje_x": [
+      1,
+      0,
+      0
+     ],
+     "forma": "extrusion",
+     "normal": [
+      0,
+      0,
+      1
+     ],
+     "origen": [
+      59,
+      -11,
+      22
+     ],
+     "profundidad": 20,
+     "puntos": [
+      [
+       0,
+       -5
+      ],
+      [
+       10,
+       0
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       -10,
+       0
+      ]
+     ],
+     "barrido": [
+      [
+       -1.22,
+       2.44,
+       -0.0
+      ],
+      [
+       -2.71,
+       -1.35,
+       0.0
+      ]
+     ]
+    }
+   ],
+   "zona": "centro (59; -11; 10) vm medio 0 MPa",
+   "porque": "Esta zona tiene una tensión muy baja y está lejos del camino de la carga; al quitar material aquí se reduce la masa sin afectar la estructura crítica.",
+   "efecto_esperado": {
+    "masa_g": -4.2,
+    "tension": "igual",
+    "explicacion": "El material en esta zona trabaja a 13 MPa de media, por lo que quitarlo no afecta la tensión general."
+   }
+  }
+ ]
+}

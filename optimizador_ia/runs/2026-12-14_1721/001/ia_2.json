@@ -1,0 +1,152 @@
+{
+ "analisis": "La propuesta anterior no es viable debido a que se intentó modificar zonas cercanas a los asientos de arandela, superficies no permitidas, y se violaron las restricciones de espesor y forma de los huecos. Es fundamental evitar las zonas restringidas y asegurar que cualquier hueco sea pasante y tenga un techo inclinado adecuado. Las zonas candidatas para aligerar siguen siendo aquellas de tensión baja y alejadas del camino de la carga.",
+ "operaciones": [
+  {
+   "tipo": "restar",
+   "formas": [
+    {
+     "forma": "extrusion",
+     "origen": [
+      -15,
+      -158,
+      17
+     ],
+     "normal": [
+      0,
+      0,
+      1
+     ],
+     "eje_x": [
+      1,
+      0,
+      0
+     ],
+     "puntos": [
+      [
+       0,
+       0
+      ],
+      [
+       10,
+       0
+      ],
+      [
+       10,
+       15
+      ],
+      [
+       0,
+       15
+      ]
+     ],
+     "profundidad": 20
+    }
+   ],
+   "zona": "centro (-13; -158; 17) vm medio 1 MPa, max 6 MPa",
+   "porque": "Esta zona está lejos del camino de la carga y tiene tensión muy baja. Se crea una extrusión pasante con forma de gota para cumplir con las restricciones de impresión y reducir la masa.",
+   "efecto_esperado": {
+    "masa_g": -25,
+    "tension": "baja",
+    "explicacion": "La extrusión no afecta la resistencia ya que está en una zona de baja tensión y está correctamente diseñada para impresión 3D."
+   }
+  },
+  {
+   "tipo": "restar",
+   "formas": [
+    {
+     "forma": "extrusion",
+     "origen": [
+      5,
+      14,
+      17
+     ],
+     "normal": [
+      0,
+      0,
+      1
+     ],
+     "eje_x": [
+      1,
+      0,
+      0
+     ],
+     "puntos": [
+      [
+       0,
+       0
+      ],
+      [
+       9,
+       0
+      ],
+      [
+       9,
+       10
+      ],
+      [
+       0,
+       10
+      ]
+     ],
+     "profundidad": 20
+    }
+   ],
+   "zona": "centro (5; 14; 17) vm medio 1 MPa, max 10 MPa",
+   "porque": "Esta zona tiene tensión muy baja y está lejos del camino de la carga. Se realiza una extrusión pasante con forma de gota para cumplir con las restricciones de impresión y reducir la masa.",
+   "efecto_esperado": {
+    "masa_g": -20,
+    "tension": "baja",
+    "explicacion": "La extrusión no afecta la resistencia ya que está en una zona de baja tensión y está correctamente diseñada para impresión 3D."
+   }
+  },
+  {
+   "tipo": "restar",
+   "formas": [
+    {
+     "forma": "extrusion",
+     "origen": [
+      -16,
+      -160,
+      6
+     ],
+     "normal": [
+      0,
+      0,
+      1
+     ],
+     "eje_x": [
+      1,
+      0,
+      0
+     ],
+     "puntos": [
+      [
+       0,
+       0
+      ],
+      [
+       10,
+       0
+      ],
+      [
+       10,
+       15
+      ],
+      [
+       0,
+       15
+      ]
+     ],
+     "profundidad": 10
+    }
+   ],
+   "zona": "centro (-16; -160; 6) vm medio 1 MPa, max 15 MPa",
+   "porque": "Esta zona tiene tensión baja y se adapta a una extrusión pasante con forma de gota para cumplir con las restricciones de impresión. Al quitar material, se reduce la masa sin afectar la resistencia.",
+   "efecto_esperado": {
+    "masa_g": -30,
+    "tension": "baja",
+    "explicacion": "La extrusión se ubica en una zona de baja tensión y no interfiere con el camino de la carga."
+   }
+  }
+ ]
+}

@@ -1,0 +1,246 @@
+[17:21:12] Evaluador calibrado con la J: k normal 0.879 (227.0 MPa en bruto), k fina 0.797 (250.3 MPa en bruto) -> 199,5 MPa del informe
+[17:21:13] Pieza J: 2.1870 kg; 448 puntos protegidos (taladros, asientos, bulon)
+[17:21:13] === Iteracion 1: pieza actual 2.1870 kg, 199.5 MPa
+[17:21:17]   vision: 4 vistas del mapa de tensiones en C:\Users\hugof\Desktop\Universidad\MSD\Trabajo\optimizador_ia\runs\2026-12-14_1721\001\vision
+----- Lo que ve qwen3-vl:8b-instruct en el mapa de tensiones
+En la vista frontal, las zonas rojas y amarillas están en las orejetas superiores, cerca de los puntos (X≈-14.3 mm, Y≈-73.0 mm, Z≈48.6 mm) y (X≈-14.3 mm, Y≈-73.0 mm, Z≈64.8 mm). En la vista trasera, las zonas rojas y amarillas se concentran en las orejetas traseras, cerca de (X≈-14.3 mm, Y≈-73.0 mm, Z≈48.6 mm) y (X≈-14.3 mm, Y≈-73.0 mm, Z≈64.8 mm). Las zonas azules, que indican baja tensión, se encuentran en la base de la pieza, especialmente en las zonas donde la pieza se apoya en el plano Z=0, y en las partes internas de las orejetas. La carga parece pasar desde las orejetas hacia la base a través de las zonas de tensión media (verdes y amarillas) en el centro de la pieza, que conectan las orejetas con la base.
+
+[17:21:28]   Lo que ve qwen3-vl:8b-instruct en el mapa de tensiones: respuesta en 10 s
+
+----- INSTRUCCIONES FIJAS PARA QWEN (fisica, reglas, lenguaje y formato) ----
+PIEZA: soporte de acero S235 (E = 210 GPa, nu = 0,3, densidad 7850 kg/m3) impreso/fabricado en una pieza.
+Ejes: Z hacia arriba, la cara de apoyo es el plano z = 0 (base). Unidades: mm, N, MPa.
+CARGA: 42 258 N en -X (practicamente horizontal) aplicada por un bulon de diametro 19 que pasa por los dos orificios
+de las orejetas (centro del bulon en (-20,9; -74,7; 44,7), eje casi paralelo a Y). Se reparte a las caras de los dos orificios.
+CAMINO DE LA CARGA: bulon -> dos orejetas verticales (espesor 6,4 mm) -> cartelas, almas y cupula -> base -> 4 pernos M10.
+APOYOS: la base solo apoya a compresion sobre una placa rigida (puede despegarse); los 4 taladros de perno impiden el
+movimiento radial y tangencial (axial libre); las cabezas de los pernos fijan uz = 0 en el anillo de la arandela
+(diametro 10,3 a 20) del asiento de cada perno. Pernos 1 (0; 0) y 3 (0; -148,1) delanteros con collar; pernos 2 (52,0; 1,6)
+y 4 (38,1; -147,0) traseros en un cajeado.
+CRITERIO: von Mises maximo <= 215 MPa (fuera de las zonas excluidas: z < 2 mm, 2 mm alrededor de los orificios del bulon,
+r < 10,3 mm de los pernos 1 y 3, r < 14 mm de los pernos 2 y 4). OBJETIVO: bajar la masa todo lo posible sin pasar de 215 MPa.
+EXPERIENCIA PREVIA (informe): cortar las cartelas, el alma central o las orejetas dispara la tension; el material que
+sobra suele estar en zonas poco cargadas lejos del camino de la carga (por ejemplo partes de la base entre pernos o
+zonas macizas con tension media baja). Quitar poco material en zonas muy cargadas no compensa.
+
+RESTRICCIONES FIJAS (si no se cumplen la propuesta se rechaza sin calcular):
+- No se tocan los 4 taladros de los pernos, sus asientos de arandela (anillo r <= 10 mm) ni los 2 orificios del bulon.
+- La caja envolvente no puede crecer en X ni en Z y no puede pasar de 180 mm en Y.
+- Espesor minimo de pared 4 mm. Sin cavidades cerradas (todo hueco debe abrirse al exterior).
+- Los techos de los huecos deben estar a 45 grados o mas respecto a la horizontal (imprimible en 3D): un taladro horizontal
+  redondo NO cumple; usa formas con techo en punta (por ejemplo una extrusion con perfil en forma de rombo o de gota)
+  o huecos verticales/abiertos hacia arriba.
+- Formas geometricas puras (las primitivas del lenguaje), ninguna cota menor de 1,5 mm.
+COMO HACER HUECOS QUE CUMPLAN (aprendido de propuestas rechazadas):
+- Un hueco "ciego" dentro de una placa (por ejemplo una caja pequena metida en el material) deja casi siempre un techo
+  plano y/o una lamina finisima al lado: se rechaza. El hueco debe ATRAVESAR la placa entera: su dimension en la
+  direccion del espesor tiene que ser MAYOR que el espesor (sobresaliendo unos mm por ambos lados).
+- En la placa de base (z de 0 a ~11) lo natural son taladros o ventanas VERTICALES pasantes (eje [0,0,1], altura 30):
+  sus paredes son verticales y no tienen techo.
+- En un nervio o pared vertical, una ventana pasante horizontal necesita techo en punta: extrusion con perfil de
+  rombo o de gota cuyo eje largo sea vertical (con "normal" perpendicular al nervio y profundidad mayor que su espesor).
+- Deja al menos 4 mm entre el borde del hueco y cualquier otra cara (si no, queda una pared fina). Usa los rangos
+  "material: X.. Y.. Z.." de cada zona para saber donde esta el material y cuanto mide.
+
+LENGUAJE DE OPERACIONES (eliges tu libremente que hacer, donde y con que forma; combina las primitivas que quieras):
+  {"tipo": "restar" | "sumar", "formas": [<forma>, ...], ...porque...}     (las formas de una operacion se unen entre si)
+  {"tipo": "desplazar_cara", "cerca_de": [x,y,z], "distancia": d, ...porque...}   (cara plana; d > 0 hacia fuera, d < 0 hacia dentro)
+Formas:
+  {"forma": "cilindro", "centro": [x,y,z], "eje": [ex,ey,ez], "radio": r, "altura": h}
+  {"forma": "cono", "centro": [x,y,z], "eje": [...], "radio1": r1, "radio2": r2, "altura": h}
+  {"forma": "caja", "centro": [x,y,z], "tamano": [a,b,c], "giro": [rx,ry,rz]}
+  {"forma": "ranura", "centro": [x,y,z], "eje_largo": [...], "normal": [...], "longitud": L, "ancho": w, "profundidad": p}
+  {"forma": "esfera", "centro": [x,y,z], "radio": r}
+  {"forma": "extrusion", "origen": [x,y,z], "normal": [...], "eje_x": [...], "puntos": [[u,v], ...], "profundidad": p}
+  {"forma": "revolucion", "origen": [x,y,z], "eje": [...], "eje_r": [...], "puntos": [[r,h], ...], "angulo": grados}
+(el centro de cilindro, cono, caja, ranura y esfera es el centro geometrico de la forma; la extrusion parte del plano
+ que pasa por "origen" y avanza "profundidad" segun "normal". Un redondeo o un chaflan se hacen con estas mismas
+ primitivas: por ejemplo "sumar" una extrusion de perfil triangular en una esquina interior.)
+
+CADA OPERACION LLEVA SU PORQUE, con tres campos obligatorios:
+  "zona": que zona tocas y el DATO que lo justifica, citado de la lista de zonas (centro y tension media/maxima),
+  "porque": la razon fisica (camino de la carga, que material trabaja y cual no, por que baja la tension o la masa),
+  "efecto_esperado": {"masa_g": cambio de masa que esperas en gramos (negativo si quitas),
+                      "tension": "baja" | "igual" | "sube poco" | "sube", "explicacion": "una frase"}
+Las predicciones se comparan despues con el calculo y se te devuelven: aprende de las que fallen.
+RESPONDE SOLO con un JSON:
+{"analisis": "2-4 frases: que ves en los datos (y en la descripcion del mapa de tensiones) y que estrategia sigues",
+ "operaciones": [ {"tipo": ..., ...geometria..., "zona": "...", "porque": "...", "efecto_esperado": {...}}, ... ]}   (de 1 a 3)
+
+
+----- LO QUE SE LE MANDA A QWEN EN LA ITERACION 1 ---------------------------
+ESTADO ACTUAL: masa 2.1870 kg, metrica 199.5 MPa (margen 15.5 MPa) con el maximo en [-16.22, -35.54, 18.03].
+Caja envolvente actual: X -41.5..67.3, Y -162.9..16.8, Z -0.0..64.8 mm.
+Taladros de perno (eje vertical, radio ~5,2): 1: (0.0; 0.0) asiento a z = 7.9; 2: (52.0; 1.6) asiento a z = 17.9; 3: (0.0; -148.1) asiento a z = 7.9; 4: (38.1; -147.0) asiento a z = 17.9.
+Orificios del bulon (radio 9,56, eje (-0,03; 1; 0)): centros (-21,4; -60,4; 44,7) y (-20,5; -89,0; 44,7); las orejetas de 6,4 mm de espesor rodean esos orificios.
+ZONAS QUE MAS TRABAJAN (no quitar material aqui):
+- centro (-14; -30; 18) vm medio 7 MPa, max 200 MPa; material: X -15..31, Y -33..9, Z 15..29
+- centro (-18; -111; 20) vm medio 11 MPa, max 190 MPa; material: X -20..-16, Y -127..-110, Z 13..24
+- centro (-18; -57; 30) vm medio 15 MPa, max 173 MPa; material: X -20..36, Y -64..-56, Z 20..35
+- centro (-18; -89; 30) vm medio 15 MPa, max 169 MPa; material: X -34..36, Y -93..-85, Z 19..36
+- centro (-6; -90; 30) vm medio 10 MPa, max 165 MPa; material: X -34..38, Y -125..-84, Z 26..59
+- centro (-6; -55; 30) vm medio 9 MPa, max 158 MPa; material: X -13..48, Y -65..-23, Z 26..33
+- centro (-7; -58; 54) vm medio 19 MPa, max 157 MPa; material: X -18..11, Y -64..-56, Z 25..59
+- centro (-7; -88; 54) vm medio 17 MPa, max 153 MPa; material: X -17..13, Y -92..-85, Z 25..59
+ZONAS QUE MENOS TRABAJAN (vm medio < 25 MPa, candidatas a aligerar):
+- centro (5; 14; 17) vm medio 1 MPa, max 10 MPa; material: X -9..9, Y 10..16, Z 1..22
+- centro (-16; -160; 6) vm medio 1 MPa, max 15 MPa; material: X -20..47, Y -163..-126, Z 1..11
+- centro (-13; -158; 17) vm medio 1 MPa, max 6 MPa; material: X -14..-4, Y -158..-126, Z 1..22
+- centro (14; -158; 16) vm medio 1 MPa, max 7 MPa; material: X 5..14, Y -158..-138, Z -0..22
+- centro (-14; 5; 17) vm medio 1 MPa, max 11 MPa; material: X -16..-10, Y -32..9, Z 1..22
+- centro (-5; 14; 17) vm medio 1 MPa, max 13 MPa; material: X -9..9, Y 10..16, Z 1..22
+- centro (-8; 8; 17) vm medio 1 MPa, max 14 MPa; material: X -8..8, Y -7..8
+- centro (-15; 14; 6) vm medio 1 MPa, max 12 MPa; material: X -18..61, Y -25..16, Z 1..9
+DESCRIPCION DEL MAPA DE TENSIONES (otro modelo que ha mirado las imagenes):
+En la vista frontal, las zonas rojas y amarillas están en las orejetas superiores, cerca de los puntos (X≈-14.3 mm, Y≈-73.0 mm, Z≈48.6 mm) y (X≈-14.3 mm, Y≈-73.0 mm, Z≈64.8 mm). En la vista trasera, las zonas rojas y amarillas se concentran en las orejetas traseras, cerca de (X≈-14.3 mm, Y≈-73.0 mm, Z≈48.6 mm) y (X≈-14.3 mm, Y≈-73.0 mm, Z≈64.8 mm). Las zonas azules, que indican baja tensión, se encuentran en la base de la pieza, especialmente en las zonas donde la pieza se apoya en el plano Z=0, y en las partes internas de las orejetas. La carga parece pasar desde las orejetas hacia la base a través de las zonas de tensión media (verdes y amarillas) en el centro de la pieza, que conectan las orejetas con la base.
+HISTORIAL (con tus predicciones frente a los resultados):
+(ninguno todavia)
+
+Propon la siguiente modificacion.
+
+----- Respuesta de qwen3:14b
+{
+  "analisis": "La zona de mayor tensión está en las orejetas superiores y traseras, cerca de los orificios del bulón. La masa actual es 2.1870 kg con un margen de seguridad de 15.5 MPa. Las zonas con menor tensión, como la base y ciertas áreas en el extremo frontal y trasero, son candidatas para aligerar la pieza sin comprometer la resistencia.",
+  "operaciones": [
+    {
+      "tipo": "restar",
+      "formas": [
+        {
+          "forma": "caja",
+          "centro": [5, 14, 17],
+          "tamano": [18, 6, 20],
+          "giro": [0, 0, 0]
+        }
+      ],
+      "zona": "centro (5; 14; 17) vm medio 1 MPa, max 10 MPa",
+      "porque": "Esta zona tiene una tensión media muy baja y está lejos del camino de la carga. Al quitar material aquí, se reduce la masa sin afectar significativamente la resistencia de la pieza.",
+      "efecto_esperado": {
+        "masa_g": -20,
+        "tension": "baja",
+        "explicacion": "La eliminación de material en una zona de baja tensión no compromete la estructura."
+      }
+    },
+    {
+      "tipo": "restar",
+      "formas": [
+        {
+          "forma": "caja",
+          "centro": [-16, -160, 6],
+          "tamano": [60, 35, 10],
+          "giro": [0, 0, 0]
+        }
+      ],
+      "zona": "centro (-16; -160; 6) vm medio 1 MPa, max 15 MPa",
+      "porque": "Esta zona está en una región de baja tensión y no interfiere con el camino de la carga. Eliminar material aquí reduce la masa sin afectar la resistencia.",
+      "efecto_esperado": {
+        "masa_g": -30,
+        "tension": "baja",
+        "explicacion": "La zona está lejos del camino de la carga y tiene tensión baja, por lo que no afecta la resistencia."
+      }
+    },
+    {
+      "tipo": "restar",
+      "formas": [
+        {
+          "forma": "caja",
+          "centro": [-13, -158, 17],
+          "tamano": [10, 30, 20],
+          "giro": [0, 0, 0]
+        }
+      ],
+      "zona": "centro (-13; -158; 17) vm medio 1 MPa, max 6 MPa",
+      "porque": "Esta zona tiene tensión muy baja y está alejada del camino de la carga. Quitar material aquí reduce la masa sin comprometer la resistencia.",
+      "efecto_esperado": {
+        "masa_g": -25,
+        "tension": "baja",
+        "explicacion": "La tensión es baja y la zona no está en el camino de la carga, por lo que no afecta la resistencia."
+      }
+    }
+  ]
+}
+
+[17:22:12]   Respuesta de qwen3:14b: respuesta en 44 s
+
+----- PROPUESTA DE QWEN (ordenada) ------------------------------------------
+ANALISIS: La zona de mayor tensión está en las orejetas superiores y traseras, cerca de los orificios del bulón. La masa actual es 2.1870 kg con un margen de seguridad de 15.5 MPa. Las zonas con menor tensión, como la base y ciertas áreas en el extremo frontal y trasero, son candidatas para aligerar la pieza sin comprometer la resistencia.
+CAMBIO 1: restar
+   zona:    centro (5; 14; 17) vm medio 1 MPa, max 10 MPa
+   porque:  Esta zona tiene una tensión media muy baja y está lejos del camino de la carga. Al quitar material aquí, se reduce la masa sin afectar significativamente la resistencia de la pieza.
+   espera:  -20 g, tension baja - La eliminación de material en una zona de baja tensión no compromete la estructura.
+   forma:   {"tipo": "restar", "formas": [{"forma": "caja", "centro": [5, 14, 17], "tamano": [18, 6, 20], "giro": [0, 0, 0]}]}
+CAMBIO 2: restar
+   zona:    centro (-16; -160; 6) vm medio 1 MPa, max 15 MPa
+   porque:  Esta zona está en una región de baja tensión y no interfiere con el camino de la carga. Eliminar material aquí reduce la masa sin afectar la resistencia.
+   espera:  -30 g, tension baja - La zona está lejos del camino de la carga y tiene tensión baja, por lo que no afecta la resistencia.
+   forma:   {"tipo": "restar", "formas": [{"forma": "caja", "centro": [-16, -160, 6], "tamano": [60, 35, 10], "giro": [0, 0, 0]}]}
+CAMBIO 3: restar
+   zona:    centro (-13; -158; 17) vm medio 1 MPa, max 6 MPa
+   porque:  Esta zona tiene tensión muy baja y está alejada del camino de la carga. Quitar material aquí reduce la masa sin comprometer la resistencia.
+   espera:  -25 g, tension baja - La tensión es baja y la zona no está en el camino de la carga, por lo que no afecta la resistencia.
+   forma:   {"tipo": "restar", "formas": [{"forma": "caja", "centro": [-13, -158, 17], "tamano": [10, 30, 20], "giro": [0, 0, 0]}]}
+
+
+----- PROPUESTA RECHAZADA ANTES DE CALCULAR (se le explica a Qwen) ----------
+se modifica un taladro de perno (por ejemplo en [5.2, -148.1, 3.0]); esas superficies no se pueden tocar
+se modifica un asiento de arandela (por ejemplo en [6.0, -148.1, 7.9]); esas superficies no se pueden tocar
+hay 195 mm2 de techo a menos de 45 grados respecto a la horizontal (no imprimible), por ejemplo en [1.3, -161.5, 11.0]: el hueco no atraviesa la placa o tiene techo plano; hazlo PASANTE (mas largo que el espesor), vertical, o con perfil en punta (rombo/gota)
+hay paredes de 0.7 mm (minimo 4 mm), por ejemplo en [3.2, 11.0, 20.0]: el corte casi llega a otra cara y deja una lamina; o lo alejas 4 mm de esa cara o lo agrandas para que la atraviese
+
+----- Respuesta de qwen3:14b
+{"analisis": "La propuesta anterior no es viable debido a que se intentó modificar zonas cercanas a los taladros de pernos, superficies no permitidas, y se violaron las restricciones de espesor y forma de los huecos. Es fundamental evitar las zonas restringidas y asegurar que cualquier hueco sea pasante y tenga un techo inclinado adecuado. Las zonas candidatas para aligerar siguen siendo aquellas de tensión baja y alejadas del camino de la carga.", "operaciones": [{"tipo": "restar", "formas": [{"forma": "caja", "centro": [-15, -158, 17], "tamano": [10, 30, 20], "giro": [0, 0, 0]}], "zona": "centro (-13; -158; 17) vm medio 1 MPa, max 6 MPa", "porque": "Esta zona está lejos del camino de la carga y tiene tensión muy baja. Al hacer un hueco pasante con un espesor mayor al original, se reduce la masa sin comprometer la estructura ni las restricciones de impresión.", "efecto_esperado": {"masa_g": -25, "tension": "baja", "explicacion": "La tensión es baja y la zona no está en el camino de la carga, por lo que no afecta la resistencia."}}, {"tipo": "restar", "formas": [{"forma": "extrusion", "origen": [-16, 14, 17], "normal": [0, 0, 1], "eje_x": [1, 0, 0], "puntos": [[0, 0], [9, 0], [9, 10], [0, 10]], "profundidad": 20}], "zona": "centro (5; 14; 17) vm medio 1 MPa, max 10 MPa", "porque": "Esta zona tiene tensión muy baja y está lejos del camino de la carga. Se realiza una extrusión pasante con forma de gota para cumplir con las restricciones de impresión y reducir la masa.", "efecto_esperado": {"masa_g": -20, "tension": "baja", "explicacion": "La extrusión no afecta la resistencia ya que está en una zona de baja tensión y está correctamente diseñada para impresión 3D."}}, {"tipo": "restar", "formas": [{"forma": "extrusion", "origen": [-16, -160, 6], "normal": [0, 0, 1], "eje_x": [1, 0, 0], "puntos": [[0, 0], [10, 0], [10, 15], [0, 15]], "profundidad": 10}], "zona": "centro (-16; -160; 6) vm medio 1 MPa, max 15 MPa", "porque": "Esta zona tiene tensión baja y se adapta a una extrusión pasante con forma de gota para cumplir con las restricciones de impresión. Al quitar material, se reduce la masa sin afectar la resistencia.", "efecto_esperado": {"masa_g": -30, "tension": "baja", "explicacion": "La extrusión se ubica en una zona de baja tensión y no interfiere con el camino de la carga."}}]}
+
+[17:22:44]   Respuesta de qwen3:14b: respuesta en 31 s
+
+----- PROPUESTA DE QWEN (ordenada) ------------------------------------------
+ANALISIS: La propuesta anterior no es viable debido a que se intentó modificar zonas cercanas a los taladros de pernos, superficies no permitidas, y se violaron las restricciones de espesor y forma de los huecos. Es fundamental evitar las zonas restringidas y asegurar que cualquier hueco sea pasante y tenga un techo inclinado adecuado. Las zonas candidatas para aligerar siguen siendo aquellas de tensión baja y alejadas del camino de la carga.
+CAMBIO 1: restar
+   zona:    centro (-13; -158; 17) vm medio 1 MPa, max 6 MPa
+   porque:  Esta zona está lejos del camino de la carga y tiene tensión muy baja. Al hacer un hueco pasante con un espesor mayor al original, se reduce la masa sin comprometer la estructura ni las restricciones de impresión.
+   espera:  -25 g, tension baja - La tensión es baja y la zona no está en el camino de la carga, por lo que no afecta la resistencia.
+   forma:   {"tipo": "restar", "formas": [{"forma": "caja", "centro": [-15, -158, 17], "tamano": [10, 30, 20], "giro": [0, 0, 0]}]}
+CAMBIO 2: restar
+   zona:    centro (5; 14; 17) vm medio 1 MPa, max 10 MPa
+   porque:  Esta zona tiene tensión muy baja y está lejos del camino de la carga. Se realiza una extrusión pasante con forma de gota para cumplir con las restricciones de impresión y reducir la masa.
+   espera:  -20 g, tension baja - La extrusión no afecta la resistencia ya que está en una zona de baja tensión y está correctamente diseñada para impresión 3D.
+   forma:   {"tipo": "restar", "formas": [{"forma": "extrusion", "origen": [-16, 14, 17], "normal": [0, 0, 1], "eje_x": [1, 0, 0], "puntos": [[0, 0], [9, 0], [9, 10], [0, 10]], "profundidad": 20}]}
+CAMBIO 3: restar
+   zona:    centro (-16; -160; 6) vm medio 1 MPa, max 15 MPa
+   porque:  Esta zona tiene tensión baja y se adapta a una extrusión pasante con forma de gota para cumplir con las restricciones de impresión. Al quitar material, se reduce la masa sin afectar la resistencia.
+   espera:  -30 g, tension baja - La extrusión se ubica en una zona de baja tensión y no interfiere con el camino de la carga.
+   forma:   {"tipo": "restar", "formas": [{"forma": "extrusion", "origen": [-16, -160, 6], "normal": [0, 0, 1], "eje_x": [1, 0, 0], "puntos": [[0, 0], [10, 0], [10, 15], [0, 15]], "profundidad": 10}]}
+
+
+----- PROPUESTA RECHAZADA ANTES DE CALCULAR (se le explica a Qwen) ----------
+se modifica un asiento de arandela (por ejemplo en [-7.4, -145.1, 7.9]); esas superficies no se pueden tocar
+hay 19 mm2 de techo a menos de 45 grados respecto a la horizontal (no imprimible), por ejemplo en [-7.6, -158.9, 16.0]: el hueco no atraviesa la placa o tiene techo plano; hazlo PASANTE (mas largo que el espesor), vertical, o con perfil en punta (rombo/gota)
+hay paredes de 0.8 mm (minimo 4 mm), por ejemplo en [-20.0, -147.5, 9.1]: el corte casi llega a otra cara y deja una lamina; o lo alejas 4 mm de esa cara o lo agrandas para que la atraviese
+
+----- Respuesta de qwen3:14b
+{"analisis": "La propuesta anterior no es viable debido a que se intentó modificar zonas cercanas a los asientos de arandela, superficies no permitidas, y se violaron las restricciones de espesor y forma de los huecos. Es fundamental evitar las zonas restringidas y asegurar que cualquier hueco sea pasante y tenga un techo inclinado adecuado. Las zonas candidatas para aligerar siguen siendo aquellas de tensión baja y alejadas del camino de la carga.", "operaciones": [{"tipo": "restar", "formas": [{"forma": "extrusion", "origen": [-15, -158, 17], "normal": [0, 0, 1], "eje_x": [1, 0, 0], "puntos": [[0, 0], [10, 0], [10, 15], [0, 15]], "profundidad": 20}], "zona": "centro (-13; -158; 17) vm medio 1 MPa, max 6 MPa", "porque": "Esta zona está lejos del camino de la carga y tiene tensión muy baja. Se crea una extrusión pasante con forma de gota para cumplir con las restricciones de impresión y reducir la masa.", "efecto_esperado": {"masa_g": -25, "tension": "baja", "explicacion": "La extrusión no afecta la resistencia ya que está en una zona de baja tensión y está correctamente diseñada para impresión 3D."}}, {"tipo": "restar", "formas": [{"forma": "extrusion", "origen": [5, 14, 17], "normal": [0, 0, 1], "eje_x": [1, 0, 0], "puntos": [[0, 0], [9, 0], [9, 10], [0, 10]], "profundidad": 20}], "zona": "centro (5; 14; 17) vm medio 1 MPa, max 10 MPa", "porque": "Esta zona tiene tensión muy baja y está lejos del camino de la carga. Se realiza una extrusión pasante con forma de gota para cumplir con las restricciones de impresión y reducir la masa.", "efecto_esperado": {"masa_g": -20, "tension": "baja", "explicacion": "La extrusión no afecta la resistencia ya que está en una zona de baja tensión y está correctamente diseñada para impresión 3D."}}, {"tipo": "restar", "formas": [{"forma": "extrusion", "origen": [-16, -160, 6], "normal": [0, 0, 1], "eje_x": [1, 0, 0], "puntos": [[0, 0], [10, 0], [10, 15], [0, 15]], "profundidad": 10}], "zona": "centro (-16; -160; 6) vm medio 1 MPa, max 15 MPa", "porque": "Esta zona tiene tensión baja y se adapta a una extrusión pasante con forma de gota para cumplir con las restricciones de impresión. Al quitar material, se reduce la masa sin afectar la resistencia.", "efecto_esperado": {"masa_g": -30, "tension": "baja", "explicacion": "La extrusión se ubica en una zona de baja tensión y no interfiere con el camino de la carga."}}]}
+
+[17:23:17]   Respuesta de qwen3:14b: respuesta en 32 s
+
+----- PROPUESTA DE QWEN (ordenada) ------------------------------------------
+ANALISIS: La propuesta anterior no es viable debido a que se intentó modificar zonas cercanas a los asientos de arandela, superficies no permitidas, y se violaron las restricciones de espesor y forma de los huecos. Es fundamental evitar las zonas restringidas y asegurar que cualquier hueco sea pasante y tenga un techo inclinado adecuado. Las zonas candidatas para aligerar siguen siendo aquellas de tensión baja y alejadas del camino de la carga.
+CAMBIO 1: restar
+   zona:    centro (-13; -158; 17) vm medio 1 MPa, max 6 MPa
+   porque:  Esta zona está lejos del camino de la carga y tiene tensión muy baja. Se crea una extrusión pasante con forma de gota para cumplir con las restricciones de impresión y reducir la masa.
+   espera:  -25 g, tension baja - La extrusión no afecta la resistencia ya que está en una zona de baja tensión y está correctamente diseñada para impresión 3D.
+   forma:   {"tipo": "restar", "formas": [{"forma": "extrusion", "origen": [-15, -158, 17], "normal": [0, 0, 1], "eje_x": [1, 0, 0], "puntos": [[0, 0], [10, 0], [10, 15], [0, 15]], "profundidad": 20}]}
+CAMBIO 2: restar
+   zona:    centro (5; 14; 17) vm medio 1 MPa, max 10 MPa
+   porque:  Esta zona tiene tensión muy baja y está lejos del camino de la carga. Se realiza una extrusión pasante con forma de gota para cumplir con las restricciones de impresión y reducir la masa.
+   espera:  -20 g, tension baja - La extrusión no afecta la resistencia ya que está en una zona de baja tensión y está correctamente diseñada para impresión 3D.
+   forma:   {"tipo": "restar", "formas": [{"forma": "extrusion", "origen": [5, 14, 17], "normal": [0, 0, 1], "eje_x": [1, 0, 0], "puntos": [[0, 0], [9, 0], [9, 10], [0, 10]], "profundidad": 20}]}
+CAMBIO 3: restar
+   zona:    centro (-16; -160; 6) vm medio 1 MPa, max 15 MPa
+   porque:  Esta zona tiene tensión baja y se adapta a una extrusión pasante con forma de gota para cumplir con las restricciones de impresión. Al quitar material, se reduce la masa sin afectar la resistencia.
+   espera:  -30 g, tension baja - La extrusión se ubica en una zona de baja tensión y no interfiere con el camino de la carga.
+   forma:   {"tipo": "restar", "formas": [{"forma": "extrusion", "origen": [-16, -160, 6], "normal": [0, 0, 1], "eje_x": [1, 0, 0], "puntos": [[0, 0], [10, 0], [10, 15], [0, 15]], "profundidad": 10}]}
+
+
+----- PROPUESTA RECHAZADA ANTES DE CALCULAR (se le explica a Qwen) ----------
+se modifica un asiento de arandela (por ejemplo en [-7.4, -145.1, 7.9]); esas superficies no se pueden tocar
+hay 90 mm2 de techo a menos de 45 grados respecto a la horizontal (no imprimible), por ejemplo en [-12.7, -152.8, 16.0]: el hueco no atraviesa la placa o tiene techo plano; hazlo PASANTE (mas largo que el espesor), vertical, o con perfil en punta (rombo/gota)
+hay paredes de 0.9 mm (minimo 4 mm), por ejemplo en [-6.0, -148.3, 7.2]: el corte casi llega a otra cara y deja una lamina; o lo alejas 4 mm de esa cara o lo agrandas para que la atraviese
+

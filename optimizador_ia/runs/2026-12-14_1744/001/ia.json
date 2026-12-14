@@ -1,0 +1,54 @@
+{
+ "analisis": "La masa actual es de 2.1853 kg y la tensión máxima es de 191.7 MPa, con un margen de seguridad de 23.3 MPa. La tensión más alta se encuentra en la zona de las orejetas superiores, cerca de (-15.36, -111.72, 20.54). Las zonas con baja tensión, como (-14, -157, 6), son candidatas ideales para aligerar la pieza sin comprometer la estructura crítica.",
+ "operaciones": [
+  {
+   "tipo": "restar",
+   "formas": [
+    {
+     "forma": "extrusion",
+     "origen": [
+      -14,
+      -157,
+      6
+     ],
+     "normal": [
+      0,
+      0,
+      1
+     ],
+     "eje_x": [
+      1,
+      0,
+      0
+     ],
+     "puntos": [
+      [
+       0,
+       0
+      ],
+      [
+       10,
+       0
+      ],
+      [
+       10,
+       5
+      ],
+      [
+       0,
+       5
+      ]
+     ],
+     "profundidad": 20
+    }
+   ],
+   "zona": "centro (-14; -157; 6) vm medio 1 MPa",
+   "porque": "Esta zona tiene una tensión muy baja y está alejada del camino de la carga. Al retirar material aquí, se reduce la masa sin afectar significativamente la tensión en las zonas críticas.",
+   "efecto_esperado": {
+    "masa_g": -1.5,
+    "tension": "baja",
+    "explicacion": "La extrusión pasante con perfil en forma de gota no afecta la estructura crítica, y la tensión se mantiene por debajo del límite de 215 MPa."
+   }
+  }
+ ]
+}

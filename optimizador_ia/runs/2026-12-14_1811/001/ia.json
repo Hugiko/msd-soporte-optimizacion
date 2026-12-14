@@ -1,0 +1,55 @@
+{
+ "analisis": "El tipo 'medir_material' no es una operacion geometrica valida para probar_cambio. Debo usar operaciones de resta, suma o desplazamiento de caras sobre la pieza actual para medir y validar. Probaré restas de cajas en las posiciones candidatas para verificar el espesor real del material y las distancias a pernos y arandelas, ajustando posiciones para respetar las restricciones de 4 mm de pared minima y no tocar superficies criticas.",
+ "operaciones": [
+  {
+   "tipo": "restar",
+   "formas": [
+    {
+     "forma": "caja",
+     "centro": [
+      5,
+      14,
+      17
+     ],
+     "tamano": [
+      10,
+      10,
+      20
+     ]
+    }
+   ],
+   "zona": "centro (5; 14; 17) vm medio 0 MPa",
+   "porque": "Probar retirar una caja en zona de tension 0 para ver espesor real y distancias a pernos",
+   "efecto_esperado": {
+    "masa_g": -200,
+    "tension": "igual",
+    "explicacion": "Medir cuanto material queda y distancias a perno 2 en (52; 2)"
+   }
+  },
+  {
+   "tipo": "restar",
+   "formas": [
+    {
+     "forma": "caja",
+     "centro": [
+      -17,
+      -159,
+      6
+     ],
+     "tamano": [
+      30,
+      30,
+      20
+     ]
+    }
+   ],
+   "zona": "centro (-14; -157; 6) vm medio 1 MPa",
+   "porque": "Probar retirar una caja en zona de tension baja en placa de 21 mm",
+   "efecto_esperado": {
+    "masa_g": -300,
+    "tension": "baja",
+    "explicacion": "Verificar espesor y distancias a perno 3 en (0; -148)"
+   }
+  }
+ ]
+}

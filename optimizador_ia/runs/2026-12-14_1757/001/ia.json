@@ -1,0 +1,54 @@
+{
+ "analisis": "La zona con el maximo de tension (192 MPa) esta en [-15.36, -111.72, 20.54], pero esta por debajo del limite de 215 MPa. En la zona [-14.0, -155.3, 16.7], la tension es baja (5 MPa) y hay un espesor suficiente (21 mm), lo que sugiere que esta zona es candidata para aligerar. Se propone hacer un hueco pasante en esta zona, ya que esta lejos del camino de la carga y tiene baja tension.",
+ "operaciones": [
+  {
+   "tipo": "restar",
+   "formas": [
+    {
+     "forma": "extrusion",
+     "origen": [
+      -14.0,
+      -155.3,
+      16.7
+     ],
+     "normal": [
+      0,
+      0,
+      1
+     ],
+     "eje_x": [
+      1,
+      0,
+      0
+     ],
+     "puntos": [
+      [
+       0,
+       0
+      ],
+      [
+       10,
+       0
+      ],
+      [
+       10,
+       5
+      ],
+      [
+       0,
+       5
+      ]
+     ],
+     "profundidad": 25
+    }
+   ],
+   "zona": "centro (-14; -155; 16.7) vm medio 1 MPa",
+   "porque": "Esta zona tiene una tension muy baja (5 MPa) y un espesor suficiente (21 mm), lo que sugiere que es candidata para aligerar sin comprometer la estructura. El hueco pasante se ubicara lejos del camino de la carga y no afectara las zonas criticas.",
+   "efecto_esperado": {
+    "masa_g": -1.5,
+    "tension": "baja",
+    "explicacion": "El hueco pasante reducira la masa sin afectar significativamente la tension en la zona, ya que esta tiene baja tension y esta lejos del camino de la carga."
+   }
+  }
+ ]
+}

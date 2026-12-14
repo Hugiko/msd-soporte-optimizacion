@@ -1,0 +1,152 @@
+{
+ "analisis": "Las zonas propuestas anteriormente aún presentan problemas de paredes demasiado delgadas o proximidad a otras caras, lo que las hace inválidas. Es necesario elegir zonas con tensión muy baja, alejadas de cualquier cara crítica, y donde se pueda quitar material sin comprometer el espesor mínimo de 4 mm. Las zonas candidatas son aquellas con vm medio menor a 1 MPa, como (-1; -157; 6), (-13; -156; 13) o (59; -11; 10), siempre que se respeten las restricciones de espesor y forma.",
+ "operaciones": [
+  {
+   "tipo": "restar",
+   "formas": [
+    {
+     "forma": "extrusion",
+     "origen": [
+      59,
+      -11,
+      10
+     ],
+     "normal": [
+      0,
+      0,
+      1
+     ],
+     "eje_x": [
+      1,
+      0,
+      0
+     ],
+     "puntos": [
+      [
+       0,
+       0
+      ],
+      [
+       10,
+       0
+      ],
+      [
+       10,
+       5
+      ],
+      [
+       0,
+       5
+      ]
+     ],
+     "profundidad": 25
+    }
+   ],
+   "zona": "centro (59; -11; 10) vm medio 0 MPa",
+   "porque": "Esta zona tiene una tensión extremadamente baja (0 MPa) y está lejos del camino de la carga. La extrusión pasante permite aligerar sin afectar la estructura crítica.",
+   "efecto_esperado": {
+    "masa_g": -1.5,
+    "tension": "baja",
+    "explicacion": "La extrusión pasante no afecta las zonas críticas y reduce la masa."
+   }
+  },
+  {
+   "tipo": "restar",
+   "formas": [
+    {
+     "forma": "extrusion",
+     "origen": [
+      -13,
+      -156,
+      13
+     ],
+     "normal": [
+      0,
+      0,
+      1
+     ],
+     "eje_x": [
+      1,
+      0,
+      0
+     ],
+     "puntos": [
+      [
+       0,
+       0
+      ],
+      [
+       10,
+       0
+      ],
+      [
+       10,
+       5
+      ],
+      [
+       0,
+       5
+      ]
+     ],
+     "profundidad": 25
+    }
+   ],
+   "zona": "centro (-13; -156; 13) vm medio 1 MPa",
+   "porque": "Esta zona tiene una tensión baja (1 MPa) y está alejada del camino de la carga. La extrusión pasante se puede realizar sin afectar el espesor mínimo de 4 mm ni tocar zonas críticas.",
+   "efecto_esperado": {
+    "masa_g": -1.2,
+    "tension": "baja",
+    "explicacion": "La extrusión pasante no afecta las zonas críticas y reduce la masa."
+   }
+  },
+  {
+   "tipo": "restar",
+   "formas": [
+    {
+     "forma": "extrusion",
+     "origen": [
+      -14,
+      -157,
+      6
+     ],
+     "normal": [
+      0,
+      0,
+      1
+     ],
+     "eje_x": [
+      1,
+      0,
+      0
+     ],
+     "puntos": [
+      [
+       0,
+       0
+      ],
+      [
+       10,
+       0
+      ],
+      [
+       10,
+       5
+      ],
+      [
+       0,
+       5
+      ]
+     ],
+     "profundidad": 25
+    }
+   ],
+   "zona": "centro (-14; -157; 6) vm medio 1 MPa",
+   "porque": "Esta zona tiene una tensión baja (1 MPa) y se encuentra alejada del camino de la carga. La extrusión pasante se puede realizar sin afectar el espesor mínimo de 4 mm ni tocar zonas críticas.",
+   "efecto_esperado": {
+    "masa_g": -1.4,
+    "tension": "baja",
+    "explicacion": "La extrusión pasante no afecta las zonas críticas y reduce la masa."
+   }
+  }
+ ]
+}

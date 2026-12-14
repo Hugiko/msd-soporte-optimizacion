@@ -1,0 +1,152 @@
+{
+ "analisis": "Las zonas propuestas anteriormente se encuentran en áreas cercanas a superficies críticas o no tocan la pieza, lo que las hace inválidas. Se debe buscar nuevas zonas de baja tensión que estén suficientemente alejadas de las superficies críticas y que permitan quitar material sin comprometer el espesor mínimo de 4 mm ni afectar el camino de la carga. Las zonas candidatas son aquellas con tensión media menor a 2 MPa, como (-1; 14; 19), (-13; 7; 13) o (-12; 12; 4).",
+ "operaciones": [
+  {
+   "tipo": "restar",
+   "formas": [
+    {
+     "forma": "extrusion",
+     "origen": [
+      -1,
+      14,
+      19
+     ],
+     "normal": [
+      0,
+      0,
+      1
+     ],
+     "eje_x": [
+      1,
+      0,
+      0
+     ],
+     "puntos": [
+      [
+       0,
+       0
+      ],
+      [
+       10,
+       0
+      ],
+      [
+       10,
+       5
+      ],
+      [
+       0,
+       5
+      ]
+     ],
+     "profundidad": 20
+    }
+   ],
+   "zona": "centro (-1; 14; 19) vm medio 1 MPa",
+   "porque": "Esta zona tiene una tensión muy baja (1 MPa) y está lejos del camino de la carga. La extrusión pasante no afecta las zonas críticas y permite aligerar la pieza.",
+   "efecto_esperado": {
+    "masa_g": -0.7,
+    "tension": "baja",
+    "explicacion": "La extrusión pasante no afecta las zonas críticas y reduce la masa."
+   }
+  },
+  {
+   "tipo": "restar",
+   "formas": [
+    {
+     "forma": "extrusion",
+     "origen": [
+      -13,
+      7,
+      13
+     ],
+     "normal": [
+      0,
+      0,
+      1
+     ],
+     "eje_x": [
+      1,
+      0,
+      0
+     ],
+     "puntos": [
+      [
+       0,
+       0
+      ],
+      [
+       10,
+       0
+      ],
+      [
+       10,
+       5
+      ],
+      [
+       0,
+       5
+      ]
+     ],
+     "profundidad": 25
+    }
+   ],
+   "zona": "centro (-13; 7; 13) vm medio 1 MPa",
+   "porque": "Esta zona tiene una tensión baja (1 MPa) y está alejada del camino de la carga. La extrusión pasante permite aligerar la pieza sin comprometer su integridad estructural.",
+   "efecto_esperado": {
+    "masa_g": -1.0,
+    "tension": "baja",
+    "explicacion": "La extrusión pasante no afecta las zonas críticas y reduce la masa."
+   }
+  },
+  {
+   "tipo": "restar",
+   "formas": [
+    {
+     "forma": "extrusion",
+     "origen": [
+      -12,
+      12,
+      4
+     ],
+     "normal": [
+      0,
+      0,
+      1
+     ],
+     "eje_x": [
+      1,
+      0,
+      0
+     ],
+     "puntos": [
+      [
+       0,
+       0
+      ],
+      [
+       10,
+       0
+      ],
+      [
+       10,
+       5
+      ],
+      [
+       0,
+       5
+      ]
+     ],
+     "profundidad": 20
+    }
+   ],
+   "zona": "centro (-12; 12; 4) vm medio 1 MPa",
+   "porque": "Esta zona tiene una tensión media de 1 MPa y está alejada del camino de la carga. Al quitar material aquí, se reduce la masa sin afectar la estructura crítica.",
+   "efecto_esperado": {
+    "masa_g": -0.9,
+    "tension": "baja",
+    "explicacion": "La extrusión pasante no afecta las zonas críticas y reduce la masa."
+   }
+  }
+ ]
+}

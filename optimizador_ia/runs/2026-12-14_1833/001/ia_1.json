@@ -1,0 +1,54 @@
+{
+ "analisis": "La pieza actual tiene masa 2.1853 kg y tension 191.7 MPa (margen 23.3 MPa). El maximo de tension esta en [-15.36, -111.72, 20.54]. Las zonas de tension alta se concentran en las orejetas (x≈-14.3, y≈-28.1, z≈48.6) y en el centro de la base (x≈-14.3, y≈-73.0, z≈0). Las zonas de tension baja (candidatas a aligerar) se encuentran en los bordes exteriores y areas alrededor de los orificios. El objetivo es reducir masa manteniendo tension <= 215 MPa. Las predicciones previas muestran que restar material en zonas de tension muy baja (< 25 MPa) sin afectar zonas criticas es efectivo. Se deben evitar paredes < 4 mm, techos < 45 grados, y tocar superficies de pernos/arandelas. Se recomienda usar medir_material para verificar espesores antes de operar, y probar_cambio para validar cada operacion.",
+ "operaciones": [
+  {
+   "tipo": "restar",
+   "formas": [
+    {
+     "forma": "extrusion",
+     "origen": [
+      -15,
+      -150,
+      8
+     ],
+     "normal": [
+      0,
+      1,
+      0
+     ],
+     "eje_x": [
+      1,
+      0,
+      0
+     ],
+     "puntos": [
+      [
+       0,
+       -5
+      ],
+      [
+       8,
+       0
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       -8,
+       0
+      ]
+     ],
+     "profundidad": 30
+    }
+   ],
+   "zona": "centro (-1; -89; 31) vm medio 10 MPa, placa de 24 mm normal Y",
+   "porque": "Zona de tension baja (10 MPa) en placa de 24 mm con normal Y. Al retirar material de esta ventana horizontal pasante con techo en punta (perfil rombo/gota), se elimina material lejos del camino de carga principal. El techo en punta cumple la regla de 45 grados para imprimibilidad 3D.",
+   "efecto_esperado": {
+    "masa_g": -50,
+    "tension": "igual",
+    "explicacion": "Quitar material de una zona de tension muy baja (< 10 MPa) sin tocar la placa critica de 57 mm en z=-59 ni los pernos. La tension no debería aumentar notablemente."
+   }
+  }
+ ]
+}

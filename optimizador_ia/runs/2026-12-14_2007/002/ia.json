@@ -1,0 +1,97 @@
+{
+ "analisis": "La zona con el maximo de tension esta en [-15.36, -111.72, 20.54] con una tension de 198 MPa. Esta zona esta cerca de la orejeta y parece estar en el camino de la carga. Las zonas con tension baja, como (14, -157, 12) y (10, -161, 12), son candidatas para aligerar la pieza sin afectar significativamente la tension maxima. Debo ser cuidadoso al quitar material de las zonas con tension alta para no aumentar la tension maxima por encima del limite de 215 MPa.",
+ "operaciones": [
+  {
+   "tipo": "restar",
+   "formas": [
+    {
+     "forma": "extrusion",
+     "origen": [
+      14,
+      -157,
+      12
+     ],
+     "normal": [
+      0,
+      1,
+      0
+     ],
+     "eje_x": [
+      1,
+      0,
+      0
+     ],
+     "puntos": [
+      [
+       0,
+       0
+      ],
+      [
+       10,
+       0
+      ],
+      [
+       0,
+       10
+      ]
+     ],
+     "profundidad": 20
+    }
+   ],
+   "zona": "centro (14; -157; 12) vm medio 0 MPa, max 4 MPa",
+   "porque": "Esta zona tiene una tension muy baja y esta lejos del camino de la carga, por lo que es adecuado aligerarla sin afectar la integridad estructural.",
+   "efecto_esperado": {
+    "masa_g": -10,
+    "tension": "igual",
+    "explicacion": "La tension no se espera que cambie significativamente ya que el material quitado esta en una zona de baja tension."
+   },
+   "operaciones": [
+    {
+     "tipo": "restar",
+     "formas": [
+      {
+       "forma": "extrusion",
+       "origen": [
+        10,
+        -161,
+        12
+       ],
+       "normal": [
+        0,
+        1,
+        0
+       ],
+       "eje_x": [
+        1,
+        0,
+        0
+       ],
+       "puntos": [
+        [
+         0,
+         0
+        ],
+        [
+         10,
+         0
+        ],
+        [
+         0,
+         10
+        ]
+       ],
+       "profundidad": 20
+      }
+     ],
+     "zona": "centro (10; -161; 12) vm medio 0 MPa, max 13 MPa",
+     "porque": "Esta zona tiene una tension baja y esta lejos del camino de la carga, por lo que es adecuado aligerarla sin afectar la integridad estructural.",
+     "efecto_esperado": {
+      "masa_g": -10,
+      "tension": "igual",
+      "explicacion": "La tension no se espera que cambie significativamente ya que el material quitado esta en una zona de baja tension."
+     }
+    }
+   ]
+  }
+ ]
+}

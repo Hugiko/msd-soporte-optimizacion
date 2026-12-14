@@ -1,0 +1,331 @@
+{
+ "partida": "pieza J (Workbench SYS-9)",
+ "pasos": [
+  {
+   "iteracion": 1,
+   "operaciones": [
+    {
+     "tipo": "restar",
+     "formas": [
+      {
+       "forma": "extrusion",
+       "origen": [
+        5,
+        14,
+        17
+       ],
+       "normal": [
+        0,
+        0,
+        1
+       ],
+       "eje_x": [
+        1,
+        0,
+        0
+       ],
+       "puntos": [
+        [
+         0,
+         0
+        ],
+        [
+         10,
+         0
+        ],
+        [
+         10,
+         5
+        ],
+        [
+         0,
+         5
+        ]
+       ],
+       "profundidad": 20
+      }
+     ],
+     "zona": "centro (5; 14; 17), vm medio 1 MPa",
+     "porque": "Esta zona tiene una tensión muy baja (1 MPa) y está alejada del camino de la carga. Se elimina material mediante una extrusión con perfil en forma de gota, que atraviesa completamente la placa, garantizando espesor mínimo y imprimibilidad.",
+     "efecto_esperado": {
+      "masa_g": -40,
+      "tension": "igual",
+      "explicacion": "Se elimina material en una zona no crítica, logrando una reducción de masa sin afectar las zonas de mayor esfuerzo ni violar las restricciones de espesor o imprimibilidad."
+     }
+    }
+   ],
+   "masa_kg": 2.1868478909864373,
+   "metrica_MPa": 191.7929660557853,
+   "ejecucion": "2026-12-14_1723"
+  },
+  {
+   "iteracion": 2,
+   "operaciones": [
+    {
+     "tipo": "restar",
+     "formas": [
+      {
+       "forma": "extrusion",
+       "origen": [
+        -20,
+        -165,
+        6
+       ],
+       "normal": [
+        0,
+        0,
+        1
+       ],
+       "eje_x": [
+        1,
+        0,
+        0
+       ],
+       "puntos": [
+        [
+         0,
+         0
+        ],
+        [
+         5,
+         0
+        ],
+        [
+         5,
+         3
+        ],
+        [
+         0,
+         3
+        ]
+       ],
+       "profundidad": 20
+      }
+     ],
+     "zona": "centro (-17; -159; 6) vm medio 1 MPa",
+     "porque": "Se elige una zona cercana pero con suficiente margen para evitar paredes finas. Se elimina material mediante una extrusión rectangular pasante, con profundidad mayor que el espesor de la placa y respetando el margen de 4 mm respecto a otras caras.",
+     "efecto_esperado": {
+      "masa_g": -25,
+      "tension": "igual",
+      "explicacion": "La eliminación de material en esta zona no afecta la tensión crítica, ya que está lejos del camino de la carga y no compromete la rigidez estructural."
+     }
+    }
+   ],
+   "masa_kg": 2.186820633159152,
+   "metrica_MPa": 190.85674854326598,
+   "ejecucion": "2026-12-14_1723"
+  },
+  {
+   "iteracion": 3,
+   "operaciones": [
+    {
+     "tipo": "restar",
+     "formas": [
+      {
+       "forma": "extrusion",
+       "origen": [
+        -15,
+        14,
+        6
+       ],
+       "normal": [
+        0,
+        0,
+        1
+       ],
+       "eje_x": [
+        1,
+        0,
+        0
+       ],
+       "puntos": [
+        [
+         0,
+         0
+        ],
+        [
+         10,
+         0
+        ],
+        [
+         10,
+         5
+        ],
+        [
+         0,
+         5
+        ]
+       ],
+       "profundidad": 20
+      }
+     ],
+     "zona": "centro (-15; 14; 6) vm medio 1 MPa",
+     "porque": "Esta zona tiene una tensión muy baja y está lejos del camino de la carga. Se puede aligerar con una extrusión rectangular pasante, que atraviesa completamente la placa y no afecta la estructura crítica.",
+     "efecto_esperado": {
+      "masa_g": -10,
+      "tension": "igual",
+      "explicacion": "Se elimina material de una zona con tensión muy baja, sin afectar las zonas críticas."
+     }
+    }
+   ],
+   "masa_kg": 2.1852812305526848,
+   "metrica_MPa": 191.67267682306462,
+   "ejecucion": "2026-12-14_1723"
+  },
+  {
+   "ejecucion": "2026-12-14_1833",
+   "iteracion": 2,
+   "operaciones": [
+    {
+     "tipo": "restar",
+     "formas": [
+      {
+       "forma": "extrusion",
+       "origen": [
+        -1,
+        -157,
+        6
+       ],
+       "normal": [
+        0,
+        0,
+        1
+       ],
+       "eje_x": [
+        1,
+        0,
+        0
+       ],
+       "puntos": [
+        [
+         0,
+         -10
+        ],
+        [
+         10,
+         0
+        ],
+        [
+         0,
+         10
+        ],
+        [
+         -10,
+         0
+        ]
+       ],
+       "profundidad": 20
+      }
+     ],
+     "zona": "centro (-1; -157; 6) vm medio 1 MPa, placa de 21 mm normal Z",
+     "porque": "Zona de tension muy baja (1 MPa) en placa de 21 mm normal Z, lejos del camino de carga. Quitar material aqui no sobrecarga la estructura principal. El hueco pasante vertical (eje Z) cumple techo >= 45 grados al ser vertical.",
+     "efecto_esperado": {
+      "masa_g": -20,
+      "tension": "igual",
+      "explicacion": "Quitar 20g de material en zona de tension 1 MPa; tension esperada igual o levemente baja."
+     }
+    },
+    {
+     "tipo": "restar",
+     "formas": [
+      {
+       "forma": "extrusion",
+       "origen": [
+        5,
+        14,
+        17
+       ],
+       "normal": [
+        0,
+        0,
+        1
+       ],
+       "eje_x": [
+        1,
+        0,
+        0
+       ],
+       "puntos": [
+        [
+         0,
+         -8
+        ],
+        [
+         6,
+         0
+        ],
+        [
+         0,
+         8
+        ],
+        [
+         -6,
+         0
+        ]
+       ],
+       "profundidad": 15
+      }
+     ],
+     "zona": "centro (5; 14; 17) vm medio 1 MPa, placa de 8 mm normal Y",
+     "porque": "Zona de tension baja (1 MPa) en placa de 8 mm normal Y, lateral de la pieza, lejos del camino de carga principal. El hueco pasante horizontal con techo en punta (perfil rombo) cumple 45 grados.",
+     "efecto_esperado": {
+      "masa_g": -15,
+      "tension": "igual",
+      "explicacion": "Quitar 15g en zona de tension 1 MPa lateral; tension esperada igual."
+     }
+    },
+    {
+     "tipo": "restar",
+     "formas": [
+      {
+       "forma": "extrusion",
+       "origen": [
+        -17,
+        -159,
+        6
+       ],
+       "normal": [
+        0,
+        0,
+        1
+       ],
+       "eje_x": [
+        1,
+        0,
+        0
+       ],
+       "puntos": [
+        [
+         0,
+         -5
+        ],
+        [
+         5,
+         0
+        ],
+        [
+         0,
+         5
+        ],
+        [
+         -5,
+         0
+        ]
+       ],
+       "profundidad": 12
+      }
+     ],
+     "zona": "centro (-17; -159; 6) vm medio 1 MPa, placa de 21 mm normal Z",
+     "porque": "Zona de tension muy baja (1 MPa) en placa de 21 mm normal Z, extremo trasero inferior. Material sobrante lejos del camino de carga. Hueco pasante vertical cumple techo >= 45 grados.",
+     "efecto_esperado": {
+      "masa_g": -12,
+      "tension": "igual",
+      "explicacion": "Quitar 12g en zona de tension 1 MPa extremo; tension esperada igual."
+     }
+    }
+   ],
+   "masa_kg": 2.1721860170399547,
+   "metrica_MPa": 190.67003223973677
+  }
+ ]
+}

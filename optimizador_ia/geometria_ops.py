@@ -1,0 +1,627 @@
+"""Lenguaje geometrico ABIERTO para la IA local y validaciones previas al calculo.
+
+La IA no elige de un catalogo cerrado de "modificaciones con nombre": describe libremente la geometria que quiere
+quitar o anadir combinando primitivas puras en cualquier posicion y orientacion, o desplaza caras planas.
+El programa solo interpreta ese JSON (nunca ejecuta codigo de la IA) y comprueba las restricciones fijas del encargo.
+
+Nucleo geometrico: mallas de superficie estancas con manifold3d (booleanas exactas y siempre validas). La pieza J del
+CAD de SpaceClaim tiene caras defectuosas que rompen los modeladores B-rep (OpenCascade) y los malladores; por eso se
+triangula una vez, se repara (geometria/pieza_J_superficie_limpia.npz) y todas las operaciones se hacen sobre mallas.
+
+Formato de una operacion (mm, grados, ejes como vectores):
+  {"tipo": "restar" | "sumar", "formas": [<forma>, ...], "motivo": "..."}     (las formas de una operacion se unen)
+  {"tipo": "desplazar_cara", "cerca_de": [x,y,z], "distancia": d, "motivo": "..."}   (cara plana; d > 0 hacia fuera)
+Formas:
+  cilindro  {centro, eje, radio, altura}            cono {centro, eje, radio1, radio2, altura}
+  caja      {centro, tamano:[a,b,c], giro:[rx,ry,rz]}
+  ranura    {centro, eje_largo, normal, longitud, ancho, profundidad}
+  esfera    {centro, radio}
+  extrusion {origen, normal, eje_x, puntos:[[u,v],...], profundidad}
+  revolucion{origen, eje, eje_r, puntos:[[r,h],...], angulo}
+"""
+import math
+import re
+import numpy as np
+import manifold3d as mf
+
+TOL_BBOX = 0.05
+ESPESOR_MIN = 1.5      # no hay espesor minimo de pared: solo se quitan los restos que no se pueden mallar
+TAM_MIN = 1.5            # ninguna cota de una primitiva por debajo de esto (formas puras, nada de virutas)
+SEGMENTOS = 64           # segmentos de un circulo completo
+FORMAS = ("cilindro", "cono", "caja", "ranura", "esfera", "extrusion", "revolucion")
+TIPOS = ("restar", "sumar", "desplazar_cara")
+
+
+class OperacionInvalida(Exception):
+    pass
+
+
+# ---------------------------------------------------------------- conversiones
+def desde_malla(P, T):
+    return mf.Manifold(mf.Mesh(vert_properties=np.asarray(P, np.float32), tri_verts=np.asarray(T, np.uint32)))
+
+
+def a_malla(M):
+    m = M.to_mesh()
+    return np.asarray(m.vert_properties, float)[:, :3], np.asarray(m.tri_verts, np.int64)
+
+
+def masa_kg(M, rho=7.85e-9):
+    return M.volume() * rho * 1e3
+
+
+def a_polydata(M):
+    import pyvista as pv
+    P, T = a_malla(M)
+    return pv.PolyData(P, np.hstack([np.full((len(T), 1), 3), T]).ravel())
+
+
+# ---------------------------------------------------------------- utilidades
+def _v(x, n=3, nombre="vector"):
+    try:
+        a = np.array([float(t) for t in x], float)
+    except Exception:
+        raise OperacionInvalida(f"'{nombre}' debe ser una lista de {n} numeros (recibido {x!r})")
+    if a.shape != (n,) or not np.all(np.isfinite(a)):
+        raise OperacionInvalida(f"'{nombre}' debe tener {n} numeros (recibido {x!r})")
+    return a
+
+
+def _u(x, nombre="eje"):
+    a = _v(x, 3, nombre)
+    n = np.linalg.norm(a)
+    if n < 1e-9:
+        raise OperacionInvalida(f"'{nombre}' es el vector nulo")
+    return a / n
+
+
+def _num(d, k, minimo=TAM_MIN, defecto=None):
+    if k not in d and defecto is not None:
+        return float(defecto)
+    try:
+        v = float(d[k])
+    except Exception:
+        raise OperacionInvalida(f"falta '{k}' o no es un numero")
+    if not math.isfinite(v) or v < minimo:
+        raise OperacionInvalida(f"'{k}' = {v} es demasiado pequeno (minimo {minimo} mm)")
+    return v
+
+
+def _marco(origen, z, x=None):
+    """Matriz 3x4 de un sistema local con eje z dado (y eje x dado o elegido perpendicular)."""
+    z = _u(z, "eje/normal")
+    if x is None:
+        t = np.array([1.0, 0, 0]) if abs(z[0]) < 0.9 else np.array([0, 1.0, 0])
+    else:
+        t = _u(x, "eje_x/eje_largo/eje_r")
+    x = t - z * t.dot(z)
+    if np.linalg.norm(x) < 1e-6:
+        raise OperacionInvalida("el eje x/eje_largo/eje_r no puede ser paralelo al eje o la normal")
+    x /= np.linalg.norm(x)
+    y = np.cross(z, x)
+    return np.column_stack([x, y, z, np.asarray(origen, float)])
+
+
+def _poligono(pts, nombre):
+    if not isinstance(pts, list) or len(pts) < 3 or len(pts) > 64:
+        raise OperacionInvalida(f"{nombre}: 'puntos' debe tener entre 3 y 64 puntos [u,v]")
+    q = np.array([_v(p, 2, "punto") for p in pts])
+    area = 0.5 * np.sum(q[:, 0] * np.roll(q[:, 1], -1) - np.roll(q[:, 0], -1) * q[:, 1])
+    if abs(area) < TAM_MIN ** 2:
+        raise OperacionInvalida(f"{nombre}: el poligono es degenerado (area {abs(area):.2f} mm2)")
+    if area < 0:
+        q = q[::-1]
+    cs = mf.CrossSection([q.tolist()])
+    if cs.is_empty():
+        raise OperacionInvalida(f"{nombre}: poligono no valido (se cruza consigo mismo)")
+    return cs, q
+
+
+# ---------------------------------------------------------------- primitivas
+def forma(d):
+    """Forma de la IA. Opcional "barrido": [dx, dy, dz] alarga la forma en esa direccion (envolvente convexa de la
+    forma y de su copia desplazada); lo usa tambien el ajuste automatico para atravesar laminas finas."""
+    s = _forma_base(d)
+    if isinstance(d, dict) and d.get("barrido") is not None:
+        b = d.get("barrido")
+        vs = b if (isinstance(b, list) and b and isinstance(b[0], (list, tuple))) else [b]   # un vector o una lista
+        if len(vs) > 4:
+            raise OperacionInvalida("'barrido' admite como mucho 4 direcciones")
+        copias = [s]
+        for v in vs:
+            v = _v(v, nombre="barrido")
+            if np.linalg.norm(v) > 80:
+                raise OperacionInvalida("'barrido' no puede pasar de 80 mm")
+            if np.linalg.norm(v) > 0.05:
+                copias.append(s.translate(tuple(v)))
+        if len(copias) > 1:
+            s = mf.Manifold.batch_hull(copias)
+    return s
+
+
+def _forma_base(d):
+    if not isinstance(d, dict) or d.get("forma") not in FORMAS:
+        f = d.get("forma") if isinstance(d, dict) else d
+        raise OperacionInvalida(f"forma desconocida {f!r}; usa una de {', '.join(FORMAS)}")
+    f = d["forma"]
+    if f in ("cilindro", "cono"):
+        h = _num(d, "altura")
+        if f == "cilindro":
+            r1 = r2 = _num(d, "radio")
+        else:
+            r1, r2 = _num(d, "radio1", 0.0), _num(d, "radio2", 0.0)
+            if max(r1, r2) < TAM_MIN:
+                raise OperacionInvalida("cono demasiado pequeno")
+        s = mf.Manifold.cylinder(h, r1, r2, SEGMENTOS, True)
+        return s.transform(_marco(_v(d.get("centro"), nombre="centro"), d.get("eje", [0, 0, 1])))
+    if f == "esfera":
+        return mf.Manifold.sphere(_num(d, "radio"), SEGMENTOS).translate(tuple(_v(d.get("centro"), nombre="centro")))
+    if f == "caja":
+        a = _v(d.get("tamano"), nombre="tamano")
+        if a.min() < TAM_MIN:
+            raise OperacionInvalida("caja demasiado pequena")
+        s = mf.Manifold.cube(tuple(a), True)
+        g = _v(d.get("giro", [0, 0, 0]), nombre="giro")
+        return s.rotate(tuple(g)).translate(tuple(_v(d.get("centro"), nombre="centro")))
+    if f == "ranura":
+        L, w, p = _num(d, "longitud", 0.0), _num(d, "ancho"), _num(d, "profundidad")
+        c = mf.CrossSection.circle(w / 2, SEGMENTOS)
+        cs = mf.CrossSection.batch_hull([c.translate((-L / 2, 0)), c.translate((L / 2, 0))])
+        s = mf.Manifold.extrude(cs, p).translate((0, 0, -p / 2))
+        return s.transform(_marco(_v(d.get("centro"), nombre="centro"), d.get("normal", [0, 0, 1]), d.get("eje_largo", [1, 0, 0])))
+    if f == "extrusion":
+        cs, _ = _poligono(d.get("puntos"), "extrusion")
+        s = mf.Manifold.extrude(cs, _num(d, "profundidad"))
+        return s.transform(_marco(_v(d.get("origen"), nombre="origen"), d.get("normal", [0, 0, 1]), d.get("eje_x")))
+    if f == "revolucion":
+        cs, q = _poligono(d.get("puntos"), "revolucion")
+        if q[:, 0].min() < -1e-9:
+            raise OperacionInvalida("revolucion: los radios r deben ser >= 0")
+        ang = float(d.get("angulo", 360))
+        if not 1 <= ang <= 360:
+            raise OperacionInvalida("revolucion: angulo entre 1 y 360 grados")
+        s = mf.Manifold.revolve(cs, SEGMENTOS, ang)          # perfil (r, h) girado alrededor del eje local z
+        return s.transform(_marco(_v(d.get("origen"), nombre="origen"), d.get("eje", [0, 0, 1]), d.get("eje_r", [1, 0, 0])))
+    raise OperacionInvalida(f"forma {f} no implementada")
+
+
+def _union(formas):
+    if not isinstance(formas, list) or not formas or len(formas) > 8:
+        raise OperacionInvalida("'formas' debe ser una lista de 1 a 8 formas")
+    return mf.Manifold.batch_boolean([forma(d) for d in formas], mf.OpType.Add)
+
+
+# ---------------------------------------------------------------- operaciones
+def _cara_plana(M, p, tol_ang=1e-3, tol_plano=0.02):
+    """Triangulos de la cara plana mas cercana a p (region conexa coplanaria)."""
+    P, T = a_malla(M)
+    a, b, c = P[T[:, 0]], P[T[:, 1]], P[T[:, 2]]
+    n = np.cross(b - a, c - a)
+    area2 = np.linalg.norm(n, axis=1)
+    n = n / (area2[:, None] + 1e-30)
+    cen = (a + b + c) / 3
+    pd = a_polydata(M)
+    i0, q0 = pd.find_closest_cell(np.asarray(p, float), return_closest_point=True)
+    i0 = int(i0)
+    if np.linalg.norm(np.asarray(q0) - p) > 3.0:
+        raise OperacionInvalida(f"no hay superficie a menos de 3 mm de {np.round(p, 1).tolist()}")
+    n0, d0 = n[i0], n[i0].dot(cen[i0])
+    copl = (n @ n0 > 1 - tol_ang) & (np.abs(a @ n0 - d0) < tol_plano) & (np.abs(b @ n0 - d0) < tol_plano) & (np.abs(c @ n0 - d0) < tol_plano)
+    # region conexa a partir de i0 por aristas compartidas
+    from collections import defaultdict, deque
+    vecinos = defaultdict(list)
+    idx = np.flatnonzero(copl)
+    for t in idx:
+        for e in ((T[t, 0], T[t, 1]), (T[t, 1], T[t, 2]), (T[t, 2], T[t, 0])):
+            vecinos[tuple(sorted(e))].append(t)
+    vis, q = {i0}, deque([i0])
+    while q:
+        t = q.popleft()
+        for e in ((T[t, 0], T[t, 1]), (T[t, 1], T[t, 2]), (T[t, 2], T[t, 0])):
+            for u in vecinos[tuple(sorted(e))]:
+                if u not in vis:
+                    vis.add(u); q.append(u)
+    if not copl[i0]:
+        raise OperacionInvalida("el punto no esta sobre una cara plana")
+    sel = np.array(sorted(vis))
+    return P, T[sel], n0, d0
+
+
+def aplicar(M, op, ref=None):
+    """Aplica una operacion de la IA (dict) a la pieza M (Manifold). Devuelve la nueva pieza.
+    Con ref, las zonas reservadas se respetan POR CONSTRUCCION: lo que se quita nunca incluye el material reservado
+    (pernos, collares, orejetas alrededor del bulon) y lo que se anade nunca invade los espacios libres (taladros,
+    arandelas y cabezas de los pernos, orificios del bulon)."""
+    if not isinstance(op, dict):
+        raise OperacionInvalida("cada operacion debe ser un objeto JSON")
+    t = op.get("tipo")
+    v0 = M.volume()
+    if t in ("restar", "sumar"):
+        h = _union(op.get("formas"))
+        if ref is not None:
+            h = h - ref.reservado if t == "restar" else h - ref.libre
+        r = M - h if t == "restar" else M + h
+        dv = r.volume() - v0
+        if t == "restar" and dv > -1.0:
+            raise OperacionInvalida("la resta no quita material (las formas no tocan la pieza)")
+        if t == "sumar" and dv < 1.0:
+            raise OperacionInvalida("la suma no anade material (las formas estan dentro de la pieza)")
+    elif t == "desplazar_cara":
+        p = _v(op.get("cerca_de"), nombre="cerca_de")
+        dist = float(op.get("distancia", 0))
+        if not 0.5 <= abs(dist) <= 60:
+            raise OperacionInvalida("'distancia' debe estar entre 0,5 y 60 mm en valor absoluto")
+        P, Tc, n0, d0 = _cara_plana(M, p)
+        mk = _marco(n0 * d0, n0)
+        R = mk[:, :3]
+        uv = (P[Tc] - mk[:, 3]) @ R[:, :2]                     # (nt, 3, 2) en el plano de la cara
+        def a2(q):
+            return (q[1, 0] - q[0, 0]) * (q[2, 1] - q[0, 1]) - (q[1, 1] - q[0, 1]) * (q[2, 0] - q[0, 0])
+        tri = [mf.CrossSection([q.tolist() if a2(q) > 0 else q[::-1].tolist()]) for q in uv if abs(a2(q)) > 1e-9]
+        cs = mf.CrossSection.batch_boolean(tri, mf.OpType.Add).offset(0.001, mf.JoinType.Miter)
+        if dist > 0:
+            pr = mf.Manifold.extrude(cs, dist + 0.01).translate((0, 0, -0.01)).transform(mk)
+            if ref is not None:
+                pr = pr - ref.libre
+            r = M + pr
+        else:
+            pr = mf.Manifold.extrude(cs, -dist + 0.01).translate((0, 0, dist)).transform(mk)
+            if ref is not None:
+                pr = pr - ref.reservado
+            r = M - pr
+    else:
+        raise OperacionInvalida(f"tipo desconocido {t!r}: usa {', '.join(TIPOS)}")
+    if r.status() != mf.Error.NoError or r.is_empty():
+        raise OperacionInvalida("la operacion deja una geometria vacia o invalida")
+    n = n_superficies(r)
+    if n > 1 and t != "sumar":
+        r = _limpiar_sueltos(r, ref)
+        n = n_superficies(r)
+    if n > 1:
+        raise OperacionInvalida(f"la operacion deja {n} superficies separadas: una cavidad cerrada o un trozo suelto")
+    return r
+
+
+ULTIMA_LIMPIEZA = None
+
+
+def _limpiar_sueltos(M, ref=None):
+    """Si un corte deja trozos sueltos o cavidades cerradas, se queda solo con el cuerpo principal: el trozo suelto se
+    quita (es material que ya no sujeta nada) y la cavidad cerrada se rellena. Es determinista, asi que la receta se
+    reproduce igual. No se hace si el trozo suelto contiene material protegido (pernos, asientos, bulon)."""
+    global ULTIMA_LIMPIEZA
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    P, T = a_malla(M)
+    i = np.concatenate([T[:, 0], T[:, 1], T[:, 2]]); j = np.concatenate([T[:, 1], T[:, 2], T[:, 0]])
+    nc, lab = connected_components(coo_matrix((np.ones(len(i)), (i, j)), shape=(len(P), len(P))), directed=False)
+    lab_t = lab[T[:, 0]]
+    vols = []
+    for c in range(nc):
+        Tc = T[lab_t == c]
+        a, b_, d = P[Tc[:, 0]], P[Tc[:, 1]], P[Tc[:, 2]]
+        vols.append(float(np.einsum("ij,ij->i", a, np.cross(b_, d)).sum() / 6.0))
+    k = int(np.argmax(vols))
+    Tk = T[lab_t == k]
+    usados = np.unique(Tk)
+    nuevo_idx = -np.ones(len(P), np.int64); nuevo_idx[usados] = np.arange(len(usados))
+    R = desde_malla(P[usados], nuevo_idx[Tk])
+    sueltos = M - R                                   # trozos sueltos (las cavidades rellenas no cuentan aqui)
+    if ref is not None and sueltos.volume() > 1e-3 and (sueltos ^ ref.reservado).volume() > 1e-2:
+        return M                                      # el trozo suelto lleva material protegido: no se toca
+    v_suelto = sum(v for c, v in enumerate(vols) if c != k and v > 0)
+    v_cav = -sum(v for v in vols if v < 0)
+    ULTIMA_LIMPIEZA = (v_suelto, v_cav)
+    return R
+
+
+def n_superficies(M):
+    """Numero de superficies conexas: 1 en una pieza maciza sin cavidades; >1 si hay trozos sueltos o huecos cerrados."""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    P, T = a_malla(M)
+    i = np.concatenate([T[:, 0], T[:, 1], T[:, 2]]); j = np.concatenate([T[:, 1], T[:, 2], T[:, 0]])
+    g = coo_matrix((np.ones(len(i)), (i, j)), shape=(len(P), len(P)))
+    return connected_components(g, directed=False)[0]
+
+
+# ---------------------------------------------------------------- validaciones
+class Referencia:
+    """Datos de la pieza J que se protegen: taladros, asientos de arandela, orificios del bulon y caja envolvente."""
+
+    def __init__(self, M, pernos, bulon_c, bulon_eje, bulon_r, z_asientos):
+        self.bb = tuple(np.asarray(M.bounding_box(), float))       # (xmin, ymin, zmin, xmax, ymax, zmax)
+        pts = []
+        for (x, y, r), za in zip(pernos, z_asientos):
+            for zz in np.linspace(1.0, za - 1.0, 4):
+                for a in np.linspace(0, 2 * np.pi, 12, endpoint=False):
+                    n = np.array([math.cos(a), math.sin(a), 0])
+                    pts.append((np.array([x, y, zz]) + n * r, n, "taladro de perno"))
+            for rr in (6.0, 8.0, 9.7):                           # asiento de la arandela (anillo D10,3-D20)
+                for a in np.linspace(0, 2 * np.pi, 16, endpoint=False):
+                    pts.append((np.array([x + rr * math.cos(a), y + rr * math.sin(a), za]), np.array([0, 0, -1.0]), "asiento de arandela"))
+        e = np.asarray(bulon_eje, float)
+        u = np.cross(e, [0, 0, 1.0]); u /= np.linalg.norm(u)
+        w = np.cross(e, u)
+        for c in bulon_c:
+            for s in (-2.5, 0.0, 2.5):
+                for a in np.linspace(0, 2 * np.pi, 16, endpoint=False):
+                    n = u * math.cos(a) + w * math.sin(a)
+                    pts.append((np.asarray(c) + e * s + n * bulon_r, n, "orificio del bulon"))
+        ok = _en_superficie(M, np.array([p for p, _, _ in pts]), np.array([n for _, n, _ in pts]))
+        self.puntos = [q for q, k in zip(pts, ok) if k]            # solo los que en J estan de verdad en la superficie
+        self.vol = M.volume()
+        self._M = M
+        # volumenes reservados (no se quita material) y libres (no se pone material): se aplican por construccion
+        def cil(c, eje, r, h):
+            return mf.Manifold.cylinder(h, r, r, SEGMENTOS, True).transform(_marco(np.asarray(c, float), eje))
+        res, lib = [], []
+        for (x, y, r), za in zip(pernos, z_asientos):
+            res.append(cil([x, y, (za - 1.0) / 2], [0, 0, 1], 10.6, za + 1.0))      # collar y material bajo la arandela
+            lib.append(cil([x, y, za + 12.5], [0, 0, 1], 10.6, 25.0))            # arandela y cabeza del perno
+            lib.append(cil([x, y, za / 2], [0, 0, 1], r, za + 2.0))              # taladro
+        for c in bulon_c:
+            res.append(cil(c, e, bulon_r + 2.5, 9.0))                           # anillo de la orejeta alrededor del bulon
+        cm = np.mean(np.asarray(bulon_c, float), axis=0)
+        lib.append(cil(cm, e, bulon_r, 60.0))                                    # orificios del bulon
+        self.reservado = mf.Manifold.batch_boolean(res, mf.OpType.Add)
+        self.libre = mf.Manifold.batch_boolean(lib, mf.OpType.Add)
+
+
+def _dentro(M, X):
+    """True si el punto esta dentro del solido (numero de giro)."""
+    return np.asarray(M.winding_number(np.asarray(X, float).reshape(-1, 3))) != 0
+
+
+def _en_superficie(M, X, N, eps=0.3):
+    return _dentro(M, X + N * eps) & ~_dentro(M, X - N * eps)
+
+
+def validar(M, ref, base=None):
+    """Comprobaciones previas al calculo. Devuelve la lista de errores (vacia si todo bien).
+    Taladros, asientos, bulon y caja envolvente se comparan con la J (ref); paredes finas y techos solo se miran en la
+    superficie nueva respecto a `base` (la pieza de partida de esta vuelta; por defecto la J)."""
+    err = []
+    x0, y0, z0, x1, y1, z1 = ref.bb
+    bx0, by0, bz0, bx1, by1, bz1 = np.asarray(M.bounding_box(), float)
+    if bx0 < x0 - TOL_BBOX or bx1 > x1 + TOL_BBOX:
+        err.append(f"la caja envolvente crece en X ({bx0:.1f}..{bx1:.1f} frente a {x0:.1f}..{x1:.1f})")
+    if bz0 < z0 - TOL_BBOX or bz1 > z1 + TOL_BBOX:
+        err.append(f"la caja envolvente crece en Z ({bz0:.1f}..{bz1:.1f} frente a {z0:.1f}..{z1:.1f})")
+    if by1 - by0 > 180.0 + 1e-6:
+        err.append(f"la caja envolvente mide {by1 - by0:.1f} mm en Y (maximo 180)")
+    X = np.array([p for p, _, _ in ref.puntos]); N = np.array([n for _, n, _ in ref.puntos])
+    ok = _en_superficie(M, X, N)
+    vistos = set()
+    for (p, _, que), k in zip(ref.puntos, ok):
+        if not k and que not in vistos:
+            vistos.add(que)
+            err.append(f"se modifica un {que} (por ejemplo en {np.round(p, 1).tolist()}); esas superficies no se pueden tocar")
+    if n_superficies(M) > 1:
+        err.append("la pieza queda en varios trozos o con una cavidad cerrada")
+    if M.genus() < 0:
+        err.append("topologia no valida")
+    err += _validar_superficie_nueva(M, ref, base)
+    return err
+
+
+ULTIMA_LAMINA = None
+ULTIMO_TECHO = None
+ULTIMO_TECHO_BAJA = None     # aire bajo el techo hasta el material de abajo (para apoyar lo que se suma)
+
+
+def _validar_superficie_nueva(M, ref, base=None):
+    """Restos de menos de ESPESOR_MIN (1,5 mm) y techos >= 45 grados, solo en la superficie NUEVA (la que no estaba en la pieza base:
+    asi un defecto heredado de vueltas anteriores no se le achaca al cambio que se esta validando)."""
+    import pyvista as pv
+    import vtk
+    from scipy.spatial import cKDTree
+    global ULTIMA_LAMINA, ULTIMO_TECHO, ULTIMO_TECHO_BAJA
+    ULTIMA_LAMINA = ULTIMO_TECHO = ULTIMO_TECHO_BAJA = None
+    err = []
+    B = base if base is not None else getattr(ref, "_M", None)
+    if B is None:
+        return err
+    cache = getattr(ref, "_cache_base", None)
+    if cache is None or cache[0] is not B:
+        Pr, Tr = a_malla(B)
+        muestras = [Pr, Pr[Tr].mean(1)] + [(Pr[Tr[:, a]] + Pr[Tr[:, b]]) / 2 for a, b in ((0, 1), (1, 2), (2, 0))]
+        loc = vtk.vtkStaticCellLocator(); loc.SetDataSet(a_polydata(B)); loc.BuildLocator()
+        ref._cache_base = (B, cKDTree(np.vstack(muestras)), loc)
+    _, kd, loc_base = ref._cache_base
+    m = a_polydata(M)
+    P, T = a_malla(M)
+    a, b, c = P[T[:, 0]], P[T[:, 1]], P[T[:, 2]]
+    nrm = np.cross(b - a, c - a)
+    area = 0.5 * np.linalg.norm(nrm, axis=1)
+    nrm /= (2 * area[:, None] + 1e-30)                     # manifold3d: triangulos CCW vistos desde fuera = normal exterior
+    cen = (a + b + c) / 3
+    d, _ = kd.query(cen)
+    # las muestras solo dan una cota: un trozo de un triangulo grande de J re-triangulado por la operacion booleana
+    # queda lejos de ellas aunque este SOBRE J -> para esos se calcula la distancia exacta a la superficie de J
+    nueva = d > 0.6
+    pc, cid, sid, d2 = [0.0, 0.0, 0.0], vtk.reference(0), vtk.reference(0), vtk.reference(0.0)
+    for i in np.flatnonzero(nueva):
+        loc_base.FindClosestPoint(cen[i].tolist(), pc, cid, sid, d2)
+        if float(d2) <= 0.6 ** 2:
+            nueva[i] = False
+    if not nueva.any():
+        return err
+    obb = vtk.vtkOBBTree(); obb.SetDataSet(m); obb.BuildLocator()
+    techo = nueva & (nrm[:, 2] < -math.cos(math.radians(45)) - 0.02) & (cen[:, 2] > 0.5)
+    if area[techo].sum() > 4.0:
+        k = int(np.argmax(np.where(techo, area, 0)))
+        # espesor del material que queda encima del techo (para el ajuste automatico: abrir el hueco hacia arriba)
+        ptsu = vtk.vtkPoints()
+        obb.IntersectWithLine(tuple(cen[k] + [0, 0, 0.02]), tuple(cen[k] + [0, 0, 200.0]), ptsu, None)
+        sube = float(ptsu.GetPoint(0)[2] - cen[k][2]) if ptsu.GetNumberOfPoints() else None
+        ULTIMO_TECHO = (cen[k], sube)
+        ptsd = vtk.vtkPoints()
+        obb.IntersectWithLine(tuple(cen[k] - [0, 0, 0.02]), tuple(cen[k] - [0, 0, 200.0]), ptsd, None)
+        ULTIMO_TECHO_BAJA = float(cen[k][2] - ptsd.GetPoint(0)[2]) if ptsd.GetNumberOfPoints() else float(cen[k][2]) - 1.5
+        err.append(f"hay {area[techo].sum():.0f} mm2 de techo a menos de 45 grados respecto a la horizontal (no imprimible), "
+                   f"por ejemplo en {np.round(cen[k], 1).tolist()}: el hueco no atraviesa la placa o tiene techo plano; hazlo PASANTE "
+                   f"(mas largo que el espesor), vertical, o con perfil en punta (rombo/gota)")
+    idx = np.flatnonzero(nueva & (area > 0.05))
+    if len(idx) > 20000:                                   # sin muestreo salvo cambios enormes
+        idx = idx[np.linspace(0, len(idx) - 1, 20000).astype(int)]
+    finos = []
+    for i in idx:
+        pts = vtk.vtkPoints()
+        obb.IntersectWithLine(tuple(cen[i] - nrm[i] * 0.02), tuple(cen[i] - nrm[i] * 80.0), pts, None)
+        if pts.GetNumberOfPoints():
+            e = float(np.linalg.norm(np.array(pts.GetPoint(0)) - cen[i]))
+            if e < ESPESOR_MIN - 0.05:
+                finos.append((e, cen[i], area[i], np.array(pts.GetPoint(0)), -nrm[i]))
+    if sum(f[2] for f in finos) > 3.0:
+        e, p, _, q, dvec = min(finos, key=lambda f: f[0])
+        ULTIMA_LAMINA = (e, p, q, dvec)
+        dd = np.round(dvec, 2).tolist()
+        err.append(f"queda una lamina de {e:.1f} mm (un resto de menos de {ESPESOR_MIN:.1f} mm que no se puede mallar) "
+                   f"en {np.round(p, 1).tolist()}: amplia el hueco en la direccion {dd} hasta pasar de "
+                   f"{np.round(q, 1).tolist()} para quitarlo, o alejalo de esa cara")
+    return err
+
+
+def _ajustar_barrido(M, op, ref, max_pasos=8):
+    """Aplica y valida una operacion; si lo UNICO que falla es una lamina fina, alarga automaticamente (barrido) la
+    forma mas cercana a esa lamina en su direccion hasta que el hueco salga por esa cara (la pared que no hace falta
+    se elimina). Devuelve (operacion_final, pieza, errores, notas_de_ajuste)."""
+    import copy
+    op = copy.deepcopy(op)
+    notas = []
+    global ULTIMA_LIMPIEZA
+    for paso in range(max_pasos + 1):
+        ULTIMA_LIMPIEZA = None
+        s2 = aplicar(M, op, ref)
+        if ULTIMA_LIMPIEZA is not None:
+            vs_, vc_ = ULTIMA_LIMPIEZA
+            nota = "ajuste automatico: el corte dejaba " + " y ".join(
+                x for x in ([f"un trozo suelto de {vs_ * 7.85e-3:.1f} g, que se quita tambien"] if vs_ > 1e-3 else []) +
+                ([f"una cavidad cerrada de {vc_ * 7.85e-3:.1f} g, que se rellena"] if vc_ > 1e-3 else []))
+            if nota not in notas:
+                notas.append(nota)
+        err = validar(s2, ref, base=M)
+        if not err or op.get("tipo") not in ("restar", "sumar") or paso == max_pasos:
+            return op, s2, err, notas
+        arreglables = all(x.startswith("queda una lamina") or x.startswith("hay ") and "de techo" in x for x in err)
+        if not arreglables:
+            return op, s2, err, notas
+        if op.get("tipo") == "sumar" and ULTIMO_TECHO is not None and ULTIMO_TECHO_BAJA is not None and ULTIMO_TECHO_BAJA < 60:
+            # material anadido con la cara de abajo en el aire: se prolonga hacia abajo hasta apoyarse en la pieza
+            p = ULTIMO_TECHO[0]
+            e, dvec = ULTIMO_TECHO_BAJA - 1.0, np.array([0.0, 0.0, -1.0])
+            motivo = f"apoyar sobre la pieza lo que anades (habia {ULTIMO_TECHO_BAJA:.1f} mm de aire debajo)"
+        elif op.get("tipo") == "restar" and ULTIMO_TECHO is not None and ULTIMO_TECHO[1] is not None and ULTIMO_TECHO[1] < 40:
+            # techo plano: el hueco se abre hacia arriba atravesando lo que queda encima
+            p, sube = ULTIMO_TECHO
+            e, dvec = sube - 2.0, np.array([0.0, 0.0, 1.0])
+            motivo = f"abrir hacia arriba un techo plano (quedaban {sube:.1f} mm de material encima)"
+        elif ULTIMA_LAMINA is not None:
+            e, p, q, dvec = ULTIMA_LAMINA
+            motivo = f"eliminar una lamina de {e:.1f} mm"
+        else:
+            return op, s2, err, notas
+        fs = op.get("formas") or []
+        dist = []
+        for d in fs:
+            try:
+                P, _ = a_malla(forma(d))
+                dist.append(float(np.min(np.linalg.norm(P - p, axis=1))))
+            except Exception:
+                dist.append(1e9)
+        k = int(np.argmin(dist))
+        b = fs[k].get("barrido") or []
+        vs = [list(map(float, v)) for v in (b if (b and isinstance(b[0], (list, tuple))) else ([b] if b else []))]
+        add = np.asarray(dvec, float) * (e + 2.0)
+        for i, v in enumerate(vs):                     # misma direccion: se alarga ese vector; si no, uno nuevo
+            if np.linalg.norm(v) > 0 and np.dot(np.asarray(v) / np.linalg.norm(v), dvec) > 0.9:
+                vs[i] = (np.asarray(v) + add).tolist()
+                break
+        else:
+            vs.append(add.tolist())
+        fs[k]["barrido"] = [[round(float(x), 2) for x in v] for v in vs]
+        notas.append(f"ajuste automatico: la forma {k + 1} se alarga {e + 2.0:.1f} mm en la direccion "
+                     f"{np.round(dvec, 2).tolist()} para {motivo} (barrido {fs[k]['barrido']})")
+
+
+def _arreglable(err):
+    return bool(err) and all(x.startswith("queda una lamina") or (x.startswith("hay ") and "de techo" in x) or
+                             "superficies separadas" in x for x in err)
+
+
+def _mover(op, dvec):
+    """Copia de la operacion con todas sus formas trasladadas dvec."""
+    import copy
+    o = copy.deepcopy(op)
+    for d in o.get("formas") or []:
+        for c in ("centro", "origen"):
+            if c in d:
+                d[c] = [round(float(x) + float(v), 2) for x, v in zip(d[c], dvec)]
+    return o
+
+
+def _escalar(op, f):
+    """Copia con la seccion de las formas escalada f (puntos del perfil, radios, anchos, caja) sin mover su centro."""
+    import copy
+    o = copy.deepcopy(op)
+    for d in o.get("formas") or []:
+        d.pop("barrido", None)
+        if "puntos" in d:
+            P = np.asarray(d["puntos"], float)
+            c = P.mean(0)
+            d["puntos"] = np.round(c + (P - c) * f, 2).tolist()
+        for k in ("radio", "radio1", "radio2", "ancho"):
+            if k in d:
+                d[k] = round(max(float(d[k]) * f, 1.5), 2)
+        if "tamano" in d:
+            d["tamano"] = [round(max(float(x) * f, 1.5), 2) for x in d["tamano"]]
+    return o
+
+
+def ajustar(M, op, ref, max_pasos=8):
+    """Aplica y valida una operacion y, si falla por algo que tiene arreglo geometrico (lamina fina, techo plano, trozo
+    suelto), lo intenta arreglar solo con varias estrategias, en este orden:
+      1. alargar la forma (barrido) hasta que el hueco salga por la cara de la lamina o se abra hacia arriba;
+      2. alejar la forma de la cara problematica, en pasos, para dejar pared suficiente;
+      3. encoger la seccion (85 %, 70 %, 55 %) y volver a alargar.
+    Devuelve (operacion_final, pieza, errores, notas). Si ninguna funciona, devuelve el primer intento con sus errores
+    y una nota de lo que se probo, para que la IA cambie de forma o de zona."""
+    op1, s1, err1, notas1 = _ajustar_barrido(M, op, ref, max_pasos)
+    if err1 and op.get("tipo") == "sumar":
+        # el aviso de techo esta pensado para huecos: para material anadido se explica de otra forma
+        err1 = [re.sub(r": el hueco no atraviesa.*$", ": es una cara de ABAJO de lo que anades, casi horizontal y en el aire; "
+                       "apoyala sobre el material o inclinala a 45 grados o mas (perfil triangular, como una cartela)", e)
+                for e in err1]
+    if not err1 or op.get("tipo") != "restar" or not _arreglable(err1):
+        return op1, s1, err1, notas1
+    probadas = ["alargar la forma"]
+    # 2. alejarse de la cara de la lamina (direccion opuesta a la que habria que alargar)
+    if ULTIMA_LAMINA is not None:
+        e, p, q, dvec = ULTIMA_LAMINA
+        dvec = np.asarray(dvec, float)
+        for paso in (1, 2, 3):
+            d = -dvec * (e + 2.0) * paso
+            o2 = _mover(op, d)
+            try:
+                o2, s2, err2, n2 = _ajustar_barrido(M, o2, ref, 4)
+            except OperacionInvalida:
+                continue
+            if not err2:
+                return o2, s2, [], [f"ajuste automatico: alargar no bastaba; la forma se aleja "
+                                             f"{np.linalg.norm(d):.1f} mm en la direccion {np.round(-dvec, 2).tolist()} "
+                                             f"de la cara problematica"] + n2
+        probadas.append("alejarla de la cara")
+    # 3. encoger la seccion
+    for f in (0.85, 0.7, 0.55):
+        o2 = _escalar(op, f)
+        try:
+            o2, s2, err2, n2 = _ajustar_barrido(M, o2, ref, 4)
+        except OperacionInvalida:
+            continue
+        if not err2:
+            return o2, s2, [], [f"ajuste automatico: alargar no bastaba; la seccion de la forma se reduce al "
+                                         f"{f * 100:.0f} %"] + n2
+    probadas.append("encoger la seccion")
+    return op1, s1, err1, notas1 + ["el programa ya intento arreglarlo solo (" + ", ".join(probadas) +
+                                    ") sin exito: cambia de forma (p. ej. un cilindro vertical pasante) o de zona"]

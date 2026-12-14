@@ -1,0 +1,95 @@
+{
+ "analisis": "La pieza tiene un margen de seguridad de 15.5 MPa, lo que permite optimizar la masa quitando material en zonas con tensiones bajas. Las zonas candidatas para aligerar tienen tensiones medias menores a 25 MPa y no están en el camino de la carga ni cerca de los puntos críticos. La estrategia es eliminar material en estas zonas sin afectar la rigidez ni la integridad estructural.",
+ "operaciones": [
+  {
+   "tipo": "restar",
+   "formas": [
+    {
+     "forma": "caja",
+     "centro": [
+      5,
+      14,
+      17
+     ],
+     "tamano": [
+      10,
+      6,
+      10
+     ],
+     "giro": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "zona": "centro (5; 14; 17) vm medio 1 MPa, max 10 MPa",
+   "porque": "Esta zona tiene tensiones muy bajas y está lejos del camino de la carga, por lo que no afectará significativamente la resistencia de la pieza. Al quitar material aquí, se reduce la masa sin comprometer la estructura.",
+   "efecto_esperado": {
+    "masa_g": -50,
+    "tension": "igual",
+    "explicacion": "El material eliminado está en una zona de baja tensión y no participa en la transmisión de la carga."
+   }
+  },
+  {
+   "tipo": "restar",
+   "formas": [
+    {
+     "forma": "caja",
+     "centro": [
+      -16,
+      -160,
+      6
+     ],
+     "tamano": [
+      20,
+      30,
+      10
+     ],
+     "giro": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "zona": "centro (-16; -160; 6) vm medio 1 MPa, max 15 MPa",
+   "porque": "Esta zona tiene tensiones muy bajas y está alejada de la carga aplicada, lo que permite eliminar material sin afectar la integridad estructural. La reducción de masa será significativa aquí.",
+   "efecto_esperado": {
+    "masa_g": -120,
+    "tension": "igual",
+    "explicacion": "El material eliminado está en una zona de baja tensión y no participa en la transmisión de la carga."
+   }
+  },
+  {
+   "tipo": "restar",
+   "formas": [
+    {
+     "forma": "caja",
+     "centro": [
+      -13,
+      -158,
+      17
+     ],
+     "tamano": [
+      10,
+      20,
+      10
+     ],
+     "giro": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "zona": "centro (-13; -158; 17) vm medio 1 MPa, max 6 MPa",
+   "porque": "Esta zona tiene tensiones extremadamente bajas y está en una parte no crítica de la pieza. Eliminar material aquí permitirá reducir la masa sin afectar el comportamiento estructural.",
+   "efecto_esperado": {
+    "masa_g": -40,
+    "tension": "igual",
+    "explicacion": "El material eliminado está en una zona de baja tensión y no participa en la transmisión de la carga."
+   }
+  }
+ ]
+}

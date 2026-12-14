@@ -1,0 +1,455 @@
+[17:02:12] Evaluador calibrado con la J: k normal 0.879 (227.0 MPa en bruto), k fina 0.797 (250.3 MPa en bruto) -> 199,5 MPa del informe
+[17:02:13] Pieza J: 2.1870 kg; 448 puntos protegidos (taladros, asientos, bulon)
+[17:02:13] === Iteracion 1: pieza actual 2.1870 kg, 199.5 MPa
+[17:02:16]   vision: 4 vistas del mapa de tensiones en C:\Users\hugof\Desktop\Universidad\MSD\Trabajo\optimizador_ia\runs\2026-12-14_1702\001\vision
+----- Lo que ve qwen3-vl:8b en el mapa de tensiones
+
+
+[17:03:55]   Lo que ve qwen3-vl:8b en el mapa de tensiones: respuesta en 99 s
+
+----- INSTRUCCIONES FIJAS PARA QWEN (fisica, reglas, lenguaje y formato) ----
+PIEZA: soporte de acero S235 (E = 210 GPa, nu = 0,3, densidad 7850 kg/m3) impreso/fabricado en una pieza.
+Ejes: Z hacia arriba, la cara de apoyo es el plano z = 0 (base). Unidades: mm, N, MPa.
+CARGA: 42 258 N en -X (practicamente horizontal) aplicada por un bulon de diametro 19 que pasa por los dos orificios
+de las orejetas (centro del bulon en (-20,9; -74,7; 44,7), eje casi paralelo a Y). Se reparte a las caras de los dos orificios.
+CAMINO DE LA CARGA: bulon -> dos orejetas verticales (espesor 6,4 mm) -> cartelas, almas y cupula -> base -> 4 pernos M10.
+APOYOS: la base solo apoya a compresion sobre una placa rigida (puede despegarse); los 4 taladros de perno impiden el
+movimiento radial y tangencial (axial libre); las cabezas de los pernos fijan uz = 0 en el anillo de la arandela
+(diametro 10,3 a 20) del asiento de cada perno. Pernos 1 (0; 0) y 3 (0; -148,1) delanteros con collar; pernos 2 (52,0; 1,6)
+y 4 (38,1; -147,0) traseros en un cajeado.
+CRITERIO: von Mises maximo <= 215 MPa (fuera de las zonas excluidas: z < 2 mm, 2 mm alrededor de los orificios del bulon,
+r < 10,3 mm de los pernos 1 y 3, r < 14 mm de los pernos 2 y 4). OBJETIVO: bajar la masa todo lo posible sin pasar de 215 MPa.
+EXPERIENCIA PREVIA (informe): cortar las cartelas, el alma central o las orejetas dispara la tension; el material que
+sobra suele estar en zonas poco cargadas lejos del camino de la carga (por ejemplo partes de la base entre pernos o
+zonas macizas con tension media baja). Quitar poco material en zonas muy cargadas no compensa.
+
+RESTRICCIONES FIJAS (si no se cumplen la propuesta se rechaza sin calcular):
+- No se tocan los 4 taladros de los pernos, sus asientos de arandela (anillo r <= 10 mm) ni los 2 orificios del bulon.
+- La caja envolvente no puede crecer en X ni en Z y no puede pasar de 180 mm en Y.
+- Espesor minimo de pared 4 mm. Sin cavidades cerradas (todo hueco debe abrirse al exterior).
+- Los techos de los huecos deben estar a 45 grados o mas respecto a la horizontal (imprimible en 3D): un taladro horizontal
+  redondo NO cumple; usa formas con techo en punta (por ejemplo una extrusion con perfil en forma de rombo o de gota)
+  o huecos verticales/abiertos hacia arriba.
+- Formas geometricas puras (las primitivas del lenguaje), ninguna cota menor de 1,5 mm.
+
+LENGUAJE DE OPERACIONES (eliges tu libremente que hacer, donde y con que forma; combina las primitivas que quieras):
+  {"tipo": "restar" | "sumar", "formas": [<forma>, ...], ...porque...}     (las formas de una operacion se unen entre si)
+  {"tipo": "desplazar_cara", "cerca_de": [x,y,z], "distancia": d, ...porque...}   (cara plana; d > 0 hacia fuera, d < 0 hacia dentro)
+Formas:
+  {"forma": "cilindro", "centro": [x,y,z], "eje": [ex,ey,ez], "radio": r, "altura": h}
+  {"forma": "cono", "centro": [x,y,z], "eje": [...], "radio1": r1, "radio2": r2, "altura": h}
+  {"forma": "caja", "centro": [x,y,z], "tamano": [a,b,c], "giro": [rx,ry,rz]}
+  {"forma": "ranura", "centro": [x,y,z], "eje_largo": [...], "normal": [...], "longitud": L, "ancho": w, "profundidad": p}
+  {"forma": "esfera", "centro": [x,y,z], "radio": r}
+  {"forma": "extrusion", "origen": [x,y,z], "normal": [...], "eje_x": [...], "puntos": [[u,v], ...], "profundidad": p}
+  {"forma": "revolucion", "origen": [x,y,z], "eje": [...], "eje_r": [...], "puntos": [[r,h], ...], "angulo": grados}
+(el centro de cilindro, cono, caja, ranura y esfera es el centro geometrico de la forma; la extrusion parte del plano
+ que pasa por "origen" y avanza "profundidad" segun "normal". Un redondeo o un chaflan se hacen con estas mismas
+ primitivas: por ejemplo "sumar" una extrusion de perfil triangular en una esquina interior.)
+
+CADA OPERACION LLEVA SU PORQUE, con tres campos obligatorios:
+  "zona": que zona tocas y el DATO que lo justifica, citado de la lista de zonas (centro y tension media/maxima),
+  "porque": la razon fisica (camino de la carga, que material trabaja y cual no, por que baja la tension o la masa),
+  "efecto_esperado": {"masa_g": cambio de masa que esperas en gramos (negativo si quitas),
+                      "tension": "baja" | "igual" | "sube poco" | "sube", "explicacion": "una frase"}
+Las predicciones se comparan despues con el calculo y se te devuelven: aprende de las que fallen.
+RESPONDE SOLO con un JSON:
+{"analisis": "2-4 frases: que ves en los datos (y en la descripcion del mapa de tensiones) y que estrategia sigues",
+ "operaciones": [ {"tipo": ..., ...geometria..., "zona": "...", "porque": "...", "efecto_esperado": {...}}, ... ]}   (de 1 a 3)
+
+
+----- LO QUE SE LE MANDA A QWEN EN LA ITERACION 1 ---------------------------
+ESTADO ACTUAL: masa 2.1870 kg, metrica 199.5 MPa (margen 15.5 MPa) con el maximo en [-16.22, -35.54, 18.03].
+Caja envolvente actual: X -41.5..67.3, Y -162.9..16.8, Z -0.0..64.8 mm.
+Taladros de perno (eje vertical, radio ~5,2): 1: (0.0; 0.0) asiento a z = 7.9; 2: (52.0; 1.6) asiento a z = 17.9; 3: (0.0; -148.1) asiento a z = 7.9; 4: (38.1; -147.0) asiento a z = 17.9.
+Orificios del bulon (radio 9,56, eje (-0,03; 1; 0)): centros (-21,4; -60,4; 44,7) y (-20,5; -89,0; 44,7); las orejetas de 6,4 mm de espesor rodean esos orificios.
+ZONAS QUE MAS TRABAJAN (no quitar material aqui):
+- centro (-14; -30; 18) vm medio 7 MPa, max 200 MPa; material: X -15..31, Y -33..9, Z 15..29
+- centro (-18; -111; 20) vm medio 11 MPa, max 190 MPa; material: X -20..-16, Y -127..-110, Z 13..24
+- centro (-18; -57; 30) vm medio 15 MPa, max 173 MPa; material: X -20..36, Y -64..-56, Z 20..35
+- centro (-18; -89; 30) vm medio 15 MPa, max 169 MPa; material: X -34..36, Y -93..-85, Z 19..36
+- centro (-6; -90; 30) vm medio 10 MPa, max 165 MPa; material: X -34..38, Y -125..-84, Z 26..59
+- centro (-6; -55; 30) vm medio 9 MPa, max 158 MPa; material: X -13..48, Y -65..-23, Z 26..33
+- centro (-7; -58; 54) vm medio 19 MPa, max 157 MPa; material: X -18..11, Y -64..-56, Z 25..59
+- centro (-7; -88; 54) vm medio 17 MPa, max 153 MPa; material: X -17..13, Y -92..-85, Z 25..59
+ZONAS QUE MENOS TRABAJAN (vm medio < 25 MPa, candidatas a aligerar):
+- centro (5; 14; 17) vm medio 1 MPa, max 10 MPa; material: X -9..9, Y 10..16, Z 1..22
+- centro (-16; -160; 6) vm medio 1 MPa, max 15 MPa; material: X -20..47, Y -163..-126, Z 1..11
+- centro (-13; -158; 17) vm medio 1 MPa, max 6 MPa; material: X -14..-4, Y -158..-126, Z 1..22
+- centro (14; -158; 16) vm medio 1 MPa, max 7 MPa; material: X 5..14, Y -158..-138, Z -0..22
+- centro (-14; 5; 17) vm medio 1 MPa, max 11 MPa; material: X -16..-10, Y -32..9, Z 1..22
+- centro (-5; 14; 17) vm medio 1 MPa, max 13 MPa; material: X -9..9, Y 10..16, Z 1..22
+- centro (-8; 8; 17) vm medio 1 MPa, max 14 MPa; material: X -8..8, Y -7..8
+- centro (-15; 14; 6) vm medio 1 MPa, max 12 MPa; material: X -18..61, Y -25..16, Z 1..9
+HISTORIAL (con tus predicciones frente a los resultados):
+(ninguno todavia)
+
+Propon la siguiente modificacion.
+
+----- Respuesta de qwen3:14b
+{
+  "analisis": "La pieza tiene un margen de seguridad de 15.5 MPa, lo que permite optimizar la masa quitando material en zonas con tensiones bajas. Las zonas candidatas para aligerar tienen tensiones medias menores a 25 MPa y no están en el camino de la carga ni cerca de los puntos críticos. La estrategia es eliminar material en estas zonas sin afectar la rigidez ni la integridad estructural.",
+  "operaciones": [
+    {
+      "tipo": "restar",
+      "formas": [
+        {
+          "forma": "caja",
+          "centro": [5, 14, 17],
+          "tamano": [10, 6, 10],
+          "giro": [0, 0, 0]
+        }
+      ],
+      "zona": "centro (5; 14; 17) vm medio 1 MPa, max 10 MPa",
+      "porque": "Esta zona tiene tensiones muy bajas y está lejos del camino de la carga, por lo que no afectará significativamente la resistencia de la pieza. Al quitar material aquí, se reduce la masa sin comprometer la estructura.",
+      "efecto_esperado": {
+        "masa_g": -50,
+        "tension": "igual",
+        "explicacion": "El material eliminado está en una zona de baja tensión y no participa en la transmisión de la carga."
+      }
+    },
+    {
+      "tipo": "restar",
+      "formas": [
+        {
+          "forma": "caja",
+          "centro": [-16, -160, 6],
+          "tamano": [20, 30, 10],
+          "giro": [0, 0, 0]
+        }
+      ],
+      "zona": "centro (-16; -160; 6) vm medio 1 MPa, max 15 MPa",
+      "porque": "Esta zona tiene tensiones muy bajas y está alejada de la carga aplicada, lo que permite eliminar material sin afectar la integridad estructural. La reducción de masa será significativa aquí.",
+      "efecto_esperado": {
+        "masa_g": -120,
+        "tension": "igual",
+        "explicacion": "El material eliminado está en una zona de baja tensión y no participa en la transmisión de la carga."
+      }
+    },
+    {
+      "tipo": "restar",
+      "formas": [
+        {
+          "forma": "caja",
+          "centro": [-13, -158, 17],
+          "tamano": [10, 20, 10],
+          "giro": [0, 0, 0]
+        }
+      ],
+      "zona": "centro (-13; -158; 17) vm medio 1 MPa, max 6 MPa",
+      "porque": "Esta zona tiene tensiones extremadamente bajas y está en una parte no crítica de la pieza. Eliminar material aquí permitirá reducir la masa sin afectar el comportamiento estructural.",
+      "efecto_esperado": {
+        "masa_g": -40,
+        "tension": "igual",
+        "explicacion": "El material eliminado está en una zona de baja tensión y no participa en la transmisión de la carga."
+      }
+    }
+  ]
+}
+
+[17:04:34]   Respuesta de qwen3:14b: respuesta en 40 s
+
+----- PROPUESTA DE QWEN (ordenada) ------------------------------------------
+ANALISIS: La pieza tiene un margen de seguridad de 15.5 MPa, lo que permite optimizar la masa quitando material en zonas con tensiones bajas. Las zonas candidatas para aligerar tienen tensiones medias menores a 25 MPa y no están en el camino de la carga ni cerca de los puntos críticos. La estrategia es eliminar material en estas zonas sin afectar la rigidez ni la integridad estructural.
+CAMBIO 1: restar
+   zona:    centro (5; 14; 17) vm medio 1 MPa, max 10 MPa
+   porque:  Esta zona tiene tensiones muy bajas y está lejos del camino de la carga, por lo que no afectará significativamente la resistencia de la pieza. Al quitar material aquí, se reduce la masa sin comprometer la estructura.
+   espera:  -50 g, tension igual - El material eliminado está en una zona de baja tensión y no participa en la transmisión de la carga.
+   forma:   {"tipo": "restar", "formas": [{"forma": "caja", "centro": [5, 14, 17], "tamano": [10, 6, 10], "giro": [0, 0, 0]}]}
+CAMBIO 2: restar
+   zona:    centro (-16; -160; 6) vm medio 1 MPa, max 15 MPa
+   porque:  Esta zona tiene tensiones muy bajas y está alejada de la carga aplicada, lo que permite eliminar material sin afectar la integridad estructural. La reducción de masa será significativa aquí.
+   espera:  -120 g, tension igual - El material eliminado está en una zona de baja tensión y no participa en la transmisión de la carga.
+   forma:   {"tipo": "restar", "formas": [{"forma": "caja", "centro": [-16, -160, 6], "tamano": [20, 30, 10], "giro": [0, 0, 0]}]}
+CAMBIO 3: restar
+   zona:    centro (-13; -158; 17) vm medio 1 MPa, max 6 MPa
+   porque:  Esta zona tiene tensiones extremadamente bajas y está en una parte no crítica de la pieza. Eliminar material aquí permitirá reducir la masa sin afectar el comportamiento estructural.
+   espera:  -40 g, tension igual - El material eliminado está en una zona de baja tensión y no participa en la transmisión de la carga.
+   forma:   {"tipo": "restar", "formas": [{"forma": "caja", "centro": [-13, -158, 17], "tamano": [10, 20, 10], "giro": [0, 0, 0]}]}
+
+
+----- PROPUESTA RECHAZADA ANTES DE CALCULAR (se le explica a Qwen) ----------
+se modifica un asiento de arandela (por ejemplo en [-7.4, -145.1, 7.9]); esas superficies no se pueden tocar
+hay 272 mm2 de techo a menos de 45 grados respecto a la horizontal (no imprimible), por ejemplo en [-16.3, -149.4, 11.0]; usa techos en punta o huecos abiertos hacia arriba
+hay paredes de 0.2 mm (minimo 4 mm), por ejemplo en [-16.4, -158.9, 11.0]
+
+----- Respuesta de qwen3:14b
+{"analisis": "La propuesta anterior no es viable debido a que afecta zonas restringidas como asientos de arandela, presenta techos inclinados a menos de 45 grados y tiene paredes con espesor menor al mínimo permitido. La estrategia debe enfocarse en zonas con tensiones bajas, lejos de las restricciones y cumpliendo con las normas de impresión 3D, como las zonas en la parte superior y laterales de la pieza.", "operaciones": [{"tipo": "restar", "formas": [{"forma": "caja", "centro": [-14, 5, 17], "tamano": [10, 10, 10], "giro": [0, 0, 0]}], "zona": "centro (-14; 5; 17) vm medio 1 MPa, max 11 MPa", "porque": "Esta zona tiene tensiones muy bajas y está alejada de las zonas críticas y restringidas. Eliminar material aquí reducirá la masa sin comprometer la integridad estructural ni violar las restricciones de impresión.", "efecto_esperado": {"masa_g": -30, "tension": "igual", "explicacion": "El material eliminado está en una zona de baja tensión y no participa en la transmisión de la carga."}}, {"tipo": "restar", "formas": [{"forma": "caja", "centro": [-5, 14, 17], "tamano": [10, 6, 10], "giro": [0, 0, 0]}], "zona": "centro (-5; 14; 17) vm medio 1 MPa, max 13 MPa", "porque": "Esta zona está lejos del camino de la carga y tiene tensiones muy bajas. Eliminar material aquí permitirá reducir la masa sin afectar la estructura ni las restricciones de impresión.", "efecto_esperado": {"masa_g": -35, "tension": "igual", "explicacion": "El material eliminado está en una zona de baja tensión y no participa en la transmisión de la carga."}}, {"tipo": "restar", "formas": [{"forma": "caja", "centro": [-8, 8, 17], "tamano": [10, 10, 10], "giro": [0, 0, 0]}], "zona": "centro (-8; 8; 17) vm medio 1 MPa, max 14 MPa", "porque": "Esta zona presenta tensiones muy bajas y está fuera del camino de la carga. Eliminar material aquí permitirá reducir la masa sin comprometer la integridad estructural ni violar las normas de impresión.", "efecto_esperado": {"masa_g": -30, "tension": "igual", "explicacion": "El material eliminado está en una zona de baja tensión y no participa en la transmisión de la carga."}}]}
+
+[17:05:01]   Respuesta de qwen3:14b: respuesta en 26 s
+
+----- PROPUESTA DE QWEN (ordenada) ------------------------------------------
+ANALISIS: La propuesta anterior no es viable debido a que afecta zonas restringidas como asientos de arandela, presenta techos inclinados a menos de 45 grados y tiene paredes con espesor menor al mínimo permitido. La estrategia debe enfocarse en zonas con tensiones bajas, lejos de las restricciones y cumpliendo con las normas de impresión 3D, como las zonas en la parte superior y laterales de la pieza.
+CAMBIO 1: restar
+   zona:    centro (-14; 5; 17) vm medio 1 MPa, max 11 MPa
+   porque:  Esta zona tiene tensiones muy bajas y está alejada de las zonas críticas y restringidas. Eliminar material aquí reducirá la masa sin comprometer la integridad estructural ni violar las restricciones de impresión.
+   espera:  -30 g, tension igual - El material eliminado está en una zona de baja tensión y no participa en la transmisión de la carga.
+   forma:   {"tipo": "restar", "formas": [{"forma": "caja", "centro": [-14, 5, 17], "tamano": [10, 10, 10], "giro": [0, 0, 0]}]}
+CAMBIO 2: restar
+   zona:    centro (-5; 14; 17) vm medio 1 MPa, max 13 MPa
+   porque:  Esta zona está lejos del camino de la carga y tiene tensiones muy bajas. Eliminar material aquí permitirá reducir la masa sin afectar la estructura ni las restricciones de impresión.
+   espera:  -35 g, tension igual - El material eliminado está en una zona de baja tensión y no participa en la transmisión de la carga.
+   forma:   {"tipo": "restar", "formas": [{"forma": "caja", "centro": [-5, 14, 17], "tamano": [10, 6, 10], "giro": [0, 0, 0]}]}
+CAMBIO 3: restar
+   zona:    centro (-8; 8; 17) vm medio 1 MPa, max 14 MPa
+   porque:  Esta zona presenta tensiones muy bajas y está fuera del camino de la carga. Eliminar material aquí permitirá reducir la masa sin comprometer la integridad estructural ni violar las normas de impresión.
+   espera:  -30 g, tension igual - El material eliminado está en una zona de baja tensión y no participa en la transmisión de la carga.
+   forma:   {"tipo": "restar", "formas": [{"forma": "caja", "centro": [-8, 8, 17], "tamano": [10, 10, 10], "giro": [0, 0, 0]}]}
+
+
+----- PROPUESTA RECHAZADA ANTES DE CALCULAR (se le explica a Qwen) ----------
+hay 150 mm2 de techo a menos de 45 grados respecto a la horizontal (no imprimible), por ejemplo en [-0.7, -72.9, 15.0]; usa techos en punta o huecos abiertos hacia arriba
+hay paredes de 0.2 mm (minimo 4 mm), por ejemplo en [-13.4, 10.0, 19.8]
+
+----- Respuesta de qwen3:14b
+{"analisis": "La propuesta anterior no es viable debido a la presencia de techos inclinados a menos de 45 grados y paredes con espesor menor al mínimo permitido. Es necesario evitar estas zonas y enfocarse en áreas con tensiones bajas, lejos de las restricciones y compatibles con las normas de impresión 3D, como zonas en la parte superior y laterales de la pieza.", "operaciones": [{"tipo": "restar", "formas": [{"forma": "caja", "centro": [-15, -158, 17], "tamano": [10, 10, 10], "giro": [0, 0, 0]}], "zona": "centro (-15; -158; 17) vm medio 1 MPa, max 6 MPa", "porque": "Esta zona tiene tensiones muy bajas y está lejos del camino de la carga y de las zonas restringidas. Eliminar material aquí permitirá reducir la masa sin afectar la integridad estructural ni violar las normas de impresión.", "efecto_esperado": {"masa_g": -25, "tension": "igual", "explicacion": "El material eliminado está en una zona de baja tensión y no participa en la transmisión de la carga."}}, {"tipo": "restar", "formas": [{"forma": "caja", "centro": [14, -158, 16], "tamano": [10, 10, 10], "giro": [0, 0, 0]}], "zona": "centro (14; -158; 16) vm medio 1 MPa, max 7 MPa", "porque": "Esta zona tiene tensiones muy bajas y está alejada de las zonas críticas y restringidas. Eliminar material aquí reducirá la masa sin comprometer la integridad estructural ni violar las normas de impresión.", "efecto_esperado": {"masa_g": -25, "tension": "igual", "explicacion": "El material eliminado está en una zona de baja tensión y no participa en la transmisión de la carga."}}, {"tipo": "restar", "formas": [{"forma": "caja", "centro": [-16, -160, 6], "tamano": [10, 10, 10], "giro": [0, 0, 0]}], "zona": "centro (-16; -160; 6) vm medio 1 MPa, max 15 MPa", "porque": "Esta zona tiene tensiones muy bajas y está lejos del camino de la carga y de las zonas restringidas. Eliminar material aquí permitirá reducir la masa sin afectar la integridad estructural ni violar las normas de impresión.", "efecto_esperado": {"masa_g": -30, "tension": "igual", "explicacion": "El material eliminado está en una zona de baja tensión y no participa en la transmisión de la carga."}}]}
+
+[17:05:29]   Respuesta de qwen3:14b: respuesta en 27 s
+
+----- PROPUESTA DE QWEN (ordenada) ------------------------------------------
+ANALISIS: La propuesta anterior no es viable debido a la presencia de techos inclinados a menos de 45 grados y paredes con espesor menor al mínimo permitido. Es necesario evitar estas zonas y enfocarse en áreas con tensiones bajas, lejos de las restricciones y compatibles con las normas de impresión 3D, como zonas en la parte superior y laterales de la pieza.
+CAMBIO 1: restar
+   zona:    centro (-15; -158; 17) vm medio 1 MPa, max 6 MPa
+   porque:  Esta zona tiene tensiones muy bajas y está lejos del camino de la carga y de las zonas restringidas. Eliminar material aquí permitirá reducir la masa sin afectar la integridad estructural ni violar las normas de impresión.
+   espera:  -25 g, tension igual - El material eliminado está en una zona de baja tensión y no participa en la transmisión de la carga.
+   forma:   {"tipo": "restar", "formas": [{"forma": "caja", "centro": [-15, -158, 17], "tamano": [10, 10, 10], "giro": [0, 0, 0]}]}
+CAMBIO 2: restar
+   zona:    centro (14; -158; 16) vm medio 1 MPa, max 7 MPa
+   porque:  Esta zona tiene tensiones muy bajas y está alejada de las zonas críticas y restringidas. Eliminar material aquí reducirá la masa sin comprometer la integridad estructural ni violar las normas de impresión.
+   espera:  -25 g, tension igual - El material eliminado está en una zona de baja tensión y no participa en la transmisión de la carga.
+   forma:   {"tipo": "restar", "formas": [{"forma": "caja", "centro": [14, -158, 16], "tamano": [10, 10, 10], "giro": [0, 0, 0]}]}
+CAMBIO 3: restar
+   zona:    centro (-16; -160; 6) vm medio 1 MPa, max 15 MPa
+   porque:  Esta zona tiene tensiones muy bajas y está lejos del camino de la carga y de las zonas restringidas. Eliminar material aquí permitirá reducir la masa sin afectar la integridad estructural ni violar las normas de impresión.
+   espera:  -30 g, tension igual - El material eliminado está en una zona de baja tensión y no participa en la transmisión de la carga.
+   forma:   {"tipo": "restar", "formas": [{"forma": "caja", "centro": [-16, -160, 6], "tamano": [10, 10, 10], "giro": [0, 0, 0]}]}
+
+
+----- PROPUESTA RECHAZADA ANTES DE CALCULAR (se le explica a Qwen) ----------
+hay 216 mm2 de techo a menos de 45 grados respecto a la horizontal (no imprimible), por ejemplo en [-0.7, -72.9, 15.0]; usa techos en punta o huecos abiertos hacia arriba
+hay paredes de 0.1 mm (minimo 4 mm), por ejemplo en [-21.0, -156.9, 5.6]
+
+[17:05:30] === Iteracion 2: pieza actual 2.1870 kg, 199.5 MPa
+[17:05:31]   vision: 4 vistas del mapa de tensiones en C:\Users\hugof\Desktop\Universidad\MSD\Trabajo\optimizador_ia\runs\2026-12-14_1702\002\vision
+----- Lo que ve qwen3-vl:8b en el mapa de tensiones
+
+
+[17:07:08]   Lo que ve qwen3-vl:8b en el mapa de tensiones: respuesta en 97 s
+
+----- LO QUE SE LE MANDA A QWEN EN LA ITERACION 2 ---------------------------
+ESTADO ACTUAL: masa 2.1870 kg, metrica 199.5 MPa (margen 15.5 MPa) con el maximo en [-16.22, -35.54, 18.03].
+Caja envolvente actual: X -41.5..67.3, Y -162.9..16.8, Z -0.0..64.8 mm.
+Taladros de perno (eje vertical, radio ~5,2): 1: (0.0; 0.0) asiento a z = 7.9; 2: (52.0; 1.6) asiento a z = 17.9; 3: (0.0; -148.1) asiento a z = 7.9; 4: (38.1; -147.0) asiento a z = 17.9.
+Orificios del bulon (radio 9,56, eje (-0,03; 1; 0)): centros (-21,4; -60,4; 44,7) y (-20,5; -89,0; 44,7); las orejetas de 6,4 mm de espesor rodean esos orificios.
+ZONAS QUE MAS TRABAJAN (no quitar material aqui):
+- centro (-14; -30; 18) vm medio 7 MPa, max 200 MPa; material: X -15..31, Y -33..9, Z 15..29
+- centro (-18; -111; 20) vm medio 11 MPa, max 190 MPa; material: X -20..-16, Y -127..-110, Z 13..24
+- centro (-18; -57; 30) vm medio 15 MPa, max 173 MPa; material: X -20..36, Y -64..-56, Z 20..35
+- centro (-18; -89; 30) vm medio 15 MPa, max 169 MPa; material: X -34..36, Y -93..-85, Z 19..36
+- centro (-6; -90; 30) vm medio 10 MPa, max 165 MPa; material: X -34..38, Y -125..-84, Z 26..59
+- centro (-6; -55; 30) vm medio 9 MPa, max 158 MPa; material: X -13..48, Y -65..-23, Z 26..33
+- centro (-7; -58; 54) vm medio 19 MPa, max 157 MPa; material: X -18..11, Y -64..-56, Z 25..59
+- centro (-7; -88; 54) vm medio 17 MPa, max 153 MPa; material: X -17..13, Y -92..-85, Z 25..59
+ZONAS QUE MENOS TRABAJAN (vm medio < 25 MPa, candidatas a aligerar):
+- centro (5; 14; 17) vm medio 1 MPa, max 10 MPa; material: X -9..9, Y 10..16, Z 1..22
+- centro (-16; -160; 6) vm medio 1 MPa, max 15 MPa; material: X -20..47, Y -163..-126, Z 1..11
+- centro (-13; -158; 17) vm medio 1 MPa, max 6 MPa; material: X -14..-4, Y -158..-126, Z 1..22
+- centro (14; -158; 16) vm medio 1 MPa, max 7 MPa; material: X 5..14, Y -158..-138, Z -0..22
+- centro (-14; 5; 17) vm medio 1 MPa, max 11 MPa; material: X -16..-10, Y -32..9, Z 1..22
+- centro (-5; 14; 17) vm medio 1 MPa, max 13 MPa; material: X -9..9, Y 10..16, Z 1..22
+- centro (-8; 8; 17) vm medio 1 MPa, max 14 MPa; material: X -8..8, Y -7..8
+- centro (-15; 14; 6) vm medio 1 MPa, max 12 MPa; material: X -18..61, Y -25..16, Z 1..9
+HISTORIAL (con tus predicciones frente a los resultados):
+it 1: RECHAZADA sin calcular (hay 216 mm2 de techo a menos de 45 grados respecto a la horizontal (no imprimible), por ejemplo en [-0.7, -72.9, 15.0]; usa techos en punta o huecos abiertos hacia arriba; hay paredes de 0.1 mm (minim). Propuesta: restar en centro (-15; -158; 17) vm medio 1 MPa, max 6 MPa | porque: Esta zona tiene tensiones muy bajas y está lejos del camino de la carga y de las zonas restringidas. Eliminar material aquí permitirá reducir la masa sin afectar la integridad estructural ni violar las normas de impresió | espera -
+
+Propon la siguiente modificacion.
+
+----- Respuesta de qwen3:14b
+{
+  "analisis": "La masa actual es de 2.1870 kg con un margen de seguridad de 15.5 MPa. La zona de mayor tensión es en [-16.22, -35.54, 18.03], pero se encuentra dentro de los límites permitidos. Las zonas con menor tensión (menos de 25 MPa) son candidatas ideales para aligerar la pieza sin comprometer la integridad estructural. La estrategia es eliminar material en estas zonas para reducir la masa, manteniendo el cumplimiento de las restricciones de impresión y espesor mínimo.",
+  "operaciones": [
+    {
+      "tipo": "restar",
+      "formas": [
+        {
+          "forma": "caja",
+          "centro": [5, 14, 17],
+          "tamano": [10, 6, 10],
+          "giro": [0, 0, 0]
+        }
+      ],
+      "zona": "centro (5; 14; 17), vm medio 1 MPa, max 10 MPa",
+      "porque": "Esta zona tiene tensiones muy bajas y está lejos del camino de la carga y de las zonas restringidas. Eliminar material aquí permitirá reducir la masa sin afectar la integridad estructural ni violar las normas de impresión.",
+      "efecto_esperado": {
+        "masa_g": -15,
+        "tension": "igual",
+        "explicacion": "La eliminación de material en una zona de tensión baja no afectará significativamente la tensión en otras áreas."
+      }
+    },
+    {
+      "tipo": "restar",
+      "formas": [
+        {
+          "forma": "caja",
+          "centro": [-16, -160, 6],
+          "tamano": [20, 20, 10],
+          "giro": [0, 0, 0]
+        }
+      ],
+      "zona": "centro (-16; -160; 6), vm medio 1 MPa, max 15 MPa",
+      "porque": "Esta zona está lejos del camino de la carga y tiene tensiones extremadamente bajas, lo que la convierte en un buen candidato para aligerar la pieza sin comprometer su integridad estructural.",
+      "efecto_esperado": {
+        "masa_g": -20,
+        "tension": "igual",
+        "explicacion": "El material eliminado no está involucrado en la transmisión de la carga principal, por lo que no afectará las tensiones significativas."
+      }
+    },
+    {
+      "tipo": "restar",
+      "formas": [
+        {
+          "forma": "caja",
+          "centro": [-13, -158, 17],
+          "tamano": [10, 20, 10],
+          "giro": [0, 0, 0]
+        }
+      ],
+      "zona": "centro (-13; -158; 17), vm medio 1 MPa, max 6 MPa",
+      "porque": "Esta zona tiene tensiones mínimas y está situada lejos del camino de la carga, lo que la hace idónea para aligerar la pieza sin comprometer su integridad estructural ni violar las restricciones de impresión.",
+      "efecto_esperado": {
+        "masa_g": -10,
+        "tension": "igual",
+        "explicacion": "La eliminación de material en una zona de tensión baja no alterará significativamente el comportamiento estructural de la pieza."
+      }
+    }
+  ]
+}
+
+[17:07:52]   Respuesta de qwen3:14b: respuesta en 44 s
+
+----- PROPUESTA DE QWEN (ordenada) ------------------------------------------
+ANALISIS: La masa actual es de 2.1870 kg con un margen de seguridad de 15.5 MPa. La zona de mayor tensión es en [-16.22, -35.54, 18.03], pero se encuentra dentro de los límites permitidos. Las zonas con menor tensión (menos de 25 MPa) son candidatas ideales para aligerar la pieza sin comprometer la integridad estructural. La estrategia es eliminar material en estas zonas para reducir la masa, manteniendo el cumplimiento de las restricciones de impresión y espesor mínimo.
+CAMBIO 1: restar
+   zona:    centro (5; 14; 17), vm medio 1 MPa, max 10 MPa
+   porque:  Esta zona tiene tensiones muy bajas y está lejos del camino de la carga y de las zonas restringidas. Eliminar material aquí permitirá reducir la masa sin afectar la integridad estructural ni violar las normas de impresión.
+   espera:  -15 g, tension igual - La eliminación de material en una zona de tensión baja no afectará significativamente la tensión en otras áreas.
+   forma:   {"tipo": "restar", "formas": [{"forma": "caja", "centro": [5, 14, 17], "tamano": [10, 6, 10], "giro": [0, 0, 0]}]}
+CAMBIO 2: restar
+   zona:    centro (-16; -160; 6), vm medio 1 MPa, max 15 MPa
+   porque:  Esta zona está lejos del camino de la carga y tiene tensiones extremadamente bajas, lo que la convierte en un buen candidato para aligerar la pieza sin comprometer su integridad estructural.
+   espera:  -20 g, tension igual - El material eliminado no está involucrado en la transmisión de la carga principal, por lo que no afectará las tensiones significativas.
+   forma:   {"tipo": "restar", "formas": [{"forma": "caja", "centro": [-16, -160, 6], "tamano": [20, 20, 10], "giro": [0, 0, 0]}]}
+CAMBIO 3: restar
+   zona:    centro (-13; -158; 17), vm medio 1 MPa, max 6 MPa
+   porque:  Esta zona tiene tensiones mínimas y está situada lejos del camino de la carga, lo que la hace idónea para aligerar la pieza sin comprometer su integridad estructural ni violar las restricciones de impresión.
+   espera:  -10 g, tension igual - La eliminación de material en una zona de tensión baja no alterará significativamente el comportamiento estructural de la pieza.
+   forma:   {"tipo": "restar", "formas": [{"forma": "caja", "centro": [-13, -158, 17], "tamano": [10, 20, 10], "giro": [0, 0, 0]}]}
+
+
+----- PROPUESTA RECHAZADA ANTES DE CALCULAR (se le explica a Qwen) ----------
+se modifica un asiento de arandela (por ejemplo en [-7.4, -151.2, 7.9]); esas superficies no se pueden tocar
+hay 244 mm2 de techo a menos de 45 grados respecto a la horizontal (no imprimible), por ejemplo en [-10.8, -158.0, 11.0]; usa techos en punta o huecos abiertos hacia arriba
+hay paredes de 0.2 mm (minimo 4 mm), por ejemplo en [-16.4, -158.9, 11.0]
+
+----- Respuesta de qwen3:14b
+{"analisis": "La propuesta anterior no es válida porque modifica zonas restringidas (asientos de arandela) y viola las restricciones de impresión 3D (ángulo de techo < 45° y espesor menor al mínimo permitido). La estrategia ahora debe enfocarse en zonas con tensión muy baja, lejos del camino de la carga, sin tocar zonas restringidas ni violar las normas de impresión.", "operaciones": [{"tipo": "restar", "formas": [{"forma": "caja", "centro": [-14, 5, 17], "tamano": [10, 10, 10], "giro": [0, 0, 0]}], "zona": "centro (-14; 5; 17), vm medio 1 MPa, max 11 MPa", "porque": "Esta zona tiene tensiones extremadamente bajas y está lejos del camino de la carga. No afecta la integridad estructural ni viola las restricciones de impresión ni de espesor mínimo.", "efecto_esperado": {"masa_g": -10, "tension": "igual", "explicacion": "La eliminación de material en esta zona no compromete la rigidez ni la resistencia de la pieza, ya que no está involucrada en la transmisión de la carga."}}, {"tipo": "restar", "formas": [{"forma": "caja", "centro": [-5, 14, 17], "tamano": [10, 10, 10], "giro": [0, 0, 0]}], "zona": "centro (-5; 14; 17), vm medio 1 MPa, max 13 MPa", "porque": "Esta zona tiene tensiones muy bajas y está alejada del camino de la carga. Eliminar material aquí reduce la masa sin afectar la integridad estructural ni las normas de impresión.", "efecto_esperado": {"masa_g": -10, "tension": "igual", "explicacion": "La reducción de masa en esta zona no altera las tensiones significativas en la pieza."}}, {"tipo": "restar", "formas": [{"forma": "caja", "centro": [-8, 8, 17], "tamano": [10, 10, 10], "giro": [0, 0, 0]}], "zona": "centro (-8; 8; 17), vm medio 1 MPa, max 14 MPa", "porque": "Esta zona está lejos del camino de la carga y tiene tensiones muy bajas. Su aligeramiento no compromete la estructura ni viola las restricciones de espesor ni de impresión.", "efecto_esperado": {"masa_g": -10, "tension": "igual", "explicacion": "La eliminación de material en una zona de tensión baja no afecta las tensiones en otras áreas de la pieza."}}]}
+
+[17:08:19]   Respuesta de qwen3:14b: respuesta en 26 s
+
+----- PROPUESTA DE QWEN (ordenada) ------------------------------------------
+ANALISIS: La propuesta anterior no es válida porque modifica zonas restringidas (asientos de arandela) y viola las restricciones de impresión 3D (ángulo de techo < 45° y espesor menor al mínimo permitido). La estrategia ahora debe enfocarse en zonas con tensión muy baja, lejos del camino de la carga, sin tocar zonas restringidas ni violar las normas de impresión.
+CAMBIO 1: restar
+   zona:    centro (-14; 5; 17), vm medio 1 MPa, max 11 MPa
+   porque:  Esta zona tiene tensiones extremadamente bajas y está lejos del camino de la carga. No afecta la integridad estructural ni viola las restricciones de impresión ni de espesor mínimo.
+   espera:  -10 g, tension igual - La eliminación de material en esta zona no compromete la rigidez ni la resistencia de la pieza, ya que no está involucrada en la transmisión de la carga.
+   forma:   {"tipo": "restar", "formas": [{"forma": "caja", "centro": [-14, 5, 17], "tamano": [10, 10, 10], "giro": [0, 0, 0]}]}
+CAMBIO 2: restar
+   zona:    centro (-5; 14; 17), vm medio 1 MPa, max 13 MPa
+   porque:  Esta zona tiene tensiones muy bajas y está alejada del camino de la carga. Eliminar material aquí reduce la masa sin afectar la integridad estructural ni las normas de impresión.
+   espera:  -10 g, tension igual - La reducción de masa en esta zona no altera las tensiones significativas en la pieza.
+   forma:   {"tipo": "restar", "formas": [{"forma": "caja", "centro": [-5, 14, 17], "tamano": [10, 10, 10], "giro": [0, 0, 0]}]}
+CAMBIO 3: restar
+   zona:    centro (-8; 8; 17), vm medio 1 MPa, max 14 MPa
+   porque:  Esta zona está lejos del camino de la carga y tiene tensiones muy bajas. Su aligeramiento no compromete la estructura ni viola las restricciones de espesor ni de impresión.
+   espera:  -10 g, tension igual - La eliminación de material en una zona de tensión baja no afecta las tensiones en otras áreas de la pieza.
+   forma:   {"tipo": "restar", "formas": [{"forma": "caja", "centro": [-8, 8, 17], "tamano": [10, 10, 10], "giro": [0, 0, 0]}]}
+
+
+----- PROPUESTA RECHAZADA ANTES DE CALCULAR (se le explica a Qwen) ----------
+hay 150 mm2 de techo a menos de 45 grados respecto a la horizontal (no imprimible), por ejemplo en [-0.7, -72.9, 15.0]; usa techos en punta o huecos abiertos hacia arriba
+hay paredes de 0.2 mm (minimo 4 mm), por ejemplo en [-13.4, 10.0, 19.8]
+
+----- Respuesta de qwen3:14b
+{"analisis": "La propuesta anterior no es válida debido a la presencia de techos con ángulo inferior a 45° y paredes con espesor menor al mínimo permitido. La estrategia debe enfocarse en eliminar material en zonas de tensión muy baja, lejos del camino de la carga, garantizando que las formas propuestas cumplan con las normas de impresión 3D y el espesor mínimo de 4 mm.", "operaciones": [{"tipo": "restar", "formas": [{"forma": "caja", "centro": [-15, 14, 6], "tamano": [10, 10, 10], "giro": [0, 0, 0]}], "zona": "centro (-15; 14; 6), vm medio 1 MPa, max 12 MPa", "porque": "Esta zona tiene tensiones extremadamente bajas y está alejada del camino de la carga. Eliminar material aquí reduce la masa sin comprometer la integridad estructural ni violar las restricciones de impresión.", "efecto_esperado": {"masa_g": -10, "tension": "igual", "explicacion": "La reducción de masa en esta zona no afecta significativamente las tensiones en áreas críticas de la pieza."}}, {"tipo": "restar", "formas": [{"forma": "caja", "centro": [-14, -160, 17], "tamano": [10, 10, 10], "giro": [0, 0, 0]}], "zona": "centro (-14; -160; 17), vm medio 1 MPa, max 6 MPa", "porque": "Esta zona está lejos del camino de la carga y tiene tensiones muy bajas, lo que la convierte en un buen candidato para aligerar la pieza sin comprometer su integridad ni violar las normas de impresión.", "efecto_esperado": {"masa_g": -10, "tension": "igual", "explicacion": "La eliminación de material en esta zona no altera las tensiones en otras áreas críticas de la pieza."}}, {"tipo": "restar", "formas": [{"forma": "caja", "centro": [14, -158, 16], "tamano": [10, 10, 10], "giro": [0, 0, 0]}], "zona": "centro (14; -158; 16), vm medio 1 MPa, max 7 MPa", "porque": "Esta zona tiene tensiones extremadamente bajas y está lejos del camino de la carga. Eliminar material aquí reduce la masa sin comprometer la integridad estructural ni violar las normas de impresión.", "efecto_esperado": {"masa_g": -10, "tension": "igual", "explicacion": "La reducción de masa en esta zona no afecta significativamente las tensiones en áreas críticas de la pieza."}}]}
+
+[17:08:48]   Respuesta de qwen3:14b: respuesta en 28 s
+
+----- PROPUESTA DE QWEN (ordenada) ------------------------------------------
+ANALISIS: La propuesta anterior no es válida debido a la presencia de techos con ángulo inferior a 45° y paredes con espesor menor al mínimo permitido. La estrategia debe enfocarse en eliminar material en zonas de tensión muy baja, lejos del camino de la carga, garantizando que las formas propuestas cumplan con las normas de impresión 3D y el espesor mínimo de 4 mm.
+CAMBIO 1: restar
+   zona:    centro (-15; 14; 6), vm medio 1 MPa, max 12 MPa
+   porque:  Esta zona tiene tensiones extremadamente bajas y está alejada del camino de la carga. Eliminar material aquí reduce la masa sin comprometer la integridad estructural ni violar las restricciones de impresión.
+   espera:  -10 g, tension igual - La reducción de masa en esta zona no afecta significativamente las tensiones en áreas críticas de la pieza.
+   forma:   {"tipo": "restar", "formas": [{"forma": "caja", "centro": [-15, 14, 6], "tamano": [10, 10, 10], "giro": [0, 0, 0]}]}
+CAMBIO 2: restar
+   zona:    centro (-14; -160; 17), vm medio 1 MPa, max 6 MPa
+   porque:  Esta zona está lejos del camino de la carga y tiene tensiones muy bajas, lo que la convierte en un buen candidato para aligerar la pieza sin comprometer su integridad ni violar las normas de impresión.
+   espera:  -10 g, tension igual - La eliminación de material en esta zona no altera las tensiones en otras áreas críticas de la pieza.
+   forma:   {"tipo": "restar", "formas": [{"forma": "caja", "centro": [-14, -160, 17], "tamano": [10, 10, 10], "giro": [0, 0, 0]}]}
+CAMBIO 3: restar
+   zona:    centro (14; -158; 16), vm medio 1 MPa, max 7 MPa
+   porque:  Esta zona tiene tensiones extremadamente bajas y está lejos del camino de la carga. Eliminar material aquí reduce la masa sin comprometer la integridad estructural ni violar las normas de impresión.
+   espera:  -10 g, tension igual - La reducción de masa en esta zona no afecta significativamente las tensiones en áreas críticas de la pieza.
+   forma:   {"tipo": "restar", "formas": [{"forma": "caja", "centro": [14, -158, 16], "tamano": [10, 10, 10], "giro": [0, 0, 0]}]}
+
+
+----- PROPUESTA RECHAZADA ANTES DE CALCULAR (se le explica a Qwen) ----------
+hay 219 mm2 de techo a menos de 45 grados respecto a la horizontal (no imprimible), por ejemplo en [-0.7, -72.9, 15.0]; usa techos en punta o huecos abiertos hacia arriba
+hay paredes de 0.0 mm (minimo 4 mm), por ejemplo en [-13.7, 14.1, 11.0]
+
+[17:08:48] === Iteracion 3: pieza actual 2.1870 kg, 199.5 MPa
+[17:08:50]   vision: 4 vistas del mapa de tensiones en C:\Users\hugof\Desktop\Universidad\MSD\Trabajo\optimizador_ia\runs\2026-12-14_1702\003\vision
+----- Lo que ve qwen3-vl:8b en el mapa de tensiones
+1) Las zonas rojas y amarillas se ubican en las orejetas (las dos estructuras circulares superiores): en la vista delantera, cerca de x = -14.3 a 40.1 mm, y = -73.0 a -28.1 mm, z = 16.2 a 48.6 mm; en la trasera, en las dos bucles superiores (x = -14.3 a 40.1 mm, y = -73.0 a -28.1 mm, z = 16.2 a 48.6 mm); en la superior, en las barras horizontales (orejetas) (y = -73.0 a -28.1 mm, z = 16.2 a 48.6 mm); en la inferior, en la parte inferior de las orejetas (y = -73.0 a -28.1 mm, z = 16.2 a 48.6 mm).  
+
+2) Las zonas azules son la base (z = 0), que abarca x = -182.9 a 40.1 mm, y = -117.9 a -28.1 mm, y los espacios internos de los agujeros circulares (ej.: en la vista superior, los agujeros en y = -73.0 mm, z = 16.2 a 48.6 mm, x ≈ -14.3 a 40.1 mm). Su forma es la superficie inferior del soporte y los recortes internos de los orificios.  
+
+3) La carga pasa desde las orejetas (zona roja/amarilla) hacia abajo a través de las estructuras verticales del soporte, llegando a la base (z = 0), que muestra tensiones bajas (azul). En las vistas isométricas, se observa que el esfuerzo disminuye progresivamente desde las orejetas hasta la base, indicando una transmisión de carga vertical.
+
+[17:09:26]   Lo que ve qwen3-vl:8b en el mapa de tensiones: respuesta en 36 s
+
+----- LO QUE SE LE MANDA A QWEN EN LA ITERACION 3 ---------------------------
+ESTADO ACTUAL: masa 2.1870 kg, metrica 199.5 MPa (margen 15.5 MPa) con el maximo en [-16.22, -35.54, 18.03].
+Caja envolvente actual: X -41.5..67.3, Y -162.9..16.8, Z -0.0..64.8 mm.
+Taladros de perno (eje vertical, radio ~5,2): 1: (0.0; 0.0) asiento a z = 7.9; 2: (52.0; 1.6) asiento a z = 17.9; 3: (0.0; -148.1) asiento a z = 7.9; 4: (38.1; -147.0) asiento a z = 17.9.
+Orificios del bulon (radio 9,56, eje (-0,03; 1; 0)): centros (-21,4; -60,4; 44,7) y (-20,5; -89,0; 44,7); las orejetas de 6,4 mm de espesor rodean esos orificios.
+ZONAS QUE MAS TRABAJAN (no quitar material aqui):
+- centro (-14; -30; 18) vm medio 7 MPa, max 200 MPa; material: X -15..31, Y -33..9, Z 15..29
+- centro (-18; -111; 20) vm medio 11 MPa, max 190 MPa; material: X -20..-16, Y -127..-110, Z 13..24
+- centro (-18; -57; 30) vm medio 15 MPa, max 173 MPa; material: X -20..36, Y -64..-56, Z 20..35
+- centro (-18; -89; 30) vm medio 15 MPa, max 169 MPa; material: X -34..36, Y -93..-85, Z 19..36
+- centro (-6; -90; 30) vm medio 10 MPa, max 165 MPa; material: X -34..38, Y -125..-84, Z 26..59
+- centro (-6; -55; 30) vm medio 9 MPa, max 158 MPa; material: X -13..48, Y -65..-23, Z 26..33
+- centro (-7; -58; 54) vm medio 19 MPa, max 157 MPa; material: X -18..11, Y -64..-56, Z 25..59
+- centro (-7; -88; 54) vm medio 17 MPa, max 153 MPa; material: X -17..13, Y -92..-85, Z 25..59
+ZONAS QUE MENOS TRABAJAN (vm medio < 25 MPa, candidatas a aligerar):
+- centro (5; 14; 17) vm medio 1 MPa, max 10 MPa; material: X -9..9, Y 10..16, Z 1..22
+- centro (-16; -160; 6) vm medio 1 MPa, max 15 MPa; material: X -20..47, Y -163..-126, Z 1..11
+- centro (-13; -158; 17) vm medio 1 MPa, max 6 MPa; material: X -14..-4, Y -158..-126, Z 1..22
+- centro (14; -158; 16) vm medio 1 MPa, max 7 MPa; material: X 5..14, Y -158..-138, Z -0..22
+- centro (-14; 5; 17) vm medio 1 MPa, max 11 MPa; material: X -16..-10, Y -32..9, Z 1..22
+- centro (-5; 14; 17) vm medio 1 MPa, max 13 MPa; material: X -9..9, Y 10..16, Z 1..22
+- centro (-8; 8; 17) vm medio 1 MPa, max 14 MPa; material: X -8..8, Y -7..8
+- centro (-15; 14; 6) vm medio 1 MPa, max 12 MPa; material: X -18..61, Y -25..16, Z 1..9
+DESCRIPCION DEL MAPA DE TENSIONES (otro modelo que ha mirado las imagenes):
+1) Las zonas rojas y amarillas se ubican en las orejetas (las dos estructuras circulares superiores): en la vista delantera, cerca de x = -14.3 a 40.1 mm, y = -73.0 a -28.1 mm, z = 16.2 a 48.6 mm; en la trasera, en las dos bucles superiores (x = -14.3 a 40.1 mm, y = -73.0 a -28.1 mm, z = 16.2 a 48.6 mm); en la superior, en las barras horizontales (orejetas) (y = -73.0 a -28.1 mm, z = 16.2 a 48.6 mm); en la inferior, en la parte inferior de las orejetas (y = -73.0 a -28.1 mm, z = 16.2 a 48.6 mm).  
+
+2) Las zonas azules son la base (z = 0), que abarca x = -182.9 a 40.1 mm, y = -117.9 a -28.1 mm, y los espacios internos de los agujeros circulares (ej.: en la vista superior, los agujeros en y = -73.0 mm, z = 16.2 a 48.6 mm, x ≈ -14.3 a 40.1 mm). Su forma es la superficie inferior del soporte y los recortes internos de los orificios.  
+
+3) La carga pasa desde las orejetas (zona roja/amarilla) hacia abajo a través de las estructuras verticales del soporte, llegando a la base (z = 0), que muestra tensiones bajas (azul). En las vistas isométricas, se observa que el esfuerzo disminuye progresivamente desde las orejetas hasta la base, indicando una transmisión de carga vertical.
+HISTORIAL (con tus predicciones frente a los resultados):
+it 1: RECHAZADA sin calcular (hay 216 mm2 de techo a menos de 45 grados respecto a la horizontal (no imprimible), por ejemplo en [-0.7, -72.9, 15.0]; usa techos en punta o huecos abiertos hacia arriba; hay paredes de 0.1 mm (minim). Propuesta: restar en centro (-15; -158; 17) vm medio 1 MPa, max 6 MPa | porque: Esta zona tiene tensiones muy bajas y está lejos del camino de la carga y de las zonas restringidas. Eliminar material aquí permitirá reducir la masa sin afectar la integridad estructural ni violar las normas de impresió | espera -
+it 2: RECHAZADA sin calcular (hay 219 mm2 de techo a menos de 45 grados respecto a la horizontal (no imprimible), por ejemplo en [-0.7, -72.9, 15.0]; usa techos en punta o huecos abiertos hacia arriba; hay paredes de 0.0 mm (minim). Propuesta: restar en centro (-15; 14; 6), vm medio 1 MPa, max 12 MPa | porque: Esta zona tiene tensiones extremadamente bajas y está alejada del camino de la carga. Eliminar material aquí reduce la masa sin comprometer la integridad estructural ni violar las restricciones de impresión. | espera -10 g y tension
+
+Propon la siguiente modificacion.
+

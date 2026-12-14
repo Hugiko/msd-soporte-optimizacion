@@ -1,0 +1,55 @@
+{
+ "analisis": "La pieza tiene masa 2.1722 kg y tension von Mises 190.7 MPa (margen 24.3 MPa). El maximo de tension esta en [-15.36, -111.72, 20.54]. Revisando las zonas de tension alta y baja propuestas: las zonas con vm medio >15 MPa estan concentradas en las orejetas superiores y centro del cuerpo. Las zonas candidatas a aligerar estan en X positiva (59;-11;10), (-10;-161;12), (-15;13;4), etc., y en Y negativa (-1;-157;6), (5;14;17), etc. La experiencia previa indica que restar en zonas de tension muy baja (1 MPa) en placas normales a Z o Y es seguro, mientras que zonas con vm medio >10 MPa sobrecalentan la tension. El objetivo es quitar masa en zonas de tension baja sin afectar el camino de carga principal (orejetas -> base -> pernos).",
+ "operaciones": [
+  {
+   "tipo": "restar",
+   "formas": [
+    {
+     "forma": "extrusion",
+     "origen": [
+      5,
+      14,
+      17
+     ],
+     "normal": [
+      0,
+      0,
+      1
+     ],
+     "eje_x": [
+      0,
+      1,
+      0
+     ],
+     "puntos": [
+      [
+       0,
+       -8
+      ],
+      [
+       6,
+       0
+      ],
+      [
+       0,
+       8
+      ],
+      [
+       -6,
+       0
+      ]
+     ],
+     "profundidad": 15
+    }
+   ],
+   "zona": "centro (5; 14; 17) vm medio 1 MPa, placa de 8 mm normal Y",
+   "porque": "Zona de tension muy baja (1 MPa) en placa de 8 mm normal Y, lateral de la pieza, lejos del camino de carga. Quitar material aqui no sobrecarga la estructura principal. La extrusion con perfil en rombo/gota permite techo imprimible >=45 grados.",
+   "efecto_esperado": {
+    "masa_g": -15,
+    "tension": "igual",
+    "explicacion": "Quitar 15g de material en zona de tension 1 MPa sin afectar la tension global"
+   }
+  }
+ ],
+ "prediccion": "masa ~2.157 kg, tension ~190.7 MPa"
+}

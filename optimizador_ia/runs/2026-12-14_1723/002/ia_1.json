@@ -1,0 +1,103 @@
+{
+ "analisis": "Las zonas propuestas para aligerar no cumplen con las restricciones de espesor mínimo ni de imprimibilidad. Es necesario elegir otras zonas con baja tensión y que permitan la eliminación de material sin comprometer la integridad estructural ni las normas de fabricación. La estrategia ahora es enfocarse en zonas externas o laterales donde la tensión es mínima y donde se puede hacer huecos pasantes o con techo en punta.",
+ "operaciones": [
+  {
+   "tipo": "restar",
+   "formas": [
+    {
+     "forma": "extrusion",
+     "origen": [
+      -17,
+      -159,
+      6
+     ],
+     "normal": [
+      0,
+      0,
+      1
+     ],
+     "eje_x": [
+      1,
+      0,
+      0
+     ],
+     "puntos": [
+      [
+       0,
+       0
+      ],
+      [
+       5,
+       0
+      ],
+      [
+       5,
+       3
+      ],
+      [
+       0,
+       3
+      ]
+     ],
+     "profundidad": 15
+    }
+   ],
+   "zona": "centro (-17; -159; 6) vm medio 1 MPa",
+   "porque": "Esta zona tiene tensión muy baja y está en la parte trasera inferior de la pieza, lejos del camino de la carga. Se elimina material mediante una extrusión rectangular pasante, con profundidad mayor que el espesor de la placa, garantizando que el hueco atraviese completamente la pieza y no deje paredes finas.",
+   "efecto_esperado": {
+    "masa_g": -20,
+    "tension": "igual",
+    "explicacion": "La eliminación de material en esta zona no afecta la tensión crítica, ya que está lejos del camino de la carga y no compromete la rigidez estructural."
+   }
+  },
+  {
+   "tipo": "restar",
+   "formas": [
+    {
+     "forma": "extrusion",
+     "origen": [
+      5,
+      14,
+      17
+     ],
+     "normal": [
+      0,
+      0,
+      1
+     ],
+     "eje_x": [
+      1,
+      0,
+      0
+     ],
+     "puntos": [
+      [
+       0,
+       0
+      ],
+      [
+       5,
+       0
+      ],
+      [
+       5,
+       3
+      ],
+      [
+       0,
+       3
+      ]
+     ],
+     "profundidad": 15
+    }
+   ],
+   "zona": "centro (5; 14; 17) vm medio 1 MPa",
+   "porque": "Esta zona tiene tensión muy baja y está en la parte frontal derecha de la pieza, lejos del camino de la carga. Se elimina material mediante una extrusión rectangular pasante, con profundidad mayor que el espesor de la placa, garantizando que el hueco atraviese completamente la pieza y no deje paredes finas.",
+   "efecto_esperado": {
+    "masa_g": -20,
+    "tension": "igual",
+    "explicacion": "La eliminación de material en esta zona no afecta la tensión crítica, ya que está lejos del camino de la carga y no compromete la rigidez estructural."
+   }
+  }
+ ]
+}

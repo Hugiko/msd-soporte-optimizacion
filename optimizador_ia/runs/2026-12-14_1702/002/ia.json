@@ -1,0 +1,95 @@
+{
+ "analisis": "La masa actual es de 2.1870 kg con un margen de seguridad de 15.5 MPa. La zona de mayor tensión es en [-16.22, -35.54, 18.03], pero se encuentra dentro de los límites permitidos. Las zonas con menor tensión (menos de 25 MPa) son candidatas ideales para aligerar la pieza sin comprometer la integridad estructural. La estrategia es eliminar material en estas zonas para reducir la masa, manteniendo el cumplimiento de las restricciones de impresión y espesor mínimo.",
+ "operaciones": [
+  {
+   "tipo": "restar",
+   "formas": [
+    {
+     "forma": "caja",
+     "centro": [
+      5,
+      14,
+      17
+     ],
+     "tamano": [
+      10,
+      6,
+      10
+     ],
+     "giro": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "zona": "centro (5; 14; 17), vm medio 1 MPa, max 10 MPa",
+   "porque": "Esta zona tiene tensiones muy bajas y está lejos del camino de la carga y de las zonas restringidas. Eliminar material aquí permitirá reducir la masa sin afectar la integridad estructural ni violar las normas de impresión.",
+   "efecto_esperado": {
+    "masa_g": -15,
+    "tension": "igual",
+    "explicacion": "La eliminación de material en una zona de tensión baja no afectará significativamente la tensión en otras áreas."
+   }
+  },
+  {
+   "tipo": "restar",
+   "formas": [
+    {
+     "forma": "caja",
+     "centro": [
+      -16,
+      -160,
+      6
+     ],
+     "tamano": [
+      20,
+      20,
+      10
+     ],
+     "giro": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "zona": "centro (-16; -160; 6), vm medio 1 MPa, max 15 MPa",
+   "porque": "Esta zona está lejos del camino de la carga y tiene tensiones extremadamente bajas, lo que la convierte en un buen candidato para aligerar la pieza sin comprometer su integridad estructural.",
+   "efecto_esperado": {
+    "masa_g": -20,
+    "tension": "igual",
+    "explicacion": "El material eliminado no está involucrado en la transmisión de la carga principal, por lo que no afectará las tensiones significativas."
+   }
+  },
+  {
+   "tipo": "restar",
+   "formas": [
+    {
+     "forma": "caja",
+     "centro": [
+      -13,
+      -158,
+      17
+     ],
+     "tamano": [
+      10,
+      20,
+      10
+     ],
+     "giro": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "zona": "centro (-13; -158; 17), vm medio 1 MPa, max 6 MPa",
+   "porque": "Esta zona tiene tensiones mínimas y está situada lejos del camino de la carga, lo que la hace idónea para aligerar la pieza sin comprometer su integridad estructural ni violar las restricciones de impresión.",
+   "efecto_esperado": {
+    "masa_g": -10,
+    "tension": "igual",
+    "explicacion": "La eliminación de material en una zona de tensión baja no alterará significativamente el comportamiento estructural de la pieza."
+   }
+  }
+ ]
+}

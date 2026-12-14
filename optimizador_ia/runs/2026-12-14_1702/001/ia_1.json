@@ -1,0 +1,95 @@
+{
+ "analisis": "La propuesta anterior no es viable debido a que afecta zonas restringidas como asientos de arandela, presenta techos inclinados a menos de 45 grados y tiene paredes con espesor menor al mínimo permitido. La estrategia debe enfocarse en zonas con tensiones bajas, lejos de las restricciones y cumpliendo con las normas de impresión 3D, como las zonas en la parte superior y laterales de la pieza.",
+ "operaciones": [
+  {
+   "tipo": "restar",
+   "formas": [
+    {
+     "forma": "caja",
+     "centro": [
+      -14,
+      5,
+      17
+     ],
+     "tamano": [
+      10,
+      10,
+      10
+     ],
+     "giro": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "zona": "centro (-14; 5; 17) vm medio 1 MPa, max 11 MPa",
+   "porque": "Esta zona tiene tensiones muy bajas y está alejada de las zonas críticas y restringidas. Eliminar material aquí reducirá la masa sin comprometer la integridad estructural ni violar las restricciones de impresión.",
+   "efecto_esperado": {
+    "masa_g": -30,
+    "tension": "igual",
+    "explicacion": "El material eliminado está en una zona de baja tensión y no participa en la transmisión de la carga."
+   }
+  },
+  {
+   "tipo": "restar",
+   "formas": [
+    {
+     "forma": "caja",
+     "centro": [
+      -5,
+      14,
+      17
+     ],
+     "tamano": [
+      10,
+      6,
+      10
+     ],
+     "giro": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "zona": "centro (-5; 14; 17) vm medio 1 MPa, max 13 MPa",
+   "porque": "Esta zona está lejos del camino de la carga y tiene tensiones muy bajas. Eliminar material aquí permitirá reducir la masa sin afectar la estructura ni las restricciones de impresión.",
+   "efecto_esperado": {
+    "masa_g": -35,
+    "tension": "igual",
+    "explicacion": "El material eliminado está en una zona de baja tensión y no participa en la transmisión de la carga."
+   }
+  },
+  {
+   "tipo": "restar",
+   "formas": [
+    {
+     "forma": "caja",
+     "centro": [
+      -8,
+      8,
+      17
+     ],
+     "tamano": [
+      10,
+      10,
+      10
+     ],
+     "giro": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "zona": "centro (-8; 8; 17) vm medio 1 MPa, max 14 MPa",
+   "porque": "Esta zona presenta tensiones muy bajas y está fuera del camino de la carga. Eliminar material aquí permitirá reducir la masa sin comprometer la integridad estructural ni violar las normas de impresión.",
+   "efecto_esperado": {
+    "masa_g": -30,
+    "tension": "igual",
+    "explicacion": "El material eliminado está en una zona de baja tensión y no participa en la transmisión de la carga."
+   }
+  }
+ ]
+}

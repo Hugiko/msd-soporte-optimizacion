@@ -1,0 +1,54 @@
+{
+ "analisis": "La zona (5; 14; 17) tiene una tensión baja (1 MPa) y está alejada del camino de la carga, lo que la hace candidata para aligerar. Se debe evitar modificar zonas cerca de los pernos, los taladros, o los orificios del bulón. Se elige una extrusión rectangular pasante con forma de gota para asegurar que atraviese la pieza y que el techo esté inclinado correctamente para impresión 3D.",
+ "operaciones": [
+  {
+   "tipo": "restar",
+   "formas": [
+    {
+     "forma": "extrusion",
+     "origen": [
+      5,
+      14,
+      17
+     ],
+     "normal": [
+      0,
+      0,
+      1
+     ],
+     "eje_x": [
+      1,
+      0,
+      0
+     ],
+     "puntos": [
+      [
+       0,
+       0
+      ],
+      [
+       10,
+       0
+      ],
+      [
+       10,
+       5
+      ],
+      [
+       0,
+       5
+      ]
+     ],
+     "profundidad": 20
+    }
+   ],
+   "zona": "centro (5; 14; 17), vm medio 1 MPa",
+   "porque": "Esta zona tiene una tensión muy baja y está lejos del camino de la carga. Se puede aligerar quitando material con una extrusión pasante que atraviesa completamente la pieza, sin afectar la rigidez.",
+   "efecto_esperado": {
+    "masa_g": -1.5,
+    "tension": "baja",
+    "explicacion": "Se quita material que no está sometido a alta tensión, reduciendo la masa sin comprometer la estructura."
+   }
+  }
+ ]
+}

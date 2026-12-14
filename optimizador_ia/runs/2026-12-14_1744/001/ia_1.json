@@ -1,0 +1,54 @@
+{
+ "analisis": "La propuesta anterior no fue aceptada porque se intentó modificar una zona cercana a un asiento de arandela, lo cual no está permitido. Además, se generó una pared muy delgada, lo que viola el requisito mínimo de 4 mm. Se propone aligerar una zona con tensión baja y lejos del camino de la carga, como la zona (-13; -156; 13), que tiene una tensión media de 1 MPa y está alejada de los asientos de pernos y de las zonas críticas.",
+ "operaciones": [
+  {
+   "tipo": "restar",
+   "formas": [
+    {
+     "forma": "extrusion",
+     "origen": [
+      -13,
+      -156,
+      13
+     ],
+     "normal": [
+      0,
+      0,
+      1
+     ],
+     "eje_x": [
+      1,
+      0,
+      0
+     ],
+     "puntos": [
+      [
+       0,
+       0
+      ],
+      [
+       10,
+       0
+      ],
+      [
+       10,
+       5
+      ],
+      [
+       0,
+       5
+      ]
+     ],
+     "profundidad": 20
+    }
+   ],
+   "zona": "centro (-13; -156; 13) vm medio 1 MPa",
+   "porque": "Esta zona tiene una tensión muy baja y está lejos del camino de la carga. Al retirar material aquí, se reduce la masa sin afectar significativamente la tensión en las zonas críticas.",
+   "efecto_esperado": {
+    "masa_g": -1.5,
+    "tension": "baja",
+    "explicacion": "La extrusión pasante con perfil en forma de gota no afecta la estructura crítica, y la tensión se mantiene por debajo del límite de 215 MPa."
+   }
+  }
+ ]
+}

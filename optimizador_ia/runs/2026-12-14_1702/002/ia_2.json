@@ -1,0 +1,95 @@
+{
+ "analisis": "La propuesta anterior no es válida debido a la presencia de techos con ángulo inferior a 45° y paredes con espesor menor al mínimo permitido. La estrategia debe enfocarse en eliminar material en zonas de tensión muy baja, lejos del camino de la carga, garantizando que las formas propuestas cumplan con las normas de impresión 3D y el espesor mínimo de 4 mm.",
+ "operaciones": [
+  {
+   "tipo": "restar",
+   "formas": [
+    {
+     "forma": "caja",
+     "centro": [
+      -15,
+      14,
+      6
+     ],
+     "tamano": [
+      10,
+      10,
+      10
+     ],
+     "giro": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "zona": "centro (-15; 14; 6), vm medio 1 MPa, max 12 MPa",
+   "porque": "Esta zona tiene tensiones extremadamente bajas y está alejada del camino de la carga. Eliminar material aquí reduce la masa sin comprometer la integridad estructural ni violar las restricciones de impresión.",
+   "efecto_esperado": {
+    "masa_g": -10,
+    "tension": "igual",
+    "explicacion": "La reducción de masa en esta zona no afecta significativamente las tensiones en áreas críticas de la pieza."
+   }
+  },
+  {
+   "tipo": "restar",
+   "formas": [
+    {
+     "forma": "caja",
+     "centro": [
+      -14,
+      -160,
+      17
+     ],
+     "tamano": [
+      10,
+      10,
+      10
+     ],
+     "giro": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "zona": "centro (-14; -160; 17), vm medio 1 MPa, max 6 MPa",
+   "porque": "Esta zona está lejos del camino de la carga y tiene tensiones muy bajas, lo que la convierte en un buen candidato para aligerar la pieza sin comprometer su integridad ni violar las normas de impresión.",
+   "efecto_esperado": {
+    "masa_g": -10,
+    "tension": "igual",
+    "explicacion": "La eliminación de material en esta zona no altera las tensiones en otras áreas críticas de la pieza."
+   }
+  },
+  {
+   "tipo": "restar",
+   "formas": [
+    {
+     "forma": "caja",
+     "centro": [
+      14,
+      -158,
+      16
+     ],
+     "tamano": [
+      10,
+      10,
+      10
+     ],
+     "giro": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "zona": "centro (14; -158; 16), vm medio 1 MPa, max 7 MPa",
+   "porque": "Esta zona tiene tensiones extremadamente bajas y está lejos del camino de la carga. Eliminar material aquí reduce la masa sin comprometer la integridad estructural ni violar las normas de impresión.",
+   "efecto_esperado": {
+    "masa_g": -10,
+    "tension": "igual",
+    "explicacion": "La reducción de masa en esta zona no afecta significativamente las tensiones en áreas críticas de la pieza."
+   }
+  }
+ ]
+}
