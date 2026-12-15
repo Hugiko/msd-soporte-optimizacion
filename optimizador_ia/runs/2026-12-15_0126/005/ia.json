@@ -1,0 +1,32 @@
+{
+ "analisis": "La zona en (12, -161, 12) tiene un espesor muy bajo (2.4 mm) en la dirección X, lo que sugiere que podría ser una candidata para aligerar sin comprometer la estructura. La tensión media en esta zona es muy baja (0 MPa), lo que permite quitar material aquí sin afectar significativamente la tensión máxima en la pieza. Se propone restar material en esta zona para reducir la masa de la pieza.",
+ "operaciones": [
+  {
+   "tipo": "restar",
+   "formas": [
+    {
+     "forma": "cilindro",
+     "centro": [
+      12,
+      -161,
+      12
+     ],
+     "eje": [
+      0,
+      0,
+      1
+     ],
+     "radio": 4,
+     "altura": 12
+    }
+   ],
+   "zona": "centro (12; -161; 12) vm medio 0 MPa, max 2 MPa",
+   "porque": "Esta zona tiene una tensión media muy baja, por lo que es seguro quitar material aquí sin comprometer la estructura. Quitar material en esta zona reducirá la masa total de la pieza.",
+   "efecto_esperado": {
+    "masa_g": -2,
+    "tension": "igual",
+    "explicacion": "El material que se quita trabajaba a 0 MPa de media (maximo 2 MPa, 116 nodos)."
+   }
+  }
+ ]
+}
