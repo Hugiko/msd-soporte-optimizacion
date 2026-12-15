@@ -1,0 +1,47 @@
+{
+ "analisis": "La zona en (57, -84, 4) no tiene material, por lo que no es viable para quitar material. En cambio, se pueden explorar otras zonas con baja tensión y suficiente material, como la placa de 4 mm de espesor en (61, -49, 15) o (60, -54, 3), donde se pueden realizar huecos pasantes sin afectar significativamente la tensión. Estas zonas están lejos de las áreas críticas y ofrecen un margen de seguridad suficiente para aligerar la pieza.",
+ "operaciones": [
+  {
+   "tipo": "restar",
+   "formas": [
+    {
+     "forma": "cilindro",
+     "centro": [
+      61,
+      -49,
+      15
+     ],
+     "eje": [
+      0,
+      0,
+      1
+     ],
+     "radio": 4,
+     "altura": 20
+    },
+    {
+     "forma": "cilindro",
+     "centro": [
+      60,
+      -54,
+      3
+     ],
+     "eje": [
+      0,
+      0,
+      1
+     ],
+     "radio": 4,
+     "altura": 15
+    }
+   ],
+   "zona": "centro (61; -49; 15) vm medio 1 MPa, max 12 MPa; material X 59..63 (4 mm), Y -52..14 (66 mm), Z 0..23 (23 mm); es una placa de 4 mm de espesor con normal X",
+   "porque": "Esta zona tiene una tensión media muy baja, por lo que es seguro quitar material aquí sin comprometer la estructura. Quitar material en esta zona reducirá la masa total de la pieza.",
+   "efecto_esperado": {
+    "masa_g": -4,
+    "tension": "igual",
+    "explicacion": "El material que se quita trabaja a una tensión muy baja, por lo que no se espera un cambio significativo en la tensión máxima."
+   }
+  }
+ ]
+}
