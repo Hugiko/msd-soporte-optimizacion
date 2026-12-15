@@ -1,0 +1,77 @@
+{
+ "analisis": "La zona del maximo de tension esta en [-15.5, -111.58, 3.52] con una tension media de 47 MPa y maxima de 204 MPa. Esta zona esta cerca del perno 3 y esta dentro de una placa de 8 mm de espesor con normal Y. Para reducir la tension en esta zona, se puede considerar sumar un nervio o una cartela que refuerce esta zona. Ademas, se puede restar material en zonas con tension baja para reducir la masa total de la pieza sin afectar significativamente la tension en esta zona.",
+ "operaciones": [
+  {
+   "tipo": "sumar",
+   "formas": [
+    {
+     "forma": "extrusion",
+     "origen": [
+      -15,
+      -111,
+      3.5
+     ],
+     "normal": [
+      0,
+      -1,
+      0
+     ],
+     "eje_x": [
+      1,
+      0,
+      0
+     ],
+     "puntos": [
+      [
+       0,
+       0
+      ],
+      [
+       5,
+       0
+      ],
+      [
+       0,
+       5
+      ]
+     ],
+     "profundidad": 10
+    }
+   ],
+   "zona": "centro (-15; -111; 3.52) vm medio 47 MPa, max 204 MPa; material X -22..-9 (12 mm), Y -114..-106 (8 mm), Z 0..30 (30 mm); es una placa de 8 mm de espesor con normal Y",
+   "porque": "Sumar un nervio en esta zona puede reducir la tension en esta zona y permitir quitar material en otras zonas sin afectar significativamente la tension en esta zona.",
+   "efecto_esperado": {
+    "masa_g": 15.2,
+    "tension": "baja",
+    "explicacion": "El nervio refuerza la zona de alta tension, permitiendo reducir la tension y permitiendo quitar material en otras zonas."
+   }
+  },
+  {
+   "tipo": "restar",
+   "formas": [
+    {
+     "forma": "cilindro",
+     "centro": [
+      60,
+      -77,
+      7
+     ],
+     "eje": [
+      0,
+      0,
+      1
+     ],
+     "radio": 4,
+     "altura": 10
+    }
+   ],
+   "zona": "centro (60; -77; 7) vm medio 0 MPa, max 1 MPa; (sin datos de espesor)",
+   "porque": "Esta zona tiene una tension media muy baja, por lo que es seguro quitar material aqui sin comprometer la estructura. Quitar material en esta zona reducira la masa total de la pieza.",
+   "efecto_esperado": {
+    "masa_g": -2,
+    "tension": "igual",
+    "explicacion": "El material que quitas trabajaba a 0 MPa de media (maximo 1 MPa, 84 nodos)."
+   }
+  }
+ ]
+}
