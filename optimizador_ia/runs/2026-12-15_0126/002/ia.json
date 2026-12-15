@@ -1,0 +1,32 @@
+{
+ "analisis": "La zona con el maximo de tension esta en [-16.22, -35.54, 18.03], con una tension media de 68 MPa y un maximo de 187 MPa. Esta zona es criticamente cargada y no es un buen lugar para quitar material. Por otro lado, hay zonas con tensiones muy bajas, como en (58; -72; 2), donde se puede quitar material sin comprometer la estructura. La estrategia es aligerar estas zonas de baja tension, con el objetivo de reducir la masa de la pieza sin comprometer la seguridad estructural.",
+ "operaciones": [
+  {
+   "tipo": "restar",
+   "formas": [
+    {
+     "forma": "cilindro",
+     "centro": [
+      58,
+      -72,
+      2
+     ],
+     "eje": [
+      0,
+      0,
+      1
+     ],
+     "radio": 4,
+     "altura": 10
+    }
+   ],
+   "zona": "centro (58; -72; 2) vm medio 0 MPa, max 1 MPa",
+   "porque": "Esta zona tiene una tensión media muy baja, por lo que es seguro quitar material aquí sin comprometer la estructura. Quitar material en esta zona reducirá la masa total de la pieza.",
+   "efecto_esperado": {
+    "masa_g": -2.1,
+    "tension": "igual",
+    "explicacion": "La tensión no se espera que cambie significativamente al quitar material en esta zona."
+   }
+  }
+ ]
+}
