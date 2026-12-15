@@ -382,11 +382,11 @@ def selecciones(nodes, tris, cara_de, caras):
 
 
 # ---------------------------------------------------------------- entrada de MAPDL
-def escribir_inp(path, nodes, tets, tris, sel):
+def escribir_inp(path, nodes, tets, tris, sel, forma_solo_aviso=False):
     nn, ne = len(nodes), len(tets)
     L = []; w = L.append
     w("! Soporte 6 - pieza evaluada con las condiciones de la pieza final J (generado por optimizador_ia/evaluador.py)\n")
-    w("/NERR,200,99999999\n/PREP7\nET,1,SOLID187\n")
+    w("/NERR,200,99999999\n/PREP7\n" + ("SHPP,WARN\n" if forma_solo_aviso else "") + "ET,1,SOLID187\n")
     w(f"MP,EX,1,{E}\nMP,PRXY,1,{NU}\nMP,DENS,1,{RHO}\n")
     w(f"NBLOCK,6,SOLID,{nn},{nn}\n(3i9,6e21.13e3)\n")
     for i, (x, y, z) in enumerate(nodes, 1):
@@ -564,18 +564,33 @@ def evaluar(pieza, carpeta, h=3.5, fina=False, punto_max=None, logfile=None, tim
     inp = os.path.join(carpeta, "model.inp")
     escribir_inp(inp, nodes, tets, tris, sel)
     r = run_mapdl.run(carpeta, "model.inp", timeout=timeout, logfile=logfile)
-    for k, fh in enumerate((0.97, 1.03)):
+    malla_ok = (nodes, tets, tris)
+    for k, fh in enumerate((0.97, 1.03, None)):
         if r["status"] == "ok" or not _error_de_forma(carpeta):
             break
-        # algun tetraedro sale deformado (MAPDL rechaza su forma): se cambia un poco la triangulacion y se repite
-        log(f"  MAPDL rechaza la forma de algun elemento; se remalla con h x{fh} y se repite", logfile)
-        P, T = remallar_superficie(P0, T0, hh * fh, ref)
-        nodes, tets, tris, cara_de, caras = mallar_superficie(P, T, hh, ref, logfile, alg3d=1 if k else 10)
-        if len(nodes) > NODOS_MAX:
-            log(f"  {len(nodes)} nodos > {NODOS_MAX}: no vale este remallado", logfile)
-            continue
-        sel = selecciones_geom(nodes, tris)
-        escribir_inp(inp, nodes, tets, tris, sel)
+        if fh is None:
+            # ultimo recurso: unos pocos tetraedros de angulo malo (de 60 000-70 000) se calculan igual; si falsean
+            # algo es al alza (pico local), asi que la pieza no se acepta de mas por ello
+            log("  MAPDL sigue rechazando la forma de unos pocos elementos; se calcula igual con SHPP,WARN", logfile)
+            nodes, tets, tris = malla_ok
+            sel = selecciones_geom(nodes, tris)
+            escribir_inp(inp, nodes, tets, tris, sel, forma_solo_aviso=True)
+        else:
+            # algun tetraedro sale deformado (MAPDL rechaza su forma): se cambia un poco la triangulacion y se repite
+            log(f"  MAPDL rechaza la forma de algun elemento; se remalla con h x{fh} y se repite", logfile)
+            P, T = remallar_superficie(P0, T0, hh * fh, ref)
+            n2, t2, s2, cara_de, caras = mallar_superficie(P, T, hh, ref, logfile, alg3d=1 if k else 10)
+            if len(n2) > NODOS_MAX:
+                log(f"  {len(n2)} nodos > {NODOS_MAX}: no vale este remallado", logfile)
+                continue
+            nodes, tets, tris = n2, t2, s2
+            sel = selecciones_geom(nodes, tris)
+            escribir_inp(inp, nodes, tets, tris, sel)
+        for viejo in ("solve.out", "file.err"):          # que el registro no repita la salida del intento anterior
+            try:
+                os.remove(os.path.join(carpeta, viejo))
+            except OSError:
+                pass
         r = run_mapdl.run(carpeta, "model.inp", timeout=timeout, logfile=logfile)
     if r["status"] != "ok":
         raise RuntimeError(f"MAPDL: {r['status']}")

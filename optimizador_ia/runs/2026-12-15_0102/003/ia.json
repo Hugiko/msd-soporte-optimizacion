@@ -1,0 +1,39 @@
+{
+ "analisis": "La zona (56, -72, 2) tiene un espesor de 45 mm en la dirección Y, lo que indica que se puede aligerar sin afectar significativamente la tensión. La estrategia será restar material en esta zona para reducir la masa, aprovechando el margen de seguridad actual de 27.3 MPa.",
+ "operaciones": [
+  {
+   "tipo": "restar",
+   "formas": [
+    {
+     "forma": "cilindro",
+     "centro": [
+      56,
+      -72,
+      2
+     ],
+     "eje": [
+      0,
+      0,
+      1
+     ],
+     "radio": 4,
+     "altura": 10,
+     "barrido": [
+      [
+       0.0,
+       0.0,
+       2.0
+      ]
+     ]
+    }
+   ],
+   "zona": "centro (56; -72; 2) vm medio 0 MPa, max 1 MPa; material X 53..60 (7 mm), Y -112..-68 (44 mm), Z 0..4 (4 mm); es una placa de 4 mm de espesor con normal Z; un hueco pasante segun Z cabe en X 53..60 y Y -112..-68 (la placa entera)",
+   "porque": "esta zona tiene tensiones muy bajas (0 MPa), lo que indica que no es crítica para la estructura y se puede aligerar quitando material sin afectar significativamente la tensión",
+   "efecto_esperado": {
+    "masa_g": -10,
+    "tension": "sube poco",
+    "explicacion": "se espera que la tensión aumente poco, pero la masa disminuya significativamente"
+   }
+  }
+ ]
+}

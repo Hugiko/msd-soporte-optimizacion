@@ -1,7 +1,7 @@
-# Lecciones de Qwen (actualizado 2026-12-15 01:17, ejecucion 2026-12-15_0102, iteracion 2)
+# Lecciones de Qwen (actualizado 2026-12-15 01:34, ejecucion 2026-12-15_0126, iteracion 1)
 
 - Evitar restar extrusiones en (60, -67, 8) hacia (0, 0, 1) prof 10 perfil de 3 puntos de 4x4 mm: formas quedan fuera del material o dentro de zonas protegidas.
-- Restar cilindro en (60, -67, 5) radio 4 altura 10 reduce masa en -1 g sin afectar significativamente la tensión (186.7 -> 187.7 MPa).
+- Restar cilindro en (50, -70, 2) radio 4 altura 10 reduce masa en -2 g sin afectar significativamente la tensión (187.7 -> 187.2 MPa).
 - Evitar restar cilindros en (59, -61, 12) con radio 5 y altura 24.2 si la tensión media es moderada (25 MPa) pero hay zonas cercanas con alta tensión (171 MPa).
 - Zona (59, -61, 14) es de tensión baja pero hay zonas cercanas con alta tensión: evitar restar material aquí.
 - Evitar restar material en zonas de alta tensión, como en (61, -63, 4) donde la tensión subió a 932 MPa al quitar material que trabajaba a 73 MPa.
