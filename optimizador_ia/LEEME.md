@@ -202,6 +202,11 @@ pasan a Qwen ya excluyen el material protegido.
   la iteración en curso y guarda.
 - **Reconstrucción:** si cambian las reglas (`REGLAS_VERSION`) o la receta no reproduce la masa, la mejor pieza se
   reconstruye desde J con las reglas actuales y se recalcula antes de seguir.
+- **Caídas nativas:** `vigilante.py` lanza el optimizador (lo usan `optimizar_ia.bat` y el bot de Discord). Si el
+  proceso muere de golpe, lo relanza y continúa desde la mejor pieza guardada, hasta 5 veces, y avisa por Discord.
+  - Una caída así es un fallo de memoria de una librería nativa (gmsh, pymeshlab): el 15-12 hubo uno, código
+    0xc0000374, al mallar.
+  - No relanza si se pidió parar ni si el optimizador paró por un error controlado.
 - **Git:** si `git` no está en el PATH de Windows, se busca en `C:\Program Files\Git`.
 
 ## Crear el bot de Discord (una sola vez, unos 10 minutos)

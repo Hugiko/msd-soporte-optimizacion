@@ -1,6 +1,6 @@
-# Lecciones de Qwen (actualizado 2026-12-15 02:34, ejecucion 2026-12-15_0126, iteracion 10)
+# Lecciones de Qwen (actualizado 2026-12-15 03:15, ejecucion 2026-12-15_0307, iteracion 1)
 
-- Restar cilindro en (61, -48, 14) radio 4 altura 10 reduce masa en +4.3 g y baja la tensión (188.7 -> 178.9 MPa) sin comprometer la estructura en zona con espesor de 3.7 mm.
+- Restar cilindro en (61, -53, 6) radio 4 altura 13 reduce masa en -2.5 g y mantiene tensión baja (178.9 -> 170.8 MPa) en zona con vm medio 1 MPa.
 - Evitar restar material en zonas de alta tensión, como en (61, -63, 4) donde la tensión subió a 932 MPa al quitar material que trabajaba a 73 MPa.
 - Restar cilindro en (53, -83, 31) radio 4 altura 10 no cambia la masa significativamente (-0.2 g) y queda fuera del material o dentro de zonas protegidas (macizo de pernos, orejetas).
 - Restar cilindro en (67, -46, 16) radio 4 altura 20 + cilindro en (66, -51, 4) radio 4 altura 15 reduce masa en -0 g sin afectar significativamente la tensión (188.1 -> 188.7 MPa).

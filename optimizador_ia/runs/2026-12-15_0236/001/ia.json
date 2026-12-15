@@ -1,0 +1,47 @@
+{
+ "analisis": "La pieza tiene un margen de seguridad de 36.1 MPa, lo que permite aligerar la estructura sin comprometer la integridad. Las zonas con baja tensión, especialmente en las áreas lejos del camino de la carga, son candidatas ideales para la eliminación de material. Por ejemplo, las zonas alrededor de (61, -53, 12) y (60, -49, 3) tienen muy poca tensión y son adecuadas para aligerar.",
+ "operaciones": [
+  {
+   "tipo": "restar",
+   "formas": [
+    {
+     "forma": "cilindro",
+     "centro": [
+      61,
+      -53,
+      12
+     ],
+     "eje": [
+      0,
+      0,
+      1
+     ],
+     "radio": 4,
+     "altura": 10
+    },
+    {
+     "forma": "cilindro",
+     "centro": [
+      60,
+      -49,
+      3
+     ],
+     "eje": [
+      0,
+      0,
+      1
+     ],
+     "radio": 4,
+     "altura": 10
+    }
+   ],
+   "zona": "centro (61; -53; 12) vm medio 0 MPa, max 0 MPa; material X 58..62 (4 mm), Y -57..-52 (5 mm), Z 1..13 (12 mm); es una placa de 4 mm de espesor con normal X; un hueco pasante segun X cabe en Y -57..-52 y Z 1..13 (la placa entera)",
+   "porque": "Estas zonas tienen muy baja tensión y no están en el camino de la carga, por lo que quitar material aquí no afectará significativamente la estructura.",
+   "efecto_esperado": {
+    "masa_g": -1.5,
+    "tension": "igual",
+    "explicacion": "Se espera que la masa disminuya en 1.5 gramos sin afectar la tensión."
+   }
+  }
+ ]
+}

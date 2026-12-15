@@ -70,7 +70,7 @@ async def on_message(msg):
                 n = max(1, min(MAX_IT, int(partes[1])))
             except ValueError:
                 await msg.reply("Uso: `!optimizar [iteraciones]`"); return
-        args = [PY, "-u", os.path.join(AQUI, "optimizador.py"), "--iteraciones", str(n)]
+        args = [PY, "-u", os.path.join(AQUI, "vigilante.py"), "--iteraciones", str(n)]
         if msg.webhook_id is not None:
             args += ["--mensaje-app", str(msg.id)]          # el optimizador ira editando ese mensaje con el progreso
         if os.path.exists(PARAR):

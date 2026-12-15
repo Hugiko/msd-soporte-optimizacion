@@ -7,7 +7,8 @@ set ARGS=%*
 if "%ARGS%"=="" set ARGS=--iteraciones 10
 rem "optimizar_ia.bat 5" equivale a "--iteraciones 5"
 echo %~1| findstr /r "^[0-9][0-9]*$" >nul && set ARGS=--iteraciones %*
-"..\.venv\Scripts\python.exe" -u optimizador.py %ARGS%
+rem vigilante.py relanza el optimizador si se cae de golpe (fallo nativo de gmsh/pymeshlab)
+"..\.venv\Scripts\python.exe" -u vigilante.py %ARGS%
 echo.
 echo  Terminado. Pulsa una tecla para cerrar.
 pause >nul

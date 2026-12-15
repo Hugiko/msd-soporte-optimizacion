@@ -977,6 +977,7 @@ def main():
     ap.add_argument("--horas", type=float, default=8.0)
     ap.add_argument("--mensaje-app", default=None)
     ap.add_argument("--prueba", action="store_true")
+    ap.add_argument("--relanzado", type=int, default=0, help=argparse.SUPPRESS)   # lo pone vigilante.py tras una caida
     ap.add_argument("--sin-github", action="store_true", help="no subir los resultados a GitHub")
     ap.add_argument("--modelo", default=None, help="modelo de Ollama que propone (por defecto MODELO)")
     ap.add_argument("--sin-herramientas", dest="herramientas", action="store_false",
@@ -999,6 +1000,12 @@ def main():
         os.remove(PARAR)
     guardar_estado(en_marcha=True, carpeta=base, iteracion=0, iteraciones=a.iteraciones, inicio=fecha, fase="arrancando")
     avisos = Avisos(log, a.prueba, a.mensaje_app)
+    if a.relanzado:
+        log(f"*** El optimizador se cayo de golpe (fallo de memoria en una libreria nativa) y el vigilante lo ha "
+            f"relanzado (caida {a.relanzado}); continua desde la mejor pieza guardada")
+        avisos.texto("Optimizador relanzado tras una caida",
+                     f"El proceso se cerro de golpe (fallo nativo, caida {a.relanzado}). Se ha relanzado solo y continua "
+                     "desde la mejor pieza guardada.", color=0xE67E22)
     github = GitHub(log, activo=not a.sin_github)
     t_ini = time.time()
     try:
