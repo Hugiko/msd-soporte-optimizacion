@@ -175,6 +175,35 @@ puede garantizar por construcción: caja envolvente sin crecer en X ni Z y ≤ 1
 Pernos, asientos y bulón no se comprueban: están protegidos por construcción. No hay mínimo de masa quitada. Si la
 predicción del porqué no cuadra con la tensión del material quitado, se le avisa, pero no se rechaza.
 
+Además, sin gastar un cálculo de MAPDL, se rechaza una propuesta que casi no cambia la pieza (menos de 0,1 g): suele
+pasar cuando las formas caen fuera del material o dentro de zonas protegidas. Las zonas de baja tensión que se le
+pasan a Qwen ya excluyen el material protegido.
+
+## Arreglos automáticos (para que no se pierdan propuestas)
+
+- **Restos finos:** si un corte deja láminas de menos de 1,5 mm, se quitan enteras con formas «envolvente» que se
+  añaden a la operación. En tensión plana, una lámina tan fina no trabaja.
+- **Trozos sueltos y cavidades:** se quita el trozo suelto y se rellena la cavidad, salvo que el trozo toque material
+  protegido.
+- **Material añadido que queda suelto** (solo apoyado en una cara, sin volumen común): se desplaza 0,6–3 mm hacia la
+  pieza hasta que se une. Las caras inferiores en el aire se prolongan hacia abajo hasta apoyar.
+- **Mallado:**
+  - aristas no manifold tras el remallado: se reparan antes de refinar;
+  - triángulos que se cortan: se borran y se cierra el agujero;
+  - fallo de HXT: se pasa a Delaunay.
+- **MAPDL rechaza la forma de algún elemento:**
+  - se vuelve a mallar con h ×0,97 y, si sigue fallando, con Delaunay y h ×1,03;
+  - como último recurso se calcula con `SHPP,WARN`. Son unos pocos elementos de 60 000–70 000, y si falsean algo es
+    al alza (pico local), así que nunca hacen aceptar una pieza peor.
+- **Avisos de diseño a Qwen:**
+  - con más de 25 MPa de margen, o tras un refuerzo aceptado, se le pide quitar material en huecos grandes;
+  - cerca del límite y con mejoras pequeñas, se le propone reforzar y aligerar en la misma propuesta.
+- **Bloqueos:** Ctrl+C no corta la ejecución, porque se usa para copiar. Para pararla, `parar_optimizacion.bat`: termina
+  la iteración en curso y guarda.
+- **Reconstrucción:** si cambian las reglas (`REGLAS_VERSION`) o la receta no reproduce la masa, la mejor pieza se
+  reconstruye desde J con las reglas actuales y se recalcula antes de seguir.
+- **Git:** si `git` no está en el PATH de Windows, se busca en `C:\Program Files\Git`.
+
 ## Crear el bot de Discord (una sola vez, unos 10 minutos)
 
 1. Entra en <https://discord.com/developers/applications> con tu cuenta y pulsa **New Application**. Nombre, por
