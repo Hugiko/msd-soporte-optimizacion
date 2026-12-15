@@ -1,0 +1,32 @@
+{
+ "analisis": "La zona con mayor tensión está en [-16.22, -35.54, 18.03], con un máximo de 189 MPa, lo que deja un margen de 26 MPa. El objetivo es reducir la masa quitando material en zonas de baja tensión, aprovechando el margen de seguridad. Las zonas candidatas para aligerar incluyen aquellas con tensiones medias muy bajas, como en (53; -83; 31) y (-14; -161; 3). Se debe asegurar que los huecos cumplen con el requisito de techo de 45 grados o más y no afecten la integridad estructural.",
+ "operaciones": [
+  {
+   "tipo": "restar",
+   "formas": [
+    {
+     "forma": "cilindro",
+     "centro": [
+      53,
+      -83,
+      31
+     ],
+     "eje": [
+      0,
+      0,
+      1
+     ],
+     "radio": 4,
+     "altura": 10
+    }
+   ],
+   "zona": "centro (53; -83; 31) vm medio 0 MPa, max 0 MPa",
+   "porque": "Esta zona tiene una tensión media muy baja, por lo que es seguro quitar material aquí sin comprometer la estructura. Quitar material en esta zona reducirá la masa total de la pieza.",
+   "efecto_esperado": {
+    "masa_g": -2,
+    "tension": "igual",
+    "explicacion": "El material en esta zona no contribuye significativamente a la resistencia estructural, por lo que su eliminación no afectará la tensión máxima."
+   }
+  }
+ ]
+}
