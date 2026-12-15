@@ -681,7 +681,7 @@ def sugerencia_diseno(resultados_g, tipos_usados, m0):
     """Si los recortes se agotan (poca masa ganada) o solo se ha restado, se le empuja a disenar: reforzar + aligerar."""
     margen = ev.LIMITE - m0["metrica_MPa"]
     ultimo_suma = next((g for g in reversed(resultados_g) if g != 0.0), 0.0) > 0.1
-    if (ultimo_suma and margen > 15) or (not resultados_g and margen > 25):
+    if (ultimo_suma and margen > 15) or margen > 25:
         # ya se reforzo y hay margen: toca cobrarlo quitando material, no seguir sumando
         return (f"\nSUGERENCIA DEL PROGRAMA: ahora hay {margen:.0f} MPa de "
                 "margen hasta 215 (quiza porque un refuerzo anterior alivio la pieza). Esta vuelta aprovechalo: QUITA material (huecos, adelgazar placas, rebajar nervios) en las "

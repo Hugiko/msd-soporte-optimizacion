@@ -490,3 +490,173 @@ ajuste automatico: el corte dejaba un trozo suelto de 0.0 g, que se quita tambie
 - Restar cilindros en (54, -61, 30) radio 2.5 altura 10 reduce masa en -0.3 g sin afectar la tensión (181.4 -> 180.8 MPa), aunque se esperaba una reducción mayor de -3 g.
 
 [00:56:48] === Iteracion 3: pieza actual 2.1509 kg, 180.8 MPa
+[00:56:49]   vision: 4 vistas del mapa de tensiones en C:\Users\hugof\Desktop\Universidad\MSD\Trabajo\optimizador_ia\runs\2026-12-15_0043\003\vision
+[00:56:54]   GitHub: subido (Optimizador IA 2026-12-15_0043, iteracion 2: aceptada, 2.1509 kg, 180.8 MPa)
+----- Lo que ve qwen3-vl:8b-instruct en el mapa de tensiones
+En la vista frontal, las zonas rojas y amarillas están en las orejetas superiores (x≈-14.3, y≈-28.1, z≈48.6) y en el centro del cuerpo (x≈-73.0, y≈-118.0, z≈0). En la vista trasera, las zonas rojas se concentran en las orejetas traseras (x≈-14.3, y≈-28.1, z≈48.6) y en el centro inferior (x≈-73.0, y≈-118.0, z≈0). Las zonas azules, que indican baja tensión, se encuentran en la base (z=0) y en las zonas periféricas del cuerpo, como los bordes laterales y las áreas alrededor de los orificios. La carga parece pasar desde las orejetas hacia el centro del cuerpo y luego hacia la base, donde se disipa en zonas azules. Las zonas rojas y amarillas indican que la carga se concentra en las orejetas y en el centro del cuerpo, mientras que las zonas azules indican que el material en la base y en los bordes no está trabajando significativamente.
+
+[00:57:10]   Lo que ve qwen3-vl:8b-instruct en el mapa de tensiones: respuesta en 20 s (prompt de 4525 tokens de 8192)
+
+----- LECCIONES QUE LEE QWEN EN ESTA ITERACION ------------------------------
+- Evitar restar material en zonas de alta tensión, como en (61, -63, 4) donde la tensión subió a 932 MPa al quitar material que trabajaba a 73 MPa.
+- Evitar restar cilindros en (59, -61, 14) con espesor de 2.2 mm si la tensión media es baja pero hay zonas cercanas con alta tensión.
+- Zona (7, -161, 13) es de tensión muy baja (0 MPa) en placa de 8 mm normal Y; restar material aquí reduce masa en -0.5 g sin afectar la estructura crítica.
+- Zona (5, 14, 17) es de tensión baja (1 MPa) en placa de 8 mm normal Y; restar material aquí reduce masa sin afectar la estructura crítica.
+- Zona (59, -11, 22) es de tensión muy baja (0 MPa) en placa de 20 mm normal Z; restar material aquí reduce masa en -4.2 g sin afectar la estructura crítica.
+- Sumar nervios en zonas de alta tensión, como en [-15.36, -111.72, 20.54], reduce la tensión máxima de 191 MPa a 180.6 MPa con un aumento de masa de +15.2 g.
+- Evitar ajustes automáticos que eliminen láminas muy delgadas, como en (54, -61, 30) donde se eliminó una lámina de 0.1 mm.
+- Evitar alargar extrusiones para apoyar sobre la pieza si hay aire debajo, como en (54, -61, 30) donde se alargo 27.8 mm en [0.0, 0.0, -1.0].
+- Evitar huecos con techo a menos de 45 grados, por ejemplo en [-18.3, -111.3, 20.0]; inclinar a 45 grados o mas o hacerlos pasantes.
+- Restar cilindros en (54, -61, 30) radio 2.5 altura 10 reduce masa en -0.3 g sin afectar la tensión (181.4 -> 180.8 MPa), aunque se esperaba una reducción mayor de -3 g.
+
+
+----- LO QUE SE LE MANDA A QWEN EN LA ITERACION 3 ---------------------------
+ESTADO ACTUAL: masa 2.1509 kg, metrica 180.8 MPa (margen 34.2 MPa) con el maximo en [-16.22, -35.54, 18.03].
+Caja envolvente actual: X -41.5..67.3, Y -162.9..16.8, Z -0.0..64.8 mm.
+Taladros de perno (eje vertical, radio ~5,2): 1: (0.0; 0.0) asiento a z = 7.9; 2: (52.0; 1.6) asiento a z = 17.9; 3: (0.0; -148.1) asiento a z = 7.9; 4: (38.1; -147.0) asiento a z = 17.9.
+Orificios del bulon (radio 9,56, eje (-0,03; 1; 0)): centros (-21,4; -60,4; 44,7) y (-20,5; -89,0; 44,7); las orejetas de 6,4 mm de espesor rodean esos orificios.
+ZONAS QUE MAS TRABAJAN (tension alta: cuidado al quitar material aqui):
+- centro (-12; -33; 22) vm medio 6 MPa, max 181 MPa; material X -15..-2 (13 mm), Y -40..-13 (26 mm), Z 19..30 (11 mm); es una placa de 11 mm de espesor con normal Z; un hueco pasante segun Z cabe en X -15..-2 y Y -40..-13 (la placa entera); OJO, cerca esta el perno 1 en (0; 0): su macizo (r 13,5 mm en los pernos 1 y 3, 17 mm en los 2 y 4) esta protegido y lo que cortes dentro no quita nada
+- centro (-16; -90; 26) vm medio 15 MPa, max 177 MPa; material X -31..37 (68 mm), Y -118..-85 (34 mm), Z 21..36 (15 mm); es una placa de 15 mm de espesor con normal Z; un hueco pasante segun Z cabe en X -31..37 y Y -118..-85 (la placa entera)
+- centro (-15; -59; 26) vm medio 16 MPa, max 169 MPa; material X -32..33 (64 mm), Y -65..-33 (31 mm), Z 22..37 (16 mm); es una placa de 16 mm de espesor con normal Z; un hueco pasante segun Z cabe en X -32..33 y Y -65..-33 (la placa entera)
+- centro (-1; -90; 31) vm medio 10 MPa, max 164 MPa; material X -35..38 (74 mm), Y -106..-83 (23 mm), Z 25..58 (33 mm); es una placa de 23 mm de espesor con normal Y; un hueco pasante segun Y cabe en X -35..38 y Z 25..58 (la placa entera)
+- centro (-8; -89; 53) vm medio 18 MPa, max 157 MPa; material X -15..16 (31 mm), Y -92..-85 (8 mm), Z 25..60 (36 mm); es una placa de 8 mm de espesor con normal Y; un hueco pasante segun Y cabe en X -15..16 y Z 25..60 (la placa entera)
+- centro (-5; -60; 50) vm medio 18 MPa, max 157 MPa; material X -14..24 (37 mm), Y -64..-56 (8 mm), Z 26..59 (33 mm); es una placa de 8 mm de espesor con normal Y; un hueco pasante segun Y cabe en X -14..24 y Z 26..59 (la placa entera)
+- centro (-9; -60; 50) vm medio 17 MPa, max 156 MPa; material X -14..24 (37 mm), Y -64..-56 (8 mm), Z 25..61 (36 mm); es una placa de 8 mm de espesor con normal Y; un hueco pasante segun Y cabe en X -14..24 y Z 25..61 (la placa entera)
+- centro (-15; -111; 26) vm medio 4 MPa, max 155 MPa; material X -20..-2 (18 mm), Y -117..-84 (33 mm), Z -0..30 (30 mm); es una placa de 18 mm de espesor con normal X; un hueco pasante segun X cabe en Y -117..-84 y Z -0..30 (la placa entera)
+ZONAS QUE MENOS TRABAJAN (vm medio < 25 MPa, candidatas a aligerar):
+- centro (58; -61; 24) vm medio 0 MPa, max 0 MPa; material X 56..59 (3 mm), Y -62..-60 (2 mm), Z 18..26 (8 mm); es una placa de 2 mm de espesor con normal Y; demasiado pequena para un hueco pasante
+- centro (59; -61; 12) vm medio 0 MPa, max 3 MPa; material X 57..62 (4 mm), Y -62..-47 (15 mm), Z 0..25 (25 mm); es una placa de 4 mm de espesor con normal X; un hueco pasante segun X cabe en Y -62..-47 y Z 0..25 (la placa entera)
+- centro (61; -61; 12) vm medio 0 MPa, max 1 MPa; material X 57..62 (4 mm), Y -62..14 (76 mm), Z 1..19 (18 mm); es una placa de 4 mm de espesor con normal X; un hueco pasante segun X cabe en Y -62..14 y Z 1..19 (la placa entera)
+- centro (3; -162; 15) vm medio 0 MPa, max 5 MPa; material X 1..8 (6 mm), Y -163..-159 (4 mm), Z 0..22 (22 mm); es una placa de 4 mm de espesor con normal Y; un hueco pasante segun Y cabe en X 1..8 y Z 0..22 (la placa entera); OJO, cerca esta el perno 3 en (0; -148) y el perno 4 en (38; -147): su macizo (r 13,5 mm en los pernos 1 y 3, 17 mm en los 2 y 4) esta protegido y lo que cortes dentro no quita nada
+- centro (-6; 12; 18) vm medio 0 MPa, max 7 MPa; material X -9..5 (14 mm), Y 9..14 (5 mm), Z 0..22 (22 mm); es una placa de 5 mm de espesor con normal Y; un hueco pasante segun Y cabe en X -9..5 y Z 0..22 (la placa entera); OJO, cerca esta el perno 1 en (0; 0): su macizo (r 13,5 mm en los pernos 1 y 3, 17 mm en los 2 y 4) esta protegido y lo que cortes dentro no quita nada
+- centro (12; 12; 14) vm medio 0 MPa, max 11 MPa; material X -8..13 (22 mm), Y -14..13 (27 mm), Z 0..16 (16 mm); es una placa de 16 mm de espesor con normal Z; un hueco pasante segun Z cabe en X -8..13 y Y -14..13 (la placa entera); OJO, cerca esta el perno 1 en (0; 0): su macizo (r 13,5 mm en los pernos 1 y 3, 17 mm en los 2 y 4) esta protegido y lo que cortes dentro no quita nada
+- centro (15; -158; 12) vm medio 1 MPa, max 15 MPa; material X 15..16 (1 mm), Y -158..-157 (1 mm), Z -0..13 (13 mm); es una placa de 1 mm de espesor con normal X; demasiado pequena para un hueco pasante; OJO, cerca esta el perno 3 en (0; -148) y el perno 4 en (38; -147): su macizo (r 13,5 mm en los pernos 1 y 3, 17 mm en los 2 y 4) esta protegido y lo que cortes dentro no quita nada
+- centro (12; 8; 13) vm medio 1 MPa, max 22 MPa; material X 8..17 (9 mm), Y -15..15 (29 mm), Z 0..22 (22 mm); es una placa de 9 mm de espesor con normal X; un hueco pasante segun X cabe en Y -15..15 y Z 0..22 (la placa entera); OJO, cerca esta el perno 1 en (0; 0): su macizo (r 13,5 mm en los pernos 1 y 3, 17 mm en los 2 y 4) esta protegido y lo que cortes dentro no quita nada
+DESCRIPCION DEL MAPA DE TENSIONES (otro modelo que ha mirado las imagenes):
+En la vista frontal, las zonas rojas y amarillas están en las orejetas superiores (x≈-14.3, y≈-28.1, z≈48.6) y en el centro del cuerpo (x≈-73.0, y≈-118.0, z≈0). En la vista trasera, las zonas rojas se concentran en las orejetas traseras (x≈-14.3, y≈-28.1, z≈48.6) y en el centro inferior (x≈-73.0, y≈-118.0, z≈0). Las zonas azules, que indican baja tensión, se encuentran en la base (z=0) y en las zonas periféricas del cuerpo, como los bordes laterales y las áreas alrededor de los orificios. La carga parece pasar desde las orejetas hacia el centro del cuerpo y luego hacia la base, donde se disipa en zonas azules. Las zonas rojas y amarillas indican que la carga se concentra en las orejetas y en el centro del cuerpo, mientras que las zonas azules indican que el material en la base y en los bordes no está trabajando significativamente.
+HISTORIAL (con tus predicciones frente a los resultados):
+it 1: ACEPTADA: masa -2.8 g. Porque de la IA: restar en centro (54; -61; 30) vm medio 0 MPa, max 0 MPa; material X 52..55 (3 mm), Y -63..-60 (3 mm), Z 28..32 (4 mm); es una placa de 3 mm de espeso | porque: Esta zona tiene una tensión media muy baja, lo que permite aligerarla sin comprometer la integridad estructural. Al quitar material aquí, se reduce la masa total de la pieza. | espera -10 g y tension igual. PREDICCION frente a RESULTADO: masa: predijiste -10 g y el cambio real es -3 g; el material que quitas trabajaba a 14 MPa de media (maximo 82 MPa, 52 nodos); tension: esperabas 'igual' y ha ido asi ('igual': 180.6 -> 181.4 MPa, maximo en [-16.22, -35.54, 18.03]) Cambios quitados antes de calcular: ajuste automatico: alargar no bastaba; la forma se aleja 6.2 mm en la direccion [-0.86, -0.51, 0.0] de la cara problematica | ajuste automatico: queda una lamina de 0.1 mm cerca de [-12.5, 10.4, 8.7]; no trabaja, asi que se quita entera (5 zona(s)) | ajuste automatico: queda una lamina de 0.1 mm cer.
+it 2: ACEPTADA: masa -0.3 g. Porque de la IA: restar en centro (54; -61; 30) vm medio 0 MPa, max 0 MPa; material X 52..55 (3 mm), Y -63..-60 (3 mm), Z 28..32 (4 mm); es una placa de 3 mm de espeso | porque: Esta zona tiene una tensión media muy baja, lo que permite aligerarla sin comprometer la integridad estructural. Al quitar material aquí, se reduce la masa total de la pieza. | espera -3 g y tension igual. PREDICCION frente a RESULTADO: masa: predijiste -3 g y el cambio real es -0 g; el material que quitas trabajaba a 0 MPa de media (maximo 18 MPa, 53 nodos); tension: esperabas 'igual' y ha ido asi ('igual': 181.4 -> 180.8 MPa, maximo en [-16.22, -35.54, 18.03]) Cambios quitados antes de calcular: ajuste automatico: el corte dejaba un trozo suelto de 0.0 g, que se quita tambien.
+
+SUGERENCIA DEL PROGRAMA: los ultimos cambios apenas quitan masa; hasta ahora solo has restado. Esta vuelta prueba una IDEA DE DISENO: por ejemplo, sumar un nervio o cartela que alivie la zona del maximo ([-16.22, -35.54, 18.03]) y, en la MISMA propuesta, restar un hueco grande en una zona amplia de baja tension que ese refuerzo permita quitar; o cambiar una placa gruesa por una fina con nervios. Comprueba la masa neta con probar_cambio.
+
+Propon la siguiente modificacion.
+
+----- qwen3:14b piensa
+
+
+[00:57:35]   qwen3:14b: 26 s, prompt de 9701 tokens de 12288, pide 1 herramienta(s)
+
+----- HERRAMIENTA medir_material (uso 1/40) ---------------------------------
+pide:      {"punto": [-16.22, -35.54, 18.03], "direccion": [1, 0, 0]}
+resultado: recta por [-16.2, -35.5, 18.0] segun [1.0, 0.0, 0.0] (el punto esta FUERA del material): material desde [8.0, -35.5, 18.0] hasta [21.5, -35.5, 18.0] (13.5 mm); material desde [39.8, -35.5, 18.0] hasta [53.7, -35.5, 18.0] (13.9 mm); material desde [59.9, -35.5, 18.0] hasta [63.5, -35.5, 18.0] (3.6 mm)
+
+----- qwen3:14b piensa
+
+
+[00:57:40]   qwen3:14b: 5 s, prompt de 9942 tokens de 12288, pide 1 herramienta(s)
+
+----- HERRAMIENTA tension_en (uso 2/40) -------------------------------------
+pide:      {"punto": [-16.22, -35.54, 18.03], "radio": 6}
+resultado: alrededor de [-16.2, -35.5, 18.0] (r 6 mm): von Mises medio 67 MPa, maximo 181 MPa (35 nodos); limite 215 MPa
+
+----- qwen3:14b piensa
+
+
+[00:57:54]   qwen3:14b: 13 s, prompt de 10055 tokens de 12288, pide 1 herramienta(s)
+
+----- HERRAMIENTA probar_cambio (uso 3/40) ----------------------------------
+pide:      {"operacion": {"formas": [{"eje_x": [1, 0, 0], "forma": "extrusion", "normal": [0, 0, 1], "origen": [-15, -35, 18], "profundidad": 10, "puntos": [[0, 0], [5, 0], [0, 5]]}], "tipo": "sumar"}}
+resultado: VALIDO: +3.1 g; el material que anade se apoya en una zona que trabaja a 36 MPa de media (max 181): reforzar sirve donde la tension es alta [ajuste automatico: la forma 1 se alarga 15.9 mm en la direccion [0.0, 0.0, -1.0] para apoyar sobre la pieza lo que anades (habia 14.9 mm de aire debajo) (barrido [[0.0, 0.0, -15.91]]); ajuste automatico: la forma 1 se alarga 2.2 mm en la direccion [-0.71, -0.71, 0.0] para eliminar una lamina de 0.2 mm (barrido [[0.0, 0.0, -15.91], [-1.57, -1.57, 0.0]]); usa esta forma ajustada: {"formas": [{"eje_x": [1, 0, 0], "forma": "extrusion", "normal": [0, 0, 1], "origen": [-15, -35, 18], "profundidad": 10, "puntos": [[0, 0], [5, 0], [0, 5]], "barrido": [[0.0, 0.0, -15.91], [-1.57, -1.57, 0.0]]}], "tipo": "sumar"}]
+
+----- qwen3:14b piensa
+{"analisis": "La zona del maximo de tension esta en [-16.22, -35.54, 18.03] con una tension de 181 MPa. La tension media en esta zona es de 67 MPa. Se ha probado la adicion de un nervio triangular en esta zona y ha resultado valida, aunque aumenta la masa en +3.1 g. Esta adicion puede ayudar a reducir la tension en esta zona, lo que permitira quitar material en otras zonas de baja tension sin comprometer la integridad estructural. La estrategia sera sumar este nervio y luego probar quitar material en zonas de baja tension.",
+ "operaciones": [{"tipo": "sumar", "formas": [{"eje_x": [1, 0, 0], "forma": "extrusion", "normal": [0, 0, 1], "origen": [-15, -35, 18], "profundidad": 10, "puntos": [[0, 0], [5, 0], [0, 5]], "barrido": [[0.0, 0.0, -15.91], [-1.57, -1.57, 0.0]]}], "zona": "[-16.22, -35.54, 18.03] con tension media de 67 MPa y maxima de 181 MPa", "porque": "Esta zona esta trabajando a alta tension y la adicion de un nervio puede ayudar a reducir esta tension, permitiendo quitar material en otras zonas de baja tension.", "efecto_esperado": {"masa_g": 3.1, "tension": "baja", "explicacion": "Se espera que la adicion del nervio reduzca la tension en esta zona, permitiendo quitar material en otras zonas de baja tension."}}]}
+
+[00:58:48]   qwen3:14b: 53 s, prompt de 10514 tokens de 12288
+
+----- PROPUESTA DE QWEN (ordenada) ------------------------------------------
+ANALISIS: La zona del maximo de tension esta en [-16.22, -35.54, 18.03] con una tension de 181 MPa. La tension media en esta zona es de 67 MPa. Se ha probado la adicion de un nervio triangular en esta zona y ha resultado valida, aunque aumenta la masa en +3.1 g. Esta adicion puede ayudar a reducir la tension en esta zona, lo que permitira quitar material en otras zonas de baja tension sin comprometer la integridad estructural. La estrategia sera sumar este nervio y luego probar quitar material en zonas de baja tension.
+CAMBIO 1: sumar
+   zona:    [-16.22, -35.54, 18.03] con tension media de 67 MPa y maxima de 181 MPa
+   porque:  Esta zona esta trabajando a alta tension y la adicion de un nervio puede ayudar a reducir esta tension, permitiendo quitar material en otras zonas de baja tension.
+   espera:  3.1 g, tension baja - Se espera que la adicion del nervio reduzca la tension en esta zona, permitiendo quitar material en otras zonas de baja tension.
+   forma:   {"tipo": "sumar", "formas": [{"eje_x": [1, 0, 0], "forma": "extrusion", "normal": [0, 0, 1], "origen": [-15, -35, 18], "profundidad": 10, "puntos": [[0, 0], [5, 0], [0, 5]], "barrido": [[0.0, 0.0, -15.91], [-1.57, -1.57, 0.0]]}]}
+
+[00:58:56]   superficie remallada: 30880 triangulos (6 s)
+[00:59:03]   malla h=3.5: 129325 nodos, 73659 tetraedros, 1 superficies (6 s)
+[00:59:03]   129325 nodos > 128000: se engrosan los refinos x1.09 y el tamano general a 3.57 mm
+[00:59:09]   superficie remallada: 29684 triangulos (7 s)
+[00:59:15]   malla h=3.5732667367472803: 121151 nodos, 68365 tetraedros, 1 superficies (6 s)
+[00:59:15]   selecciones: BASE 4886, PERNO1 400, ARANDELA1 230, PERNO2 846, ARANDELA2 232, PERNO3 390, ARANDELA3 252, PERNO4 834, ARANDELA4 230, BULON 1477 | asientos z = 7.88, 17.89, 7.88, 17.89
+[00:59:16] Lanzando MAPDL: model.inp (timeout 1800s)
+[00:59:22]   [fase] 3  /PREP7
+[00:59:26]   [fase] 259321  /SOLU
+[00:59:26]   [solver] 259324  EQSLV,SPARSE
+[00:59:26]   [fase] 259331  /POST1
+[00:59:27]   [AVISO] *** WARNING ***                         ELAPSED TIME =       7.817   TIME= 00:59:24
+[00:59:27]   [malla] NUMBER OF ELEMENTS GENERATED=        681
+[00:59:27]   [malla] NUMBER OF ELEMENTS GENERATED=         92
+[00:59:27]   [malla] NUMBER OF ELEMENTS GENERATED=         74
+[00:59:27]   [malla] NUMBER OF ELEMENTS GENERATED=         89
+[00:59:27]   [malla] NUMBER OF ELEMENTS GENERATED=         78
+[00:59:27]   [malla] NUMBER OF ELEMENTS GENERATED=       2118
+[00:59:27]   [fase] ***** ROUTINE COMPLETED *****  ELAPSED TIME =         8.161
+[00:59:27]   [solver] USE SPARSE MATRIX DIRECT SOLVER
+[00:59:27]   [AVISO] *** WARNING ***                         ELAPSED TIME =       8.530   TIME= 00:59:25
+[00:59:27]   [solver] EQUATION SOLVER OPTION. . . . . . . . . . . . .SPARSE
+[00:59:27]   [AVISO] *** WARNING ***                         ELAPSED TIME =       9.214   TIME= 00:59:26
+[00:59:30]   [solver] SPARSE MATRIX DIRECT SOLVER.
+[00:59:32]   [solver] Equation solver memory allocated                     =  2148.713 MB
+[00:59:32]   [solver] Equation solver memory required for in-core mode     =  2057.872 MB
+[00:59:32]   [solver] Equation solver memory required for out-of-core mode =   570.645 MB
+[00:59:32]   [solver] The Sparse Matrix Solver is currently running in the in-core memory
+[00:59:38]   [solver] Sparse solver maximum pivot= 63855687.6 at node 24376 UX.
+[00:59:38]   [solver] Sparse solver minimum pivot= 59.9751081 at node 47398 UX.
+[00:59:38]   [solver] Sparse solver minimum pivot in absolute value= 59.9751081 at node 47398
+[01:01:48]   [fase] ***** ROUTINE COMPLETED *****  ELAPSED TIME =       150.701
+[01:01:49]   [AVISO] *** WARNING ***                         ELAPSED TIME =     151.822   TIME= 01:01:48
+[01:01:49]   [AVISO] *** WARNING ***                         ELAPSED TIME =     151.837   TIME= 01:01:48
+[01:01:49]   [AVISO] *** WARNING ***                         ELAPSED TIME =     151.851   TIME= 01:01:48
+[01:01:49]   [fase] ***** ROUTINE COMPLETED *****  ELAPSED TIME =       152.026
+[01:02:00]   [fase] Elapsed time spent pre-processing model (/PREP7)  :        0.9 seconds
+[01:02:00]   [solver] Elapsed time in equation solver                :       88.5 seconds
+[01:02:00]   [fase] Elapsed time spent post-processing model (/POST1) :        1.3 seconds
+[01:02:00]   [solver] Equation solver used                              :            Sparse (symmetric)
+[01:02:00]   [solver] Sparse direct equation solver computational rate  :       50.2 Gflops
+[01:02:00] MAPDL termino: estado=ok codigo=0 tiempo=163.7s
+[01:02:00]   masa 2.1540 kg | metrica 770.3 MPa (bruta 876.7) en [-16.55, -36.05, 17.59] | u 0.093 mm | 121151 nodos | 190 s
+[01:02:01]   DESCARTADA (supera 215 MPa): 2.1540 kg (+3.1 g), 770.3 MPa
+[01:02:01]   PREDICCION frente a RESULTADO: masa: predijiste +3 g y el cambio real es +3 g; tension: esperabas 'baja' y NO ha ido asi ('sube': 180.8 -> 770.3 MPa, maximo en [-16.55, -36.05, 17.59])
+----- qwen3:14b actualiza sus lecciones
+{
+  "lecciones": [
+    "Evitar restar material en zonas de alta tensión, como en (61, -63, 4) donde la tensión subió a 932 MPa al quitar material que trabajaba a 73 MPa.",
+    "Evitar restar cilindros en (59, -61, 14) con espesor de 2.2 mm si la tensión media es baja pero hay zonas cercanas con alta tensión.",
+    "Zona (7, -161, 13) es de tensión muy baja (0 MPa) en placa de 8 mm normal Y; restar material aquí reduce masa en -0.5 g sin afectar la estructura crítica.",
+    "Zona (5, 14, 17) es de tensión baja (1 MPa) en placa de 8 mm normal Y; restar material aquí reduce masa sin afectar la estructura crítica.",
+    "Zona (59, -11, 22) es de tensión muy baja (0 MPa) en placa de 20 mm normal Z; restar material aquí reduce masa en -4.2 g sin afectar la estructura crítica.",
+    "Sumar nervios en zonas de alta tensión, como en [-15.36, -111.72, 20.54], reduce la tensión máxima de 191 MPa a 180.6 MPa con un aumento de masa de +15.2 g.",
+    "Evitar ajustes automáticos que eliminen láminas muy delgadas, como en (54, -61, 30) donde se eliminó una lámina de 0.1 mm.",
+    "Evitar alargar extrusiones para apoyar sobre la pieza si hay aire debajo, como en (54, -61, 30) donde se alargo 27.8 mm en [0.0, 0.0, -1.0].",
+    "Evitar sumar nervios en zonas de alta tensión, como en [-16.22, -35.54, 18.03], donde la tensión subió de 180.8 MPa a 770.3 MPa al añadir material.",
+    "Restar cilindros en (54, -61, 30) radio 2.5 altura 10 reduce masa en -0.3 g sin afectar la tensión (181.4 -> 180.8 MPa), aunque se esperaba una reducción mayor de -3 g."
+  ]
+}
+
+[01:02:41]   qwen3:14b actualiza sus lecciones: respuesta en 40 s (prompt de 1515 tokens de 12288)
+
+----- LECCIONES GUARDADAS EN memoria\lecciones.md ---------------------------
+- Evitar restar material en zonas de alta tensión, como en (61, -63, 4) donde la tensión subió a 932 MPa al quitar material que trabajaba a 73 MPa.
+- Evitar restar cilindros en (59, -61, 14) con espesor de 2.2 mm si la tensión media es baja pero hay zonas cercanas con alta tensión.
+- Zona (7, -161, 13) es de tensión muy baja (0 MPa) en placa de 8 mm normal Y; restar material aquí reduce masa en -0.5 g sin afectar la estructura crítica.
+- Zona (5, 14, 17) es de tensión baja (1 MPa) en placa de 8 mm normal Y; restar material aquí reduce masa sin afectar la estructura crítica.
+- Zona (59, -11, 22) es de tensión muy baja (0 MPa) en placa de 20 mm normal Z; restar material aquí reduce masa en -4.2 g sin afectar la estructura crítica.
+- Sumar nervios en zonas de alta tensión, como en [-15.36, -111.72, 20.54], reduce la tensión máxima de 191 MPa a 180.6 MPa con un aumento de masa de +15.2 g.
+- Evitar ajustes automáticos que eliminen láminas muy delgadas, como en (54, -61, 30) donde se eliminó una lámina de 0.1 mm.
+- Evitar alargar extrusiones para apoyar sobre la pieza si hay aire debajo, como en (54, -61, 30) donde se alargo 27.8 mm en [0.0, 0.0, -1.0].
+- Evitar sumar nervios en zonas de alta tensión, como en [-16.22, -35.54, 18.03], donde la tensión subió de 180.8 MPa a 770.3 MPa al añadir material.
+- Restar cilindros en (54, -61, 30) radio 2.5 altura 10 reduce masa en -0.3 g sin afectar la tensión (181.4 -> 180.8 MPa), aunque se esperaba una reducción mayor de -3 g.
+
+[01:02:41] === Iteracion 4: pieza actual 2.1509 kg, 180.8 MPa
