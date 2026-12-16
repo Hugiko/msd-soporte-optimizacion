@@ -1,5 +1,5 @@
 {
-"generado": "2026-12-16T21:43:23",
+"generado": "2026-12-16T21:50:03",
 "limite_MPa": 215.0,
 "J": {
 "masa_kg": 2.187,
@@ -7,29 +7,29 @@
 },
 "estado": {
 "en_marcha": true,
-"iteracion": 10,
+"iteracion": 11,
 "iteraciones": 60,
 "inicio": "2026-12-16_2104",
-"fase": "ESO: calculando con MAPDL",
-"actualizado": "2026-12-16T21:39:50",
-"masa_kg": 2.059635022428692,
-"metrica_MPa": 190.78487374971922,
-"ultima_decision": "DESCARTADA (supera 215 MPa) (amplificacion)"
-},
-"pieza": {
-"id": "2026-12-16_2104/010",
-"ejecucion": "2026-12-16_2104",
-"iteracion": 10,
+"fase": "amplificacion: calculando con MAPDL",
+"actualizado": "2026-12-16T21:43:39",
 "masa_kg": 2.0559264203619856,
 "metrica_MPa": 181.58006751846517,
+"ultima_decision": "ACEPTADA (ESO)"
+},
+"pieza": {
+"id": "2026-12-16_2104/011",
+"ejecucion": "2026-12-16_2104",
+"iteracion": 11,
+"masa_kg": 2.0535978831544415,
+"metrica_MPa": 182.890069104026,
 "max_xyz": [
 -18.53,
 -46.11,
 26.63
 ],
 "tiene_png": true,
-"nv": 15147,
-"nt": 30514,
+"nv": 15118,
+"nt": 30452,
 "caja": [
 [
 -41.459999084472656,
@@ -44,8 +44,8 @@
 ]
 },
 "resumen": {
-"vueltas": 70,
-"aceptadas": 40,
+"vueltas": 71,
+"aceptadas": 41,
 "descartadas": 12,
 "ejecuciones": 12
 },
@@ -964,31 +964,37 @@
 "zona": "placa de 24 mm con normal Y en (51; -100; 7)"
 }
 ]
+},
+{
+"ejecucion": "2026-12-16_2104",
+"iteracion": 11,
+"decision": "ACEPTADA",
+"masa_kg": 2.0535978831544415,
+"metrica_MPa": 182.890069104026,
+"max_xyz": [
+-18.53,
+-46.11,
+26.63
+],
+"analisis": "El recorte anterior se acepto con 33 MPa de margen: se prueba el mismo con la seccion 1.3 veces mayor (busqueda en linea, intento 1).",
+"historial": "it 11: ACEPTADA [amplificacion, paso automatico del programa, no tuyo]: masa -2.3 g, 181.6 -> 182.9 MPa (maximo en [-18.53, -46.11, 26.63]). Recortes en: placa de 4 mm con normal X en (56; -98; 17); placa de 24 mm con normal Y en (51; -100; 7)",
+"cambios": [
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "amplificacion automatica: el recorte anterior se acepto con margen; se prueba con la seccion 1.3 veces mayor. Antes: paso automatico ESO: la celda trabaja a 1 MPa de media y 16 MPa como maximo (limite 215); el material poco cargado apenas lleva carga y se puede quitar",
+"zona": "placa de 4 mm con normal X en (56; -98; 17)"
+},
+{
+"tipo": "restar",
+"formas": 8,
+"porque": "amplificacion automatica: el recorte anterior se acepto con margen; se prueba con la seccion 1.3 veces mayor. Antes: paso automatico ESO: la celda trabaja a 2 MPa de media y 17 MPa como maximo (limite 215); el material poco cargado apenas lleva carga y se puede quitar",
+"zona": "placa de 24 mm con normal Y en (51; -100; 7)"
+}
+]
 }
 ],
 "vueltas": [
-{
-"ejecucion": "2026-12-14_2328",
-"iteracion": 5,
-"decision": "?",
-"masa_kg": 2.157887595443182,
-"metrica_MPa": 227.1348915872785,
-"max_xyz": [
--16.47,
--35.97,
-5.6
-],
-"analisis": "La zona con el maximo de tension esta en [-16.22, -35.54, 18.03] con una tension media de 64 MPa y maxima de 181 MPa. La estrategia sera reforzar esta zona con un nervio y al mismo tiempo quitar material de una zona de baja tension para compensar la masa añadida por el nervio.",
-"historial": "",
-"cambios": [
-{
-"tipo": "sumar",
-"formas": 1,
-"porque": "Esta zona tiene una alta tension y es el punto maximo. Sumar un nervio aqui puede ayudar a redistribuir la tension y reducir la tension maxima.",
-"zona": "[-16.22, -35.54, 18.03], vm medio 64 MPa, maximo 181 MPa"
-}
-]
-},
 {
 "ejecucion": "2026-12-15_0010",
 "iteracion": 1,
@@ -2345,6 +2351,34 @@
 "tipo": "restar",
 "formas": 8,
 "porque": "paso automatico ESO: la celda trabaja a 2 MPa de media y 17 MPa como maximo (limite 215); el material poco cargado apenas lleva carga y se puede quitar",
+"zona": "placa de 24 mm con normal Y en (51; -100; 7)"
+}
+]
+},
+{
+"ejecucion": "2026-12-16_2104",
+"iteracion": 11,
+"decision": "ACEPTADA",
+"masa_kg": 2.0535978831544415,
+"metrica_MPa": 182.890069104026,
+"max_xyz": [
+-18.53,
+-46.11,
+26.63
+],
+"analisis": "El recorte anterior se acepto con 33 MPa de margen: se prueba el mismo con la seccion 1.3 veces mayor (busqueda en linea, intento 1).",
+"historial": "it 11: ACEPTADA [amplificacion, paso automatico del programa, no tuyo]: masa -2.3 g, 181.6 -> 182.9 MPa (maximo en [-18.53, -46.11, 26.63]). Recortes en: placa de 4 mm con normal X en (56; -98; 17); placa de 24 mm con normal Y en (51; -100; 7)",
+"cambios": [
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "amplificacion automatica: el recorte anterior se acepto con margen; se prueba con la seccion 1.3 veces mayor. Antes: paso automatico ESO: la celda trabaja a 1 MPa de media y 16 MPa como maximo (limite 215); el material poco cargado apenas lleva carga y se puede quitar",
+"zona": "placa de 4 mm con normal X en (56; -98; 17)"
+},
+{
+"tipo": "restar",
+"formas": 8,
+"porque": "amplificacion automatica: el recorte anterior se acepto con margen; se prueba con la seccion 1.3 veces mayor. Antes: paso automatico ESO: la celda trabaja a 2 MPa de media y 17 MPa como maximo (limite 215); el material poco cargado apenas lleva carga y se puede quitar",
 "zona": "placa de 24 mm con normal Y en (51; -100; 7)"
 }
 ]

@@ -115,7 +115,7 @@ def _exportar():
     aceptados, todas = [], []
     for v in vueltas:
         corto = {k: v[k] for k in ("ejecucion", "iteracion", "decision", "masa_kg", "metrica_MPa", "max_xyz",
-                                   "analisis", "historial") if k in v}
+                                   "analisis", "historial", "automatico") if k in v}
         corto["cambios"] = v.get("cambios", [])
         todas.append(corto)
         if v["decision"].startswith("ACEPTADA") and v["masa_kg"] is not None:
