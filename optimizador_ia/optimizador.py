@@ -883,6 +883,8 @@ class GitHub:
                 self.log(f"  (GitHub: no se pudo subir: {e}; se reintenta en la siguiente)")
 
     def subir(self, mensaje):
+        import panel                                 # datos del panel web publico (panel/, GitHub Pages)
+        panel.exportar(self.log)
         if not self.activo:
             return
         import threading

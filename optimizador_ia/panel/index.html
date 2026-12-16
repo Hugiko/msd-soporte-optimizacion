@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soporte 6 · optimizador IA</title>
+<meta name="description" content="Panel en directo del optimizador con IA local (Qwen + MAPDL) del Soporte 6, MSD Universidad de Zaragoza.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f4f5f7; --panel: #ffffff; --ink: #14181f; --ink2: #555e6b; --line: #e2e5ea;
+  --accent: #2563eb; --ok: #15803d; --okbg: #dcfce7; --bad: #b91c1c; --badbg: #fee2e2;
+  --warn: #b45309; --warnbg: #fef3c7; --mute: #6b7280; --mutebg: #eef0f3; --viewer: #e9ecf1;
+  --shadow: 0 1px 2px rgba(16,24,40,.06), 0 1px 3px rgba(16,24,40,.08);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1117; --panel: #161b22; --ink: #e6edf3; --ink2: #9aa6b2; --line: #2a313c;
+    --accent: #60a5fa; --ok: #4ade80; --okbg: #12301d; --bad: #f87171; --badbg: #3a1515;
+    --warn: #fbbf24; --warnbg: #3a2c0c; --mute: #9aa6b2; --mutebg: #222a35; --viewer: #0f141b;
+    --shadow: none;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1117; --panel: #161b22; --ink: #e6edf3; --ink2: #9aa6b2; --line: #2a313c;
+  --accent: #60a5fa; --ok: #4ade80; --okbg: #12301d; --bad: #f87171; --badbg: #3a1515;
+  --warn: #fbbf24; --warnbg: #3a2c0c; --mute: #9aa6b2; --mutebg: #222a35; --viewer: #0f141b;
+  --shadow: none;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font: 15px/1.5 Inter, system-ui, sans-serif; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 24px 16px 48px; }
+header { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: flex-end; justify-content: space-between; margin-bottom: 20px; }
+h1 { font-size: 26px; line-height: 1.2; margin: 0; letter-spacing: -.01em; }
+.sub { color: var(--ink2); margin-top: 4px; }
+.pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; font-weight: 600; font-size: 14px; background: var(--mutebg); color: var(--mute); }
+.pill .dot { width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+.pill.on { background: var(--okbg); color: var(--ok); }
+.pill.on .dot { animation: latido 1.6s ease-in-out infinite; }
+.pill.warn { background: var(--warnbg); color: var(--warn); }
+@keyframes latido { 50% { opacity: .25; } }
+.meta { color: var(--ink2); font-size: 13px; margin-top: 6px; text-align: right; }
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+.kpi { padding: 14px 16px; }
+.kpi .lab { color: var(--ink2); font-size: 13px; }
+.kpi .val { font-size: 28px; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.kpi .val small { font-size: 15px; font-weight: 500; color: var(--ink2); margin-left: 3px; }
+.kpi .det { font-size: 13px; color: var(--ink2); font-variant-numeric: tabular-nums; }
+.good { color: var(--ok); } .badc { color: var(--bad); }
+.meter { height: 6px; background: var(--mutebg); border-radius: 3px; margin-top: 8px; overflow: hidden; }
+.meter i { display: block; height: 100%; background: var(--accent); border-radius: 3px; }
+.main { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 16px; margin-bottom: 16px; }
+.box { padding: 16px; }
+.box h2 { font-size: 16px; margin: 0 0 4px; }
+.box .hint { color: var(--ink2); font-size: 13px; margin: 0 0 12px; }
+#visor { position: relative; height: 460px; border-radius: 10px; overflow: hidden; background: var(--viewer); }
+#visor canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+#visor .carga { position: absolute; inset: 0; display: grid; place-items: center; color: var(--ink2); font-size: 14px; }
+.leyenda { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: 12px; color: var(--ink2); font-variant-numeric: tabular-nums; }
+.leyenda .barra { flex: 1; height: 10px; border-radius: 5px; }
+.ctrl { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+button { font: inherit; font-size: 13px; padding: 5px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
+button:hover { border-color: var(--accent); }
+button[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+.graf svg { width: 100%; height: auto; display: block; }
+.graf text { fill: var(--ink2); font: 11px Inter, sans-serif; }
+.graf .eje { stroke: var(--line); }
+.lista { display: flex; flex-direction: column; gap: 10px; }
+.vuelta { padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; }
+.vuelta .cab { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; font-size: 13px; color: var(--ink2); font-variant-numeric: tabular-nums; }
+.vuelta .cab b { color: var(--ink); font-size: 14px; }
+.badge { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; background: var(--mutebg); color: var(--mute); }
+.badge.ok { background: var(--okbg); color: var(--ok); }
+.badge.no { background: var(--badbg); color: var(--bad); }
+.vuelta p { margin: 8px 0 0; font-size: 14px; }
+.vuelta ul { margin: 6px 0 0; padding-left: 18px; font-size: 13px; color: var(--ink2); }
+.dos { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 16px; }
+.lecc { margin: 0; padding-left: 18px; font-size: 14px; }
+.lecc li { margin-bottom: 6px; }
+footer { margin-top: 24px; color: var(--ink2); font-size: 13px; }
+.mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12px; }
+.tema { margin-left: 8px; }
+@media (max-width: 900px) {
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .main, .dos { grid-template-columns: minmax(0, 1fr); }
+  #visor { height: 340px; }
+  .meta { text-align: left; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Soporte 6 · optimizador con IA local</h1>
+      <div class="sub">Qwen 3 (14B) propone cambios de diseño · MAPDL los calcula · todo automático · MSD, Universidad de Zaragoza</div>
+    </div>
+    <div>
+      <span id="estado" class="pill"><span class="dot"></span><span id="estado-txt">Cargando…</span></span>
+      <button class="tema" id="tema" title="Cambiar tema">◐</button>
+      <div class="meta" id="actualizado"></div>
+    </div>
+  </header>
+
+  <section class="kpis">
+    <div class="card kpi"><div class="lab">Masa de la pieza actual</div><div class="val" id="k-masa">–</div><div class="det" id="k-masa-d"></div></div>
+    <div class="card kpi"><div class="lab">Von Mises máximo (límite 215 MPa)</div><div class="val" id="k-vm">–</div><div class="meter"><i id="k-vm-bar" style="width:0"></i></div><div class="det" id="k-vm-d"></div></div>
+    <div class="card kpi"><div class="lab">Cambios aceptados</div><div class="val" id="k-acep">–</div><div class="det" id="k-acep-d"></div></div>
+    <div class="card kpi"><div class="lab">Ahora mismo</div><div class="val" id="k-it" style="font-size:22px">–</div><div class="det" id="k-it-d"></div></div>
+  </section>
+
+  <section class="main">
+    <div class="card box">
+      <h2>Pieza actual: mapa de tensiones de von Mises</h2>
+      <p class="hint" id="pieza-id">Arrastra para girar, rueda o pellizco para acercar. El punto marca el máximo.</p>
+      <div id="visor"><div class="carga" id="visor-carga">Cargando la pieza…</div></div>
+      <div class="leyenda"><span>0 MPa</span><div class="barra" id="barra"></div><span>215 MPa</span></div>
+      <div class="ctrl">
+        <button id="b-giro" aria-pressed="true">Girar solo</button>
+        <button id="b-alambre" aria-pressed="false">Malla</button>
+        <button id="b-reset">Vista inicial</button>
+      </div>
+    </div>
+    <div class="card box graf">
+      <h2>Evolución</h2>
+      <p class="hint">Cada punto es un cambio aceptado, desde la pieza J del informe.</p>
+      <div id="g-masa"></div>
+      <div id="g-vm" style="margin-top:14px"></div>
+    </div>
+  </section>
+
+  <section class="dos">
+    <div class="card box">
+      <h2>Últimas vueltas</h2>
+      <p class="hint">Lo que propuso Qwen y lo que decidió el cálculo.</p>
+      <div class="lista" id="vueltas"></div>
+    </div>
+    <div class="card box">
+      <h2>Lo que ha aprendido</h2>
+      <p class="hint">Lecciones que Qwen escribe y reescribe tras cada vuelta (memoria persistente).</p>
+      <ol class="lecc" id="lecciones"></ol>
+    </div>
+  </section>
+
+  <footer>
+    Resultado experimental: la pieza del informe sigue siendo la J (2,187 kg, 199,5 MPa). Cualquier pieza de aquí debe verificarse en Workbench antes de usarse.
+    Tensiones calibradas con la J; zonas de apoyo y pernos excluidas de la métrica. Se actualiza tras cada iteración.
+  </footer>
+</div>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+const LIM = 215;
+const $ = (id) => document.getElementById(id);
+const fmt = (x, d = 1) => x == null ? "–" : x.toLocaleString("es-ES", { minimumFractionDigits: d, maximumFractionDigits: d });
+
+// ---------- tema ----------
+(() => {
+  let t = null;
+  try { t = localStorage.getItem("tema"); } catch (e) {}
+  if (t) document.documentElement.dataset.theme = t;
+  $("tema").onclick = () => {
+    const osc = matchMedia("(prefers-color-scheme: dark)").matches;
+    const cur = document.documentElement.dataset.theme || (osc ? "dark" : "light");
+    const nuevo = cur === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = nuevo;
+    try { localStorage.setItem("tema", nuevo); } catch (e) {}
+    pintarFondo();
+  };
+})();
+
+// ---------- mapa de color (turbo) ----------
+function turbo(t) {
+  t = Math.min(1, Math.max(0, t));
+  const r = 0.13572138 + t * (4.6153926 + t * (-42.66032258 + t * (132.13108234 + t * (-152.94239396 + t * 59.28637943))));
+  const g = 0.09140261 + t * (2.19418839 + t * (4.84296658 + t * (-14.18503333 + t * (4.27729857 + t * 2.82956604))));
+  const b = 0.1066733 + t * (12.64194608 + t * (-60.58204836 + t * (110.36276771 + t * (-89.90310912 + t * 27.34824973))));
+  return [Math.min(1, Math.max(0, r)), Math.min(1, Math.max(0, g)), Math.min(1, Math.max(0, b))];
+}
+$("barra").style.background = "linear-gradient(90deg," +
+  Array.from({ length: 11 }, (_, i) => { const c = turbo(i / 10).map((v) => Math.round(v * 255)); return `rgb(${c})`; }).join(",") + ")";
+
+// ---------- visor 3D ----------
+const visor = $("visor");
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+visor.appendChild(renderer.domElement);
+const escena = new THREE.Scene();
+const camara = new THREE.PerspectiveCamera(35, 1, 1, 5000);
+const controles = new OrbitControls(camara, renderer.domElement);
+controles.enableDamping = true;
+controles.autoRotate = true;
+controles.autoRotateSpeed = 0.8;
+escena.add(new THREE.HemisphereLight(0xffffff, 0x445566, 1.6));
+const sol = new THREE.DirectionalLight(0xffffff, 1.4);
+sol.position.set(1, 2, 1.5);
+escena.add(sol);
+const grupo = new THREE.Group();
+grupo.rotation.x = -Math.PI / 2;            // la pieza tiene Z hacia arriba
+escena.add(grupo);
+let malla = null, alambre = null, marca = null, vistaIni = null, piezaId = null;
+
+function pintarFondo() {
+  const c = getComputedStyle(document.documentElement).getPropertyValue("--viewer").trim() || "#e9ecf1";
+  renderer.setClearColor(c);
+}
+pintarFondo();
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", pintarFondo);
+
+function tamano() {
+  const w = visor.clientWidth, h = visor.clientHeight;
+  renderer.setSize(w, h, false);
+  camara.aspect = w / h;
+  camara.updateProjectionMatrix();
+}
+new ResizeObserver(tamano).observe(visor);
+tamano();
+(function bucle() { controles.update(); renderer.render(escena, camara); requestAnimationFrame(bucle); })();
+
+async function cargarPieza(p) {
+  const r = await fetch("pieza.bin?v=" + encodeURIComponent(p.id));
+  if (!r.ok) throw new Error("sin pieza.bin");
+  const buf = await r.arrayBuffer();
+  const pos = new Float32Array(buf, 0, p.nv * 3);
+  const vm = new Float32Array(buf, p.nv * 12, p.nv);
+  const idx = new Uint32Array(buf, p.nv * 16, p.nt * 3);
+  const col = new Float32Array(p.nv * 3);
+  for (let i = 0; i < p.nv; i++) { const c = turbo(vm[i] / LIM); col[3 * i] = c[0]; col[3 * i + 1] = c[1]; col[3 * i + 2] = c[2]; }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+  geo.setAttribute("color", new THREE.BufferAttribute(col, 3));
+  geo.setIndex(new THREE.BufferAttribute(idx, 1));
+  geo.computeVertexNormals();
+  for (const o of [malla, alambre, marca]) if (o) { grupo.remove(o); o.geometry.dispose(); }
+  malla = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.65, metalness: 0.05, side: THREE.DoubleSide }));
+  alambre = new THREE.LineSegments(new THREE.WireframeGeometry(geo), new THREE.LineBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.18 }));
+  alambre.visible = $("b-alambre").getAttribute("aria-pressed") === "true";
+  grupo.add(malla, alambre);
+  if (p.max_xyz) {
+    marca = new THREE.Mesh(new THREE.SphereGeometry(2.2, 20, 14), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+    marca.position.set(...p.max_xyz);
+    const aro = new THREE.Mesh(new THREE.SphereGeometry(3.2, 20, 14), new THREE.MeshBasicMaterial({ color: 0x000000, wireframe: true }));
+    marca.add(aro);
+    grupo.add(marca);
+  }
+  geo.computeBoundingSphere();
+  const bs = geo.boundingSphere;
+  const centro = bs.center.clone().applyEuler(grupo.rotation);
+  if (!vistaIni) {
+    const dist = (bs.radius / Math.sin(THREE.MathUtils.degToRad(camara.fov / 2))) * Math.max(1, 1 / camara.aspect) * 1.05;
+    const dir = new THREE.Vector3(1.15, 0.95, 1.35).normalize();
+    vistaIni = { pos: centro.clone().addScaledVector(dir, dist), obj: centro };
+    camara.position.copy(vistaIni.pos);
+    controles.target.copy(centro);
+  }
+  $("visor-carga").style.display = "none";
+}
+$("b-giro").onclick = (e) => { controles.autoRotate = !controles.autoRotate; e.target.setAttribute("aria-pressed", controles.autoRotate); };
+$("b-alambre").onclick = (e) => { const v = e.target.getAttribute("aria-pressed") !== "true"; e.target.setAttribute("aria-pressed", v); if (alambre) alambre.visible = v; };
+$("b-reset").onclick = () => { if (vistaIni) { camara.position.copy(vistaIni.pos); controles.target.copy(vistaIni.obj); } };
+
+// ---------- graficos ----------
+function grafico(el, serie, opc) {
+  const W = 420, H = 170, L = 44, R = 10, T = 22, B = 24;
+  if (!serie.length) { el.innerHTML = ""; return; }
+  let lo = Math.min(...serie, ...(opc.extra || [])), hi = Math.max(...serie, ...(opc.extra || []));
+  const pad = (hi - lo) * 0.12 || 1; lo -= pad; hi += pad;
+  const x = (i) => L + (serie.length === 1 ? (W - L - R) / 2 : (i * (W - L - R)) / (serie.length - 1));
+  const y = (v) => T + ((hi - v) * (H - T - B)) / (hi - lo);
+  const pts = serie.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${opc.titulo}">`;
+  s += `<text x="${L}" y="13" style="font-weight:600;fill:var(--ink)">${opc.titulo}</text>`;
+  for (let k = 0; k <= 3; k++) {
+    const v = lo + ((hi - lo) * k) / 3, yy = y(v);
+    s += `<line class="eje" x1="${L}" x2="${W - R}" y1="${yy}" y2="${yy}"/><text x="${L - 6}" y="${yy + 4}" text-anchor="end">${fmt(v, opc.dec)}</text>`;
+  }
+  if (opc.ref != null) {
+    const yy = y(opc.ref);
+    s += `<line x1="${L}" x2="${W - R}" y1="${yy}" y2="${yy}" stroke="${opc.refColor}" stroke-dasharray="4 4"/>`;
+    s += `<text x="${W - R}" y="${yy - 5}" text-anchor="end" style="fill:${opc.refColor}">${opc.refTxt}</text>`;
+  }
+  s += `<polyline points="${pts}" fill="none" stroke="${opc.color}" stroke-width="2"/>`;
+  serie.forEach((v, i) => { s += `<circle cx="${x(i)}" cy="${y(v)}" r="2.6" fill="${opc.color}"><title>${fmt(v, opc.dec)} ${opc.ud}</title></circle>`; });
+  s += `<text x="${L}" y="${H - 6}">J</text><text x="${W - R}" y="${H - 6}" text-anchor="end">${serie.length - 1} cambios</text></svg>`;
+  el.innerHTML = s;
+}
+
+// ---------- datos ----------
+const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+function hace(iso) {
+  if (!iso) return "";
+  const min = Math.round((Date.now() - new Date(iso).getTime()) / 60000);
+  if (min < 1) return "hace un momento";
+  if (min < 60) return `hace ${min} min`;
+  const h = Math.round(min / 60);
+  return h < 48 ? `hace ${h} h` : `hace ${Math.round(h / 24)} días`;
+}
+
+async function refrescar() {
+  let d;
+  try { d = await (await fetch("datos.json?t=" + Date.now(), { cache: "no-store" })).json(); }
+  catch (e) { $("estado-txt").textContent = "Sin datos todavía"; return; }
+  const est = d.estado || {}, p = d.pieza, J = d.J;
+  const edadMin = est.actualizado ? (Date.now() - new Date(est.actualizado).getTime()) / 60000 : 1e9;
+  const pill = $("estado");
+  if (est.en_marcha && edadMin < 50) { pill.className = "pill on"; $("estado-txt").textContent = `En marcha · iteración ${est.iteracion}/${est.iteraciones}`; }
+  else if (est.en_marcha) { pill.className = "pill warn"; $("estado-txt").textContent = "Interrumpida · se reanudará sola"; }
+  else { pill.className = "pill"; $("estado-txt").textContent = "En pausa"; }
+  $("actualizado").textContent = est.actualizado ? `Última noticia del PC: ${new Date(est.actualizado).toLocaleString("es-ES")} (${hace(est.actualizado)})` : "";
+
+  if (p) {
+    const dg = (p.masa_kg - J.masa_kg) * 1000;
+    $("k-masa").innerHTML = `${fmt(p.masa_kg, 4)}<small>kg</small>`;
+    $("k-masa-d").innerHTML = `<span class="${dg < 0 ? "good" : "badc"}">${dg < 0 ? "−" : "+"}${fmt(Math.abs(dg), 1)} g (${fmt((dg / (J.masa_kg * 1000)) * 100, 2)} %)</span> respecto a la J`;
+    $("k-vm").innerHTML = `${fmt(p.metrica_MPa, 1)}<small>MPa</small>`;
+    $("k-vm-bar").style.width = Math.min(100, (p.metrica_MPa / LIM) * 100) + "%";
+    $("k-vm-d").textContent = `margen ${fmt(LIM - p.metrica_MPa, 1)} MPa · J: ${fmt(J.metrica_MPa, 1)} MPa`;
+    $("pieza-id").textContent = `Ejecución ${p.ejecucion}, iteración ${p.iteracion} · ${p.nt.toLocaleString("es-ES")} triángulos. Arrastra para girar; el punto blanco marca el máximo.`;
+    if (p.id !== piezaId) { piezaId = p.id; cargarPieza(p).catch(() => { $("visor-carga").textContent = "No se pudo cargar la pieza"; }); }
+  }
+  const r = d.resumen || {};
+  $("k-acep").textContent = `${r.aceptadas ?? "–"}`;
+  $("k-acep-d").textContent = `de ${r.vueltas ?? "–"} vueltas en ${r.ejecuciones ?? "–"} ejecuciones · ${r.descartadas ?? 0} descartadas por el cálculo`;
+  const vivo = est.en_marcha && edadMin < 50;
+  $("k-it").textContent = vivo && est.fase ? est.fase.charAt(0).toUpperCase() + est.fase.slice(1) : (est.en_marcha ? "Esperando al PC" : "Parado");
+  $("k-it-d").textContent = est.ultima_decision ? `última decisión: ${est.ultima_decision.toLowerCase()}` : "";
+
+  const ac = d.aceptados || [];
+  grafico($("g-masa"), [J.masa_kg * 1000, ...ac.map((a) => a.masa_kg * 1000)], { titulo: "Masa (g)", color: "var(--accent)", dec: 0, ud: "g" });
+  grafico($("g-vm"), [J.metrica_MPa, ...ac.map((a) => a.metrica_MPa)], { titulo: "Von Mises máximo (MPa)", color: "#e11d48", dec: 0, ud: "MPa", ref: LIM, refTxt: "límite 215", refColor: "var(--bad)", extra: [LIM] });
+
+  const vs = (d.vueltas || []).filter((v) => v.iteracion > 0).slice(-12).reverse();
+  $("vueltas").innerHTML = vs.map((v) => {
+    const ok = (v.decision || "").startsWith("ACEPTADA"), no = (v.decision || "").startsWith("DESCARTADA");
+    const cambios = (v.cambios || []).map((c) => `<li><b>${esc(c.tipo)}</b> (${c.formas} forma${c.formas === 1 ? "" : "s"}) ${c.zona ? "· " + esc(c.zona) : ""}${c.porque ? " — " + esc(c.porque) : ""}</li>`).join("");
+    return `<div class="vuelta"><div class="cab"><b>${esc(v.ejecucion)} · it ${v.iteracion}</b>
+      <span class="badge ${ok ? "ok" : no ? "no" : ""}">${esc((v.decision || "").toLowerCase())}</span>
+      ${v.masa_kg != null ? `<span>${fmt(v.masa_kg, 4)} kg</span><span>${fmt(v.metrica_MPa, 1)} MPa</span>` : "<span>sin calcular</span>"}</div>
+      ${v.analisis ? `<p>${esc(v.analisis)}</p>` : ""}${cambios ? `<ul>${cambios}</ul>` : ""}</div>`;
+  }).join("") || "<p class='hint'>Todavía no hay vueltas.</p>";
+  $("lecciones").innerHTML = (d.lecciones || []).map((l) => `<li>${esc(l)}</li>`).join("") || "<li>Sin lecciones todavía.</li>";
+}
+refrescar();
+setInterval(refrescar, 60000);
+</script>
+</body>
+</html>
