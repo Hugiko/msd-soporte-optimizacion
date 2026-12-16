@@ -1,4 +1,4 @@
-# Lecciones de Qwen (actualizado 2026-12-16 19:24, ejecucion 2026-12-16_1331, iteracion 10)
+# Lecciones de Qwen (actualizado 2026-12-16 19:35, ejecucion 2026-12-16_1331, iteracion 11)
 
 - Sumar extrusion en (-15, -112, 21) hacia (0, 0, 1) prof 10 perfil 6x8 mm aumenta masa +15.2 g y reduce tensión en zona con vm medio 180.6 MPa
 - Restar cilindro en (-10, -156, 3) radio 4 altura 6 reduce masa -0.3 g y mantiene tensión en 173.8 MPa en zona con vm medio 19 MPa
@@ -9,4 +9,4 @@
 - Evitar restar material en zonas cercanas a puntos de alta tensión, como en [-13.83, -92.67, 30.91] donde la tensión subió a 180.6 MPa al quitar material que trabajaba a 19 MPa
 - Restar cilindro en (-10, 17, 2) radio 4 altura 22 reduce masa -0.9 g y mantiene tensión en 171.0 MPa en zona con vm medio 19 MPa
 - Restar cilindro en (-15, -112, 15) radio 1.87 altura 20 reduce masa -2.2 g pero sube tensión a 183.8 MPa en [-14.45, -56.34, 31.3] (vm medio 30 MPa)
-- Restar cilindro en (-13, -161, 3) radio 4 altura 27.4 reduce masa -0.9 g y mantiene tensión en 174.2 MPa en zona con vm medio 6 MPa
+- Restar cilindro en (53, -50, 31) radio 4 altura 10 reduce masa -1.0 g y baja tensión en zona con vm medio 11 MPa (183.8 -> 174.1 MPa)
