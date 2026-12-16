@@ -1,5 +1,5 @@
 {
-"generado": "2026-12-16T21:35:33",
+"generado": "2026-12-16T21:39:48",
 "limite_MPa": 215.0,
 "J": {
 "masa_kg": 2.187,
@@ -7,14 +7,14 @@
 },
 "estado": {
 "en_marcha": true,
-"iteracion": 8,
+"iteracion": 9,
 "iteraciones": 60,
 "inicio": "2026-12-16_2104",
 "fase": "amplificacion: calculando con MAPDL",
-"actualizado": "2026-12-16T21:32:04",
-"masa_kg": 2.0605239766904595,
-"metrica_MPa": 196.25904430321208,
-"ultima_decision": "ACEPTADA (ESO)"
+"actualizado": "2026-12-16T21:35:47",
+"masa_kg": 2.059635022428692,
+"metrica_MPa": 190.78487374971922,
+"ultima_decision": "ACEPTADA (amplificacion)"
 },
 "pieza": {
 "id": "2026-12-16_2104/008",
@@ -44,9 +44,9 @@
 ]
 },
 "resumen": {
-"vueltas": 68,
+"vueltas": 69,
 "aceptadas": 39,
-"descartadas": 11,
+"descartadas": 12,
 "ejecuciones": 12
 },
 "aceptados": [
@@ -939,28 +939,6 @@
 }
 ],
 "vueltas": [
-{
-"ejecucion": "2026-12-14_2328",
-"iteracion": 3,
-"decision": "ACEPTADA (baja la tension)",
-"masa_kg": 2.153999118489626,
-"metrica_MPa": 180.5555441776885,
-"max_xyz": [
--16.22,
--35.54,
-18.03
-],
-"analisis": "La zona del maximo de tension esta en [-15.36, -111.72, 20.54] con una tension de 191 MPa. Para reducir esta tension, se puede considerar sumar un nervio o una cartela en esta zona. Ademas, hay zonas con baja tension donde se puede restar material para reducir la masa sin afectar la estructura critica.",
-"historial": "it 3: ACEPTADA (baja la tension): masa +15.2 g. Porque de la IA: sumar en [-15.36, -111.72, 20.54], vm medio 90 MPa, maximo 191 MPa | porque: Esta zona tiene una alta tension y es el punto maximo. Sumar un nervio aqui puede ayudar a redistribuir la tension y reducir la tension maxima. | espera 1.2 g y tension baja. PREDICCION frente a RESULTADO: masa: predijiste +1 g y el cambio real es +15 g; tension: esperabas 'baja' y ha ido asi ('baja': 190.6 -> 180.6 MPa, maximo en [-16.22, -35.54, 18.03]) Cambios quitados antes de calcular: ajuste automatico: la forma 1 se alarga 17.8 mm en la direccion [0.0, 0.0, -1.0] para apoyar sobre la pieza lo que anades (habia 16.8 mm de aire debajo) (barrido [[0.0, 0.0, -17.76]]) | ajuste automatico: la forma 1 se alarga 2.1 mm en la direccion [-0.0, 1.0, -0.0] para eliminar una lamina de 0.1 m.",
-"cambios": [
-{
-"tipo": "sumar",
-"formas": 1,
-"porque": "Esta zona tiene una alta tension y es el punto maximo. Sumar un nervio aqui puede ayudar a redistribuir la tension y reducir la tension maxima.",
-"zona": "[-15.36, -111.72, 20.54], vm medio 90 MPa, maximo 191 MPa"
-}
-]
-},
 {
 "ejecucion": "2026-12-14_2328",
 "iteracion": 4,
@@ -2311,6 +2289,28 @@
 "tipo": "restar",
 "formas": 10,
 "porque": "amplificacion automatica: el recorte anterior se acepto con margen; se prueba con la seccion 1.3 veces mayor. Antes: paso automatico ESO: la celda trabaja a 1 MPa de media y 16 MPa como maximo (limite 215); el material poco cargado apenas lleva carga y se puede quitar",
+"zona": "placa de 6 mm con normal X en (28; -86; 7)"
+}
+]
+},
+{
+"ejecucion": "2026-12-16_2104",
+"iteracion": 9,
+"decision": "DESCARTADA (supera 215 MPa)",
+"masa_kg": 2.0585680833479434,
+"metrica_MPa": 225.45005153072682,
+"max_xyz": [
+57.31,
+-24.65,
+13.18
+],
+"analisis": "El recorte anterior se acepto con 24 MPa de margen: se prueba el mismo con la seccion 1.3 veces mayor (busqueda en linea, intento 2).",
+"historial": "it 9: DESCARTADA (supera 215 MPa) [amplificacion, paso automatico del programa, no tuyo]: masa -1.1 g, 190.8 -> 225.5 MPa (maximo en [57.31, -24.65, 13.18]). Recortes en: placa de 6 mm con normal X en (28; -86; 7)",
+"cambios": [
+{
+"tipo": "restar",
+"formas": 10,
+"porque": "amplificacion automatica: el recorte anterior se acepto con margen; se prueba con la seccion 1.3 veces mayor. Antes: amplificacion automatica: el recorte anterior se acepto con margen; se prueba con la seccion 1.3 veces mayor. Antes: paso automatico ESO: la celda trabaja a 1 M",
 "zona": "placa de 6 mm con normal X en (28; -86; 7)"
 }
 ]
