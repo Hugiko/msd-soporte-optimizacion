@@ -27,9 +27,9 @@ def _gota_esferas(r, signo, h):
     """Gota como union de esferas: la de radio r en el origen y otras cada vez menores hacia signo*z, con los lados a
     45 grados (punta a r*sqrt(2)). Devuelve [(dz en voxeles, radio en mm)]."""
     out = []
-    for t in (0.0, 0.2, 0.4, 0.6, 0.8):
+    for t in (0.0, 0.35, 0.7):
         rk = r * (1 - t)
-        dz = signo * (r * 1.6 * t)            # punta a 1,6 r: lados a ~51 grados (margen sobre los 45 imprimibles)
+        dz = signo * (r * 2.0 * t)            # punta a 2 r: lados a 60 grados (margen sobre los 45 imprimibles)
         out.append((int(round(dz / h)), max(rk, h)))
     return out
 
@@ -95,6 +95,8 @@ def _blob(mask, origen, h, hinchar):
     s = img.contour([nivel], scalars="f").triangulate().clean()
     if s.n_cells == 0:
         return None
+    # sin escalones de voxel (si no, quedan miles de microfacetas, algunas mirando hacia abajo como "techos")
+    s = s.smooth_taubin(n_iter=60, pass_band=0.02).clean()
     P = np.asarray(s.points, float)
     T = np.asarray(s.faces).reshape(-1, 4)[:, 1:]
     try:
@@ -163,6 +165,10 @@ def suavizar(M, base, ref=None, r_abrir=R_ABRIR, r_cerrar=R_CERRAR, h=H, log=Non
             g = ax[kk].reshape(sh)
             fuera |= np.broadcast_to((g < bb[kk] + 1e-6) | (g > bb[kk + 3] - 1e-6), tuple(n))
         poner &= ~fuera
+        # laminas de 1-2 voxeles pegadas a las paredes (ruido de la voxelizacion, no esquinas): fuera
+        est = ndi.generate_binary_structure(3, 1)
+        quitar = ndi.binary_opening(quitar, est, iterations=2)
+        poner = ndi.binary_opening(poner, est, iterations=2)
         # restos de pocos voxeles: ruido, no esquinas
         for arr in (quitar, poner):
             lab, nl = ndi.label(arr)

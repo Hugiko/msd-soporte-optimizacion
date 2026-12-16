@@ -1,5 +1,5 @@
 {
-"generado": "2026-12-17T00:14:08",
+"generado": "2026-12-17T00:38:16",
 "limite_MPa": 215.0,
 "J": {
 "masa_kg": 2.187,
@@ -7,29 +7,29 @@
 },
 "estado": {
 "en_marcha": true,
-"iteracion": 1,
+"iteracion": 2,
 "iteraciones": 300,
 "inicio": "2026-12-17_0007",
-"fase": "ESO: calculando con MAPDL",
-"actualizado": "2026-12-17T00:08:15",
+"fase": "calculando con MAPDL",
+"actualizado": "2026-12-17T00:31:17",
 "masa_kg": 2.037287435094951,
 "metrica_MPa": 198.90393956732044,
-"ultima_decision": "ACEPTADA (amplificacion)"
+"ultima_decision": "DESCARTADA (supera 215 MPa) (ESO)"
 },
 "pieza": {
-"id": "2026-12-16_2339/003",
-"ejecucion": "2026-12-16_2339",
-"iteracion": 3,
-"masa_kg": 2.037287435094951,
-"metrica_MPa": 198.90393956732044,
+"id": "2026-12-17_0007/002",
+"ejecucion": "2026-12-17_0007",
+"iteracion": 2,
+"masa_kg": 2.03665504200559,
+"metrica_MPa": 195.7338803373394,
 "max_xyz": [
--14.19,
--55.8,
-29.99
+-18.61,
+-46.29,
+26.59
 ],
 "tiene_png": true,
-"nv": 15261,
-"nt": 30742,
+"nv": 15293,
+"nt": 30806,
 "caja": [
 [
 -41.459999084472656,
@@ -38,14 +38,14 @@
 ],
 [
 67.30999755859375,
-16.75,
+16.770000457763672,
 64.80000305175781
 ]
 ]
 },
 "resumen": {
-"vueltas": 83,
-"aceptadas": 45,
+"vueltas": 84,
+"aceptadas": 46,
 "descartadas": 14,
 "ejecuciones": 18
 },
@@ -1143,38 +1143,25 @@
 "zona": "placa de 9 mm con normal Z en (31; 9; 4)"
 }
 ]
+},
+{
+"ejecucion": "2026-12-17_0007",
+"iteracion": 2,
+"decision": "ACEPTADA",
+"masa_kg": 2.03665504200559,
+"metrica_MPa": 195.7338803373394,
+"max_xyz": [
+-18.61,
+-46.29,
+26.59
+],
+"analisis": "",
+"historial": "it 2: ACEPTADA: masa -0.6 g. Porque de la IA: restar en (-15, -115, 27) vm medio 26 MPa, max 38 MPa; material X -15.06..-5.06 (10 mm), Y -121.04..-111.04 (10 mm), Z 25.77..30.77 (5 mm); es una pla | porque: En esta zona, la tensión media es baja (26 MPa), lo que sugiere que el material no está sometido a altas cargas. Al remover material aquí, se puede reducir la masa sin comprometer la integridad estructural de la pieza. | espera -0.6 g y tension baja. PREDICCION frente a RESULTADO: masa: predijiste -1 g y el cambio real es -1 g; el material que quitas trabajaba a 26 MPa de media (maximo 38 MPa, 4 nodos); tension: esperabas 'baja' y ha ido asi ('baja': 198.9 -> 195.7 MPa, maximo en [-18.61, -46.29, 26.59])",
+"automatico": "",
+"cambios": []
 }
 ],
 "vueltas": [
-{
-"ejecucion": "2026-12-15_0126",
-"iteracion": 3,
-"decision": "ACEPTADA (baja la tension)",
-"masa_kg": 2.1412476214475165,
-"metrica_MPa": 187.58934503124874,
-"max_xyz": [
--16.22,
--35.54,
-18.03
-],
-"analisis": "La zona del maximo de tension esta en [-15.5, -111.58, 3.52] con una tension media de 47 MPa y maxima de 204 MPa. Esta zona esta cerca del perno 3 y esta dentro de una placa de 8 mm de espesor con normal Y. Para reducir la tension en esta zona, se puede considerar sumar un nervio o una cartela que refuerce esta zona. Ademas, se puede restar material en zonas con tension baja para reducir la masa total de la pieza sin afectar significativamente la tension en esta zona.",
-"historial": "it 3: ACEPTADA (baja la tension): masa +0.5 g. Porque de la IA: sumar en centro (-15; -111; 3.52) vm medio 47 MPa, max 204 MPa; material X -22..-9 (12 mm), Y -114..-106 (8 mm), Z 0..30 (30 mm); es una placa de 8 m | porque: Sumar un nervio en esta zona puede reducir la tension en esta zona y permitir quitar material en otras zonas sin afectar significativamente la tension en esta zona. | espera 15.2 g y tension baja || restar en centro (60; -77; 7) vm medio 0 MPa, max 1 MPa; (sin datos de espesor) | porque: Esta zona tiene una tension media muy baja, por lo . PREDICCION frente a RESULTADO: masa: predijiste +13 g y el cambio real es +0 g; el material que quitas trabajaba a 1 MPa de media (maximo 6 MPa, 29 nodos); tension: esperabas 'baja, igual' y ha ido asi ('baja': 203.8 -> 187.6 MPa, maximo en [-16.22, -35.54, 18.03]) Cambios quitados antes de calcular: ajuste automatico: la forma 1 se",
-"automatico": "",
-"cambios": [
-{
-"tipo": "sumar",
-"formas": 1,
-"porque": "Sumar un nervio en esta zona puede reducir la tension en esta zona y permitir quitar material en otras zonas sin afectar significativamente la tension en esta zona.",
-"zona": "centro (-15; -111; 3.52) vm medio 47 MPa, max 204 MPa; material X -22..-9 (12 mm), Y -114..-106 (8 mm), Z 0..30 (30 mm);"
-},
-{
-"tipo": "restar",
-"formas": 1,
-"porque": "Esta zona tiene una tension media muy baja, por lo que es seguro quitar material aqui sin comprometer la estructura. Quitar material en esta zona reducira la masa total de la pieza.",
-"zona": "centro (60; -77; 7) vm medio 0 MPa, max 1 MPa; (sin datos de espesor)"
-}
-]
-},
 {
 "ejecucion": "2026-12-15_0126",
 "iteracion": 4,
@@ -2692,6 +2679,22 @@
 "zona": "placa de 8 mm con normal Z en (-0; 10; 4)"
 }
 ]
+},
+{
+"ejecucion": "2026-12-17_0007",
+"iteracion": 2,
+"decision": "ACEPTADA",
+"masa_kg": 2.03665504200559,
+"metrica_MPa": 195.7338803373394,
+"max_xyz": [
+-18.61,
+-46.29,
+26.59
+],
+"analisis": "",
+"historial": "it 2: ACEPTADA: masa -0.6 g. Porque de la IA: restar en (-15, -115, 27) vm medio 26 MPa, max 38 MPa; material X -15.06..-5.06 (10 mm), Y -121.04..-111.04 (10 mm), Z 25.77..30.77 (5 mm); es una pla | porque: En esta zona, la tensión media es baja (26 MPa), lo que sugiere que el material no está sometido a altas cargas. Al remover material aquí, se puede reducir la masa sin comprometer la integridad estructural de la pieza. | espera -0.6 g y tension baja. PREDICCION frente a RESULTADO: masa: predijiste -1 g y el cambio real es -1 g; el material que quitas trabajaba a 26 MPa de media (maximo 38 MPa, 4 nodos); tension: esperabas 'baja' y ha ido asi ('baja': 198.9 -> 195.7 MPa, maximo en [-18.61, -46.29, 26.59])",
+"automatico": "",
+"cambios": []
 }
 ],
 "lecciones": [
@@ -2699,11 +2702,11 @@
 "Restar caja en (62, -36, 3) tamaño (20, 20, 41) reduce masa -26.0 g y mantiene tensión en 184.7 MPa en zona con vm medio 18 MPa",
 "Restar cilindro en (-19, -157, 2) radio 5 altura 10 reduce masa -4.7 g y baja tensión a 172.4 MPa en [24.0, -137.45, 19.69] (vm medio 186.5 MPa)",
 "Evitar restar material en zonas cercanas a puntos de alta tensión, como en [-13.83, -92.67, 30.91] donde la tensión subió a 180.6 MPa al quitar material que trabajaba a 19 MPa",
+"Restar extrusión desde (-15, -121, 26) hacia (0, 1, 0) prof 5 perfil de 3 puntos de 10x10 mm reduce masa -0.6 g y mantiene tensión baja (vm medio 26 MPa)",
 "Restar extrusion desde (54, -90, 24) hacia (1, 0, 0) prof 2.8 perfil de 3 puntos de 3x3 mm + envolvente perfil de 48 puntos de 3x3 mm + envolvente perfil de 54 puntos de 4x3 mm sube tensión a 215.4 MPa en [54.38, -87.02, 3.47] (vm medio 0 M",
 "Restar extrusion desde (-15, -141, 17) hacia (0, 1, 0) prof 10 perfil de 3 puntos de 10x10 mm sube tensión a 236.8 MPa en [52.0, -27.77, 6.0] (vm medio 15 MPa)",
 "Restar extrusion en (-15, 0, 7) hacia (1, 0, 0) prof 7 perfil 3x7x7 mm reduce masa -0.4 g pero sube tensión a 183.4 MPa en [-14.45, -56.34, 31.3] (vm medio 37 MPa)",
 "Restar extrusion desde (-4, 11, 12) hacia (0, 1, 0) prof 3 perfil 3x15x12 mm sube tensión a 236.1 MPa en [52.0, -27.77, 6.0] (vm medio 15 MPa)",
-"Restar extrusion desde (60, -55, 3) hacia (0, 0, 1) prof 1.5 perfil 3x15x12 mm sube tensión a 236.1 MPa en [52.0, -27.77, 6.0] (vm medio 15 MPa)",
-"Restar extrusion desde (15, 12, 13) hacia (1, 0, 0) prof 2.5 perfil 3x11x22 mm sube tensión a 236.1 MPa en [52.0, -27.77, 6.0] (vm medio 15 MPa)"
+"Restar extrusion desde (60, -55, 3) hacia (0, 0, 1) prof 1.5 perfil 3x15x12 mm sube tensión a 236.1 MPa en [52.0, -27.77, 6.0] (vm medio 15 MPa)"
 ]
 }
