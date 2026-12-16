@@ -1,5 +1,5 @@
 {
-"generado": "2026-12-16T21:59:13",
+"generado": "2026-12-16T22:45:50",
 "limite_MPa": 215.0,
 "J": {
 "masa_kg": 2.187,
@@ -7,47 +7,47 @@
 },
 "estado": {
 "en_marcha": true,
-"iteracion": 13,
+"iteracion": 1,
 "iteraciones": 60,
-"inicio": "2026-12-16_2104",
-"fase": "amplificacion: calculando con MAPDL",
-"actualizado": "2026-12-16T21:54:58",
-"masa_kg": 2.052024683036008,
-"metrica_MPa": 192.96255698109218,
+"inicio": "2026-12-16_2240",
+"fase": "ESO: calculando con MAPDL",
+"actualizado": "2026-12-16T22:42:39",
+"masa_kg": 2.049585284794736,
+"metrica_MPa": 195.82155702073118,
 "ultima_decision": "ACEPTADA (amplificacion)"
 },
 "pieza": {
-"id": "2026-12-16_2104/013",
-"ejecucion": "2026-12-16_2104",
-"iteracion": 13,
-"masa_kg": 2.049585284794736,
-"metrica_MPa": 195.82155702073118,
+"id": "2026-12-16_2240/001",
+"ejecucion": "2026-12-16_2240",
+"iteracion": 1,
+"masa_kg": 2.178444889524296,
+"metrica_MPa": 200.8242228436813,
 "max_xyz": [
--18.27,
--45.7,
-26.76
+-15.36,
+-111.72,
+20.54
 ],
 "tiene_png": true,
-"nv": 15653,
-"nt": 31518,
+"nv": 14340,
+"nt": 28800,
 "caja": [
 [
 -41.4900016784668,
 -162.86000061035156,
--0.0
+-0.009999999776482582
 ],
 [
 67.30999755859375,
-16.780000686645508,
+16.81999969482422,
 64.80000305175781
 ]
 ]
 },
 "resumen": {
-"vueltas": 73,
-"aceptadas": 43,
+"vueltas": 75,
+"aceptadas": 44,
 "descartadas": 12,
-"ejecuciones": 12
+"ejecuciones": 13
 },
 "aceptados": [
 {
@@ -63,6 +63,7 @@
 ],
 "analisis": "La operación propuesta no es válida debido a problemas con el techo de los huecos, que no cumplen con el requisito de tener un ángulo de 45 grados o más respecto a la horizontal. Para resolver esto, se debe ajustar la forma de los huecos, asegurando que atraviesen completamente la pieza o tengan un perfil en punta (como un rombo o una gota). En este caso, se propone un cambio en la forma de los huecos para cumplir con los requisitos de impresión 3D y garantizar que no se dejen capas finas que no se puedan mallar.",
 "historial": "it 1: ACEPTADA: masa -0.5 g. Porque de la IA: restar en Zonas de baja tensión (54, -61, 30), (58, -61, 23), (61, -61, 16), (15, -158, 12), (3, -162, 13), (6, 15, 13), (-6, 12, 17), (11, 9, 13) | porque: Estas zonas tienen tensiones bajas, lo que permite quitar material sin comprometer la integridad estructural. La carga no pasa por estas áreas, por lo que no afectan al camino de la carga. Los huecos se han ajustado para | espera -10 g y tension igual. PREDICCION frente a RESULTADO: masa: predijiste -10 g y el cambio real es -1 g; el material que quitas trabajaba a 5 MPa de media (maximo 13 MPa, 11 nodos); tension: esperabas 'igual' y ha ido asi ('igual': 190.3 -> 190.4 MPa, maximo en [-15.36, -111.72, 20.54]) Cambios quitados antes de calcular: ajuste automatico: alargar no bastaba; la forma se aleja 6.2 mm en la direccion [-1.0, -0.05, 0.0] de la cara problematica.",
+"automatico": "",
 "cambios": [
 {
 "tipo": "restar",
@@ -85,6 +86,7 @@
 ],
 "analisis": "Las zonas propuestas para aligerar tienen espesores pequeños y tensiones bajas, lo que permite quitar material sin comprometer la integridad estructural. La estrategia es restar material en estas zonas para reducir la masa.",
 "historial": "it 2: ACEPTADA: masa -0.2 g. Porque de la IA: restar en Zonas de baja tensión (54, -61, 30), (58, -61, 23), (60, -61, 17), (15, -158, 12), (3, -162, 13), (6, 15, 13), (-6, 12, 13), (11, 9, 13) | porque: Estas zonas tienen tensiones bajas, lo que permite quitar material sin comprometer la integridad estructural. La carga no pasa por estas áreas, por lo que no afectan al camino de la carga. | espera -8 g y tension igual. PREDICCION frente a RESULTADO: masa: predijiste -8 g y el cambio real es -0 g; el material que quitas trabajaba a 3 MPa de media (maximo 10 MPa, 27 nodos); tension: esperabas 'igual' y ha ido asi ('igual': 190.4 -> 190.6 MPa, maximo en [-15.36, -111.72, 20.54]) Cambios quitados antes de calcular: ajuste automatico: alargar no bastaba; la forma se aleja 4.2 mm en la direccion [-0.99, 0.15, 0.0] de la cara problematica | ajuste automatico: el corte dejaba una cavidad cerrada",
+"automatico": "",
 "cambios": [
 {
 "tipo": "restar",
@@ -107,6 +109,7 @@
 ],
 "analisis": "La zona del maximo de tension esta en [-15.36, -111.72, 20.54] con una tension de 191 MPa. Para reducir esta tension, se puede considerar sumar un nervio o una cartela en esta zona. Ademas, hay zonas con baja tension donde se puede restar material para reducir la masa sin afectar la estructura critica.",
 "historial": "it 3: ACEPTADA (baja la tension): masa +15.2 g. Porque de la IA: sumar en [-15.36, -111.72, 20.54], vm medio 90 MPa, maximo 191 MPa | porque: Esta zona tiene una alta tension y es el punto maximo. Sumar un nervio aqui puede ayudar a redistribuir la tension y reducir la tension maxima. | espera 1.2 g y tension baja. PREDICCION frente a RESULTADO: masa: predijiste +1 g y el cambio real es +15 g; tension: esperabas 'baja' y ha ido asi ('baja': 190.6 -> 180.6 MPa, maximo en [-16.22, -35.54, 18.03]) Cambios quitados antes de calcular: ajuste automatico: la forma 1 se alarga 17.8 mm en la direccion [0.0, 0.0, -1.0] para apoyar sobre la pieza lo que anades (habia 16.8 mm de aire debajo) (barrido [[0.0, 0.0, -17.76]]) | ajuste automatico: la forma 1 se alarga 2.1 mm en la direccion [-0.0, 1.0, -0.0] para eliminar una lamina de 0.1 m.",
+"automatico": "",
 "cambios": [
 {
 "tipo": "sumar",
@@ -129,6 +132,7 @@
 ],
 "analisis": "Las zonas con menor tensión (menos de 25 MPa) son candidatas ideales para aligerar la pieza sin comprometer su integridad estructural. En particular, las zonas en (54, -61, 30), (59, -61, 14), (61, -61, 16), (6, -162, 13), (-6, 12, 17), (3, -162, 13) y (15, -158, 12) muestran muy baja tensión y espesores que permiten la creación de huecos pasantes o la reducción del material sin afectar significativamente la estructura crítica. La estrategia es aligerar estas zonas mediante la creación de huecos pasantes con techos inclinados a 45 grados o más, asegurando la compatibilidad con la impresión 3D.",
 "historial": "it 1: ACEPTADA: masa -2.8 g. Porque de la IA: restar en centro (54; -61; 30) vm medio 0 MPa, max 0 MPa; material X 52..55 (3 mm), Y -63..-60 (3 mm), Z 28..32 (4 mm); es una placa de 3 mm de espeso | porque: Esta zona tiene una tensión media muy baja, lo que permite aligerarla sin comprometer la integridad estructural. Al quitar material aquí, se reduce la masa total de la pieza. | espera -10 g y tension igual. PREDICCION frente a RESULTADO: masa: predijiste -10 g y el cambio real es -3 g; el material que quitas trabajaba a 14 MPa de media (maximo 82 MPa, 52 nodos); tension: esperabas 'igual' y ha ido asi ('igual': 180.6 -> 181.4 MPa, maximo en [-16.22, -35.54, 18.03]) Cambios quitados antes de calcular: ajuste automatico: alargar no bastaba; la forma se aleja 6.2 mm en la direccion [-0.86, -0.51, 0.0] de la cara problematica | ajuste automatico: queda una lamina de 0.1 mm cerca de [-12.5",
+"automatico": "",
 "cambios": [
 {
 "tipo": "restar",
@@ -151,6 +155,7 @@
 ],
 "analisis": "La zona en (54, -61, 30) tiene una tensión media muy baja (0 MPa) y es una placa delgada (3 mm de espesor). Esta zona es ideal para aligerar la pieza ya que no afecta significativamente la tensión máxima. El objetivo es reducir la masa sin comprometer la integridad estructural de la pieza.",
 "historial": "it 2: ACEPTADA: masa -0.3 g. Porque de la IA: restar en centro (54; -61; 30) vm medio 0 MPa, max 0 MPa; material X 52..55 (3 mm), Y -63..-60 (3 mm), Z 28..32 (4 mm); es una placa de 3 mm de espeso | porque: Esta zona tiene una tensión media muy baja, lo que permite aligerarla sin comprometer la integridad estructural. Al quitar material aquí, se reduce la masa total de la pieza. | espera -3 g y tension igual. PREDICCION frente a RESULTADO: masa: predijiste -3 g y el cambio real es -0 g; el material que quitas trabajaba a 0 MPa de media (maximo 18 MPa, 53 nodos); tension: esperabas 'igual' y ha ido asi ('igual': 181.4 -> 180.8 MPa, maximo en [-16.22, -35.54, 18.03]) Cambios quitados antes de calcular: ajuste automatico: el corte dejaba un trozo suelto de 0.0 g, que se quita tambien.",
+"automatico": "",
 "cambios": [
 {
 "tipo": "restar",
@@ -173,6 +178,7 @@
 ],
 "analisis": "La zona alrededor de (59, -61, 12) tiene una tensión media de 25 MPa y un máximo de 146 MPa, lo que indica que está trabajando a tensiones moderadas. Esta zona es candidata para aligeramiento ya que no se encuentra en una zona crítica de alta tensión. Se puede considerar la eliminación de material en esta zona para reducir la masa sin afectar significativamente la tensión.",
 "historial": "it 1: ACEPTADA: masa -4.7 g. Porque de la IA: restar en alrededor de (59, -61, 12) con tensión media de 25 MPa y máximo de 146 MPa | porque: esta zona tiene tensiones moderadas y no es crítica, por lo que se puede aligerar quitando material sin afectar significativamente la tensión | espera -10 g y tension sube poco. PREDICCION frente a RESULTADO: masa: predijiste -10 g y el cambio real es -5 g; el material que quitas trabajaba a 31 MPa de media (maximo 171 MPa, 127 nodos); tension: esperabas 'sube poco' y ha ido asi ('sube poco': 180.8 -> 186.7 MPa, maximo en [-16.22, -35.54, 18.03]) Cambios quitados antes de calcular: ajuste automatico: el corte dejaba un trozo suelto de 0.1 g, que se quita tambien.",
+"automatico": "",
 "cambios": [
 {
 "tipo": "restar",
@@ -195,6 +201,7 @@
 ],
 "analisis": "La zona de tensión más alta se encuentra en [-16.22, -35.54, 18.03], con una tensión media de 68 MPa y un máximo de 187 MPa. Esta zona no es crítica, ya que está lejos del camino de la carga y tiene un margen de seguridad de 28.3 MPa. Por otro lado, la zona en (60, -67, 8) tiene un espesor de material muy delgado (1.2 mm) y es una candidata ideal para aligerar la pieza sin comprometer su integridad estructural.",
 "historial": "it 2: ACEPTADA: masa -1.4 g. Porque de la IA: restar en centro (60; -67; 8) vm medio 0 MPa, max 0 MPa; material X 57..61 (4 mm), Y -74..-66 (9 mm), Z 1..9 (8 mm); es una placa de 4 mm de espesor c | porque: esta zona tiene tensiones muy bajas (0 MPa), lo que indica que no es crítica para la estructura y se puede aligerar quitando material sin afectar significativamente la tensión | espera -1.4 g y tension sube poco. PREDICCION frente a RESULTADO: masa: predijiste -1 g y el cambio real es -1 g; el material que quitas trabajaba a 0 MPa de media (maximo 0 MPa, 30 nodos); tension: esperabas 'sube poco' y NO ha ido asi ('igual': 186.7 -> 187.7 MPa, maximo en [-16.22, -35.54, 18.03])",
+"automatico": "",
 "cambios": [
 {
 "tipo": "restar",
@@ -217,6 +224,7 @@
 ],
 "analisis": "La masa actual es de 2.1448 kg con una metrica de 187.7 MPa, lo que indica un margen de seguridad de 27.3 MPa. Las zonas de baja tensión son candidatas ideales para aligerar la pieza. He identificado varias zonas con tensión media baja, como (56; -72; 2), (3; -162; 15), (12; 12; 14), (-6; 12; 18), (61; -49; 17), y (58; -74; 3). Estas zonas no están sometidas a grandes esfuerzos, por lo que es seguro quitar material ahí sin comprometer la integridad estructural de la pieza. La operación propuesta consiste en restar cilindros en estas zonas para reducir la masa de la pieza.",
 "historial": "it 1: ACEPTADA: masa -2.1 g. Porque de la IA: restar en centro (56; -72; 2) vm medio 0 MPa, max 1 MPa; material X 53..60 (7 mm), Y -112..-68 (44 mm), Z 0..4 (4 mm); es una placa de 4 mm de espesor | porque: Esta zona tiene una tensión media muy baja, por lo que es seguro quitar material aquí sin comprometer la estructura. Quitar material en esta zona reducirá la masa total de la pieza. | espera -2.1 g y tension igual. PREDICCION frente a RESULTADO: masa: predijiste -2 g y el cambio real es -2 g; el material que quitas trabajaba a 3 MPa de media (maximo 19 MPa, 115 nodos); tension: esperabas 'igual' y ha ido asi ('igual': 187.7 -> 187.2 MPa, maximo en [-16.22, -35.54, 18.03]) Cambios quitados antes de calcular: ajuste automatico: alargar no bastaba; la forma se aleja 6.2 mm en la direccion [-0.97, 0.24, -0.0] de la cara problematica | ajuste automatico: el corte dejaba un trozo suelto de ",
+"automatico": "",
 "cambios": [
 {
 "tipo": "restar",
@@ -239,6 +247,7 @@
 ],
 "analisis": "La zona con el maximo de tension esta en [-16.22, -35.54, 18.03], con una tension media de 68 MPa y un maximo de 187 MPa. Esta zona es criticamente cargada y no es un buen lugar para quitar material. Por otro lado, hay zonas con tensiones muy bajas, como en (58; -72; 2), donde se puede quitar material sin comprometer la estructura. La estrategia es aligerar estas zonas de baja tension, con el objetivo de reducir la masa de la pieza sin comprometer la seguridad estructural.",
 "historial": "it 2: ACEPTADA: masa -1.9 g. Porque de la IA: restar en centro (58; -72; 2) vm medio 0 MPa, max 1 MPa | porque: Esta zona tiene una tensión media muy baja, por lo que es seguro quitar material aquí sin comprometer la estructura. Quitar material en esta zona reducirá la masa total de la pieza. | espera -2.1 g y tension igual. PREDICCION frente a RESULTADO: masa: predijiste -2 g y el cambio real es -2 g; el material que quitas trabajaba a 0 MPa de media (maximo 1 MPa, 84 nodos); tension: esperabas 'igual' y NO ha ido asi ('sube': 187.2 -> 203.8 MPa, maximo en [-15.5, -111.58, 3.52]) Cambios quitados antes de calcular: ajuste automatico: el corte dejaba un trozo suelto de 0.2 g, que se quita tambien | ajuste automatico: la forma 1 se alarga 2.0 mm en la direccion [0.0, 0.0, 1.0] para abrir hacia arriba un techo plano (quedaban 2.0 mm de material encima) (barrido [[0.0, 0.0, 2.0]]) | ajuste ",
+"automatico": "",
 "cambios": [
 {
 "tipo": "restar",
@@ -261,6 +270,7 @@
 ],
 "analisis": "La zona del maximo de tension esta en [-15.5, -111.58, 3.52] con una tension media de 47 MPa y maxima de 204 MPa. Esta zona esta cerca del perno 3 y esta dentro de una placa de 8 mm de espesor con normal Y. Para reducir la tension en esta zona, se puede considerar sumar un nervio o una cartela que refuerce esta zona. Ademas, se puede restar material en zonas con tension baja para reducir la masa total de la pieza sin afectar significativamente la tension en esta zona.",
 "historial": "it 3: ACEPTADA (baja la tension): masa +0.5 g. Porque de la IA: sumar en centro (-15; -111; 3.52) vm medio 47 MPa, max 204 MPa; material X -22..-9 (12 mm), Y -114..-106 (8 mm), Z 0..30 (30 mm); es una placa de 8 m | porque: Sumar un nervio en esta zona puede reducir la tension en esta zona y permitir quitar material en otras zonas sin afectar significativamente la tension en esta zona. | espera 15.2 g y tension baja || restar en centro (60; -77; 7) vm medio 0 MPa, max 1 MPa; (sin datos de espesor) | porque: Esta zona tiene una tension media muy baja, por lo . PREDICCION frente a RESULTADO: masa: predijiste +13 g y el cambio real es +0 g; el material que quitas trabajaba a 1 MPa de media (maximo 6 MPa, 29 nodos); tension: esperabas 'baja, igual' y ha ido asi ('baja': 203.8 -> 187.6 MPa, maximo en [-16.22, -35.54, 18.03]) Cambios quitados antes de calcular: ajuste automatico: la forma 1 se",
+"automatico": "",
 "cambios": [
 {
 "tipo": "sumar",
@@ -289,6 +299,7 @@
 ],
 "analisis": "La zona en (3, -162, 15) tiene una tensión muy baja (media 0 MPa, max 5 MPa) y es una placa de 4 mm de espesor con normal Y. Es seguro quitar material aquí sin comprometer la estructura. La operación propuesta es restar un cilindro en (5, -162, 15) con radio 4 y altura 25, lo que reducirá la masa en -1.7 g sin afectar significativamente la tensión.",
 "historial": "it 4: ACEPTADA: masa -1.7 g. Porque de la IA: restar en centro (3; -162; 15) vm medio 0 MPa, max 5 MPa | porque: Esta zona tiene una tensión media muy baja, por lo que es seguro quitar material aquí sin comprometer la estructura. Quitar material en esta zona reducirá la masa total de la pieza. | espera -1.7 g y tension igual. PREDICCION frente a RESULTADO: masa: predijiste -2 g y el cambio real es -2 g; el material que quitas trabajaba a 5 MPa de media (maximo 42 MPa, 116 nodos); tension: esperabas 'igual' y ha ido asi ('igual': 187.6 -> 189.0 MPa, maximo en [-16.22, -35.54, 18.03]) Cambios quitados antes de calcular: ajuste automatico: el corte dejaba un trozo suelto de 0.0 g, que se quita tambien.",
+"automatico": "",
 "cambios": [
 {
 "tipo": "restar",
@@ -311,6 +322,7 @@
 ],
 "analisis": "La zona en (12, -161, 12) tiene un espesor muy bajo (2.4 mm) en la dirección X, lo que sugiere que podría ser una candidata para aligerar sin comprometer la estructura. La tensión media en esta zona es muy baja (0 MPa), lo que permite quitar material aquí sin afectar significativamente la tensión máxima en la pieza. Se propone restar material en esta zona para reducir la masa de la pieza.",
 "historial": "it 5: ACEPTADA: masa -1.2 g. Porque de la IA: restar en centro (12; -161; 12) vm medio 0 MPa, max 2 MPa | porque: Esta zona tiene una tensión media muy baja, por lo que es seguro quitar material aquí sin comprometer la estructura. Quitar material en esta zona reducirá la masa total de la pieza. | espera -2 g y tension igual. PREDICCION frente a RESULTADO: masa: predijiste -2 g y el cambio real es -1 g; el material que quitas trabajaba a 5 MPa de media (maximo 36 MPa, 49 nodos); tension: esperabas 'igual' y ha ido asi ('igual': 189.0 -> 188.2 MPa, maximo en [-16.22, -35.54, 18.03]) Cambios quitados antes de calcular: ajuste automatico: queda una lamina de 0.1 mm cerca de [8.3, -159.6, 7.1]; no trabaja, asi que se quita entera (2 zona(s)) | ajuste automatico: la forma 3 se alarga 2.2 mm en la direccion [0.0, 0.0, 1.0] para abrir hacia arriba un techo plano (quedaban 2.2 mm de material enci",
+"automatico": "",
 "cambios": [
 {
 "tipo": "restar",
@@ -333,6 +345,7 @@
 ],
 "analisis": "La zona en (57; -84; 4) tiene una tensión media muy baja (0 MPa) y un espesor de 4 mm en dirección Z. Es una placa delgada con normal X, lo que sugiere que es posible quitar material aquí sin comprometer la estructura. Dado el margen de seguridad actual (27 MPa), se puede considerar la eliminación de material en esta zona para reducir la masa total de la pieza.",
 "historial": "it 6: ACEPTADA: masa -6.4 g. Porque de la IA: restar en centro (57; -84; 4) vm medio 0 MPa, max 8 MPa | porque: Esta zona tiene una tensión media muy baja, por lo que es seguro quitar material aquí sin comprometer la estructura. Quitar material en esta zona reducirá la masa total de la pieza. | espera -4 g y tension igual. PREDICCION frente a RESULTADO: masa: predijiste -4 g y el cambio real es -6 g; el material que quitas trabajaba a 3 MPa de media (maximo 12 MPa, 122 nodos); tension: esperabas 'igual' y ha ido asi ('igual': 188.2 -> 188.1 MPa, maximo en [-16.22, -35.54, 18.03]) Cambios quitados antes de calcular: ajuste automatico: el corte dejaba  | ajuste automatico: la forma 1 se alarga 2.0 mm en la direccion [0.0, 0.0, 1.0] para abrir hacia arriba un techo plano (quedaban 2.0 mm de material encima) (barrido [[0.0, 0.0, 1.98]]) | ajuste automatico: la forma 1 se alarga 2.8 mm en la ",
+"automatico": "",
 "cambios": [
 {
 "tipo": "restar",
@@ -355,6 +368,7 @@
 ],
 "analisis": "La zona en (57, -84, 4) no tiene material, por lo que no es viable para quitar material. En cambio, se pueden explorar otras zonas con baja tensión y suficiente material, como la placa de 4 mm de espesor en (61, -49, 15) o (60, -54, 3), donde se pueden realizar huecos pasantes sin afectar significativamente la tensión. Estas zonas están lejos de las áreas críticas y ofrecen un margen de seguridad suficiente para aligerar la pieza.",
 "historial": "it 7: ACEPTADA: masa -0.3 g. Porque de la IA: restar en centro (61; -49; 15) vm medio 1 MPa, max 12 MPa; material X 59..63 (4 mm), Y -52..14 (66 mm), Z 0..23 (23 mm); es una placa de 4 mm de espes | porque: Esta zona tiene una tensión media muy baja, por lo que es seguro quitar material aquí sin comprometer la estructura. Quitar material en esta zona reducirá la masa total de la pieza. | espera -4 g y tension igual. PREDICCION frente a RESULTADO: masa: predijiste -4 g y el cambio real es -0 g; el material que quitas trabajaba a 6 MPa de media (maximo 11 MPa, 9 nodos); tension: esperabas 'igual' y ha ido asi ('igual': 188.1 -> 188.7 MPa, maximo en [-16.22, -35.54, 18.03]) Cambios quitados antes de calcular: ajuste automatico: alargar no bastaba; la forma se aleja 6.3 mm en la direccion [0.89, 0.42, 0.19] de la cara problematica.",
+"automatico": "",
 "cambios": [
 {
 "tipo": "restar",
@@ -377,6 +391,7 @@
 ],
 "analisis": "",
 "historial": "it 9: ACEPTADA: masa -0.2 g. Porque de la IA: restar en zona con tension baja | porque: la zona tiene una tension baja y no afecta significativamente la estructura | espera -0.2 g y tension igual. PREDICCION frente a RESULTADO: masa: predijiste -0 g y el cambio real es -0 g; el material que quitas trabajaba a 2 MPa de media (maximo 9 MPa, 49 nodos); tension: esperabas 'igual' y ha ido asi ('igual': 188.7 -> 188.7 MPa, maximo en [-16.22, -35.54, 18.03])",
+"automatico": "",
 "cambios": []
 },
 {
@@ -392,6 +407,7 @@
 ],
 "analisis": "La zona alrededor de [-16.22, -35.54, 18.03] tiene tensiones altas y es un punto critico. La zona alrededor de [61, -48, 14] tiene espesores de material variados y puede ser una zona candidata para aligeramiento.",
 "historial": "it 10: ACEPTADA (baja la tension): masa +4.3 g. Porque de la IA: restar en zona con espesor de 3.7 mm en [61, -48, 14] | porque: quitar material en una zona con espesor suficiente para reducir la masa sin comprometer la estructura | espera -2 g y tension sube poco || sumar en zona con tension alta en [-16.22, -35.54, 18.03] | porque: reforzar la zona con tension alta para distribuir mejor la carga | espera 1.2 g y tension baja. PREDICCION frente a RESULTADO: masa: predijiste -1 g y el cambio real es +4 g; el material que quitas trabajaba a 8 MPa de media (maximo 24 MPa, 84 nodos); tension: esperabas 'baja, sube poco' y ha ido asi ('baja': 188.7 -> 178.9 MPa, maximo en [24.0, -137.45, 19.69]) Cambios quitados antes de calcular: ajuste automatico: la forma 1 se alarga 3.2 mm en la direccion [0.0, 0.0, 1.0] para abrir hacia arriba un techo plano (quedaban 3.2 mm de material encima) (barrido",
+"automatico": "",
 "cambios": [
 {
 "tipo": "restar",
@@ -420,6 +436,7 @@
 ],
 "analisis": "En la zona de baja tensión en (61, -53, 12), existe un material de 13 mm de espesor. Esta zona no está sometida a tensiones elevadas, por lo que es un buen candidato para aligerar la pieza quitando material. Además, se puede aprovechar el margen de seguridad de 36 MPa para hacer cambios significativos sin comprometer la integridad estructural de la pieza. La estrategia será restar material en esta zona, ya que se encuentra lejos del camino de la carga y no afectará a las zonas de alta tensión.",
 "historial": "it 1: ACEPTADA: masa -2.5 g. Porque de la IA: restar en centro (61; -53; 12) vm medio 0 MPa, max 5 MPa | porque: Esta zona tiene baja tensión y está lejos del camino de la carga, por lo que es adecuado para aligerar la pieza sin afectar su integridad estructural. | espera -13 g y tension baja. PREDICCION frente a RESULTADO: masa: predijiste -13 g y el cambio real es -3 g; el material que quitas trabajaba a 1 MPa de media (maximo 5 MPa, 146 nodos); tension: esperabas 'baja' y ha ido asi ('baja': 178.9 -> 170.8 MPa, maximo en [-13.03, -92.66, 31.21]) Cambios quitados antes de calcular: ajuste automatico: el corte dejaba un trozo suelto de 0.0 g, que se quita tambien | ajuste automatico: queda una lamina de 0.1 mm cerca de [58.4, -49.9, 6.5]; no trabaja, asi que se quita entera (2 zona(s)) | ajuste automatico: queda una lamina de 0.1 mm cerca de [57.8, -55.6, 6.1]; no trabaja, asi .",
+"automatico": "",
 "cambios": [
 {
 "tipo": "restar",
@@ -442,6 +459,7 @@
 ],
 "analisis": "Las zonas candidatas a aligerar tienen tensiones bajas y no están en el camino de la carga. Es posible quitar material en estas zonas sin comprometer la integridad estructural de la pieza. La estrategia es crear huecos pasantes en estas zonas de baja tensión para reducir la masa.",
 "historial": "it 2: ACEPTADA: masa -5.6 g. Porque de la IA: restar en centro (-6; 12; 18) vm medio 1 MPa, max 8 MPa | porque: Esta zona tiene baja tensión y está lejos del camino de la carga, por lo que es adecuado para aligerar la pieza sin afectar su integridad estructural. | espera -8 g y tension baja. PREDICCION frente a RESULTADO: masa: predijiste -8 g y el cambio real es -6 g; el material que quitas trabajaba a 9 MPa de media (maximo 44 MPa, 124 nodos); tension: esperabas 'baja' y NO ha ido asi ('sube poco': 170.8 -> 176.7 MPa, maximo en [24.0, -137.45, 19.69]) Cambios quitados antes de calcular: ajuste automatico: alargar no bastaba; la forma se aleja 6.2 mm en la direccion [0.67, 0.74, 0.0] de la cara problematica | ajuste automatico: la forma 5 se alarga 11.8 mm en la direccion [0.0, 0.0, 1.0] para abrir hacia arriba un techo plano (quedaban 11.8 mm de material encima) (barrido [[0.0, 0.0.",
+"automatico": "",
 "cambios": [
 {
 "tipo": "restar",
@@ -464,6 +482,7 @@
 ],
 "analisis": "En la zona de [-15, -48, 18], la tensión media es de 56 MPa y el máximo es de 64 MPa, lo que indica que esta zona está trabajando a una tensión moderada. Sin embargo, el margen de seguridad es aún elevado (215 MPa - 64 MPa = 151 MPa), lo que sugiere que es posible aligerar esta zona sin comprometer la integridad estructural. La estrategia es remover material de esta zona, ya que está lejos del camino de la carga y no está sometida a altas tensiones.",
 "historial": "it 3: ACEPTADA: masa -2.6 g. Porque de la IA: restar en [-15, -48, 18] vm medio 56 MPa, max 64 MPa | porque: Esta zona tiene tensión moderada y está lejos del camino de la carga, por lo que es adecuado para aligerar la pieza sin afectar su integridad estructural. | espera -5.6 g y tension baja. PREDICCION frente a RESULTADO: masa: predijiste -6 g y el cambio real es -3 g; el material que quitas trabajaba a 55 MPa de media (maximo 64 MPa, 15 nodos); tension: esperabas 'baja' y NO ha ido asi ('igual': 176.7 -> 177.9 MPa, maximo en [24.0, -137.45, 19.69]) Cambios quitados antes de calcular: ajuste automatico: la forma 1 se alarga 5.0 mm en la direccion [0.0, 0.0, 1.0] para abrir hacia arriba un techo plano (quedaban 5.0 mm de material encima) (barrido [[0.0, 0.0, 4.96]]) | ajuste automatico: la forma 1 se alarga 0.8 mm en la direccion [0.0, 0.0, 1.0] para abrir hacia arriba un techo pl.",
+"automatico": "",
 "cambios": [
 {
 "tipo": "restar",
@@ -486,6 +505,7 @@
 ],
 "analisis": "En las zonas con tension media baja, como en (-15, -111, 24) y (62, -48, 8), se puede quitar material sin afectar significativamente la tension. Estas zonas estan lejos del camino de la carga y no estan en areas criticas. La estrategia es restar material en estas zonas para reducir la masa.",
 "historial": "it 4: ACEPTADA: masa -0.9 g. Porque de la IA: restar en zona con tension media baja (-15, -111, 24) y (62, -48, 8) | porque: Estas zonas tienen tension media baja y estan lejos del camino de la carga, por lo que quitar material aqui no afectara significativamente la tension. | espera -2 g y tension igual. PREDICCION frente a RESULTADO: masa: predijiste -2 g y el cambio real es -1 g; el material que quitas trabajaba a 5 MPa de media (maximo 21 MPa, 33 nodos); tension: esperabas 'igual' y ha ido asi ('igual': 177.9 -> 177.1 MPa, maximo en [24.0, -137.45, 19.69]) Cambios quitados antes de calcular: ajuste automatico: el corte dejaba un trozo suelto de 0.0 g, que se quita tambien y una cavidad cerrada de 3.9 g, que se rellena | ajuste automatico: queda una lamina de 0.2 mm cerca de [59.0, -45.4, 7.5]; no trabaja, asi que se quita entera (1 zona(s)) | ajuste automatico: queda una lamina de 0.",
+"automatico": "",
 "cambios": [
 {
 "tipo": "restar",
@@ -508,6 +528,7 @@
 ],
 "analisis": "La zona en (62, -49, 3) tiene una tensión media baja y está lejos del camino de la carga, lo que la hace adecuada para aligerar la pieza sin afectar su integridad estructural. Al quitar material aquí, se puede reducir la masa de la pieza sin comprometer la tensión máxima permitida. El margen actual de 38 MPa permite realizar aligeramientos significativos en estas zonas de baja tensión.",
 "historial": "it 5: ACEPTADA: masa -0.4 g. Porque de la IA: restar en centro (62; -49; 3) vm medio 1 MPa, max 4 MPa | porque: Esta zona tiene baja tensión y está lejos del camino de la carga, por lo que es adecuado para aligerar la pieza sin afectar su integridad estructural. | espera -0.4 g y tension baja. PREDICCION frente a RESULTADO: masa: predijiste -0 g y el cambio real es -0 g; el material que quitas trabajaba a 3 MPa de media (maximo 8 MPa, 22 nodos); tension: esperabas 'baja' y NO ha ido asi ('igual': 177.1 -> 177.1 MPa, maximo en [24.0, -137.45, 19.69])",
+"automatico": "",
 "cambios": [
 {
 "tipo": "restar",
@@ -530,6 +551,7 @@
 ],
 "analisis": "La zona en [-17; 13; 2] tiene un espesor de 3 mm en dirección Z, lo que sugiere que es una placa delgada con baja tensión. Dado el margen de seguridad actual, se puede considerar quitar material en esta zona para reducir la masa sin comprometer la integridad estructural. Se propone crear un hueco pasante vertical en esta zona para aligerar la pieza.",
 "historial": "it 1: ACEPTADA: masa -1.3 g. Porque de la IA: restar en centro (-17; 13; 2) vm medio 1 MPa, max 19 MPa | porque: Esta zona tiene baja tensión y se puede aligerar sin afectar significativamente la integridad estructural. | espera -3 g y tension sube poco. PREDICCION frente a RESULTADO: masa: predijiste -3 g y el cambio real es -1 g; el material que quitas trabajaba a 7 MPa de media (maximo 21 MPa, 17 nodos); tension: esperabas 'sube poco' y NO ha ido asi ('baja': 177.1 -> 174.7 MPa, maximo en [24.0, -137.45, 19.69]) Cambios quitados antes de calcular: ajuste automatico: alargar no bastaba; la forma se aleja 2.1 mm en la direccion [-0.94, -0.34, 0.0] de la cara problematica | ajuste automatico: la forma 1 se alarga 2.0 mm en la direccion [0.0, 0.0, 1.0] para abrir hacia arriba un techo plano (quedaban 2.0 mm de material encima) (barrido [[0.0, 0.0.",
+"automatico": "",
 "cambios": [
 {
 "tipo": "restar",
@@ -552,6 +574,7 @@
 ],
 "analisis": "La pieza actual tiene un margen de 40.3 MPa, lo que permite aligerarla sin comprometer la integridad estructural. Las zonas con baja tensión, como [-13; 12; 2], [62; -36; 3], [-13; -161; 3], y [57; -93; 12], son candidatas ideales para aligeramiento. Estas zonas tienen espesores adecuados y no están cerca de zonas críticas, lo que permite la eliminación de material sin afectar significativamente la tensión. Se proponen huecos pasantes en estas áreas para reducir la masa de la pieza.",
 "historial": "it 2: ACEPTADA: masa -0.9 g. Porque de la IA: restar en centro (-13; 12; 2) vm medio 0 MPa, max 7 MPa; centro (62; -36; 3) vm medio 1 MPa, max 16 MPa; centro (-13; -161; 3) vm medio 1 MPa, max 33  | porque: Estas zonas tienen baja tensión y se pueden aligerar sin afectar significativamente la integridad estructural. Los huecos pasantes en estas áreas permitirán reducir la masa de la pieza. | espera -10 g y tension sube poco. PREDICCION frente a RESULTADO: masa: predijiste -10 g y el cambio real es -1 g; el material que quitas trabajaba a 28 MPa de media (maximo 123 MPa, 35 nodos); tension: esperabas 'sube poco' y NO ha ido asi ('igual': 174.7 -> 174.9 MPa, maximo en [24.0, -137.45, 19.69]) Cambios quitados antes de calcular: ajuste automatico: alargar no bastaba; la forma se aleja 6.2 mm en la direccion [0.6, -0.8, -0.0] de la cara problematica.",
+"automatico": "",
 "cambios": [
 {
 "tipo": "restar",
@@ -574,6 +597,7 @@
 ],
 "analisis": "Las zonas de baja tensión identificadas, como (-13; 12; 2), (-13; -161; 3), (62; -36; 3), (-6; -161; 3), (57; -93; 12), y (-6; 12; 19), tienen espesores significativos y están lejos del camino de la carga. Estas áreas son candidatas ideales para aligerar la pieza sin comprometer su integridad estructural. Se puede proceder a crear huecos pasantes en estas zonas, aprovechando el margen de seguridad actual de 40 MPa.",
 "historial": "it 3: ACEPTADA: masa -3.8 g. Porque de la IA: restar en Zonas de baja tensión: (-13; 12; 2), (-13; -161; 3), (62; -36; 3), (-6; -161; 3), (57; -93; 12), (-6; 12; 19) | porque: Estas zonas tienen baja tensión y se pueden aligerar sin afectar significativamente la integridad estructural. Los huecos pasantes en estas áreas permitirán reducir la masa de la pieza. | espera -10 g y tension sube poco. PREDICCION frente a RESULTADO: masa: predijiste -10 g y el cambio real es -4 g; el material que quitas trabajaba a 10 MPa de media (maximo 55 MPa, 119 nodos); tension: esperabas 'sube poco' y ha ido asi ('sube poco': 174.9 -> 183.2 MPa, maximo en [-14.45, -56.34, 31.3]) Cambios quitados antes de calcular: ajuste automatico: alargar no bastaba; la forma se aleja 6.2 mm en la direccion [0.6, 0.8, -0.0] de la cara problematica | ajuste automatico: la forma 3 se alarga 6.1 mm en la direccion [0.0, 0.0",
+"automatico": "",
 "cambios": [
 {
 "tipo": "restar",
@@ -596,6 +620,7 @@
 ],
 "analisis": "En las zonas con tension media baja, es posible quitar material sin afectar significativamente la tension maxima. Se identifican areas en la base y en las cartelas donde se pueden realizar taladros verticales pasantes para aligerar la pieza.",
 "historial": "it 4: ACEPTADA: masa -0.9 g. Porque de la IA: restar en zona con vm medio 10 MPa | porque: El material en esta zona no esta sometido a tensiones elevadas, por lo que es posible quitarlo sin comprometer la integridad estructural de la pieza. | espera -14.5 g y tension baja. PREDICCION frente a RESULTADO: masa: predijiste -14 g y el cambio real es -1 g; el material que quitas trabajaba a 19 MPa de media (maximo 79 MPa, 97 nodos); tension: esperabas 'baja' y ha ido asi ('baja': 183.2 -> 171.0 MPa, maximo en [-13.83, -92.67, 30.91]) Cambios quitados antes de calcular: ajuste automatico: alargar no bastaba; la forma se aleja 6.3 mm en la direccion [0.51, 0.86, -0.0] de la cara problematica.",
+"automatico": "",
 "cambios": [
 {
 "tipo": "restar",
@@ -618,6 +643,7 @@
 ],
 "analisis": "",
 "historial": "it 5: ACEPTADA: masa -0.3 g. Porque de la IA: restar en zona con vm medio 19 MPa | porque: el material trabaja a baja tensión y se puede quitar sin comprometer la estructura | espera -0.9 g y tension igual || sumar en zona con vm medio 180.6 MPa | porque: reforzar para reducir la tensión local | espera 15.2 g y tension baja || restar en zona con vm medio 19 MPa | porque: el material trabaja a baja tensión y se puede quitar sin comprometer la estructura | espera -0.9 g y tension igual. PREDICCION frente a RESULTADO: masa: predijiste +13 g y el cambio real es -0 g; el material que quitas trabajaba a 12 MPa de media (maximo 36 MPa, 36 nodos); tension: esperabas 'baja, igual' y NO ha ido asi ('sube poco': 171.0 -> 173.8 MPa, maximo en [24.0, -137.45, 19.69])",
+"automatico": "",
 "cambios": []
 },
 {
@@ -633,6 +659,7 @@
 ],
 "analisis": "Las operaciones de resta no son válidas porque las formas definidas no tocan el material existente, lo que indica que las coordenadas de los huecos no están correctamente posicionadas. Es necesario utilizar la herramienta 'medir_material' para localizar con precisión las zonas donde se encuentra el material y aplicar las operaciones en esas coordenadas. La estrategia sigue siendo reforzar las zonas de alta tensión y aligerar las zonas de baja tensión, pero con ubicaciones validadas.",
 "historial": "it 7: ACEPTADA: masa -0.4 g. Porque de la IA: sumar en zona con vm medio 180.6 MPa | porque: reforzar la zona de alta tensión para reducir la tensión máxima | espera 15.2 g y tension baja || restar en zona con vm medio 19 MPa | porque: aligerar la pieza en una zona de baja tensión | espera -0.3 g y tension igual || restar en zona con vm medio 19 MPa | porque: aligerar la pieza en una zona de baja tensión | espera -0.9 g y tension igual || restar en zona con vm medio 19 MPa | porque: aligerar la pieza en una zona de baja tensión | espera -0.. PREDICCION frente a RESULTADO: masa: predijiste +10 g y el cambio real es -0 g; el material que quitas trabajaba a 26 MPa de media (maximo 104 MPa, 72 nodos); tension: esperabas 'baja, igual, sube poco' y ha ido asi ('igual': 173.8 -> 173.0 MPa, maximo en [-18.48, -46.03, 26.65]) Cambios quitados antes de calcular: cambio 6 (zona con vm medio 19 MPa)",
+"automatico": "",
 "cambios": [
 {
 "tipo": "sumar",
@@ -709,6 +736,7 @@
 ],
 "analisis": "",
 "historial": "it 8: ACEPTADA: masa -0.9 g. Porque de la IA: restar en zona con vm medio 6 MPa | porque: la zona tiene una tensión media baja y un espesor considerable, lo que permite aligeramiento sin comprometer la integridad estructural | espera -0.9 g y tension igual. PREDICCION frente a RESULTADO: masa: predijiste -1 g y el cambio real es -1 g; el material que quitas trabajaba a 6 MPa de media (maximo 45 MPa, 105 nodos); tension: esperabas 'igual' y ha ido asi ('igual': 173.0 -> 174.2 MPa, maximo en [-18.48, -46.03, 26.65])",
+"automatico": "",
 "cambios": []
 },
 {
@@ -724,6 +752,7 @@
 ],
 "analisis": "",
 "historial": "it 9: ACEPTADA: masa -0.4 g. Porque de la IA: restar en base, entre pernos | porque: zonas con tension media baja, no afectan al camino de la carga | espera -3.0 g y tension igual. PREDICCION frente a RESULTADO: masa: predijiste -3 g y el cambio real es -0 g; el material que quitas trabajaba a 17 MPa de media (maximo 101 MPa, 52 nodos); tension: esperabas 'igual' y NO ha ido asi ('baja': 174.2 -> 170.8 MPa, maximo en [24.0, -137.45, 19.69])",
+"automatico": "",
 "cambios": []
 },
 {
@@ -739,6 +768,7 @@
 ],
 "analisis": "",
 "historial": "it 10: ACEPTADA: masa -2.2 g. Porque de la IA: restar en zona con vm medio 30 MPa | porque: El material en esta zona trabaja a una tensión media baja y puede ser aligerado sin comprometer la estructura. | espera -2.2 g y tension baja. PREDICCION frente a RESULTADO: masa: predijiste -2 g y el cambio real es -2 g; el material que quitas trabajaba a 30 MPa de media (maximo 51 MPa, 12 nodos); tension: esperabas 'baja' y NO ha ido asi ('sube': 170.8 -> 183.8 MPa, maximo en [-14.45, -56.34, 31.3]) Cambios quitados antes de calcular: ajuste automatico: el corte dejaba una cavidad cerrada de 2.8 g, que se rellena.",
+"automatico": "",
 "cambios": []
 },
 {
@@ -754,6 +784,7 @@
 ],
 "analisis": "",
 "historial": "it 11: ACEPTADA: masa -0.9 g. Porque de la IA: restar en zona con vm medio 11 MPa | porque: esta zona tiene tensiones bajas y no esta en el camino de la carga, por lo tanto quitar material aqui no afectara la integridad estructural | espera -0.9 g y tension igual. PREDICCION frente a RESULTADO: masa: predijiste -1 g y el cambio real es -1 g; el material que quitas trabajaba a 11 MPa de media (maximo 47 MPa, 60 nodos); tension: esperabas 'igual' y NO ha ido asi ('baja': 183.8 -> 174.1 MPa, maximo en [-14.45, -56.34, 31.3]) Cambios quitados antes de calcular: ajuste automatico: el corte dejaba un trozo suelto de 0.0 g, que se quita tambien.",
+"automatico": "",
 "cambios": []
 },
 {
@@ -769,6 +800,7 @@
 ],
 "analisis": "",
 "historial": "it 12: ACEPTADA: masa -0.2 g. Porque de la IA: restar en zona con vm medio 34 MPa | porque: quitar material en zona con tension media no afecta la integridad estructural | espera -0.2 g y tension igual. PREDICCION frente a RESULTADO: masa: predijiste -0 g y el cambio real es -0 g; el material que quitas trabajaba a 34 MPa de media (maximo 79 MPa, 16 nodos); tension: esperabas 'igual' y NO ha ido asi ('sube': 174.1 -> 186.5 MPa, maximo en [-14.53, -92.69, 30.6])",
+"automatico": "",
 "cambios": []
 },
 {
@@ -784,6 +816,7 @@
 ],
 "analisis": "Las zonas seleccionadas tienen tensiones bajas y no pertenecen al camino de la carga, permitiendo aligerar sin comprometer la integridad estructural. La estrategia es quitar material en estas zonas para reducir la masa, aprovechando el margen de seguridad disponible.",
 "historial": "it 13: ACEPTADA: masa -4.7 g. Porque de la IA: restar en Zonas con tensiones bajas (0–9 MPa), no en el camino de la carga, y cerca de pernos protegidos | porque: Estas zonas tienen tensiones muy bajas, no están en el camino de la carga, y están cerca de pernos protegidos, lo que permite quitar material sin comprometer la integridad estructural. | espera -5.4 g y tension igual. PREDICCION frente a RESULTADO: masa: predijiste -5 g y el cambio real es -5 g; el material que quitas trabajaba a 10 MPa de media (maximo 125 MPa, 377 nodos); tension: esperabas 'igual' y NO ha ido asi ('baja': 186.5 -> 172.4 MPa, maximo en [24.0, -137.45, 19.69]) Cambios quitados antes de calcular: ajuste automatico: el corte dejaba un trozo suelto de 0.1 g, que se quita tambien | ajuste automatico: la forma 1 se alarga 1.9 mm en la direccion [0.0, 0.0, 1.0] para abrir hacia arriba un techo plano (quedaban 1.9 mm ",
+"automatico": "",
 "cambios": [
 {
 "tipo": "restar",
@@ -806,6 +839,7 @@
 ],
 "analisis": "Se ha identificado una zona en (-15; 0; 7) con tensión media de 1 MPa y máxima de 44 MPa, lo que permite aligerar la pieza sin comprometer su integridad estructural. Se ha verificado que la operación de quitar material en esta zona es válida y reduce la masa en aproximadamente 0.4 g.",
 "historial": "it 14: ACEPTADA: masa -0.4 g. Porque de la IA: restar en Zona 3: (-15; 0; 7) vm medio 1 MPa, max 44 MPa | porque: Esta zona tiene tensiones bajas y no está en el camino directo de la carga, lo que permite aligerar sin comprometer la integridad estructural. | espera -0.4 g y tension baja. PREDICCION frente a RESULTADO: masa: predijiste -0 g y el cambio real es -0 g; el material que quitas trabajaba a 37 MPa de media (maximo 67 MPa, 13 nodos); tension: esperabas 'baja' y NO ha ido asi ('sube': 172.4 -> 183.4 MPa, maximo en [-14.45, -56.34, 31.3])",
+"automatico": "",
 "cambios": [
 {
 "tipo": "restar",
@@ -828,6 +862,7 @@
 ],
 "analisis": "La operación propuesta no es válida debido a que la caja es demasiado pequeña. Se ha medido el espesor del material en la zona [62, -36, 3], y el espesor es de 41.4 mm en ciertas partes. Se puede realizar un hueco más grande en esta zona, aprovechando el espesor disponible para aligerar la pieza sin comprometer su integridad estructural.",
 "historial": "it 15: ACEPTADA: masa -26.0 g. Porque de la IA: restar en Zona 3: [62, -36, 3] | porque: Zona de baja tensión y con suficiente espesor para permitir aligeramiento sin comprometer la integridad estructural. | espera -100 g y tension igual. PREDICCION frente a RESULTADO: masa: predijiste -100 g y el cambio real es -26 g; el material que quitas trabajaba a 18 MPa de media (maximo 113 MPa, 492 nodos); tension: esperabas 'igual' y ha ido asi ('igual': 183.4 -> 184.7 MPa, maximo en [-18.27, -45.7, 26.76]) Cambios quitados antes de calcular: ajuste automatico: la forma 1 se alarga 7.4 mm en la direccion [0.0, 0.0, 1.0] para abrir hacia arriba un techo plano (quedaban 7.4 mm de material encima) (barrido [[0.0, 0.0, 7.4]]) | ajuste automatico: la forma 1 se alarga 2.1 mm en la direccion [0.0, 0.0, 1.0] para abrir hacia arriba un techo pla.",
+"automatico": "",
 "cambios": [
 {
 "tipo": "restar",
@@ -850,6 +885,7 @@
 ],
 "analisis": "Optimizacion estructural evolutiva (ESO): se quitan las 3 celdas de 12 mm con menos tension del ultimo calculo (por debajo de 60 MPa en todos sus nodos) con huecos de forma pura que atraviesan la placa por su direccion mas fina. Margen antes del paso: 30 MPa. Ajustes: ajuste automatico: queda una lamina de 0.1 mm cerca de [6.8, 7.6, 9.0]; no trabaja, asi que se quita entera (4 zona(s)) | ajuste automatico: queda una lamina de 0.1 mm cerca de [14.1, 9.2, 15.9]; no trabaja, asi que se quita entera (3 zona(s)) | ajuste automatico: queda una lamina de 0.1 mm cerca de",
 "historial": "it 1: ACEPTADA [ESO, paso automatico del programa, no tuyo]: masa -15.4 g, 184.7 -> 183.9 MPa (maximo en [-18.61, -46.29, 26.59]). Recortes en: placa de 5 mm con normal X en (12; 7; 13); placa de 22 mm con normal X en (54; -19; 7); placa de 20 mm con normal Y en (57; -16; 19)",
+"automatico": "ESO",
 "cambios": [
 {
 "tipo": "restar",
@@ -884,6 +920,7 @@
 ],
 "analisis": "La zona en (57, -56, 3) tiene una baja tensión media y no contribuye significativamente a la resistencia estructural. Es una buena candidata para aligerar la pieza sin comprometer la integridad estructural. Se propone un taladro cilíndrico en esta zona para reducir la masa.",
 "historial": "it 4: ACEPTADA: masa -0.3 g. Porque de la IA: restar en centro (57; -56; 3) vm medio 0 MPa, max 15 MPa | porque: Esta zona tiene una tensión muy baja y no está sometida a esfuerzos significativos. Al quitar material aquí, se reduce la masa sin afectar la resistencia de la pieza. | espera -0.3 g y tension igual. PREDICCION frente a RESULTADO: masa: predijiste -0 g y el cambio real es -0 g; el material que quitas trabajaba a 0 MPa de media (maximo 1 MPa, 24 nodos); tension: esperabas 'igual' y NO ha ido asi ('sube poco': 183.9 -> 191.1 MPa, maximo en [-18.48, -46.03, 26.65])",
+"automatico": "",
 "cambios": [
 {
 "tipo": "restar",
@@ -906,6 +943,7 @@
 ],
 "analisis": "Optimizacion estructural evolutiva (ESO): se quitan las 1 celdas de 12 mm con menos tension del ultimo calculo (por debajo de 60 MPa en todos sus nodos) con huecos de forma pura que atraviesan la placa por su direccion mas fina. Margen antes del paso: 24 MPa. Ajustes: ajuste automatico: queda una lamina de 0.4 mm cerca de [21.5, -89.4, 5.9]; no trabaja, asi que se quita entera (3 zona(s)) | ajuste automatico: queda una lamina de 0.1 mm cerca de [31.8, -84.8, 1.8]; no trabaja, asi que se quita entera (3 zona(s)) | ajuste automatico: queda una lamina de 0.1 mm cerc",
 "historial": "it 7: ACEPTADA [ESO, paso automatico del programa, no tuyo]: masa -4.1 g, 191.1 -> 196.3 MPa (maximo en [-18.57, -46.2, 26.61]). Recortes en: placa de 6 mm con normal X en (28; -86; 7)",
+"automatico": "ESO",
 "cambios": [
 {
 "tipo": "restar",
@@ -928,6 +966,7 @@
 ],
 "analisis": "El recorte anterior se acepto con 19 MPa de margen: se prueba el mismo con la seccion 1.3 veces mayor (busqueda en linea, intento 1).",
 "historial": "it 8: ACEPTADA [amplificacion, paso automatico del programa, no tuyo]: masa -0.9 g, 196.3 -> 190.8 MPa (maximo en [-18.65, -46.38, 26.57]). Recortes en: placa de 6 mm con normal X en (28; -86; 7)",
+"automatico": "amplificacion",
 "cambios": [
 {
 "tipo": "restar",
@@ -950,6 +989,7 @@
 ],
 "analisis": "Optimizacion estructural evolutiva (ESO): se quitan las 2 celdas de 12 mm con menos tension del ultimo calculo (por debajo de 60 MPa en todos sus nodos) con huecos de forma pura que atraviesan la placa por su direccion mas fina. Margen antes del paso: 24 MPa. Ajustes: ajuste automatico: queda una lamina de 0.3 mm cerca de [50.2, -87.1, 1.9]; no trabaja, asi que se quita entera (3 zona(s)) | ajuste automatico: queda una lamina de 0.1 mm cerca de [55.9, -88.1, 6.9]; no trabaja, asi que se quita entera (4 zona(s))",
 "historial": "it 10: ACEPTADA [ESO, paso automatico del programa, no tuyo]: masa -3.7 g, 190.8 -> 181.6 MPa (maximo en [-18.53, -46.11, 26.63]). Recortes en: placa de 4 mm con normal X en (56; -98; 17); placa de 24 mm con normal Y en (51; -100; 7)",
+"automatico": "ESO",
 "cambios": [
 {
 "tipo": "restar",
@@ -978,6 +1018,7 @@
 ],
 "analisis": "El recorte anterior se acepto con 33 MPa de margen: se prueba el mismo con la seccion 1.3 veces mayor (busqueda en linea, intento 1).",
 "historial": "it 11: ACEPTADA [amplificacion, paso automatico del programa, no tuyo]: masa -2.3 g, 181.6 -> 182.9 MPa (maximo en [-18.53, -46.11, 26.63]). Recortes en: placa de 4 mm con normal X en (56; -98; 17); placa de 24 mm con normal Y en (51; -100; 7)",
+"automatico": "amplificacion",
 "cambios": [
 {
 "tipo": "restar",
@@ -1006,6 +1047,7 @@
 ],
 "analisis": "El recorte anterior se acepto con 32 MPa de margen: se prueba el mismo con la seccion 1.3 veces mayor (busqueda en linea, intento 2).",
 "historial": "it 12: ACEPTADA [amplificacion, paso automatico del programa, no tuyo]: masa -1.6 g, 182.9 -> 193.0 MPa (maximo en [-18.43, -45.95, 26.68]). Recortes en: placa de 4 mm con normal X en (56; -98; 17)",
+"automatico": "amplificacion",
 "cambios": [
 {
 "tipo": "restar",
@@ -1028,6 +1070,7 @@
 ],
 "analisis": "El recorte anterior se acepto con 22 MPa de margen: se prueba el mismo con la seccion 1.3 veces mayor (busqueda en linea, intento 3).",
 "historial": "it 13: ACEPTADA [amplificacion, paso automatico del programa, no tuyo]: masa -2.4 g, 193.0 -> 195.8 MPa (maximo en [-18.27, -45.7, 26.76]). Recortes en: placa de 4 mm con normal X en (56; -98; 17)",
+"automatico": "amplificacion",
 "cambios": [
 {
 "tipo": "restar",
@@ -1036,60 +1079,44 @@
 "zona": "placa de 4 mm con normal X en (56; -98; 17)"
 }
 ]
-}
-],
-"vueltas": [
-{
-"ejecucion": "2026-12-15_0010",
-"iteracion": 3,
-"decision": "SIN CALCULO",
-"masa_kg": null,
-"metrica_MPa": null,
-"max_xyz": null,
-"analisis": "La operación de suma no fue válida porque la extrusión se colocó dentro del material existente. Es necesario medir el espesor y la posición del material para asegurar que la nueva forma se agregue correctamente.",
-"historial": "",
-"cambios": [
-{
-"tipo": "sumar",
-"formas": 1,
-"porque": "reducir concentración de tensión en la zona de alta carga",
-"zona": "orejetas verticales, tensión media 180 MPa"
-}
-]
 },
 {
-"ejecucion": "2026-12-15_0010",
-"iteracion": 4,
-"decision": "SIN CALCULO",
-"masa_kg": null,
-"metrica_MPa": null,
-"max_xyz": null,
-"analisis": "",
-"historial": "",
-"cambios": []
-},
-{
-"ejecucion": "2026-12-15_0043",
+"ejecucion": "2026-12-16_2240",
 "iteracion": 1,
 "decision": "ACEPTADA",
-"masa_kg": 2.151229495693424,
-"metrica_MPa": 181.35688661918792,
+"masa_kg": 2.178444889524296,
+"metrica_MPa": 200.8242228436813,
 "max_xyz": [
--16.22,
--35.54,
-18.03
+-15.36,
+-111.72,
+20.54
 ],
-"analisis": "Las zonas con menor tensión (menos de 25 MPa) son candidatas ideales para aligerar la pieza sin comprometer su integridad estructural. En particular, las zonas en (54, -61, 30), (59, -61, 14), (61, -61, 16), (6, -162, 13), (-6, 12, 17), (3, -162, 13) y (15, -158, 12) muestran muy baja tensión y espesores que permiten la creación de huecos pasantes o la reducción del material sin afectar significativamente la estructura crítica. La estrategia es aligerar estas zonas mediante la creación de huecos pasantes con techos inclinados a 45 grados o más, asegurando la compatibilidad con la impresión 3D.",
-"historial": "it 1: ACEPTADA: masa -2.8 g. Porque de la IA: restar en centro (54; -61; 30) vm medio 0 MPa, max 0 MPa; material X 52..55 (3 mm), Y -63..-60 (3 mm), Z 28..32 (4 mm); es una placa de 3 mm de espeso | porque: Esta zona tiene una tensión media muy baja, lo que permite aligerarla sin comprometer la integridad estructural. Al quitar material aquí, se reduce la masa total de la pieza. | espera -10 g y tension igual. PREDICCION frente a RESULTADO: masa: predijiste -10 g y el cambio real es -3 g; el material que quitas trabajaba a 14 MPa de media (maximo 82 MPa, 52 nodos); tension: esperabas 'igual' y ha ido asi ('igual': 180.6 -> 181.4 MPa, maximo en [-16.22, -35.54, 18.03]) Cambios quitados antes de calcular: ajuste automatico: alargar no bastaba; la forma se aleja 6.2 mm en la direccion [-0.86, -0.51, 0.0] de la cara problematica | ajuste automatico: queda una lamina de 0.1 mm cerca de [-12.5",
+"analisis": "Optimizacion estructural evolutiva (ESO): se quitan las 3 celdas de 12 mm con menos tension del ultimo calculo (por debajo de 60 MPa en todos sus nodos) con huecos de forma pura que atraviesan la placa por su direccion mas fina. Margen antes del paso: 16 MPa.",
+"historial": "it 1: ACEPTADA [ESO, paso automatico del programa, no tuyo]: masa -8.6 g, 199.5 -> 200.8 MPa (maximo en [-15.36, -111.72, 20.54]). Recortes en: placa de 10 mm con normal X en (12; -155; 12); placa de 6 mm con normal Y en (-4; 13; 13); placa de 9 mm con normal Z en (36; 9; 4)",
+"automatico": "ESO",
 "cambios": [
 {
 "tipo": "restar",
-"formas": 7,
-"porque": "Esta zona tiene una tensión media muy baja, lo que permite aligerarla sin comprometer la integridad estructural. Al quitar material aquí, se reduce la masa total de la pieza.",
-"zona": "centro (54; -61; 30) vm medio 0 MPa, max 0 MPa; material X 52..55 (3 mm), Y -63..-60 (3 mm), Z 28..32 (4 mm); es una pla"
+"formas": 1,
+"porque": "paso automatico ESO: la celda trabaja a 1 MPa de media y 7 MPa como maximo (limite 215); el material poco cargado apenas lleva carga y se puede quitar",
+"zona": "placa de 10 mm con normal X en (12; -155; 12)"
+},
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "paso automatico ESO: la celda trabaja a 1 MPa de media y 9 MPa como maximo (limite 215); el material poco cargado apenas lleva carga y se puede quitar",
+"zona": "placa de 6 mm con normal Y en (-4; 13; 13)"
+},
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "paso automatico ESO: la celda trabaja a 1 MPa de media y 11 MPa como maximo (limite 215); el material poco cargado apenas lleva carga y se puede quitar",
+"zona": "placa de 9 mm con normal Z en (36; 9; 4)"
 }
 ]
-},
+}
+],
+"vueltas": [
 {
 "ejecucion": "2026-12-15_0043",
 "iteracion": 2,
@@ -1103,6 +1130,7 @@
 ],
 "analisis": "La zona en (54, -61, 30) tiene una tensión media muy baja (0 MPa) y es una placa delgada (3 mm de espesor). Esta zona es ideal para aligerar la pieza ya que no afecta significativamente la tensión máxima. El objetivo es reducir la masa sin comprometer la integridad estructural de la pieza.",
 "historial": "it 2: ACEPTADA: masa -0.3 g. Porque de la IA: restar en centro (54; -61; 30) vm medio 0 MPa, max 0 MPa; material X 52..55 (3 mm), Y -63..-60 (3 mm), Z 28..32 (4 mm); es una placa de 3 mm de espeso | porque: Esta zona tiene una tensión media muy baja, lo que permite aligerarla sin comprometer la integridad estructural. Al quitar material aquí, se reduce la masa total de la pieza. | espera -3 g y tension igual. PREDICCION frente a RESULTADO: masa: predijiste -3 g y el cambio real es -0 g; el material que quitas trabajaba a 0 MPa de media (maximo 18 MPa, 53 nodos); tension: esperabas 'igual' y ha ido asi ('igual': 181.4 -> 180.8 MPa, maximo en [-16.22, -35.54, 18.03]) Cambios quitados antes de calcular: ajuste automatico: el corte dejaba un trozo suelto de 0.0 g, que se quita tambien.",
+"automatico": "",
 "cambios": [
 {
 "tipo": "restar",
@@ -1125,6 +1153,7 @@
 ],
 "analisis": "La zona del maximo de tension esta en [-16.22, -35.54, 18.03] con una tension de 181 MPa. La tension media en esta zona es de 67 MPa. Se ha probado la adicion de un nervio triangular en esta zona y ha resultado valida, aunque aumenta la masa en +3.1 g. Esta adicion puede ayudar a reducir la tension en esta zona, lo que permitira quitar material en otras zonas de baja tension sin comprometer la integridad estructural. La estrategia sera sumar este nervio y luego probar quitar material en zonas de baja tension.",
 "historial": "it 3: DESCARTADA (supera 215 MPa): masa +3.1 g. Porque de la IA: sumar en [-16.22, -35.54, 18.03] con tension media de 67 MPa y maxima de 181 MPa | porque: Esta zona esta trabajando a alta tension y la adicion de un nervio puede ayudar a reducir esta tension, permitiendo quitar material en otras zonas de baja tension. | espera 3.1 g y tension baja. PREDICCION frente a RESULTADO: masa: predijiste +3 g y el cambio real es +3 g; tension: esperabas 'baja' y NO ha ido asi ('sube': 180.8 -> 770.3 MPa, maximo en [-16.55, -36.05, 17.59])",
+"automatico": "",
 "cambios": [
 {
 "tipo": "sumar",
@@ -1143,6 +1172,7 @@
 "max_xyz": null,
 "analisis": "",
 "historial": "",
+"automatico": "",
 "cambios": []
 },
 {
@@ -1158,6 +1188,7 @@
 ],
 "analisis": "La zona alrededor de (59, -61, 12) tiene una tensión media de 25 MPa y un máximo de 146 MPa, lo que indica que está trabajando a tensiones moderadas. Esta zona es candidata para aligeramiento ya que no se encuentra en una zona crítica de alta tensión. Se puede considerar la eliminación de material en esta zona para reducir la masa sin afectar significativamente la tensión.",
 "historial": "it 1: ACEPTADA: masa -4.7 g. Porque de la IA: restar en alrededor de (59, -61, 12) con tensión media de 25 MPa y máximo de 146 MPa | porque: esta zona tiene tensiones moderadas y no es crítica, por lo que se puede aligerar quitando material sin afectar significativamente la tensión | espera -10 g y tension sube poco. PREDICCION frente a RESULTADO: masa: predijiste -10 g y el cambio real es -5 g; el material que quitas trabajaba a 31 MPa de media (maximo 171 MPa, 127 nodos); tension: esperabas 'sube poco' y ha ido asi ('sube poco': 180.8 -> 186.7 MPa, maximo en [-16.22, -35.54, 18.03]) Cambios quitados antes de calcular: ajuste automatico: el corte dejaba un trozo suelto de 0.1 g, que se quita tambien.",
+"automatico": "",
 "cambios": [
 {
 "tipo": "restar",
@@ -1180,6 +1211,7 @@
 ],
 "analisis": "La zona de tensión más alta se encuentra en [-16.22, -35.54, 18.03], con una tensión media de 68 MPa y un máximo de 187 MPa. Esta zona no es crítica, ya que está lejos del camino de la carga y tiene un margen de seguridad de 28.3 MPa. Por otro lado, la zona en (60, -67, 8) tiene un espesor de material muy delgado (1.2 mm) y es una candidata ideal para aligerar la pieza sin comprometer su integridad estructural.",
 "historial": "it 2: ACEPTADA: masa -1.4 g. Porque de la IA: restar en centro (60; -67; 8) vm medio 0 MPa, max 0 MPa; material X 57..61 (4 mm), Y -74..-66 (9 mm), Z 1..9 (8 mm); es una placa de 4 mm de espesor c | porque: esta zona tiene tensiones muy bajas (0 MPa), lo que indica que no es crítica para la estructura y se puede aligerar quitando material sin afectar significativamente la tensión | espera -1.4 g y tension sube poco. PREDICCION frente a RESULTADO: masa: predijiste -1 g y el cambio real es -1 g; el material que quitas trabajaba a 0 MPa de media (maximo 0 MPa, 30 nodos); tension: esperabas 'sube poco' y NO ha ido asi ('igual': 186.7 -> 187.7 MPa, maximo en [-16.22, -35.54, 18.03])",
+"automatico": "",
 "cambios": [
 {
 "tipo": "restar",
@@ -1198,6 +1230,7 @@
 "max_xyz": null,
 "analisis": "La zona (56, -72, 2) tiene un espesor de 45 mm en la dirección Y, lo que indica que se puede aligerar sin afectar significativamente la tensión. La estrategia será restar material en esta zona para reducir la masa, aprovechando el margen de seguridad actual de 27.3 MPa.",
 "historial": "",
+"automatico": "",
 "cambios": [
 {
 "tipo": "restar",
@@ -1216,6 +1249,7 @@
 "max_xyz": null,
 "analisis": "",
 "historial": "",
+"automatico": "",
 "cambios": []
 },
 {
@@ -1231,6 +1265,7 @@
 ],
 "analisis": "La masa actual es de 2.1448 kg con una metrica de 187.7 MPa, lo que indica un margen de seguridad de 27.3 MPa. Las zonas de baja tensión son candidatas ideales para aligerar la pieza. He identificado varias zonas con tensión media baja, como (56; -72; 2), (3; -162; 15), (12; 12; 14), (-6; 12; 18), (61; -49; 17), y (58; -74; 3). Estas zonas no están sometidas a grandes esfuerzos, por lo que es seguro quitar material ahí sin comprometer la integridad estructural de la pieza. La operación propuesta consiste en restar cilindros en estas zonas para reducir la masa de la pieza.",
 "historial": "it 1: ACEPTADA: masa -2.1 g. Porque de la IA: restar en centro (56; -72; 2) vm medio 0 MPa, max 1 MPa; material X 53..60 (7 mm), Y -112..-68 (44 mm), Z 0..4 (4 mm); es una placa de 4 mm de espesor | porque: Esta zona tiene una tensión media muy baja, por lo que es seguro quitar material aquí sin comprometer la estructura. Quitar material en esta zona reducirá la masa total de la pieza. | espera -2.1 g y tension igual. PREDICCION frente a RESULTADO: masa: predijiste -2 g y el cambio real es -2 g; el material que quitas trabajaba a 3 MPa de media (maximo 19 MPa, 115 nodos); tension: esperabas 'igual' y ha ido asi ('igual': 187.7 -> 187.2 MPa, maximo en [-16.22, -35.54, 18.03]) Cambios quitados antes de calcular: ajuste automatico: alargar no bastaba; la forma se aleja 6.2 mm en la direccion [-0.97, 0.24, -0.0] de la cara problematica | ajuste automatico: el corte dejaba un trozo suelto de ",
+"automatico": "",
 "cambios": [
 {
 "tipo": "restar",
@@ -1253,6 +1288,7 @@
 ],
 "analisis": "La zona con el maximo de tension esta en [-16.22, -35.54, 18.03], con una tension media de 68 MPa y un maximo de 187 MPa. Esta zona es criticamente cargada y no es un buen lugar para quitar material. Por otro lado, hay zonas con tensiones muy bajas, como en (58; -72; 2), donde se puede quitar material sin comprometer la estructura. La estrategia es aligerar estas zonas de baja tension, con el objetivo de reducir la masa de la pieza sin comprometer la seguridad estructural.",
 "historial": "it 2: ACEPTADA: masa -1.9 g. Porque de la IA: restar en centro (58; -72; 2) vm medio 0 MPa, max 1 MPa | porque: Esta zona tiene una tensión media muy baja, por lo que es seguro quitar material aquí sin comprometer la estructura. Quitar material en esta zona reducirá la masa total de la pieza. | espera -2.1 g y tension igual. PREDICCION frente a RESULTADO: masa: predijiste -2 g y el cambio real es -2 g; el material que quitas trabajaba a 0 MPa de media (maximo 1 MPa, 84 nodos); tension: esperabas 'igual' y NO ha ido asi ('sube': 187.2 -> 203.8 MPa, maximo en [-15.5, -111.58, 3.52]) Cambios quitados antes de calcular: ajuste automatico: el corte dejaba un trozo suelto de 0.2 g, que se quita tambien | ajuste automatico: la forma 1 se alarga 2.0 mm en la direccion [0.0, 0.0, 1.0] para abrir hacia arriba un techo plano (quedaban 2.0 mm de material encima) (barrido [[0.0, 0.0, 2.0]]) | ajuste ",
+"automatico": "",
 "cambios": [
 {
 "tipo": "restar",
@@ -1275,6 +1311,7 @@
 ],
 "analisis": "La zona del maximo de tension esta en [-15.5, -111.58, 3.52] con una tension media de 47 MPa y maxima de 204 MPa. Esta zona esta cerca del perno 3 y esta dentro de una placa de 8 mm de espesor con normal Y. Para reducir la tension en esta zona, se puede considerar sumar un nervio o una cartela que refuerce esta zona. Ademas, se puede restar material en zonas con tension baja para reducir la masa total de la pieza sin afectar significativamente la tension en esta zona.",
 "historial": "it 3: ACEPTADA (baja la tension): masa +0.5 g. Porque de la IA: sumar en centro (-15; -111; 3.52) vm medio 47 MPa, max 204 MPa; material X -22..-9 (12 mm), Y -114..-106 (8 mm), Z 0..30 (30 mm); es una placa de 8 m | porque: Sumar un nervio en esta zona puede reducir la tension en esta zona y permitir quitar material en otras zonas sin afectar significativamente la tension en esta zona. | espera 15.2 g y tension baja || restar en centro (60; -77; 7) vm medio 0 MPa, max 1 MPa; (sin datos de espesor) | porque: Esta zona tiene una tension media muy baja, por lo . PREDICCION frente a RESULTADO: masa: predijiste +13 g y el cambio real es +0 g; el material que quitas trabajaba a 1 MPa de media (maximo 6 MPa, 29 nodos); tension: esperabas 'baja, igual' y ha ido asi ('baja': 203.8 -> 187.6 MPa, maximo en [-16.22, -35.54, 18.03]) Cambios quitados antes de calcular: ajuste automatico: la forma 1 se",
+"automatico": "",
 "cambios": [
 {
 "tipo": "sumar",
@@ -1303,6 +1340,7 @@
 ],
 "analisis": "La zona en (3, -162, 15) tiene una tensión muy baja (media 0 MPa, max 5 MPa) y es una placa de 4 mm de espesor con normal Y. Es seguro quitar material aquí sin comprometer la estructura. La operación propuesta es restar un cilindro en (5, -162, 15) con radio 4 y altura 25, lo que reducirá la masa en -1.7 g sin afectar significativamente la tensión.",
 "historial": "it 4: ACEPTADA: masa -1.7 g. Porque de la IA: restar en centro (3; -162; 15) vm medio 0 MPa, max 5 MPa | porque: Esta zona tiene una tensión media muy baja, por lo que es seguro quitar material aquí sin comprometer la estructura. Quitar material en esta zona reducirá la masa total de la pieza. | espera -1.7 g y tension igual. PREDICCION frente a RESULTADO: masa: predijiste -2 g y el cambio real es -2 g; el material que quitas trabajaba a 5 MPa de media (maximo 42 MPa, 116 nodos); tension: esperabas 'igual' y ha ido asi ('igual': 187.6 -> 189.0 MPa, maximo en [-16.22, -35.54, 18.03]) Cambios quitados antes de calcular: ajuste automatico: el corte dejaba un trozo suelto de 0.0 g, que se quita tambien.",
+"automatico": "",
 "cambios": [
 {
 "tipo": "restar",
@@ -1325,6 +1363,7 @@
 ],
 "analisis": "La zona en (12, -161, 12) tiene un espesor muy bajo (2.4 mm) en la dirección X, lo que sugiere que podría ser una candidata para aligerar sin comprometer la estructura. La tensión media en esta zona es muy baja (0 MPa), lo que permite quitar material aquí sin afectar significativamente la tensión máxima en la pieza. Se propone restar material en esta zona para reducir la masa de la pieza.",
 "historial": "it 5: ACEPTADA: masa -1.2 g. Porque de la IA: restar en centro (12; -161; 12) vm medio 0 MPa, max 2 MPa | porque: Esta zona tiene una tensión media muy baja, por lo que es seguro quitar material aquí sin comprometer la estructura. Quitar material en esta zona reducirá la masa total de la pieza. | espera -2 g y tension igual. PREDICCION frente a RESULTADO: masa: predijiste -2 g y el cambio real es -1 g; el material que quitas trabajaba a 5 MPa de media (maximo 36 MPa, 49 nodos); tension: esperabas 'igual' y ha ido asi ('igual': 189.0 -> 188.2 MPa, maximo en [-16.22, -35.54, 18.03]) Cambios quitados antes de calcular: ajuste automatico: queda una lamina de 0.1 mm cerca de [8.3, -159.6, 7.1]; no trabaja, asi que se quita entera (2 zona(s)) | ajuste automatico: la forma 3 se alarga 2.2 mm en la direccion [0.0, 0.0, 1.0] para abrir hacia arriba un techo plano (quedaban 2.2 mm de material enci",
+"automatico": "",
 "cambios": [
 {
 "tipo": "restar",
@@ -1347,6 +1386,7 @@
 ],
 "analisis": "La zona en (57; -84; 4) tiene una tensión media muy baja (0 MPa) y un espesor de 4 mm en dirección Z. Es una placa delgada con normal X, lo que sugiere que es posible quitar material aquí sin comprometer la estructura. Dado el margen de seguridad actual (27 MPa), se puede considerar la eliminación de material en esta zona para reducir la masa total de la pieza.",
 "historial": "it 6: ACEPTADA: masa -6.4 g. Porque de la IA: restar en centro (57; -84; 4) vm medio 0 MPa, max 8 MPa | porque: Esta zona tiene una tensión media muy baja, por lo que es seguro quitar material aquí sin comprometer la estructura. Quitar material en esta zona reducirá la masa total de la pieza. | espera -4 g y tension igual. PREDICCION frente a RESULTADO: masa: predijiste -4 g y el cambio real es -6 g; el material que quitas trabajaba a 3 MPa de media (maximo 12 MPa, 122 nodos); tension: esperabas 'igual' y ha ido asi ('igual': 188.2 -> 188.1 MPa, maximo en [-16.22, -35.54, 18.03]) Cambios quitados antes de calcular: ajuste automatico: el corte dejaba  | ajuste automatico: la forma 1 se alarga 2.0 mm en la direccion [0.0, 0.0, 1.0] para abrir hacia arriba un techo plano (quedaban 2.0 mm de material encima) (barrido [[0.0, 0.0, 1.98]]) | ajuste automatico: la forma 1 se alarga 2.8 mm en la ",
+"automatico": "",
 "cambios": [
 {
 "tipo": "restar",
@@ -1369,6 +1409,7 @@
 ],
 "analisis": "La zona en (57, -84, 4) no tiene material, por lo que no es viable para quitar material. En cambio, se pueden explorar otras zonas con baja tensión y suficiente material, como la placa de 4 mm de espesor en (61, -49, 15) o (60, -54, 3), donde se pueden realizar huecos pasantes sin afectar significativamente la tensión. Estas zonas están lejos de las áreas críticas y ofrecen un margen de seguridad suficiente para aligerar la pieza.",
 "historial": "it 7: ACEPTADA: masa -0.3 g. Porque de la IA: restar en centro (61; -49; 15) vm medio 1 MPa, max 12 MPa; material X 59..63 (4 mm), Y -52..14 (66 mm), Z 0..23 (23 mm); es una placa de 4 mm de espes | porque: Esta zona tiene una tensión media muy baja, por lo que es seguro quitar material aquí sin comprometer la estructura. Quitar material en esta zona reducirá la masa total de la pieza. | espera -4 g y tension igual. PREDICCION frente a RESULTADO: masa: predijiste -4 g y el cambio real es -0 g; el material que quitas trabajaba a 6 MPa de media (maximo 11 MPa, 9 nodos); tension: esperabas 'igual' y ha ido asi ('igual': 188.1 -> 188.7 MPa, maximo en [-16.22, -35.54, 18.03]) Cambios quitados antes de calcular: ajuste automatico: alargar no bastaba; la forma se aleja 6.3 mm en la direccion [0.89, 0.42, 0.19] de la cara problematica.",
+"automatico": "",
 "cambios": [
 {
 "tipo": "restar",
@@ -1387,6 +1428,7 @@
 "max_xyz": null,
 "analisis": "La zona en [53, -83, 31] tiene una tensión media muy baja (1 MPa) y un máximo de 8 MPa, lo que indica que es una zona segura para quitar material. La medición del material muestra que hay un espesor de 0.4 mm en esta zona, lo que sugiere que es posible quitar material aquí sin comprometer la estructura. La estrategia será quitar material en esta zona para reducir la masa total de la pieza.",
 "historial": "",
+"automatico": "",
 "cambios": [
 {
 "tipo": "restar",
@@ -1409,6 +1451,7 @@
 ],
 "analisis": "",
 "historial": "it 9: ACEPTADA: masa -0.2 g. Porque de la IA: restar en zona con tension baja | porque: la zona tiene una tension baja y no afecta significativamente la estructura | espera -0.2 g y tension igual. PREDICCION frente a RESULTADO: masa: predijiste -0 g y el cambio real es -0 g; el material que quitas trabajaba a 2 MPa de media (maximo 9 MPa, 49 nodos); tension: esperabas 'igual' y ha ido asi ('igual': 188.7 -> 188.7 MPa, maximo en [-16.22, -35.54, 18.03])",
+"automatico": "",
 "cambios": []
 },
 {
@@ -1424,6 +1467,7 @@
 ],
 "analisis": "La zona alrededor de [-16.22, -35.54, 18.03] tiene tensiones altas y es un punto critico. La zona alrededor de [61, -48, 14] tiene espesores de material variados y puede ser una zona candidata para aligeramiento.",
 "historial": "it 10: ACEPTADA (baja la tension): masa +4.3 g. Porque de la IA: restar en zona con espesor de 3.7 mm en [61, -48, 14] | porque: quitar material en una zona con espesor suficiente para reducir la masa sin comprometer la estructura | espera -2 g y tension sube poco || sumar en zona con tension alta en [-16.22, -35.54, 18.03] | porque: reforzar la zona con tension alta para distribuir mejor la carga | espera 1.2 g y tension baja. PREDICCION frente a RESULTADO: masa: predijiste -1 g y el cambio real es +4 g; el material que quitas trabajaba a 8 MPa de media (maximo 24 MPa, 84 nodos); tension: esperabas 'baja, sube poco' y ha ido asi ('baja': 188.7 -> 178.9 MPa, maximo en [24.0, -137.45, 19.69]) Cambios quitados antes de calcular: ajuste automatico: la forma 1 se alarga 3.2 mm en la direccion [0.0, 0.0, 1.0] para abrir hacia arriba un techo plano (quedaban 3.2 mm de material encima) (barrido",
+"automatico": "",
 "cambios": [
 {
 "tipo": "restar",
@@ -1448,6 +1492,7 @@
 "max_xyz": null,
 "analisis": "La pieza tiene un margen de seguridad de 36.1 MPa, lo que permite aligerar la estructura sin comprometer la integridad. Las zonas con baja tensión, especialmente en las áreas lejos del camino de la carga, son candidatas ideales para la eliminación de material. Por ejemplo, las zonas alrededor de (61, -53, 12) y (60, -49, 3) tienen muy poca tensión y son adecuadas para aligerar.",
 "historial": "",
+"automatico": "",
 "cambios": [
 {
 "tipo": "restar",
@@ -1470,6 +1515,7 @@
 ],
 "analisis": "En la zona de baja tensión en (61, -53, 12), existe un material de 13 mm de espesor. Esta zona no está sometida a tensiones elevadas, por lo que es un buen candidato para aligerar la pieza quitando material. Además, se puede aprovechar el margen de seguridad de 36 MPa para hacer cambios significativos sin comprometer la integridad estructural de la pieza. La estrategia será restar material en esta zona, ya que se encuentra lejos del camino de la carga y no afectará a las zonas de alta tensión.",
 "historial": "it 1: ACEPTADA: masa -2.5 g. Porque de la IA: restar en centro (61; -53; 12) vm medio 0 MPa, max 5 MPa | porque: Esta zona tiene baja tensión y está lejos del camino de la carga, por lo que es adecuado para aligerar la pieza sin afectar su integridad estructural. | espera -13 g y tension baja. PREDICCION frente a RESULTADO: masa: predijiste -13 g y el cambio real es -3 g; el material que quitas trabajaba a 1 MPa de media (maximo 5 MPa, 146 nodos); tension: esperabas 'baja' y ha ido asi ('baja': 178.9 -> 170.8 MPa, maximo en [-13.03, -92.66, 31.21]) Cambios quitados antes de calcular: ajuste automatico: el corte dejaba un trozo suelto de 0.0 g, que se quita tambien | ajuste automatico: queda una lamina de 0.1 mm cerca de [58.4, -49.9, 6.5]; no trabaja, asi que se quita entera (2 zona(s)) | ajuste automatico: queda una lamina de 0.1 mm cerca de [57.8, -55.6, 6.1]; no trabaja, asi .",
+"automatico": "",
 "cambios": [
 {
 "tipo": "restar",
@@ -1492,6 +1538,7 @@
 ],
 "analisis": "Las zonas candidatas a aligerar tienen tensiones bajas y no están en el camino de la carga. Es posible quitar material en estas zonas sin comprometer la integridad estructural de la pieza. La estrategia es crear huecos pasantes en estas zonas de baja tensión para reducir la masa.",
 "historial": "it 2: ACEPTADA: masa -5.6 g. Porque de la IA: restar en centro (-6; 12; 18) vm medio 1 MPa, max 8 MPa | porque: Esta zona tiene baja tensión y está lejos del camino de la carga, por lo que es adecuado para aligerar la pieza sin afectar su integridad estructural. | espera -8 g y tension baja. PREDICCION frente a RESULTADO: masa: predijiste -8 g y el cambio real es -6 g; el material que quitas trabajaba a 9 MPa de media (maximo 44 MPa, 124 nodos); tension: esperabas 'baja' y NO ha ido asi ('sube poco': 170.8 -> 176.7 MPa, maximo en [24.0, -137.45, 19.69]) Cambios quitados antes de calcular: ajuste automatico: alargar no bastaba; la forma se aleja 6.2 mm en la direccion [0.67, 0.74, 0.0] de la cara problematica | ajuste automatico: la forma 5 se alarga 11.8 mm en la direccion [0.0, 0.0, 1.0] para abrir hacia arriba un techo plano (quedaban 11.8 mm de material encima) (barrido [[0.0, 0.0.",
+"automatico": "",
 "cambios": [
 {
 "tipo": "restar",
@@ -1514,6 +1561,7 @@
 ],
 "analisis": "En la zona de [-15, -48, 18], la tensión media es de 56 MPa y el máximo es de 64 MPa, lo que indica que esta zona está trabajando a una tensión moderada. Sin embargo, el margen de seguridad es aún elevado (215 MPa - 64 MPa = 151 MPa), lo que sugiere que es posible aligerar esta zona sin comprometer la integridad estructural. La estrategia es remover material de esta zona, ya que está lejos del camino de la carga y no está sometida a altas tensiones.",
 "historial": "it 3: ACEPTADA: masa -2.6 g. Porque de la IA: restar en [-15, -48, 18] vm medio 56 MPa, max 64 MPa | porque: Esta zona tiene tensión moderada y está lejos del camino de la carga, por lo que es adecuado para aligerar la pieza sin afectar su integridad estructural. | espera -5.6 g y tension baja. PREDICCION frente a RESULTADO: masa: predijiste -6 g y el cambio real es -3 g; el material que quitas trabajaba a 55 MPa de media (maximo 64 MPa, 15 nodos); tension: esperabas 'baja' y NO ha ido asi ('igual': 176.7 -> 177.9 MPa, maximo en [24.0, -137.45, 19.69]) Cambios quitados antes de calcular: ajuste automatico: la forma 1 se alarga 5.0 mm en la direccion [0.0, 0.0, 1.0] para abrir hacia arriba un techo plano (quedaban 5.0 mm de material encima) (barrido [[0.0, 0.0, 4.96]]) | ajuste automatico: la forma 1 se alarga 0.8 mm en la direccion [0.0, 0.0, 1.0] para abrir hacia arriba un techo pl.",
+"automatico": "",
 "cambios": [
 {
 "tipo": "restar",
@@ -1536,6 +1584,7 @@
 ],
 "analisis": "En las zonas con tension media baja, como en (-15, -111, 24) y (62, -48, 8), se puede quitar material sin afectar significativamente la tension. Estas zonas estan lejos del camino de la carga y no estan en areas criticas. La estrategia es restar material en estas zonas para reducir la masa.",
 "historial": "it 4: ACEPTADA: masa -0.9 g. Porque de la IA: restar en zona con tension media baja (-15, -111, 24) y (62, -48, 8) | porque: Estas zonas tienen tension media baja y estan lejos del camino de la carga, por lo que quitar material aqui no afectara significativamente la tension. | espera -2 g y tension igual. PREDICCION frente a RESULTADO: masa: predijiste -2 g y el cambio real es -1 g; el material que quitas trabajaba a 5 MPa de media (maximo 21 MPa, 33 nodos); tension: esperabas 'igual' y ha ido asi ('igual': 177.9 -> 177.1 MPa, maximo en [24.0, -137.45, 19.69]) Cambios quitados antes de calcular: ajuste automatico: el corte dejaba un trozo suelto de 0.0 g, que se quita tambien y una cavidad cerrada de 3.9 g, que se rellena | ajuste automatico: queda una lamina de 0.2 mm cerca de [59.0, -45.4, 7.5]; no trabaja, asi que se quita entera (1 zona(s)) | ajuste automatico: queda una lamina de 0.",
+"automatico": "",
 "cambios": [
 {
 "tipo": "restar",
@@ -1558,6 +1607,7 @@
 ],
 "analisis": "La zona en (62, -49, 3) tiene una tensión media baja y está lejos del camino de la carga, lo que la hace adecuada para aligerar la pieza sin afectar su integridad estructural. Al quitar material aquí, se puede reducir la masa de la pieza sin comprometer la tensión máxima permitida. El margen actual de 38 MPa permite realizar aligeramientos significativos en estas zonas de baja tensión.",
 "historial": "it 5: ACEPTADA: masa -0.4 g. Porque de la IA: restar en centro (62; -49; 3) vm medio 1 MPa, max 4 MPa | porque: Esta zona tiene baja tensión y está lejos del camino de la carga, por lo que es adecuado para aligerar la pieza sin afectar su integridad estructural. | espera -0.4 g y tension baja. PREDICCION frente a RESULTADO: masa: predijiste -0 g y el cambio real es -0 g; el material que quitas trabajaba a 3 MPa de media (maximo 8 MPa, 22 nodos); tension: esperabas 'baja' y NO ha ido asi ('igual': 177.1 -> 177.1 MPa, maximo en [24.0, -137.45, 19.69])",
+"automatico": "",
 "cambios": [
 {
 "tipo": "restar",
@@ -1576,6 +1626,7 @@
 "max_xyz": null,
 "analisis": "En la zona analizada, se observa una tensión media de 35 MPa y un máximo de 69 MPa, lo que indica que no se está alcanzando el límite de 215 MPa. Sin embargo, hay margen para aligerar la pieza quitando material en esta zona, ya que no se está trabajando cerca del límite de tensión. La estrategia será restar material en esta zona, donde la tensión es baja, para reducir la masa de la pieza sin comprometer la integridad estructural.",
 "historial": "",
+"automatico": "",
 "cambios": [
 {
 "tipo": "restar",
@@ -1598,6 +1649,7 @@
 ],
 "analisis": "La zona en [-17; 13; 2] tiene un espesor de 3 mm en dirección Z, lo que sugiere que es una placa delgada con baja tensión. Dado el margen de seguridad actual, se puede considerar quitar material en esta zona para reducir la masa sin comprometer la integridad estructural. Se propone crear un hueco pasante vertical en esta zona para aligerar la pieza.",
 "historial": "it 1: ACEPTADA: masa -1.3 g. Porque de la IA: restar en centro (-17; 13; 2) vm medio 1 MPa, max 19 MPa | porque: Esta zona tiene baja tensión y se puede aligerar sin afectar significativamente la integridad estructural. | espera -3 g y tension sube poco. PREDICCION frente a RESULTADO: masa: predijiste -3 g y el cambio real es -1 g; el material que quitas trabajaba a 7 MPa de media (maximo 21 MPa, 17 nodos); tension: esperabas 'sube poco' y NO ha ido asi ('baja': 177.1 -> 174.7 MPa, maximo en [24.0, -137.45, 19.69]) Cambios quitados antes de calcular: ajuste automatico: alargar no bastaba; la forma se aleja 2.1 mm en la direccion [-0.94, -0.34, 0.0] de la cara problematica | ajuste automatico: la forma 1 se alarga 2.0 mm en la direccion [0.0, 0.0, 1.0] para abrir hacia arriba un techo plano (quedaban 2.0 mm de material encima) (barrido [[0.0, 0.0.",
+"automatico": "",
 "cambios": [
 {
 "tipo": "restar",
@@ -1620,6 +1672,7 @@
 ],
 "analisis": "La pieza actual tiene un margen de 40.3 MPa, lo que permite aligerarla sin comprometer la integridad estructural. Las zonas con baja tensión, como [-13; 12; 2], [62; -36; 3], [-13; -161; 3], y [57; -93; 12], son candidatas ideales para aligeramiento. Estas zonas tienen espesores adecuados y no están cerca de zonas críticas, lo que permite la eliminación de material sin afectar significativamente la tensión. Se proponen huecos pasantes en estas áreas para reducir la masa de la pieza.",
 "historial": "it 2: ACEPTADA: masa -0.9 g. Porque de la IA: restar en centro (-13; 12; 2) vm medio 0 MPa, max 7 MPa; centro (62; -36; 3) vm medio 1 MPa, max 16 MPa; centro (-13; -161; 3) vm medio 1 MPa, max 33  | porque: Estas zonas tienen baja tensión y se pueden aligerar sin afectar significativamente la integridad estructural. Los huecos pasantes en estas áreas permitirán reducir la masa de la pieza. | espera -10 g y tension sube poco. PREDICCION frente a RESULTADO: masa: predijiste -10 g y el cambio real es -1 g; el material que quitas trabajaba a 28 MPa de media (maximo 123 MPa, 35 nodos); tension: esperabas 'sube poco' y NO ha ido asi ('igual': 174.7 -> 174.9 MPa, maximo en [24.0, -137.45, 19.69]) Cambios quitados antes de calcular: ajuste automatico: alargar no bastaba; la forma se aleja 6.2 mm en la direccion [0.6, -0.8, -0.0] de la cara problematica.",
+"automatico": "",
 "cambios": [
 {
 "tipo": "restar",
@@ -1642,6 +1695,7 @@
 ],
 "analisis": "Las zonas de baja tensión identificadas, como (-13; 12; 2), (-13; -161; 3), (62; -36; 3), (-6; -161; 3), (57; -93; 12), y (-6; 12; 19), tienen espesores significativos y están lejos del camino de la carga. Estas áreas son candidatas ideales para aligerar la pieza sin comprometer su integridad estructural. Se puede proceder a crear huecos pasantes en estas zonas, aprovechando el margen de seguridad actual de 40 MPa.",
 "historial": "it 3: ACEPTADA: masa -3.8 g. Porque de la IA: restar en Zonas de baja tensión: (-13; 12; 2), (-13; -161; 3), (62; -36; 3), (-6; -161; 3), (57; -93; 12), (-6; 12; 19) | porque: Estas zonas tienen baja tensión y se pueden aligerar sin afectar significativamente la integridad estructural. Los huecos pasantes en estas áreas permitirán reducir la masa de la pieza. | espera -10 g y tension sube poco. PREDICCION frente a RESULTADO: masa: predijiste -10 g y el cambio real es -4 g; el material que quitas trabajaba a 10 MPa de media (maximo 55 MPa, 119 nodos); tension: esperabas 'sube poco' y ha ido asi ('sube poco': 174.9 -> 183.2 MPa, maximo en [-14.45, -56.34, 31.3]) Cambios quitados antes de calcular: ajuste automatico: alargar no bastaba; la forma se aleja 6.2 mm en la direccion [0.6, 0.8, -0.0] de la cara problematica | ajuste automatico: la forma 3 se alarga 6.1 mm en la direccion [0.0, 0.0",
+"automatico": "",
 "cambios": [
 {
 "tipo": "restar",
@@ -1664,6 +1718,7 @@
 ],
 "analisis": "En las zonas con tension media baja, es posible quitar material sin afectar significativamente la tension maxima. Se identifican areas en la base y en las cartelas donde se pueden realizar taladros verticales pasantes para aligerar la pieza.",
 "historial": "it 4: ACEPTADA: masa -0.9 g. Porque de la IA: restar en zona con vm medio 10 MPa | porque: El material en esta zona no esta sometido a tensiones elevadas, por lo que es posible quitarlo sin comprometer la integridad estructural de la pieza. | espera -14.5 g y tension baja. PREDICCION frente a RESULTADO: masa: predijiste -14 g y el cambio real es -1 g; el material que quitas trabajaba a 19 MPa de media (maximo 79 MPa, 97 nodos); tension: esperabas 'baja' y ha ido asi ('baja': 183.2 -> 171.0 MPa, maximo en [-13.83, -92.67, 30.91]) Cambios quitados antes de calcular: ajuste automatico: alargar no bastaba; la forma se aleja 6.3 mm en la direccion [0.51, 0.86, -0.0] de la cara problematica.",
+"automatico": "",
 "cambios": [
 {
 "tipo": "restar",
@@ -1686,6 +1741,7 @@
 ],
 "analisis": "",
 "historial": "it 5: ACEPTADA: masa -0.3 g. Porque de la IA: restar en zona con vm medio 19 MPa | porque: el material trabaja a baja tensión y se puede quitar sin comprometer la estructura | espera -0.9 g y tension igual || sumar en zona con vm medio 180.6 MPa | porque: reforzar para reducir la tensión local | espera 15.2 g y tension baja || restar en zona con vm medio 19 MPa | porque: el material trabaja a baja tensión y se puede quitar sin comprometer la estructura | espera -0.9 g y tension igual. PREDICCION frente a RESULTADO: masa: predijiste +13 g y el cambio real es -0 g; el material que quitas trabajaba a 12 MPa de media (maximo 36 MPa, 36 nodos); tension: esperabas 'baja, igual' y NO ha ido asi ('sube poco': 171.0 -> 173.8 MPa, maximo en [24.0, -137.45, 19.69])",
+"automatico": "",
 "cambios": []
 },
 {
@@ -1701,6 +1757,7 @@
 ],
 "analisis": "Las zonas identificadas tienen tensiones bajas y son candidatas ideales para aligerar la pieza. En particular, las zonas en [-13; 12; 2], [-13; -161; 3], [-6; -161; 3], y [62; -36; 3] muestran tensiones muy bajas y son adecuadas para quitar material sin comprometer la integridad estructural. Estas zonas también cumplen con los requisitos de los techos de huecos (45 grados o más respecto a la horizontal). La estrategia es eliminar material en estas zonas mediante la creación de huecos pasantes, lo que reducirá significativamente la masa de la pieza.",
 "historial": "it 6: DESCARTADA (supera 215 MPa): masa -7.0 g. Porque de la IA: restar en zona con vm medio 0 MPa, max 7 MPa; zona con vm medio 1 MPa, max 18 MPa; zona con vm medio 1 MPa, max 33 MPa; zona con vm medio 1 MPa, max 1 | porque: Estas zonas tienen tensiones bajas y son adecuadas para aligerar la pieza sin comprometer la integridad estructural. Los huecos pasantes en estas áreas permitirán reducir la masa de la pieza. | espera -10 g y tension sube poco. PREDICCION frente a RESULTADO: masa: predijiste -10 g y el cambio real es -7 g; el material que quitas trabajaba a 11 MPa de media (maximo 94 MPa, 363 nodos); tension: esperabas 'sube poco' y ha ido asi ('sube': 173.8 -> 228.2 MPa, maximo en [58.8, -30.58, 3.18]) Cambios quitados antes de calcular: ajuste automatico: el corte dejaba un trozo suelto de 0.1 g, que se quita tambien | ajuste automatico: la forma 4 se alarga 16.4 mm en la direccio",
+"automatico": "",
 "cambios": [
 {
 "tipo": "restar",
@@ -1723,6 +1780,7 @@
 ],
 "analisis": "Las operaciones de resta no son válidas porque las formas definidas no tocan el material existente, lo que indica que las coordenadas de los huecos no están correctamente posicionadas. Es necesario utilizar la herramienta 'medir_material' para localizar con precisión las zonas donde se encuentra el material y aplicar las operaciones en esas coordenadas. La estrategia sigue siendo reforzar las zonas de alta tensión y aligerar las zonas de baja tensión, pero con ubicaciones validadas.",
 "historial": "it 7: ACEPTADA: masa -0.4 g. Porque de la IA: sumar en zona con vm medio 180.6 MPa | porque: reforzar la zona de alta tensión para reducir la tensión máxima | espera 15.2 g y tension baja || restar en zona con vm medio 19 MPa | porque: aligerar la pieza en una zona de baja tensión | espera -0.3 g y tension igual || restar en zona con vm medio 19 MPa | porque: aligerar la pieza en una zona de baja tensión | espera -0.9 g y tension igual || restar en zona con vm medio 19 MPa | porque: aligerar la pieza en una zona de baja tensión | espera -0.. PREDICCION frente a RESULTADO: masa: predijiste +10 g y el cambio real es -0 g; el material que quitas trabajaba a 26 MPa de media (maximo 104 MPa, 72 nodos); tension: esperabas 'baja, igual, sube poco' y ha ido asi ('igual': 173.8 -> 173.0 MPa, maximo en [-18.48, -46.03, 26.65]) Cambios quitados antes de calcular: cambio 6 (zona con vm medio 19 MPa)",
+"automatico": "",
 "cambios": [
 {
 "tipo": "sumar",
@@ -1799,6 +1857,7 @@
 ],
 "analisis": "",
 "historial": "it 8: ACEPTADA: masa -0.9 g. Porque de la IA: restar en zona con vm medio 6 MPa | porque: la zona tiene una tensión media baja y un espesor considerable, lo que permite aligeramiento sin comprometer la integridad estructural | espera -0.9 g y tension igual. PREDICCION frente a RESULTADO: masa: predijiste -1 g y el cambio real es -1 g; el material que quitas trabajaba a 6 MPa de media (maximo 45 MPa, 105 nodos); tension: esperabas 'igual' y ha ido asi ('igual': 173.0 -> 174.2 MPa, maximo en [-18.48, -46.03, 26.65])",
+"automatico": "",
 "cambios": []
 },
 {
@@ -1814,6 +1873,7 @@
 ],
 "analisis": "",
 "historial": "it 9: ACEPTADA: masa -0.4 g. Porque de la IA: restar en base, entre pernos | porque: zonas con tension media baja, no afectan al camino de la carga | espera -3.0 g y tension igual. PREDICCION frente a RESULTADO: masa: predijiste -3 g y el cambio real es -0 g; el material que quitas trabajaba a 17 MPa de media (maximo 101 MPa, 52 nodos); tension: esperabas 'igual' y NO ha ido asi ('baja': 174.2 -> 170.8 MPa, maximo en [24.0, -137.45, 19.69])",
+"automatico": "",
 "cambios": []
 },
 {
@@ -1829,6 +1889,7 @@
 ],
 "analisis": "",
 "historial": "it 10: ACEPTADA: masa -2.2 g. Porque de la IA: restar en zona con vm medio 30 MPa | porque: El material en esta zona trabaja a una tensión media baja y puede ser aligerado sin comprometer la estructura. | espera -2.2 g y tension baja. PREDICCION frente a RESULTADO: masa: predijiste -2 g y el cambio real es -2 g; el material que quitas trabajaba a 30 MPa de media (maximo 51 MPa, 12 nodos); tension: esperabas 'baja' y NO ha ido asi ('sube': 170.8 -> 183.8 MPa, maximo en [-14.45, -56.34, 31.3]) Cambios quitados antes de calcular: ajuste automatico: el corte dejaba una cavidad cerrada de 2.8 g, que se rellena.",
+"automatico": "",
 "cambios": []
 },
 {
@@ -1844,6 +1905,7 @@
 ],
 "analisis": "",
 "historial": "it 11: ACEPTADA: masa -0.9 g. Porque de la IA: restar en zona con vm medio 11 MPa | porque: esta zona tiene tensiones bajas y no esta en el camino de la carga, por lo tanto quitar material aqui no afectara la integridad estructural | espera -0.9 g y tension igual. PREDICCION frente a RESULTADO: masa: predijiste -1 g y el cambio real es -1 g; el material que quitas trabajaba a 11 MPa de media (maximo 47 MPa, 60 nodos); tension: esperabas 'igual' y NO ha ido asi ('baja': 183.8 -> 174.1 MPa, maximo en [-14.45, -56.34, 31.3]) Cambios quitados antes de calcular: ajuste automatico: el corte dejaba un trozo suelto de 0.0 g, que se quita tambien.",
+"automatico": "",
 "cambios": []
 },
 {
@@ -1859,6 +1921,7 @@
 ],
 "analisis": "",
 "historial": "it 12: ACEPTADA: masa -0.2 g. Porque de la IA: restar en zona con vm medio 34 MPa | porque: quitar material en zona con tension media no afecta la integridad estructural | espera -0.2 g y tension igual. PREDICCION frente a RESULTADO: masa: predijiste -0 g y el cambio real es -0 g; el material que quitas trabajaba a 34 MPa de media (maximo 79 MPa, 16 nodos); tension: esperabas 'igual' y NO ha ido asi ('sube': 174.1 -> 186.5 MPa, maximo en [-14.53, -92.69, 30.6])",
+"automatico": "",
 "cambios": []
 },
 {
@@ -1874,6 +1937,7 @@
 ],
 "analisis": "Las zonas seleccionadas tienen tensiones bajas y no pertenecen al camino de la carga, permitiendo aligerar sin comprometer la integridad estructural. La estrategia es quitar material en estas zonas para reducir la masa, aprovechando el margen de seguridad disponible.",
 "historial": "it 13: ACEPTADA: masa -4.7 g. Porque de la IA: restar en Zonas con tensiones bajas (0–9 MPa), no en el camino de la carga, y cerca de pernos protegidos | porque: Estas zonas tienen tensiones muy bajas, no están en el camino de la carga, y están cerca de pernos protegidos, lo que permite quitar material sin comprometer la integridad estructural. | espera -5.4 g y tension igual. PREDICCION frente a RESULTADO: masa: predijiste -5 g y el cambio real es -5 g; el material que quitas trabajaba a 10 MPa de media (maximo 125 MPa, 377 nodos); tension: esperabas 'igual' y NO ha ido asi ('baja': 186.5 -> 172.4 MPa, maximo en [24.0, -137.45, 19.69]) Cambios quitados antes de calcular: ajuste automatico: el corte dejaba un trozo suelto de 0.1 g, que se quita tambien | ajuste automatico: la forma 1 se alarga 1.9 mm en la direccion [0.0, 0.0, 1.0] para abrir hacia arriba un techo plano (quedaban 1.9 mm ",
+"automatico": "",
 "cambios": [
 {
 "tipo": "restar",
@@ -1896,6 +1960,7 @@
 ],
 "analisis": "Se ha identificado una zona en (-15; 0; 7) con tensión media de 1 MPa y máxima de 44 MPa, lo que permite aligerar la pieza sin comprometer su integridad estructural. Se ha verificado que la operación de quitar material en esta zona es válida y reduce la masa en aproximadamente 0.4 g.",
 "historial": "it 14: ACEPTADA: masa -0.4 g. Porque de la IA: restar en Zona 3: (-15; 0; 7) vm medio 1 MPa, max 44 MPa | porque: Esta zona tiene tensiones bajas y no está en el camino directo de la carga, lo que permite aligerar sin comprometer la integridad estructural. | espera -0.4 g y tension baja. PREDICCION frente a RESULTADO: masa: predijiste -0 g y el cambio real es -0 g; el material que quitas trabajaba a 37 MPa de media (maximo 67 MPa, 13 nodos); tension: esperabas 'baja' y NO ha ido asi ('sube': 172.4 -> 183.4 MPa, maximo en [-14.45, -56.34, 31.3])",
+"automatico": "",
 "cambios": [
 {
 "tipo": "restar",
@@ -1918,6 +1983,7 @@
 ],
 "analisis": "La operación propuesta no es válida debido a que la caja es demasiado pequeña. Se ha medido el espesor del material en la zona [62, -36, 3], y el espesor es de 41.4 mm en ciertas partes. Se puede realizar un hueco más grande en esta zona, aprovechando el espesor disponible para aligerar la pieza sin comprometer su integridad estructural.",
 "historial": "it 15: ACEPTADA: masa -26.0 g. Porque de la IA: restar en Zona 3: [62, -36, 3] | porque: Zona de baja tensión y con suficiente espesor para permitir aligeramiento sin comprometer la integridad estructural. | espera -100 g y tension igual. PREDICCION frente a RESULTADO: masa: predijiste -100 g y el cambio real es -26 g; el material que quitas trabajaba a 18 MPa de media (maximo 113 MPa, 492 nodos); tension: esperabas 'igual' y ha ido asi ('igual': 183.4 -> 184.7 MPa, maximo en [-18.27, -45.7, 26.76]) Cambios quitados antes de calcular: ajuste automatico: la forma 1 se alarga 7.4 mm en la direccion [0.0, 0.0, 1.0] para abrir hacia arriba un techo plano (quedaban 7.4 mm de material encima) (barrido [[0.0, 0.0, 7.4]]) | ajuste automatico: la forma 1 se alarga 2.1 mm en la direccion [0.0, 0.0, 1.0] para abrir hacia arriba un techo pla.",
+"automatico": "",
 "cambios": [
 {
 "tipo": "restar",
@@ -1936,6 +2002,7 @@
 "max_xyz": null,
 "analisis": "Se observa que hay zonas con tensiones muy bajas y suficiente espesor para permitir aligeramiento sin comprometer la integridad estructural. La estrategia es quitar material en estas zonas mediante huecos pasantes, aprovechando el margen de seguridad de 30 MPa hasta 215 MPa.",
 "historial": "",
+"automatico": "",
 "cambios": [
 {
 "tipo": "restar",
@@ -1954,6 +2021,7 @@
 "max_xyz": null,
 "analisis": "Se han identificado zonas con tensiones bajas que no afectan el camino de la carga ni los pernos. Estas zonas son candidatas ideales para aligerar la pieza sin comprometer su integridad estructural. Se han realizado ajustes automáticos para garantizar que no queden capas de material muy delgadas que no contribuyen a la estructura.",
 "historial": "",
+"automatico": "",
 "cambios": [
 {
 "tipo": "restar",
@@ -1994,6 +2062,7 @@
 ],
 "analisis": "Se han identificado zonas con espesor suficiente para permitir la creación de huecos, evitando espesores menores de 1.5 mm. Se aplicarán rebajes en estas zonas para reducir la masa sin comprometer la integridad estructural.",
 "historial": "it 18: DESCARTADA (supera 215 MPa): masa -2.3 g. Porque de la IA: restar en Zonas con espesor suficiente para permitir la creación de huecos sin comprometer la integridad estructural. | porque: Las zonas seleccionadas tienen espesor suficiente y no están en el camino de la carga, por lo que se pueden aligerar sin incrementar significativamente la tensión. | espera -31.6 g y tension baja. PREDICCION frente a RESULTADO: masa: predijiste -32 g y el cambio real es -2 g; el material que quitas trabajaba a 15 MPa de media (maximo 82 MPa, 38 nodos); tension: esperabas 'baja' y NO ha ido asi ('sube': 184.7 -> 236.1 MPa, maximo en [52.0, -27.77, 6.0]) Cambios quitados antes de calcular: ajuste automatico: alargar no bastaba; la forma se aleja 4.1 mm en la direccion [1.0, 0.0, 0.0] de la cara problematica | ajuste automatico: el corte dejaba  | ajuste automatico: la forma 2 se alarga 13.0 mm en la",
+"automatico": "",
 "cambios": [
 {
 "tipo": "restar",
@@ -2012,6 +2081,7 @@
 "max_xyz": null,
 "analisis": "Optimizacion estructural evolutiva (ESO): se quitan las 3 celdas de 12 mm con menos tension del ultimo calculo (por debajo de 60 MPa en todos sus nodos) con huecos de forma pura que atraviesan la placa por su direccion mas fina. Margen antes del paso: 30 MPa. Ajustes: ajuste automatico: queda una lamina de 0.1 mm cerca de [6.8, 7.6, 9.0]; no trabaja, asi que se quita entera (4 zona(s)) | ajuste automatico: queda una lamina de 0.1 mm cerca de [14.1, 9.2, 15.9]; no trabaja, asi que se quita entera (3 zona(s)) | ajuste automatico: queda una lamina de 0.1 mm cerca de",
 "historial": "it 1 (ESO): fallo del calculo",
+"automatico": "ESO",
 "cambios": [
 {
 "tipo": "restar",
@@ -2046,6 +2116,7 @@
 ],
 "analisis": "La zona cercana a (-15; -158; 17) tiene una estructura con múltiples tramos de material en la dirección Y. Para restar material de forma válida, se debe ubicar la operación en una posición donde el material esté presente y se garantice que no se forme una lámina fina. Se ha elegido una ubicación en la cual hay material presente y se ha aplicado una extrusión con un techo que cumple con el requisito de 45 grados.",
 "historial": "it 2: DESCARTADA (supera 215 MPa): masa -7.2 g. Porque de la IA: restar en zona cercana a (-15; -158; 17), material presente en [-15.0, -141.0, 17.0] hasta [-15.0, -126.2, 17.0] | porque: La operación se ha realizado en una zona donde el material está presente, evitando la formación de láminas finas y garantizando que el techo tenga al menos 45 grados. | espera -1 g y tension igual. PREDICCION frente a RESULTADO: masa: predijiste -1 g y el cambio real es -7 g; el material que quitas trabajaba a 23 MPa de media (maximo 40 MPa, 32 nodos); tension: esperabas 'igual' y NO ha ido asi ('sube': 184.7 -> 236.8 MPa, maximo en [52.0, -27.77, 6.0]) Cambios quitados antes de calcular: ajuste automatico: la forma 1 se alarga 4.5 mm en la direccion [0.0, 0.0, 1.0] para abrir hacia arriba un techo plano (quedaban 4.5 mm de material encima) (barrido [[0.0, 0.0, 4.51]]) | ajuste automatico: la forma 1 se",
+"automatico": "",
 "cambios": [
 {
 "tipo": "restar",
@@ -2068,6 +2139,7 @@
 ],
 "analisis": "Optimizacion estructural evolutiva (ESO): se quitan las 3 celdas de 12 mm con menos tension del ultimo calculo (por debajo de 60 MPa en todos sus nodos) con huecos de forma pura que atraviesan la placa por su direccion mas fina. Margen antes del paso: 30 MPa. Ajustes: ajuste automatico: queda una lamina de 0.1 mm cerca de [6.8, 7.6, 9.0]; no trabaja, asi que se quita entera (4 zona(s)) | ajuste automatico: queda una lamina de 0.1 mm cerca de [14.1, 9.2, 15.9]; no trabaja, asi que se quita entera (3 zona(s)) | ajuste automatico: queda una lamina de 0.1 mm cerca de",
 "historial": "it 1: ACEPTADA [ESO, paso automatico del programa, no tuyo]: masa -15.4 g, 184.7 -> 183.9 MPa (maximo en [-18.61, -46.29, 26.59]). Recortes en: placa de 5 mm con normal X en (12; 7; 13); placa de 22 mm con normal X en (54; -19; 7); placa de 20 mm con normal Y en (57; -16; 19)",
+"automatico": "ESO",
 "cambios": [
 {
 "tipo": "restar",
@@ -2102,6 +2174,7 @@
 ],
 "analisis": "El recorte anterior se acepto con 31 MPa de margen: se prueba el mismo con la seccion 1.3 veces mayor (busqueda en linea, intento 1).",
 "historial": "it 2: DESCARTADA (supera 215 MPa) [amplificacion, paso automatico del programa, no tuyo]: masa -11.8 g, 183.9 -> 536.5 MPa (maximo en [52.26, -15.83, 17.44]). Recortes en: placa de 5 mm con normal X en (12; 7; 13); placa de 22 mm con normal X en (54; -19; 7); placa de 20 mm con normal Y en (57; -16; 19)",
+"automatico": "amplificacion",
 "cambios": [
 {
 "tipo": "restar",
@@ -2136,6 +2209,7 @@
 ],
 "analisis": "Optimizacion estructural evolutiva (ESO): se quitan las 6 celdas de 12 mm con menos tension del ultimo calculo (por debajo de 60 MPa en todos sus nodos) con huecos de forma pura que atraviesan la placa por su direccion mas fina. Margen antes del paso: 31 MPa. Ajustes: ajuste automatico: alargar no bastaba; la forma se aleja 6.2 mm en la direccion [-0.0, -0.77, -0.64] de la cara problematica | ajuste automatico: queda una lamina de 0.1 mm cerca de [26.9, -94.9, 2.0]; no trabaja, asi que se quita entera (5 zona(s)) | ajuste automatico: queda una lamina de 0.1 mm ce",
 "historial": "it 3: DESCARTADA (supera 215 MPa) [ESO, paso automatico del programa, no tuyo]: masa -30.0 g, 183.9 -> 236.2 MPa (maximo en [-14.55, -28.03, 4.48]). Recortes en: placa de 3 mm con normal Z en (51; -51; 2); placa de 6 mm con normal X en (28; -87; 8); placa de 4 mm con normal X en (56; -98; 17); placa de 24 mm con normal Y en (51; -100; 7); placa de 29 mm con normal Z en (-12; -24; 14); placa de 9 mm con normal Z en (32; 9; 4)",
+"automatico": "ESO",
 "cambios": [
 {
 "tipo": "restar",
@@ -2188,6 +2262,7 @@
 ],
 "analisis": "La zona en (57, -56, 3) tiene una baja tensión media y no contribuye significativamente a la resistencia estructural. Es una buena candidata para aligerar la pieza sin comprometer la integridad estructural. Se propone un taladro cilíndrico en esta zona para reducir la masa.",
 "historial": "it 4: ACEPTADA: masa -0.3 g. Porque de la IA: restar en centro (57; -56; 3) vm medio 0 MPa, max 15 MPa | porque: Esta zona tiene una tensión muy baja y no está sometida a esfuerzos significativos. Al quitar material aquí, se reduce la masa sin afectar la resistencia de la pieza. | espera -0.3 g y tension igual. PREDICCION frente a RESULTADO: masa: predijiste -0 g y el cambio real es -0 g; el material que quitas trabajaba a 0 MPa de media (maximo 1 MPa, 24 nodos); tension: esperabas 'igual' y NO ha ido asi ('sube poco': 183.9 -> 191.1 MPa, maximo en [-18.48, -46.03, 26.65])",
+"automatico": "",
 "cambios": [
 {
 "tipo": "restar",
@@ -2210,6 +2285,7 @@
 ],
 "analisis": "Optimizacion estructural evolutiva (ESO): se quitan las 3 celdas de 12 mm con menos tension del ultimo calculo (por debajo de 60 MPa en todos sus nodos) con huecos de forma pura que atraviesan la placa por su direccion mas fina. Margen antes del paso: 24 MPa. Ajustes: ajuste automatico: queda una lamina de 0.4 mm cerca de [21.5, -89.4, 5.9]; no trabaja, asi que se quita entera (3 zona(s)) | ajuste automatico: queda una lamina de 0.1 mm cerca de [31.8, -84.8, 1.8]; no trabaja, asi que se quita entera (3 zona(s)) | ajuste automatico: queda una lamina de 0.1 mm cerc",
 "historial": "it 5: DESCARTADA (supera 215 MPa) [ESO, paso automatico del programa, no tuyo]: masa -11.1 g, 191.1 -> 333.8 MPa (maximo en [-18.2, -100.48, 17.99]). Recortes en: placa de 6 mm con normal X en (28; -86; 7); placa de 8 mm con normal Z en (-19; -105; 19); placa de 12 mm con normal X en (52; -98; 7)",
+"automatico": "ESO",
 "cambios": [
 {
 "tipo": "restar",
@@ -2240,6 +2316,7 @@
 "max_xyz": null,
 "analisis": "Las zonas con menor tensión (vm medio < 25 MPa) son candidatas ideales para aligerar la pieza sin comprometer su resistencia. La zona en [-8; 11; 12] tiene una tensión muy baja y un espesor de 6 mm, lo que sugiere que se puede reducir su masa quitando material sin afectar significativamente la estructura. Además, otras zonas como [-19; -148; 5] y [50; -52; 3] también son candidatas para aligeramiento, ya que tienen tensiones bajas y espesores moderados. La estrategia será quitar material en estas zonas para reducir la masa total de la pieza, siempre asegurando que las tensiones no superen el l",
 "historial": "",
+"automatico": "",
 "cambios": [
 {
 "tipo": "restar",
@@ -2274,6 +2351,7 @@
 ],
 "analisis": "Optimizacion estructural evolutiva (ESO): se quitan las 1 celdas de 12 mm con menos tension del ultimo calculo (por debajo de 60 MPa en todos sus nodos) con huecos de forma pura que atraviesan la placa por su direccion mas fina. Margen antes del paso: 24 MPa. Ajustes: ajuste automatico: queda una lamina de 0.4 mm cerca de [21.5, -89.4, 5.9]; no trabaja, asi que se quita entera (3 zona(s)) | ajuste automatico: queda una lamina de 0.1 mm cerca de [31.8, -84.8, 1.8]; no trabaja, asi que se quita entera (3 zona(s)) | ajuste automatico: queda una lamina de 0.1 mm cerc",
 "historial": "it 7: ACEPTADA [ESO, paso automatico del programa, no tuyo]: masa -4.1 g, 191.1 -> 196.3 MPa (maximo en [-18.57, -46.2, 26.61]). Recortes en: placa de 6 mm con normal X en (28; -86; 7)",
+"automatico": "ESO",
 "cambios": [
 {
 "tipo": "restar",
@@ -2296,6 +2374,7 @@
 ],
 "analisis": "El recorte anterior se acepto con 19 MPa de margen: se prueba el mismo con la seccion 1.3 veces mayor (busqueda en linea, intento 1).",
 "historial": "it 8: ACEPTADA [amplificacion, paso automatico del programa, no tuyo]: masa -0.9 g, 196.3 -> 190.8 MPa (maximo en [-18.65, -46.38, 26.57]). Recortes en: placa de 6 mm con normal X en (28; -86; 7)",
+"automatico": "amplificacion",
 "cambios": [
 {
 "tipo": "restar",
@@ -2318,6 +2397,7 @@
 ],
 "analisis": "El recorte anterior se acepto con 24 MPa de margen: se prueba el mismo con la seccion 1.3 veces mayor (busqueda en linea, intento 2).",
 "historial": "it 9: DESCARTADA (supera 215 MPa) [amplificacion, paso automatico del programa, no tuyo]: masa -1.1 g, 190.8 -> 225.5 MPa (maximo en [57.31, -24.65, 13.18]). Recortes en: placa de 6 mm con normal X en (28; -86; 7)",
+"automatico": "amplificacion",
 "cambios": [
 {
 "tipo": "restar",
@@ -2340,6 +2420,7 @@
 ],
 "analisis": "Optimizacion estructural evolutiva (ESO): se quitan las 2 celdas de 12 mm con menos tension del ultimo calculo (por debajo de 60 MPa en todos sus nodos) con huecos de forma pura que atraviesan la placa por su direccion mas fina. Margen antes del paso: 24 MPa. Ajustes: ajuste automatico: queda una lamina de 0.3 mm cerca de [50.2, -87.1, 1.9]; no trabaja, asi que se quita entera (3 zona(s)) | ajuste automatico: queda una lamina de 0.1 mm cerca de [55.9, -88.1, 6.9]; no trabaja, asi que se quita entera (4 zona(s))",
 "historial": "it 10: ACEPTADA [ESO, paso automatico del programa, no tuyo]: masa -3.7 g, 190.8 -> 181.6 MPa (maximo en [-18.53, -46.11, 26.63]). Recortes en: placa de 4 mm con normal X en (56; -98; 17); placa de 24 mm con normal Y en (51; -100; 7)",
+"automatico": "ESO",
 "cambios": [
 {
 "tipo": "restar",
@@ -2368,6 +2449,7 @@
 ],
 "analisis": "El recorte anterior se acepto con 33 MPa de margen: se prueba el mismo con la seccion 1.3 veces mayor (busqueda en linea, intento 1).",
 "historial": "it 11: ACEPTADA [amplificacion, paso automatico del programa, no tuyo]: masa -2.3 g, 181.6 -> 182.9 MPa (maximo en [-18.53, -46.11, 26.63]). Recortes en: placa de 4 mm con normal X en (56; -98; 17); placa de 24 mm con normal Y en (51; -100; 7)",
+"automatico": "amplificacion",
 "cambios": [
 {
 "tipo": "restar",
@@ -2396,6 +2478,7 @@
 ],
 "analisis": "El recorte anterior se acepto con 32 MPa de margen: se prueba el mismo con la seccion 1.3 veces mayor (busqueda en linea, intento 2).",
 "historial": "it 12: ACEPTADA [amplificacion, paso automatico del programa, no tuyo]: masa -1.6 g, 182.9 -> 193.0 MPa (maximo en [-18.43, -45.95, 26.68]). Recortes en: placa de 4 mm con normal X en (56; -98; 17)",
+"automatico": "amplificacion",
 "cambios": [
 {
 "tipo": "restar",
@@ -2418,12 +2501,97 @@
 ],
 "analisis": "El recorte anterior se acepto con 22 MPa de margen: se prueba el mismo con la seccion 1.3 veces mayor (busqueda en linea, intento 3).",
 "historial": "it 13: ACEPTADA [amplificacion, paso automatico del programa, no tuyo]: masa -2.4 g, 193.0 -> 195.8 MPa (maximo en [-18.27, -45.7, 26.76]). Recortes en: placa de 4 mm con normal X en (56; -98; 17)",
+"automatico": "amplificacion",
 "cambios": [
 {
 "tipo": "restar",
 "formas": 7,
 "porque": "amplificacion automatica: el recorte anterior se acepto con margen; se prueba con la seccion 1.3 veces mayor. Antes: amplificacion automatica: el recorte anterior se acepto con margen; se prueba con la seccion 1.3 veces mayor. Antes: amplificacion automatica: el recorte anteri",
 "zona": "placa de 4 mm con normal X en (56; -98; 17)"
+}
+]
+},
+{
+"ejecucion": "2026-12-16_2104",
+"iteracion": 14,
+"decision": "SIN CALCULO",
+"masa_kg": null,
+"metrica_MPa": null,
+"max_xyz": null,
+"analisis": "Optimizacion estructural evolutiva (ESO): se quitan las 4 celdas de 12 mm con menos tension del ultimo calculo (por debajo de 60 MPa en todos sus nodos) con huecos de forma pura que atraviesan la placa por su direccion mas fina. Margen antes del paso: 19 MPa. Ajustes: ajuste automatico: alargar no bastaba; la forma se aleja 6.3 mm en la direccion [-0.14, 0.01, 0.99] de la cara problematica | ajuste automatico: queda una lamina de 1.0 mm cerca de [-20.4, -110.1, 20.2]; no trabaja, asi que se quita entera (1 zona(s)) | ajuste automatico: queda una lamina de 1.0 mm ",
+"historial": "",
+"automatico": "ESO",
+"cambios": [
+{
+"tipo": "restar",
+"formas": 3,
+"porque": "paso automatico ESO: la celda trabaja a 1 MPa de media y 16 MPa como maximo (limite 215); el material poco cargado apenas lleva carga y se puede quitar",
+"zona": "placa de 8 mm con normal Z en (-19; -105; 19)"
+},
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "paso automatico ESO: la celda trabaja a 1 MPa de media y 18 MPa como maximo (limite 215); el material poco cargado apenas lleva carga y se puede quitar",
+"zona": "placa de 4 mm con normal Z en (44; -95; 34)"
+},
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "paso automatico ESO: la celda trabaja a 2 MPa de media y 17 MPa como maximo (limite 215); el material poco cargado apenas lleva carga y se puede quitar",
+"zona": "placa de 8 mm con normal Z en (24; 9; 4)"
+},
+{
+"tipo": "restar",
+"formas": 4,
+"porque": "paso automatico ESO: la celda trabaja a 1 MPa de media y 19 MPa como maximo (limite 215); el material poco cargado apenas lleva carga y se puede quitar",
+"zona": "placa de 8 mm con normal X en (28; -59; 11)"
+}
+]
+},
+{
+"ejecucion": "2026-12-16_2240",
+"iteracion": 0,
+"decision": "BASE",
+"masa_kg": null,
+"metrica_MPa": null,
+"max_xyz": null,
+"analisis": "",
+"historial": "",
+"automatico": "",
+"cambios": []
+},
+{
+"ejecucion": "2026-12-16_2240",
+"iteracion": 1,
+"decision": "ACEPTADA",
+"masa_kg": 2.178444889524296,
+"metrica_MPa": 200.8242228436813,
+"max_xyz": [
+-15.36,
+-111.72,
+20.54
+],
+"analisis": "Optimizacion estructural evolutiva (ESO): se quitan las 3 celdas de 12 mm con menos tension del ultimo calculo (por debajo de 60 MPa en todos sus nodos) con huecos de forma pura que atraviesan la placa por su direccion mas fina. Margen antes del paso: 16 MPa.",
+"historial": "it 1: ACEPTADA [ESO, paso automatico del programa, no tuyo]: masa -8.6 g, 199.5 -> 200.8 MPa (maximo en [-15.36, -111.72, 20.54]). Recortes en: placa de 10 mm con normal X en (12; -155; 12); placa de 6 mm con normal Y en (-4; 13; 13); placa de 9 mm con normal Z en (36; 9; 4)",
+"automatico": "ESO",
+"cambios": [
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "paso automatico ESO: la celda trabaja a 1 MPa de media y 7 MPa como maximo (limite 215); el material poco cargado apenas lleva carga y se puede quitar",
+"zona": "placa de 10 mm con normal X en (12; -155; 12)"
+},
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "paso automatico ESO: la celda trabaja a 1 MPa de media y 9 MPa como maximo (limite 215); el material poco cargado apenas lleva carga y se puede quitar",
+"zona": "placa de 6 mm con normal Y en (-4; 13; 13)"
+},
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "paso automatico ESO: la celda trabaja a 1 MPa de media y 11 MPa como maximo (limite 215); el material poco cargado apenas lleva carga y se puede quitar",
+"zona": "placa de 9 mm con normal Z en (36; 9; 4)"
 }
 ]
 }

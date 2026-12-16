@@ -208,13 +208,28 @@ Todo queda también en `runs\<fecha>\progreso.log`.
 
 ## Condiciones de cálculo (iguales que la pieza J del informe)
 
+Copiadas del `ds.dat` de Workbench del sistema J (SYS-9) y comprobadas resolviendo **la malla exacta de la J** con
+las condiciones que escribe el evaluador (`tmp/verificar_condiciones_J.py`): 199,2 MPa frente a 199,5 de Workbench, en el
+mismo nodo, y diferencia nodo a nodo p99 = 0,13 MPa.
+
 - 42 258 N en −X en el centro del bulón, repartida a los dos orificios con un RBE3 (contacto MPC deformable).
-- Base: apoyo solo a compresión contra una placa rígida (contacto sin fricción).
+- Base (BASE_APOYO de Workbench): apoyo solo a compresión (contacto sin fricción, keyopt 10 = 1 y 18 = 1) contra un
+  objetivo rígido fijo. Incluye la cara z = 0 **y dos franjas verticales de 1 mm** en la parte baja de la cara delantera
+  (y −11,5…4,5 e y −152,3…−139,6), igual que la selección del grupo en Workbench.
 - Taladros de los pernos: apoyo cilíndrico (radial y tangencial fijos, axial libre).
-- Cabezas de los pernos: uz = 0 en el anillo de la arandela ISO 7089 M10 (Ø10,3–Ø20).
+- Cabezas de los pernos: Remote Displacement uz = 0 en **las mismas caras que en Workbench** (corona r 5,3–8 del collar
+  en los pernos 1 y 3; cara del cajeado en los 2 y 4), con el piloto en el mismo punto que Workbench (centroide de la cara).
+  Las caras y pilotos se guardan en `geometria/condiciones_J.npz`.
 - S235: E = 210 GPa, ν = 0,3, ρ = 7850 kg/m³; SOLID187, ≤ 128 000 nodos.
-- Métrica: von Mises máximo fuera de z < 2 mm, 2 mm alrededor de los orificios del bulón, r < 10,3 mm (pernos 1 y 3)
-  y r < 14 mm (pernos 2 y 4). Se acepta si ≤ 215 MPa y además baja la masa, o baja la
+- Métrica: von Mises máximo en la selección METRICA de Workbench: todo menos z < 2 mm, r < 10,3 mm (pernos 1 y 3) y
+  r < 14 mm (pernos 2 y 4) hasta z = 25 mm, y r < 12,5 mm alrededor del bulón en las orejetas. Cada nodo toma la etiqueta
+  del nodo más cercano de la malla de la J (en la J coincide nodo a nodo con Workbench). Además se excluyen 5 mm
+  alrededor de las franjas delanteras: el borde del contacto es una singularidad que crece al refinar (hasta 900 MPa
+  con malla fina), mientras que con la malla de Workbench esa zona no pasa de 94 MPa en la J. Esas zonas excluidas
+  están protegidas: ningún corte llega a ellas.
+- Calibración: con su propia malla, el evaluador da para la J 205,5 MPa (normal) y 232,7 MPa (fina), en el mismo punto
+  que Workbench (escotadura inferior, (−14,6; −112,6; 20,6)). Los factores k = 0,971 y 0,857 llevan la J a los 199,5 del informe.
+- Se acepta si ≤ 215 MPa y además baja la masa, o baja la
   tensión más que el ruido de malla (8 MPa) añadiendo como mucho 2 g por MPa ganado (tope 40 g); si queda a menos de 10 MPa del límite se
   confirma con malla fina.
 

@@ -1,0 +1,125 @@
+{
+ "analisis": "Optimizacion estructural evolutiva (ESO): se quitan las 3 celdas de 12 mm con menos tension del ultimo calculo (por debajo de 60 MPa en todos sus nodos) con huecos de forma pura que atraviesan la placa por su direccion mas fina. Margen antes del paso: 16 MPa.",
+ "operaciones": [
+  {
+   "tipo": "restar",
+   "formas": [
+    {
+     "forma": "extrusion",
+     "origen": [
+      4.31,
+      -154.91,
+      12.27
+     ],
+     "normal": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "eje_x": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "puntos": [
+      [
+       5.0,
+       0.0
+      ],
+      [
+       0.0,
+       6.0
+      ],
+      [
+       -5.0,
+       0.0
+      ],
+      [
+       0.0,
+       -6.0
+      ]
+     ],
+     "profundidad": 15.88
+    }
+   ],
+   "zona": "placa de 10 mm con normal X en (12; -155; 12)",
+   "porque": "paso automatico ESO: la celda trabaja a 1 MPa de media y 7 MPa como maximo (limite 215); el material poco cargado apenas lleva carga y se puede quitar",
+   "efecto_esperado": {
+    "tension": "igual"
+   }
+  },
+  {
+   "tipo": "restar",
+   "formas": [
+    {
+     "forma": "extrusion",
+     "origen": [
+      -4.08,
+      7.04,
+      13.13
+     ],
+     "normal": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "eje_x": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "puntos": [
+      [
+       5.0,
+       0.0
+      ],
+      [
+       0.0,
+       6.0
+      ],
+      [
+       -5.0,
+       0.0
+      ],
+      [
+       0.0,
+       -6.0
+      ]
+     ],
+     "profundidad": 12.28
+    }
+   ],
+   "zona": "placa de 6 mm con normal Y en (-4; 13; 13)",
+   "porque": "paso automatico ESO: la celda trabaja a 1 MPa de media y 9 MPa como maximo (limite 215); el material poco cargado apenas lleva carga y se puede quitar",
+   "efecto_esperado": {
+    "tension": "igual"
+   }
+  },
+  {
+   "tipo": "restar",
+   "formas": [
+    {
+     "forma": "cilindro",
+     "centro": [
+      35.61,
+      9.33,
+      4.27
+     ],
+     "eje": [
+      0,
+      0,
+      1
+     ],
+     "radio": 5.0,
+     "altura": 14.54
+    }
+   ],
+   "zona": "placa de 9 mm con normal Z en (36; 9; 4)",
+   "porque": "paso automatico ESO: la celda trabaja a 1 MPa de media y 11 MPa como maximo (limite 215); el material poco cargado apenas lleva carga y se puede quitar",
+   "efecto_esperado": {
+    "tension": "igual"
+   }
+  }
+ ],
+ "automatico": "ESO"
+}

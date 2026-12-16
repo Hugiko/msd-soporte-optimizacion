@@ -344,7 +344,7 @@ R_MACIZO = [13.5, 17.0, 13.5, 17.0]   # radio protegido alrededor de cada perno:
 class Referencia:
     """Datos de la pieza J que se protegen: taladros, asientos de arandela, orificios del bulon y caja envolvente."""
 
-    def __init__(self, M, pernos, bulon_c, bulon_eje, bulon_r, z_asientos):
+    def __init__(self, M, pernos, bulon_c, bulon_eje, bulon_r, z_asientos, franjas=None):
         self.bb = tuple(np.asarray(M.bounding_box(), float))       # (xmin, ymin, zmin, xmax, ymax, zmax)
         pts = []
         for (x, y, r), za in zip(pernos, z_asientos):
@@ -381,7 +381,17 @@ class Referencia:
             lib.append(cil([x, y, za + 12.5], [0, 0, 1], 10.6, 25.0))            # arandela y cabeza del perno
             lib.append(cil([x, y, za / 2], [0, 0, 1], r, za + 2.0))              # taladro
         for c in bulon_c:
-            res.append(cil(c, e, bulon_r + 2.5, 9.0))                           # anillo de la orejeta alrededor del bulon
+            # anillo de la orejeta alrededor del bulon: zona excluida de la metrica (r < 12,5 como ZONA_BULON de
+            # Workbench) + 0,5 mm, para que ningun corte deje una entalla que la metrica no ve
+            res.append(cil(c, e, bulon_r + 3.5, 9.0))
+        for nf0, nf1, _, px, py, _, fy0, fy1 in (franjas if franjas is not None else []):
+            # franjas de apoyo de 1 mm de la cara frontal (parte del apoyo de Workbench) y los 5 mm excluidos a su
+            # alrededor: no se quita material (si no, cambiaria el apoyo o quedaria una entalla que la metrica no ve)
+            u, nin = np.array([-nf1, nf0, 0.0]), -np.array([nf0, nf1, 0.0])
+            s0, s1 = sorted(((fy0 - py) / u[1], (fy1 - py) / u[1]))
+            cen = np.array([px, py, 0.0]) + u * (s0 + s1) / 2 + np.array([0, 0, 3.5])
+            caja = mf.Manifold.cube([s1 - s0 + 12.0, 12.0, 7.0], True)
+            res.append(caja.transform(np.column_stack([u, nin, [0, 0, 1.0], cen])))
         cm = np.mean(np.asarray(bulon_c, float), axis=0)
         lib.append(cil(cm, e, bulon_r, 60.0))                                    # orificios del bulon
         self.reservado = mf.Manifold.batch_boolean(res, mf.OpType.Add)

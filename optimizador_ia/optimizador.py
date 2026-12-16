@@ -42,12 +42,14 @@ Ejes: Z hacia arriba, la cara de apoyo es el plano z = 0 (base). Unidades: mm, N
 CARGA: 42 258 N en -X (practicamente horizontal) aplicada por un bulon de diametro 19 que pasa por los dos orificios
 de las orejetas (centro del bulon en (-20,9; -74,7; 44,7), eje casi paralelo a Y). Se reparte a las caras de los dos orificios.
 CAMINO DE LA CARGA: bulon -> dos orejetas verticales (espesor 6,4 mm) -> cartelas, almas y cupula -> base -> 4 pernos M10.
-APOYOS: la base solo apoya a compresion sobre una placa rigida (puede despegarse); los 4 taladros de perno impiden el
-movimiento radial y tangencial (axial libre); las cabezas de los pernos fijan uz = 0 en el anillo de la arandela
-(diametro 10,3 a 20) del asiento de cada perno. Pernos 1 (0; 0) y 3 (0; -148,1) delanteros con collar; pernos 2 (52,0; 1,6)
-y 4 (38,1; -147,0) traseros en un cajeado.
-CRITERIO: von Mises maximo <= 215 MPa (fuera de las zonas excluidas: z < 2 mm, 2 mm alrededor de los orificios del bulon,
-r < 10,3 mm de los pernos 1 y 3, r < 14 mm de los pernos 2 y 4). OBJETIVO: bajar la masa todo lo posible sin pasar de 215 MPa.
+APOYOS (los mismos que en Workbench): la base solo apoya a compresion sobre una placa rigida (puede despegarse), y
+tambien dos franjas de 1 mm de alto en la parte baja de la cara delantera; los 4 taladros de perno impiden el
+movimiento radial y tangencial (axial libre); las cabezas de los pernos fijan uz = 0 en la cara de asiento de cada
+perno (corona de r 5,3 a 8 en los delanteros, cara del cajeado hasta r ~10 en los traseros). Pernos 1 (0; 0) y 3
+(0; -148,1) delanteros con collar; pernos 2 (52,0; 1,6) y 4 (38,1; -147,0) traseros en un cajeado.
+CRITERIO: von Mises maximo <= 215 MPa (fuera de las zonas excluidas, las mismas que en Workbench: z < 2 mm; r < 10,3 mm
+de los pernos 1 y 3 y r < 14 mm de los 2 y 4 hasta z = 25; r < 12,5 mm alrededor del bulon en las orejetas; 5 mm
+alrededor de las franjas de apoyo delanteras). OBJETIVO: bajar la masa todo lo posible sin pasar de 215 MPa.
 EXPERIENCIA PREVIA (informe): cortar las cartelas, el alma central o las orejetas dispara la tension; el material que
 sobra suele estar en zonas poco cargadas lejos del camino de la carga (por ejemplo partes de la base entre pernos o
 zonas macizas con tension media baja). Quitar poco material en zonas muy cargadas no compensa."""
@@ -558,6 +560,9 @@ def pieza_de_partida(pieza_J, val, base_actual, log, ref):
                 problema = f"no reproduce su masa ({go.masa_kg(s):.4f} frente a {ult['masa_kg']:.4f} kg)"
             elif receta.get("reglas", 1) != REGLAS_VERSION:
                 problema = f"se hizo con reglas antiguas (version {receta.get('reglas', 1)}, ahora {REGLAS_VERSION})"
+            elif receta.get("condiciones", 1) != CONDICIONES_VERSION:
+                problema = (f"se calculo con condiciones antiguas (version {receta.get('condiciones', 1)}, ahora "
+                            f"{CONDICIONES_VERSION}: identicas a Workbench J); se vuelve a calcular")
             if problema:
                 log(f"  la mejor pieza de {d} {problema}: se reconstruye aplicando sus cambios con las reglas actuales")
                 return reconstruir(pieza_J, pasos, ref, log)
@@ -577,6 +582,7 @@ def pieza_de_partida(pieza_J, val, base_actual, log, ref):
 
 
 REGLAS_VERSION = 2      # subir cuando cambien las reglas geometricas: las recetas viejas se reconstruyen solas
+CONDICIONES_VERSION = 2  # condiciones de calculo; 2 = identicas a Workbench J (SYS-9): las piezas heredadas se recalculan
 
 
 def reconstruir(pieza_J, pasos, ref, log):
@@ -1152,7 +1158,8 @@ def main():
             raise SystemExit("Ollama no responde")
 
         pieza = ev.cargar_pieza_J()
-        ref = go.Referencia(pieza, ev.PERNOS, ev.BULON_C, ev.BULON_EJE, ev.BULON_R, val["z_asientos"])
+        ref = go.Referencia(pieza, ev.PERNOS, ev.BULON_C, ev.BULON_EJE, ev.BULON_R, val["z_asientos"],
+                            franjas=ev.condiciones_J()["franjas"])
         log(f"Pieza J: {go.masa_kg(pieza):.4f} kg; {len(ref.puntos)} puntos protegidos (taladros, asientos, bulon)")
 
         # estado actual: la mejor pieza de la ejecucion anterior (o la J con su calculo de validacion)
@@ -1184,7 +1191,7 @@ def main():
         historial, sin_mejora, n = [], 0, 0
         ya_rechazados = {}          # firma geometrica de cada cambio rechazado -> motivo (para que no los repita)
         if receta:   # la cadena heredada queda ya en esta ejecucion: la siguiente continuara aunque esta no mejore
-            json.dump(dict(partida="pieza J (Workbench SYS-9)", reglas=REGLAS_VERSION, pasos=receta), open(os.path.join(base, "mejor_receta.json"), "w", encoding="utf-8"),
+            json.dump(dict(partida="pieza J (Workbench SYS-9)", reglas=REGLAS_VERSION, condiciones=CONDICIONES_VERSION, pasos=receta), open(os.path.join(base, "mejor_receta.json"), "w", encoding="utf-8"),
                       indent=1, ensure_ascii=False)
             go.a_polydata(solido0).save(os.path.join(base, "mejor_pieza.stl"))
         memoria = Memoria(log, fecha)
@@ -1251,7 +1258,7 @@ def main():
                 shutil.copy(step, os.path.join(base, "mejor_pieza.stl"))
                 receta.append(dict(ejecucion=fecha, iteracion=n, operaciones=ops, masa_kg=m["masa_cad_kg"], metrica_MPa=m["metrica_MPa"],
                                    automatico=etiqueta))
-                json.dump(dict(partida="pieza J (Workbench SYS-9)", reglas=REGLAS_VERSION, pasos=receta),
+                json.dump(dict(partida="pieza J (Workbench SYS-9)", reglas=REGLAS_VERSION, condiciones=CONDICIONES_VERSION, pasos=receta),
                           open(os.path.join(base, "mejor_receta.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
             json.dump(dict(decision=decision, historial=texto_h), open(os.path.join(it, "decision.json"), "w", encoding="utf-8"),
                       indent=1, ensure_ascii=False)
@@ -1544,7 +1551,7 @@ def main():
                         eso["pausa"] = 0          # pieza nueva, campo de tensiones nuevo: ESO vuelve a mirar
                         shutil.copy(step, os.path.join(base, "mejor_pieza.stl"))
                         receta.append(dict(ejecucion=fecha, iteracion=n, operaciones=prop["operaciones"], masa_kg=m["masa_cad_kg"], metrica_MPa=m["metrica_MPa"]))
-                        json.dump(dict(partida="pieza J (Workbench SYS-9)", reglas=REGLAS_VERSION, pasos=receta), open(os.path.join(base, "mejor_receta.json"), "w", encoding="utf-8"),
+                        json.dump(dict(partida="pieza J (Workbench SYS-9)", reglas=REGLAS_VERSION, condiciones=CONDICIONES_VERSION, pasos=receta), open(os.path.join(base, "mejor_receta.json"), "w", encoding="utf-8"),
                                   indent=1, ensure_ascii=False)
                         sin_mejora = 0
                     else:
