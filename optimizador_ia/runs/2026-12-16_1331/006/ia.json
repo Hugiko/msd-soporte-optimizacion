@@ -1,0 +1,77 @@
+{
+ "analisis": "Las zonas identificadas tienen tensiones bajas y son candidatas ideales para aligerar la pieza. En particular, las zonas en [-13; 12; 2], [-13; -161; 3], [-6; -161; 3], y [62; -36; 3] muestran tensiones muy bajas y son adecuadas para quitar material sin comprometer la integridad estructural. Estas zonas también cumplen con los requisitos de los techos de huecos (45 grados o más respecto a la horizontal). La estrategia es eliminar material en estas zonas mediante la creación de huecos pasantes, lo que reducirá significativamente la masa de la pieza.",
+ "operaciones": [
+  {
+   "tipo": "restar",
+   "formas": [
+    {
+     "forma": "cilindro",
+     "centro": [
+      -13,
+      12,
+      2
+     ],
+     "eje": [
+      0,
+      0,
+      1
+     ],
+     "radio": 4,
+     "altura": 6
+    },
+    {
+     "forma": "cilindro",
+     "centro": [
+      -13,
+      -161,
+      3
+     ],
+     "eje": [
+      0,
+      0,
+      1
+     ],
+     "radio": 4,
+     "altura": 6
+    },
+    {
+     "forma": "cilindro",
+     "centro": [
+      -6,
+      -161,
+      3
+     ],
+     "eje": [
+      0,
+      0,
+      1
+     ],
+     "radio": 4,
+     "altura": 6
+    },
+    {
+     "forma": "cilindro",
+     "centro": [
+      62,
+      -36,
+      3
+     ],
+     "eje": [
+      0,
+      0,
+      1
+     ],
+     "radio": 4,
+     "altura": 6
+    }
+   ],
+   "zona": "zona con vm medio 0 MPa, max 7 MPa; zona con vm medio 1 MPa, max 18 MPa; zona con vm medio 1 MPa, max 33 MPa; zona con vm medio 1 MPa, max 16 MPa",
+   "porque": "Estas zonas tienen tensiones bajas y son adecuadas para aligerar la pieza sin comprometer la integridad estructural. Los huecos pasantes en estas áreas permitirán reducir la masa de la pieza.",
+   "efecto_esperado": {
+    "masa_g": -10,
+    "tension": "sube poco",
+    "explicacion": "Se espera que la tensión aumente poco al quitar material en estas zonas, ya que el material que se quita no soporta carga significativa."
+   }
+  }
+ ]
+}
