@@ -259,6 +259,18 @@ pasan a Qwen ya excluyen el material protegido.
   - No relanza si se pidió parar ni si el optimizador paró por un error controlado.
 - **Git:** si `git` no está en el PATH de Windows, se busca en `C:\Program Files\Git`.
 
+## Canales de Discord
+
+Los webhooks están en `discord_webhooks.json` (secreto, fuera de git). Si falta uno, sus mensajes van a `todo`.
+
+| Canal | Qué llega |
+|---|---|
+| `estado` | **Un único mensaje que se edita**: masa (y % frente a J), von Mises y margen, iteración, qué está haciendo, última decisión, imagen de la pieza actual y enlace al panel. |
+| `mejoras` | Solo los cambios **aceptados**, con la imagen de tensiones y el porqué. |
+| `ejecuciones` | Todas las iteraciones (también descartadas y rechazadas), inicio, fin y el STL de la mejor pieza. Si el canal es de tipo **foro**, se crea un post por ejecución; si es de texto, van seguidos. |
+| `alertas` | Caídas y relanzamientos, errores, ejecución terminada o que no arranca. |
+| `razonamiento` | El detalle agrupado: herramientas de Qwen, ajustes automáticos, rechazos, lecciones. |
+
 ## Crear el bot de Discord (una sola vez, unos 10 minutos)
 
 1. Entra en <https://discord.com/developers/applications> con tu cuenta y pulsa **New Application**. Nombre, por
