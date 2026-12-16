@@ -663,3 +663,285 @@ ajuste automatico: queda una lamina de 0.1 mm cerca de [-13.3, -155.4, 0.5]; no 
 - Sumar nervios en zonas de alta tensión, como en [-15.36, -111.72, 20.54], reduce la tensión máxima de 191 MPa a 180.6 MPa con un aumento de masa de +15.2 g.
 
 [13:55:22] === Iteracion 4: pieza actual 2.1176 kg, 183.2 MPa
+[13:55:23]   vision: 4 vistas del mapa de tensiones en C:\Users\hugof\Desktop\Universidad\MSD\Trabajo\optimizador_ia\runs\2026-12-16_1331\004\vision
+[13:55:26]   GitHub: subido (Optimizador IA 2026-12-16_1331, iteracion 3: aceptada, 2.1176 kg, 183.2 MPa)
+----- Lo que ve qwen3-vl:8b-instruct en el mapa de tensiones
+En la vista frontal, las zonas rojas y amarillas están en los extremos de las orejetas, cerca de los puntos (X≈-14.3, Y≈-73.0, Z≈16.8) y (X≈-14.3, Y≈-73.0, Z≈-16.2). En la vista trasera, las zonas rojas y amarillas se concentran en la parte superior de las orejetas, cerca de (X≈-14.3, Y≈-73.0, Z≈64.8). En las vistas superior e inferior, las zonas rojas y amarillas aparecen en los puntos de conexión de las orejetas con el cuerpo principal, cerca de (X≈-14.3, Y≈-73.0, Z≈16.8) y (X≈-14.3, Y≈-73.0, Z≈-16.2).
+
+Las zonas azules, que indican baja tensión, se encuentran en la mayor parte del cuerpo del soporte, especialmente en las áreas internas y en las zonas de apoyo en la base (Z≈0). La forma de estas zonas es irregular, con áreas de tensión baja en los bordes y en las zonas de conexión con las orejetas.
+
+La carga parece pasar desde las orejetas hacia la base a través de las zonas de mayor tensión (rojas y amarillas), que se encuentran en los puntos de conexión entre las orejetas y el cuerpo principal, y luego se disipa hacia las zonas azules en la base y en las áreas internas del soporte.
+
+[13:55:41]   Lo que ve qwen3-vl:8b-instruct en el mapa de tensiones: respuesta en 18 s (prompt de 4525 tokens de 8192)
+
+----- LECCIONES QUE LEE QWEN EN ESTA ITERACION ------------------------------
+- Restar cilindro en (-9, 17, 2) radio 4 altura 22 reduce masa en -3.8 g y mantiene tensión en 183.2 MPa en zona con vm medio 10 MPa.
+- Restar cilindro en (-9, -156, 3) radio 4 altura 6 reduce masa en -3.8 g y mantiene tensión en 183.2 MPa en zona con vm medio 10 MPa.
+- Restar cilindro en (66, -31, 3) radio 4 altura 22 reduce masa en -3.8 g y mantiene tensión en 183.2 MPa en zona con vm medio 10 MPa.
+- Restar cilindro en (-2, -156, 3) radio 4 altura 6 reduce masa en -3.8 g y mantiene tensión en 183.2 MPa en zona con vm medio 10 MPa.
+- Restar cilindro en (61, -88, 12) radio 4 altura 22 reduce masa en -3.8 g y mantiene tensión en 183.2 MPa en zona con vm medio 10 MPa.
+- Restar cilindro en (-2, 17, 19) radio 4 altura 22 reduce masa en -3.8 g y mantiene tensión en 183.2 MPa en zona con vm medio 10 MPa.
+- Evitar restar material en zonas cercanas a puntos de alta tensión, como en [-14.45, -56.34, 31.3] donde la tensión subió a 183.2 MPa al quitar material que trabajaba a 10 MPa.
+- Restar cilindro en (-9, 7, 2) radio 4 altura 10 reduce masa en -0.9 g y mantiene tensión en 174.9 MPa en zona con vm medio 0 MPa.
+- Restar cilindro en (66, -41, 3) radio 4 altura 10 reduce masa en -0.9 g y mantiene tensión en 174.9 MPa en zona con vm medio 1 MPa.
+- Sumar nervios en zonas de alta tensión, como en [-15.36, -111.72, 20.54], reduce la tensión máxima de 191 MPa a 180.6 MPa con un aumento de masa de +15.2 g.
+
+
+----- LO QUE SE LE MANDA A QWEN EN LA ITERACION 4 ---------------------------
+ESTADO ACTUAL: masa 2.1176 kg, metrica 183.2 MPa (margen 31.8 MPa) con el maximo en [-14.45, -56.34, 31.3].
+Caja envolvente actual: X -41.5..67.3, Y -162.9..16.8, Z -0.0..64.8 mm.
+Taladros de perno (eje vertical, radio ~5,2): 1: (0.0; 0.0) asiento a z = 7.9; 2: (52.0; 1.6) asiento a z = 17.9; 3: (0.0; -148.1) asiento a z = 7.9; 4: (38.1; -147.0) asiento a z = 17.9.
+Orificios del bulon (radio 9,56, eje (-0,03; 1; 0)): centros (-21,4; -60,4; 44,7) y (-20,5; -89,0; 44,7); las orejetas de 6,4 mm de espesor rodean esos orificios.
+ZONAS QUE MAS TRABAJAN (tension alta: cuidado al quitar material aqui):
+- centro (-15; -59; 26) vm medio 16 MPa, max 183 MPa; material X -32..33 (64 mm), Y -65..-52 (13 mm), Z 22..38 (16 mm); es una placa de 13 mm de espesor con normal Y; un hueco pasante segun Y cabe en X -32..33 y Z 22..38 (la placa entera)
+- centro (-8; 11; 9) vm medio 5 MPa, max 170 MPa; material X -11..8 (19 mm), Y 6..13 (7 mm), Z 0..12 (12 mm); es una placa de 7 mm de espesor con normal Y; un hueco pasante segun Y cabe en X -11..8 y Z 0..12 (la placa entera); OJO, cerca esta el perno 1 en (0; 0): su macizo (r 13,5 mm en los pernos 1 y 3, 17 mm en los 2 y 4) esta protegido y lo que cortes dentro no quita nada
+- centro (-19; -90; 24) vm medio 15 MPa, max 167 MPa; material X -30..-9 (21 mm), Y -120..-85 (35 mm), Z 2..35 (33 mm); es una placa de 21 mm de espesor con normal X; un hueco pasante segun X cabe en Y -120..-85 y Z 2..35 (la placa entera)
+- centro (-9; -89; 54) vm medio 18 MPa, max 158 MPa; material X -17..13 (30 mm), Y -92..-85 (8 mm), Z 24..61 (37 mm); es una placa de 8 mm de espesor con normal Y; un hueco pasante segun Y cabe en X -17..13 y Z 24..61 (la placa entera)
+- centro (-1; -90; 30) vm medio 11 MPa, max 158 MPa; material X -34..41 (76 mm), Y -106..-81 (24 mm), Z 24..57 (33 mm); es una placa de 24 mm de espesor con normal Y; un hueco pasante segun Y cabe en X -34..41 y Z 24..57 (la placa entera)
+- centro (-3; -60; 50) vm medio 19 MPa, max 157 MPa; material X -13..25 (39 mm), Y -64..-56 (8 mm), Z 25..58 (33 mm); es una placa de 8 mm de espesor con normal Y; un hueco pasante segun Y cabe en X -13..25 y Z 25..58 (la placa entera)
+- centro (-12; -60; 54) vm medio 17 MPa, max 157 MPa; material X -39..10 (49 mm), Y -64..-56 (8 mm), Z 23..62 (39 mm); es una placa de 8 mm de espesor con normal Y; un hueco pasante segun Y cabe en X -39..10 y Z 23..62 (la placa entera)
+- centro (23; -60; 37) vm medio 7 MPa, max 156 MPa; material X -16..32 (48 mm), Y -69..-44 (24 mm), Z 0..50 (50 mm); es una placa de 24 mm de espesor con normal Y; un hueco pasante segun Y cabe en X -16..32 y Z 0..50 (la placa entera)
+ZONAS QUE MENOS TRABAJAN (vm medio < 25 MPa, candidatas a aligerar):
+- centro (-13; 12; 2) vm medio 0 MPa, max 16 MPa; material X -15..63 (78 mm), Y 10..14 (4 mm), Z 1..4 (3 mm); es una placa de 3 mm de espesor con normal Z; un hueco pasante segun Z cabe en X -15..63 y Y 10..14 (la placa entera); OJO, cerca esta el perno 1 en (0; 0): su macizo (r 13,5 mm en los pernos 1 y 3, 17 mm en los 2 y 4) esta protegido y lo que cortes dentro no quita nada
+- centro (-6; 12; 18) vm medio 0 MPa, max 5 MPa; material X -8..5 (13 mm), Y 9..14 (5 mm), Z 0..22 (22 mm); es una placa de 5 mm de espesor con normal Y; un hueco pasante segun Y cabe en X -8..5 y Z 0..22 (la placa entera); OJO, cerca esta el perno 1 en (0; 0): su macizo (r 13,5 mm en los pernos 1 y 3, 17 mm en los 2 y 4) esta protegido y lo que cortes dentro no quita nada
+- centro (-13; -161; 3) vm medio 1 MPa, max 20 MPa; material X -21..5 (26 mm), Y -163..-158 (5 mm), Z 1..5 (4 mm); es una placa de 4 mm de espesor con normal Z; un hueco pasante segun Z cabe en X -21..5 y Y -163..-158 (la placa entera); OJO, cerca esta el perno 3 en (0; -148): su macizo (r 13,5 mm en los pernos 1 y 3, 17 mm en los 2 y 4) esta protegido y lo que cortes dentro no quita nada
+- centro (11; 12; 14) vm medio 1 MPa, max 7 MPa; material X 10..13 (4 mm), Y 2..13 (11 mm), Z 0..22 (22 mm); es una placa de 4 mm de espesor con normal X; un hueco pasante segun X cabe en Y 2..13 y Z 0..22 (la placa entera); OJO, cerca esta el perno 1 en (0; 0): su macizo (r 13,5 mm en los pernos 1 y 3, 17 mm en los 2 y 4) esta protegido y lo que cortes dentro no quita nada
+- centro (-6; -161; 3) vm medio 1 MPa, max 36 MPa; material X -20..3 (23 mm), Y -163..-125 (38 mm), Z 0..6 (6 mm); es una placa de 6 mm de espesor con normal Z; un hueco pasante segun Z cabe en X -20..3 y Y -163..-125 (la placa entera); OJO, cerca esta el perno 3 en (0; -148): su macizo (r 13,5 mm en los pernos 1 y 3, 17 mm en los 2 y 4) esta protegido y lo que cortes dentro no quita nada
+- centro (12; 10; 13) vm medio 1 MPa, max 23 MPa; material X 5..16 (11 mm), Y -15..13 (27 mm), Z -0..22 (22 mm); es una placa de 11 mm de espesor con normal X; un hueco pasante segun X cabe en Y -15..13 y Z -0..22 (la placa entera); OJO, cerca esta el perno 1 en (0; 0): su macizo (r 13,5 mm en los pernos 1 y 3, 17 mm en los 2 y 4) esta protegido y lo que cortes dentro no quita nada
+- centro (61; -36; 2) vm medio 1 MPa, max 15 MPa; material X 15..64 (48 mm), Y -40..14 (53 mm), Z 0..24 (24 mm); es una placa de 24 mm de espesor con normal Z; un hueco pasante segun Z cabe en X 15..64 y Y -40..14 (la placa entera); OJO, cerca esta el perno 2 en (52; 2): su macizo (r 13,5 mm en los pernos 1 y 3, 17 mm en los 2 y 4) esta protegido y lo que cortes dentro no quita nada
+- centro (25; 13; 3) vm medio 1 MPa, max 11 MPa; material X 13..62 (49 mm), Y -1..16 (17 mm), Z 0..8 (8 mm); es una placa de 8 mm de espesor con normal Z; un hueco pasante segun Z cabe en X 13..62 y Y -1..16 (la placa entera); OJO, cerca esta el perno 1 en (0; 0) y el perno 2 en (52; 2): su macizo (r 13,5 mm en los pernos 1 y 3, 17 mm en los 2 y 4) esta protegido y lo que cortes dentro no quita nada
+DESCRIPCION DEL MAPA DE TENSIONES (otro modelo que ha mirado las imagenes):
+En la vista frontal, las zonas rojas y amarillas están en los extremos de las orejetas, cerca de los puntos (X≈-14.3, Y≈-73.0, Z≈16.8) y (X≈-14.3, Y≈-73.0, Z≈-16.2). En la vista trasera, las zonas rojas y amarillas se concentran en la parte superior de las orejetas, cerca de (X≈-14.3, Y≈-73.0, Z≈64.8). En las vistas superior e inferior, las zonas rojas y amarillas aparecen en los puntos de conexión de las orejetas con el cuerpo principal, cerca de (X≈-14.3, Y≈-73.0, Z≈16.8) y (X≈-14.3, Y≈-73.0, Z≈-16.2).
+
+Las zonas azules, que indican baja tensión, se encuentran en la mayor parte del cuerpo del soporte, especialmente en las áreas internas y en las zonas de apoyo en la base (Z≈0). La forma de estas zonas es irregular, con áreas de tensión baja en los bordes y en las zonas de conexión con las orejetas.
+
+La carga parece pasar desde las orejetas hacia la base a través de las zonas de mayor tensión (rojas y amarillas), que se encuentran en los puntos de conexión entre las orejetas y el cuerpo principal, y luego se disipa hacia las zonas azules en la base y en las áreas internas del soporte.
+HISTORIAL (con tus predicciones frente a los resultados):
+it 1: ACEPTADA: masa -1.3 g. Porque de la IA: restar en centro (-17; 13; 2) vm medio 1 MPa, max 19 MPa | porque: Esta zona tiene baja tensión y se puede aligerar sin afectar significativamente la integridad estructural. | espera -3 g y tension sube poco. PREDICCION frente a RESULTADO: masa: predijiste -3 g y el cambio real es -1 g; el material que quitas trabajaba a 7 MPa de media (maximo 21 MPa, 17 nodos); tension: esperabas 'sube poco' y NO ha ido asi ('baja': 177.1 -> 174.7 MPa, maximo en [24.0, -137.45, 19.69]) Cambios quitados antes de calcular: ajuste automatico: alargar no bastaba; la forma se aleja 2.1 mm en la direccion [-0.94, -0.34, 0.0] de la cara problematica | ajuste automatico: la forma 1 se alarga 2.0 mm en la direccion [0.0, 0.0, 1.0] para abrir hacia arriba un techo plano (quedaban 2.0 mm de material encima) (barrido [[0.0, 0.0.
+it 2: ACEPTADA: masa -0.9 g. Porque de la IA: restar en centro (-13; 12; 2) vm medio 0 MPa, max 7 MPa; centro (62; -36; 3) vm medio 1 MPa, max 16 MPa; centro (-13; -161; 3) vm medio 1 MPa, max 33  | porque: Estas zonas tienen baja tensión y se pueden aligerar sin afectar significativamente la integridad estructural. Los huecos pasantes en estas áreas permitirán reducir la masa de la pieza. | espera -10 g y tension sube poco. PREDICCION frente a RESULTADO: masa: predijiste -10 g y el cambio real es -1 g; el material que quitas trabajaba a 28 MPa de media (maximo 123 MPa, 35 nodos); tension: esperabas 'sube poco' y NO ha ido asi ('igual': 174.7 -> 174.9 MPa, maximo en [24.0, -137.45, 19.69]) Cambios quitados antes de calcular: ajuste automatico: alargar no bastaba; la forma se aleja 6.2 mm en la direccion [0.6, -0.8, -0.0] de la cara problematica.
+it 3: ACEPTADA: masa -3.8 g. Porque de la IA: restar en Zonas de baja tensión: (-13; 12; 2), (-13; -161; 3), (62; -36; 3), (-6; -161; 3), (57; -93; 12), (-6; 12; 19) | porque: Estas zonas tienen baja tensión y se pueden aligerar sin afectar significativamente la integridad estructural. Los huecos pasantes en estas áreas permitirán reducir la masa de la pieza. | espera -10 g y tension sube poco. PREDICCION frente a RESULTADO: masa: predijiste -10 g y el cambio real es -4 g; el material que quitas trabajaba a 10 MPa de media (maximo 55 MPa, 119 nodos); tension: esperabas 'sube poco' y ha ido asi ('sube poco': 174.9 -> 183.2 MPa, maximo en [-14.45, -56.34, 31.3]) Cambios quitados antes de calcular: ajuste automatico: alargar no bastaba; la forma se aleja 6.2 mm en la direccion [0.6, 0.8, -0.0] de la cara problematica | ajuste automatico: la forma 3 se alarga 6.1 mm en la direccion [0.0, 0.0, 1.0] para abrir hacia arriba un techo plano (quedaban 6.1 mm de material encima) (barrido [[0.0, 0.0, 6.
+
+SUGERENCIA DEL PROGRAMA: ahora hay 32 MPa de margen hasta 215 (quiza porque un refuerzo anterior alivio la pieza). Esta vuelta aprovechalo: QUITA material (huecos, adelgazar placas, rebajar nervios) en las zonas de baja tension, sobre todo las que el refuerzo alivio. No sigas anadiendo. Con este margen no te limites a recortes de 1 g: atrevete con huecos o rebajes GRANDES (10-30 g, muchas formas a la vez) y comprueba la masa con probar_cambio; si se pasa de 215 el calculo lo descarta sin dano.
+
+Propon la siguiente modificacion.
+
+----- qwen3:14b piensa
+
+
+[13:56:05]   qwen3:14b: 23 s, prompt de 10439 tokens de 12288, pide 1 herramienta(s)
+
+----- HERRAMIENTA medir_material (uso 1/40) ---------------------------------
+pide:      {"punto": [-13, 12, 2], "direccion": [0, 0, 1]}
+resultado: recta por [-13.0, 12.0, 2.0] segun [0.0, 0.0, 1.0] (el punto esta DENTRO del material): material desde [-13.0, 12.0, 1.0] hasta [-13.0, 12.0, 4.0] (3.0 mm)
+
+----- qwen3:14b piensa
+
+
+[13:56:09]   qwen3:14b: 4 s, prompt de 10577 tokens de 12288, pide 1 herramienta(s)
+
+----- HERRAMIENTA medir_material (uso 2/40) ---------------------------------
+pide:      {"punto": [-13, -161, 3], "direccion": [0, 0, 1]}
+resultado: recta por [-13.0, -161.0, 3.0] segun [0.0, 0.0, 1.0] (el punto esta DENTRO del material): material desde [-13.0, -161.0, 1.0] hasta [-13.0, -161.0, 5.2] (4.2 mm)
+
+----- qwen3:14b piensa
+
+
+[13:56:13]   qwen3:14b: 4 s, prompt de 10719 tokens de 12288, pide 1 herramienta(s)
+
+----- HERRAMIENTA medir_material (uso 3/40) ---------------------------------
+pide:      {"direccion": [0, 0, 1], "punto": [62, -36, 3]}
+resultado: recta por [62.0, -36.0, 3.0] segun [0.0, 0.0, 1.0] (el punto esta DENTRO del material): material desde [62.0, -36.0, 0.0] hasta [62.0, -36.0, 22.6] (22.6 mm)
+
+----- qwen3:14b piensa
+
+
+[13:56:17]   qwen3:14b: 4 s, prompt de 10859 tokens de 12288, pide 1 herramienta(s)
+
+----- HERRAMIENTA medir_material (uso 4/40) ---------------------------------
+pide:      {"punto": [-6, -161, 3], "direccion": [0, 0, 1]}
+resultado: recta por [-6.0, -161.0, 3.0] segun [0.0, 0.0, 1.0] (el punto esta DENTRO del material): material desde [-6.0, -161.0, 0.0] hasta [-6.0, -161.0, 6.0] (6.0 mm)
+
+----- qwen3:14b piensa
+
+
+[13:56:22]   qwen3:14b: 5 s, prompt de 10974 tokens de 12288, pide 1 herramienta(s)
+
+----- HERRAMIENTA medir_material (uso 5/40) ---------------------------------
+pide:      {"direccion": [0, 0, 1], "punto": [57, -93, 12]}
+resultado: recta por [57.0, -93.0, 12.0] segun [0.0, 0.0, 1.0] (el punto esta DENTRO del material): material desde [57.0, -93.0, 0.0] hasta [57.0, -93.0, 22.2] (22.2 mm)
+
+----- qwen3:14b piensa
+
+
+[13:56:27]   qwen3:14b: 5 s, prompt de 11088 tokens de 12288, pide 1 herramienta(s)
+
+----- HERRAMIENTA medir_material (uso 6/40) ---------------------------------
+pide:      {"direccion": [0, 0, 1], "punto": [-6, 12, 19]}
+resultado: recta por [-6.0, 12.0, 19.0] segun [0.0, 0.0, 1.0] (el punto esta DENTRO del material): material desde [-6.0, 12.0, 0.0] hasta [-6.0, 12.0, 22.0] (22.0 mm)
+
+----- qwen3:14b piensa
+{"analisis": "Las zonas identificadas tienen baja tensión y son candidatas ideales para aligerar la pieza. Se han medido los espesores de estas zonas y se pueden crear huecos pasantes verticales en cada una de ellas para reducir la masa sin afectar significativamente la integridad estructural. El margen de seguridad actual es suficiente para permitir este tipo de modificaciones.", "operaciones": [{"tipo": "restar", "formas": [{"forma": "cilindro", "centro": [-13, 12, 2], "eje": [0, 0, 1], "radio": 4, "altura": 22}, {"forma": "cilindro", "centro": [-13, -161, 3], "eje": [0, 0, 1], "radio": 4, "altura": 6}, {"forma": "cilindro", "centro": [62, -36, 3], "eje": [0, 0, 1], "radio": 4, "altura": 22}, {"forma": "cilindro", "centro": [-6, -161, 3], "eje": [0, 0, 1], "radio": 4, "altura": 6}, {"forma": "cilindro", "centro": [57, -93, 12], "eje": [0, 0, 1], "radio": 4, "altura": 22}, {"forma": "cilindro", "centro": [-6, 12, 19], "eje": [0, 0, 1], "radio": 4, "altura": 22}], "zona": "Zonas de baja tensión: (-13; 12; 2), (-13; -161; 3), (62; -36; 3), (-6; -161; 3), (57; -93; 12), (-6; 12; 19)", "porque": "Estas zonas tienen baja tensión y se pueden aligerar sin afectar significativamente la integridad estructural. Los huecos pasantes en estas áreas permitirán reducir la masa de la pieza.", "efecto_esperado": {"masa_g": -10, "tension": "sube poco", "explicacion": "Se espera que la tensión aumente ligeramente, pero dentro del margen de seguridad."}}]}
+
+[13:57:36]   qwen3:14b: 69 s, prompt de 11201 tokens de 12288
+
+----- EL PROGRAMA PRUEBA LA RESPUESTA: hay cambios que no valen (revision 1/4) 
+cambio 1: NO VALIDO (-13.9 g): queda una lamina de 0.1 mm (un resto de menos de 1.5 mm que no se puede mallar) en [54.7, -89.7, 5.2]: amplia el hueco en la direccion [-0.8, -0.6, 0.0] hasta pasar de [54.7, -89.7, 5.2] para quitarlo, o alejalo de esa cara [ajuste automatico: el corte dejaba un trozo suelto de 0.1 g, que se quita tambien; ajuste automatico: la forma 3 se alarga 8.6 mm en la direccion [0.0, 0.0, 1.0] para abrir hacia arriba un techo plano (quedaban 8.6 mm de material encima) (barrido [[0.0, 0.0, 8.58]]); ajuste automatico: la forma 3 se alarga 4.0 mm en la direccion [0.0, 0.0, 1.0] para abrir hacia arriba un techo plano (quedaban 4.0 mm de material encima) (barrido [[0.0, 0.0, 12.56]]); ajuste automatico: la forma 3 se alarga 1.1 mm en la direccion [0.0, 0.0, 1.0] para abrir hacia arriba un techo plano (quedaban 1.1 mm de material encima) (barrido [[0.0, 0.0, 13.65]]); ajuste automatico: la forma 5 se alarga 2.3 mm en la direccion [0.0, 0.0, 1.0] para abrir hacia arriba un techo plano (quedaban 2.3 mm de material encima) (barrido [[0.0, 0.0, 2.3]]); ajuste automatico: la forma 5 se alarga 2.7 mm en la direccion [0.0, 0.0, 1.0] para abrir hacia arriba un techo plano (quedaban 2.7 mm de material encima) (barrido [[0.0, 0.0, 5.03]]); ajuste automatico: queda una lamina de 0.1 mm cerca de [59.6, -39.2, 7.7]; no trabaja, asi que se quita entera (15 zona(s)); ajuste automatico: la forma 5 se alarga 2.4 mm en la direccion [0.0, 0.0, 1.0] para abrir hacia arriba un techo plano (quedaban 2.4 mm de material encima) (barrido [[0.0, 0.0, 7.41]]); ajuste automatico: la forma 15 se alarga 3.5 mm en la direccion [0.0, 0.0, 1.0] para abrir hacia arriba un techo plano (quedaban 3.5 mm de material encima) (barrido [[0.0, 0.0, 3.49]]); el programa ya intento arreglarlo solo (alargar la forma, alejarla de la cara, encoger la seccion) sin exito: cambia de forma (p. ej. un cilindro vertical pasante) o de zona; usa esta forma ajustada: {"tipo": "restar", "formas": [{"forma": "cilindro", "centro": [-13, 12, 2], "eje": [0, 0, 1], "radio": 4, "altura": 22}, {"forma": "cilindro", "centro": [-13, -161, 3], "eje": [0, 0, 1], "radio": 4, "altura": 6}, {"forma": "cilindro", "centro": [62, -36, 3], "eje": [0, 0, 1], "radio": 4, "altura": 22, "barrido": [[0.0, 0.0, 13.65]]}, {"forma": "cilindro", "centro": [-6, -161, 3], "eje": [0, 0, 1], "radio": 4, "altura": 6}, {"forma": "cilindro", "centro": [57, -93, 12], "eje": [0, 0, 1], "radio": 4, "altura": 22, "barrido": [[0.0, 0.0, 7.41]]}, {"forma": "cilindro", "centro": [-6, 12, 19], "eje": [0, 0, 1], "radio": 4, "altura": 22}, {"forma": "envolvente", "puntos": [[-6.62, 8.46, 8.92], [-6.83, 7.02, 8.92], [-6.49, 8.44, 8.46], [-6.78, 6.5, 8.46], [-6.17, 8.41, 8.33], [-6.25, 6.72, 8.33], [-5.86, 8.41, 8.46], [-5.81, 7.27, 8.46], [-5.96, 8.4, 8.52], [-5.91, 7.29, 8.52], [-6.34, 8.42, 8.78], [-6.39, 7.25, 8.78], [-6.36, 8.42, 8.87], [-6.54, 7.24, 8.87], [-6.04, 8.4, 8.61], [-6.09, 7.28, 8.61], [-5.79, 8.41, 8.22], [-5.71, 6.92, 8.22], [-5.5, 8.44, 8.19], [-5.31, 7.13, 8.19], [-5.37, 8.46, 8.34], [-5.23, 7.48, 8.34], [-5.12, 8.51, 8.13], [-4.82, 7.33, 8.13], [-4.83, 8.6, 8.12], [-4.44, 7.51, 8.12], [-4.71, 8.64, 8.22], [-4.39, 7.74, 8.22], [-4.48, 8.74, 8.1], [-3.99, 7.72, 8.1], [-4.15, 8.92, 8.1], [-3.56, 7.93, 8.1], [-3.91, 9.07, 8.11], [-3.18, 8.09, 8.11], [-3.81, 9.15, 8.25], [-3.22, 8.36, 8.25], [-3.63, 9.29, 8.14], [-2.75, 8.32, 8.14], [-3.57, 9.35, 8.29], [-2.88, 8.58, 8.29], [-3.37, 9.55, 8.18], [-2.31, 8.58, 8.18], [-3.3, 9.63, 8.4], [-2.48, 8.88, 8.4], [-3.15, 9.81, 8.24], [-1.84, 8.83, 8.24], [-3.07, 9.91, 8.55], [-2.1, 9.19, 8.55], [-2.99, 10.02, 8.62], [-1.88, 9.35, 8.62]]}, {"forma": "envolvente", "puntos": [[-9.02, 10.34, 8.4], [-9.02, 10.34, 6.6], [-8.94, 10.83, 8.4], [-8.94, 10.83, 6.6], [-9.1, 10.18, 9.33], [-9.92, 9.68, 9.33], [-9.04, 10.08, 10.67], [-9.86, 9.59, 10.67]]}, {"forma": "envolvente", "puntos": [[54.62, -95.69, 5.98], [53.94, -96.43, 5.98], [54.88, -96.06, 5.98], [53.68, -96.06, 5.98], [54.28, -95.46, 5.98], [54.28, -96.06, 6.58]]}, {"forma": "envolvente", "puntos": [[54.81, -95.85, 9.75], [53.97, -96.98, 9.75], [54.99, -96.41, 9.75], [53.79, -96.41, 9.75], [54.39, -95.81, 9.75], [54.39, -96.41, 10.35]]}, {"forma": "envolvente", "puntos": [[54.67, -95.74, 13.64], [54.01, -96.48, 13.64], [54.94, -96.11, 13.64], [53.74, -96.11, 13.64], [54.34, -95.51, 13.64], [54.34, -96.11, 14.24]]}, {"forma": "envolvente", "puntos": [[54.96, -90.04, 4.78], [54.42, -89.32, 4.78], [54.96, -90.04, 6.88], [54.44, -89.33, 6.88], [54.97, -90.03, 8.0], [54.45, -89.34, 8.0], [55.52, -89.72, 9.49], [54.63, -87.83, 9.49], [55.21, -89.88, 9.69], [54.53, -88.76, 9.69], [56.19, -89.5, 9.0], [55.67, -87.41, 9.0]]}, {"forma": "envolvente", "puntos": [[53.49, -94.73, 1.4], [53.49, -94.73, -0.4], [53.08, -92.87, 1.4], [53.08, -92.87, -0.4], [53.47, -91.93, 1.4], [53.47, -91.93, -0.4], [53.61, -91.04, 1.4], [53.61, -91.04, -0.4], [54.61, -96.11, 1.4], [54.61, -96.11, -0.4], [56.23, -96.87, 1.4], [56.23, -96.87, -0.4], [56.61, -96.89, 1.4], [56.61, -96.89, -0.4], [54.15, -95.34, 1.4], [54.15, -95.34, -0.4], [54.24, -93.55, 1.4], [54.24, -93.55, -0.4], [55.79, -93.27, 1.4], [55.79, -93.27, -0.4], [56.35, -91.02, 1.4], [56.35, -91.02, -0.4], [55.17, -89.57, 1.4], [55.17, -89.57, -0.4], [55.84, -89.73, 1.4], [55.84, -89.73, -0.4]]}, {"forma": "envolvente", "puntos": [[56.06, -89.53, 17.25], [55.52, -87.36, 17.25], [55.1, -89.95, 18.57], [54.52, -89.0, 18.57]]}, {"forma": "envolvente", "puntos": [[53.88, -94.79, 24.98], [52.57, -95.58, 24.98], [53.65, -94.3, 25.6], [52.33, -94.77, 25.6], [53.56, -94.05, 25.73], [52.27, -94.51, 25.73], [53.78, -94.6, 25.33], [52.43, -95.23, 25.33], [53.46, -93.67, 25.98], [52.16, -93.86, 25.98], [53.43, -93.41, 26.04], [52.14, -93.6, 26.04], [53.53, -93.94, 25.85], [52.21, -94.27, 25.85], [53.41, -93.24, 26.12], [52.12, -93.31, 26.12], [53.41, -92.89, 26.17], [52.12, -92.83, 26.17], [53.45, -92.41, 26.16], [52.17, -92.22, 26.16], [53.51, -92.12, 26.11], [52.22, -91.79, 26.11], [53.55, -91.99, 26.06], [52.26, -91.67, 26.06], [53.61, -91.79, 26.0], [52.32, -91.33, 26.0], [53.66, -91.67, 25.92], [52.37, -91.21, 25.92], [53.95, -91.1, 25.53], [52.69, -90.34, 25.53], [53.78, -91.4, 25.77], [52.51, -90.8, 25.77], [53.6, -94.17, 26.87], [51.62, -94.88, 26.87], [53.45, -93.54, 27.02], [51.6, -93.81, 27.02], [53.5, -93.81, 26.99], [51.59, -94.29, 26.99], [53.41, -93.11, 27.1], [51.58, -93.2, 27.1], [53.41, -92.76, 27.11], [51.61, -92.67, 27.11], [53.5, -92.19, 27.08], [51.67, -91.73, 27.08], [53.43, -92.54, 27.11], [51.63, -92.27, 27.11], [53.59, -91.85, 27.03], [51.74, -91.19, 27.03], [53.72, -91.52, 26.95], [51.84, -90.63, 26.95], [53.88, -91.21, 26.85], [51.97, -90.06, 26.85], [53.72, -90.81, 27.63], [53.72, -90.81, 29.76], [55.1, -96.05, 17.82], [54.0, -97.87, 17.82], [54.96, -95.96, 18.18], [54.01, -97.24, 18.18], [54.62, -95.7, 18.47], [54.03, -96.34, 18.47], [54.85, -95.88, 18.4], [54.02, -97.0, 18.4], [54.63, -95.7, 20.28], [54.03, -96.36, 20.28], [54.63, -95.7, 21.86], [53.86, -96.55, 21.86], [54.63, -95.7, 22.94], [53.36, -97.1, 22.94], [54.58, -95.66, 23.48], [53.11, -97.28, 23.48], [54.29, -95.36, 24.16], [52.86, -96.65, 24.16], [54.97, -90.03, 21.72], [54.45, -89.33, 21.72], [54.96, -90.03, 23.15], [53.99, -88.72, 23.15], [54.95, -90.04, 23.61], [53.81, -88.5, 23.61], [54.88, -90.1, 23.99], [53.65, -88.44, 23.99], [54.15, -95.19, 24.59], [52.69, -96.28, 24.59], [54.63, -90.29, 24.51], [53.36, -88.89, 24.51], [54.46, -90.45, 24.73], [53.2, -89.31, 24.73], [54.21, -90.72, 25.06], [53.02, -89.64, 25.06], [54.38, -90.53, 24.89], [53.13, -89.4, 24.89], [54.15, -90.81, 25.24], [52.89, -89.87, 25.24]], "barrido": [[0.0, 0.0, 3.49]]}, {"forma": "envolvente", "puntos": [[54.99, -90.01, 13.68], [54.47, -89.31, 13.68], [55.33, -89.66, 13.68], [54.13, -89.66, 13.68], [54.73, -89.06, 13.68], [54.73, -89.66, 14.28]]}, {"forma": "envolvente", "puntos": [[58.3, -36.58, 27.25], [58.3, -36.58, 28.58], [58.59, -37.65, 27.25], [58.59, -37.65, 28.11], [58.45, -37.33, 27.25], [58.45, -37.33, 28.32], [58.07, -36.39, 27.25], [58.07, -36.39, 28.87], [58.47, -36.45, 27.25], [58.47, -36.45, 28.37], [58.52, -35.83, 27.25], [58.52, -35.83, 28.37], [58.22, -34.85, 27.25], [58.22, -34.85, 28.85], [58.64, -34.67, 27.25], [58.64, -34.67, 28.36], [58.51, -34.34, 27.25], [58.51, -34.34, 28.56]]}, {"forma": "envolvente", "puntos": [[58.93, -34.12, 1.39], [57.25, -33.12, 1.39], [59.15, -33.81, 1.53], [57.78, -32.79, 1.53], [59.34, -33.58, 1.64], [58.13, -32.49, 1.64], [59.43, -33.49, 1.68], [58.22, -32.39, 1.68], [59.46, -33.45, 1.7], [58.38, -32.27, 1.7], [59.5, -33.42, 1.71], [58.43, -32.24, 1.71], [59.68, -33.25, 1.76], [58.6, -32.07, 1.76], [59.85, -33.12, 1.8], [58.88, -31.82, 1.8], [60.02, -33.0, 1.85], [59.15, -31.55, 1.85], [60.21, -32.88, 1.92], [59.28, -31.33, 1.92], [60.36, -32.8, 1.99], [59.52, -31.0, 1.99]]}, {"forma": "envolvente", "puntos": [[59.78, -38.83, 4.92], [59.27, -39.52, 4.92], [59.89, -38.91, 5.12], [59.25, -39.78, 5.12], [59.79, -38.84, 5.91], [59.28, -39.53, 5.91], [59.81, -38.85, 7.67], [59.3, -39.54, 7.67]]}, {"forma": "envolvente", "puntos": [[59.95, -38.96, 12.37], [59.32, -39.81, 12.37], [60.24, -39.38, 12.37], [59.04, -39.38, 12.37], [59.64, -38.78, 12.37], [59.64, -39.38, 12.97]]}, {"forma": "envolvente", "puntos": [[59.9, -38.92, 18.97], [59.36, -39.64, 18.97], [60.23, -39.28, 18.97], [59.03, -39.28, 18.97], [59.63, -38.68, 18.97], [59.63, -39.28, 19.57]]}]}]
+
+----- qwen3:14b piensa
+```json
+[
+  {
+    "tipo": "medir_material",
+    "posicion": [-13, 12, 2],
+    "direccion": [0, 0, 1],
+    "radio": 4
+  },
+  {
+    "tipo": "medir_material",
+    "posicion": [-13, -161, 3],
+    "direccion": [0, 0, 1],
+    "radio": 4
+  },
+  {
+    "tipo": "medir_material",
+    "posicion": [62, -36, 3],
+    "direccion": [0, 0, 1],
+    "radio": 4
+  },
+  {
+    "tipo": "medir_material",
+    "posicion": [-6, -161, 3],
+    "direccion": [0, 0, 1],
+    "radio": 4
+  },
+  {
+    "tipo": "medir_material",
+    "posicion": [57, -93, 12],
+    "direccion": [0, 0, 1],
+    "radio": 4
+  },
+  {
+    "tipo": "medir_material",
+    "posicion": [-6, 12, 19],
+    "direccion": [0, 0, 1],
+    "radio": 4
+  },
+  {
+    "tipo": "restar",
+    "formas": [
+      {"forma": "cilindro", "centro": [-13, 12, 2], "eje": [0, 0, 1], "radio": 4, "altura": 22},
+      {"forma": "cilindro", "centro": [-13, -161, 3], "eje": [0, 0, 1], "radio": 4, "altura": 6},
+      {"forma": "cilindro", "centro": [62, -36, 3], "eje": [0, 0, 1], "radio": 4, "altura": 22, "barrido": [[0.0, 0.0, 13.65]]},
+      {"forma": "cilindro", "centro": [-6, -161, 3], "eje": [0, 0, 1], "radio": 4, "altura": 6},
+      {"forma": "cilindro", "centro": [57, -93, 12], "eje": [0, 0, 1], "radio": 4, "altura": 22, "barrido": [[0.0, 0.0, 7.41]]},
+      {"forma": "cilindro", "centro": [-6, 12, 19], "eje": [0, 0, 1], "radio": 4, "altura": 22}
+    ]
+  }
+]
+```
+
+[13:59:07]   qwen3:14b: 65 s, prompt de 6146 tokens de 12288
+[13:59:07]   la respuesta no es JSON valido (Extra data: line 6 column 4 (char 108)); se le pide que la repita en JSON
+----- qwen3:14b piensa
+{
+  "analisis": "En las zonas con tension media baja, es posible quitar material sin afectar significativamente la tension maxima. Se identifican areas en la base y en las cartelas donde se pueden realizar taladros verticales pasantes para aligerar la pieza.",
+  "operaciones": [
+    {
+      "tipo": "restar",
+      "formas": [
+        {"forma": "cilindro", "centro": [-13, 12, 2], "eje": [0, 0, 1], "radio": 4, "altura": 22},
+        {"forma": "cilindro", "centro": [-13, -161, 3], "eje": [0, 0, 1], "radio": 4, "altura": 6},
+        {"forma": "cilindro", "centro": [62, -36, 3], "eje": [0, 0, 1], "radio": 4, "altura": 22, "barrido": [0.0, 0.0, 13.65]},
+        {"forma": "cilindro", "centro": [-6, -161, 3], "eje": [0, 0, 1], "radio": 4, "altura": 6},
+        {"forma": "cilindro", "centro": [57, -93, 12], "eje": [0, 0, 1], "radio": 4, "altura": 22, "barrido": [0.0, 0.0, 7.41]},
+        {"forma": "cilindro", "centro": [-6, 12, 19], "eje": [0, 0, 1], "radio": 4, "altura": 22}
+      ],
+      "zona": "zona con vm medio 10 MPa",
+      "porque": "El material en esta zona no esta sometido a tensiones elevadas, por lo que es posible quitarlo sin comprometer la integridad estructural de la pieza.",
+      "efecto_esperado": {
+        "masa_g": -14.5,
+        "tension": "baja",
+        "explicacion": "La tension maxima no se ve afectada significativamente al quitar material en esta zona."
+      }
+    }
+  ]
+}
+
+[13:59:57]   qwen3:14b: 50 s, prompt de 6269 tokens de 12288
+
+----- PROPUESTA DE QWEN (ordenada) ------------------------------------------
+ANALISIS: En las zonas con tension media baja, es posible quitar material sin afectar significativamente la tension maxima. Se identifican areas en la base y en las cartelas donde se pueden realizar taladros verticales pasantes para aligerar la pieza.
+CAMBIO 1: restar
+   zona:    zona con vm medio 10 MPa
+   porque:  El material en esta zona no esta sometido a tensiones elevadas, por lo que es posible quitarlo sin comprometer la integridad estructural de la pieza.
+   espera:  -14.5 g, tension baja - La tension maxima no se ve afectada significativamente al quitar material en esta zona.
+   forma:   {"tipo": "restar", "formas": [{"forma": "cilindro", "centro": [-13, 12, 2], "eje": [0, 0, 1], "radio": 4, "altura": 22}, {"forma": "cilindro", "centro": [-13, -161, 3], "eje": [0, 0, 1], "radio": 4, "altura": 6}, {"forma": "cilindro", "centro": [62, -36, 3], "eje": [0, 0, 1], "radio": 4, "altura": 22, "barrido": [0.0, 0.0, 13.65]}, {"forma": "cilindro", "centro": [-6, -161, 3], "eje": [0, 0, 1], "radio": 4, "altura": 6}, {"forma": "cilindro", "centro": [57, -93, 12], "eje": [0, 0, 1], "radio": 4, "altura": 22, "barrido": [0.0, 0.0, 7.41]}, {"forma": "cilindro", "centro": [-6, 12, 19], "eje": [0, 0, 1], "radio": 4, "altura": 22}]}
+
+
+----- AJUSTE AUTOMATICO DEL CAMBIO 1 ----------------------------------------
+ajuste automatico: alargar no bastaba; la forma se aleja 6.3 mm en la direccion [0.51, 0.86, -0.0] de la cara problematica
+-> ahora cumple
+
+[14:00:35]   superficie remallada: 31130 triangulos (8 s)
+[14:00:41]   malla h=3.5: 129495 nodos, 73565 tetraedros, 1 superficies (7 s)
+[14:00:41]   129495 nodos > 128000: se engrosan los refinos x1.09 y el tamano general a 3.57 mm
+[14:00:49]   superficie remallada: 30010 triangulos (8 s)
+[14:00:56]   malla h=3.574440438918368: 122117 nodos, 68827 tetraedros, 1 superficies (6 s)
+[14:00:56]   selecciones: BASE 4924, PERNO1 396, ARANDELA1 226, PERNO2 846, ARANDELA2 232, PERNO3 390, ARANDELA3 260, PERNO4 830, ARANDELA4 230, BULON 1476 | asientos z = 7.88, 17.89, 7.88, 17.89
+[14:00:57] Lanzando MAPDL: model.inp (timeout 1800s)
+[14:01:03]   [fase] 3  /PREP7
+[14:01:07]   [fase] 261216  /SOLU
+[14:01:07]   [solver] 261219  EQSLV,SPARSE
+[14:01:07]   [fase] 261226  /POST1
+[14:01:07]   [AVISO] *** WARNING ***                         ELAPSED TIME =       7.964   TIME= 14:01:05
+[14:01:07]   [malla] NUMBER OF ELEMENTS GENERATED=        680
+[14:01:07]   [malla] NUMBER OF ELEMENTS GENERATED=         90
+[14:01:07]   [malla] NUMBER OF ELEMENTS GENERATED=         74
+[14:01:07]   [malla] NUMBER OF ELEMENTS GENERATED=         89
+[14:01:07]   [malla] NUMBER OF ELEMENTS GENERATED=         78
+[14:01:07]   [malla] NUMBER OF ELEMENTS GENERATED=       2129
+[14:01:07]   [fase] ***** ROUTINE COMPLETED *****  ELAPSED TIME =         8.282
+[14:01:07]   [solver] USE SPARSE MATRIX DIRECT SOLVER
+[14:01:07]   [AVISO] *** WARNING ***                         ELAPSED TIME =       8.615   TIME= 14:01:06
+[14:01:07]   [solver] EQUATION SOLVER OPTION. . . . . . . . . . . . .SPARSE
+[14:01:07]   [AVISO] *** WARNING ***                         ELAPSED TIME =       9.266   TIME= 14:01:06
+[14:01:10]   [solver] SPARSE MATRIX DIRECT SOLVER.
+[14:01:12]   [solver] Equation solver memory allocated                     =  2167.032 MB
+[14:01:12]   [solver] Equation solver memory required for in-core mode     =  2075.403 MB
+[14:01:12]   [solver] Equation solver memory required for out-of-core mode =   574.797 MB
+[14:01:12]   [solver] The Sparse Matrix Solver is currently running in the in-core memory
+[14:01:17]   [solver] Sparse solver maximum pivot= 75138779.8 at node 108467 UY.
+[14:01:17]   [solver] Sparse solver minimum pivot= 0.984508648 at node 102337 UY.
+[14:01:17]   [solver] Sparse solver minimum pivot in absolute value= 0.984508648 at node
+[14:03:57]   [fase] ***** ROUTINE COMPLETED *****  ELAPSED TIME =       179.684
+[14:03:58]   [AVISO] *** WARNING ***                         ELAPSED TIME =     180.790   TIME= 14:03:58
+[14:03:58]   [AVISO] *** WARNING ***                         ELAPSED TIME =     180.804   TIME= 14:03:58
+[14:03:58]   [AVISO] *** WARNING ***                         ELAPSED TIME =     180.819   TIME= 14:03:58
+[14:03:58]   [fase] ***** ROUTINE COMPLETED *****  ELAPSED TIME =       180.988
+[14:04:09]   [fase] Elapsed time spent pre-processing model (/PREP7)  :        0.8 seconds
+[14:04:09]   [solver] Elapsed time in equation solver                :      100.5 seconds
+[14:04:09]   [fase] Elapsed time spent post-processing model (/POST1) :        1.3 seconds
+[14:04:09]   [solver] Equation solver used                              :            Sparse (symmetric)
+[14:04:09]   [solver] Sparse direct equation solver computational rate  :       54.2 Gflops
+[14:04:09] MAPDL termino: estado=ok codigo=0 tiempo=192.7s
+[14:04:10]   masa 2.1167 kg | metrica 171.0 MPa (bruta 194.7) en [-13.83, -92.67, 30.91] | u 0.095 mm | 122117 nodos | 223 s
+[14:04:11]   ACEPTADA: 2.1167 kg (-0.9 g), 171.0 MPa
+[14:04:11]   PREDICCION frente a RESULTADO: masa: predijiste -14 g y el cambio real es -1 g; el material que quitas trabajaba a 19 MPa de media (maximo 79 MPa, 97 nodos); tension: esperabas 'baja' y ha ido asi ('baja': 183.2 -> 171.0 MPa, maximo en [-13.83, -92.67, 30.91])
+----- qwen3:14b actualiza sus lecciones
+{"lecciones": ["Restar cilindro en (-10, 17, 2) radio 4 altura 22 reduce masa en -0.9 g y mantiene tensión en 171.0 MPa en zona con vm medio 19 MPa", "Restar cilindro en (-10, -156, 3) radio 4 altura 6 reduce masa en -0.9 g y mantiene tensión en 171.0 MPa en zona con vm medio 19 MPa", "Restar cilindro en (65, -31, 3) radio 4 altura 22 reduce masa en -0.9 g y mantiene tensión en 171.0 MPa en zona con vm medio 19 MPa", "Restar cilindro en (-3, -156, 3) radio 4 altura 6 reduce masa en -0.9 g y mantiene tensión en 171.0 MPa en zona con vm medio 19 MPa", "Restar cilindro en (60, -88, 12) radio 4 altura 22 reduce masa en -0.9 g y mantiene tensión en 171.0 MPa en zona con vm medio 19 MPa", "Restar cilindro en (-3, 17, 19) radio 4 altura 22 reduce masa en -0.9 g y mantiene tensión en 171.0 MPa en zona con vm medio 19 MPa", "Evitar restar material en zonas cercanas a puntos de alta tensión, como en [-13.83, -92.67, 30.91] donde la tensión subió a 180.6 MPa al quitar material que trabajaba a 19 MPa", "Restar cilindro en (-9, 17, 2) radio 4 altura 22 reduce masa en -3.8 g y mantiene tensión en 183.2 MPa en zona con vm medio 10 MPa", "Restar cilindro en (66, -31, 3) radio 4 altura 22 reduce masa en -3.8 g y mantiene tensión en 183.2 MPa en zona con vm medio 10 MPa", "Sumar nervios en zonas de alta tensión, como en [-15.36, -111.72, 20.54], reduce la tensión máxima de 191 MPa a 180.6 MPa con un aumento de masa de +15.2 g"]}
+
+[14:04:51]   qwen3:14b actualiza sus lecciones: respuesta en 40 s (prompt de 1697 tokens de 12288)
+
+----- LECCIONES GUARDADAS EN memoria\lecciones.md ---------------------------
+- Restar cilindro en (-10, 17, 2) radio 4 altura 22 reduce masa en -0.9 g y mantiene tensión en 171.0 MPa en zona con vm medio 19 MPa
+- Restar cilindro en (-10, -156, 3) radio 4 altura 6 reduce masa en -0.9 g y mantiene tensión en 171.0 MPa en zona con vm medio 19 MPa
+- Restar cilindro en (65, -31, 3) radio 4 altura 22 reduce masa en -0.9 g y mantiene tensión en 171.0 MPa en zona con vm medio 19 MPa
+- Restar cilindro en (-3, -156, 3) radio 4 altura 6 reduce masa en -0.9 g y mantiene tensión en 171.0 MPa en zona con vm medio 19 MPa
+- Restar cilindro en (60, -88, 12) radio 4 altura 22 reduce masa en -0.9 g y mantiene tensión en 171.0 MPa en zona con vm medio 19 MPa
+- Restar cilindro en (-3, 17, 19) radio 4 altura 22 reduce masa en -0.9 g y mantiene tensión en 171.0 MPa en zona con vm medio 19 MPa
+- Evitar restar material en zonas cercanas a puntos de alta tensión, como en [-13.83, -92.67, 30.91] donde la tensión subió a 180.6 MPa al quitar material que trabajaba a 19 MPa
+- Restar cilindro en (-9, 17, 2) radio 4 altura 22 reduce masa en -3.8 g y mantiene tensión en 183.2 MPa en zona con vm medio 10 MPa
+- Restar cilindro en (66, -31, 3) radio 4 altura 22 reduce masa en -3.8 g y mantiene tensión en 183.2 MPa en zona con vm medio 10 MPa
+- Sumar nervios en zonas de alta tensión, como en [-15.36, -111.72, 20.54], reduce la tensión máxima de 191 MPa a 180.6 MPa con un aumento de masa de +15.2 g
+
+[14:04:51] === Iteracion 5: pieza actual 2.1167 kg, 171.0 MPa
