@@ -23,7 +23,7 @@ orientación, o desplaza caras planas. No hay un catálogo cerrado de modificaci
 | `memoria\` | Lo que Qwen ha aprendido: `experiencias.jsonl` y `lecciones.md` (ver «Memoria y continuidad») |
 | `sembrar_memoria.py` | Añade ejecuciones antiguas a la memoria (uso puntual) |
 | `vision.py` | Renderiza 4 vistas del mapa de tensiones y se las enseña a `qwen3-vl:8b-instruct`, que las describe |
-| `optimizar_ia.bat [n]` | Lanza una optimización a mano, sin Discord, en una ventana donde se ve todo en directo |
+| `optimizar_ia.bat [n]` | Lanza una optimización a mano, sin Discord, en una ventana donde se ve todo en directo. Sin argumentos ya va con lo adecuado para toda la noche: hasta 300 iteraciones, 24 h, para tras 12 vueltas seguidas sin mejora, `qwen3:14b` |
 | `discord_bot.json` | **Secreto** (token del bot): fuera de git, no se comparte |
 | `runs\<fecha>\progreso.log` | Registro completo: prompts, respuestas de Qwen, rechazos, MAPDL, decisiones |
 | `runs\<fecha>\<nnn>\` | Por iteración: `ia*.json` (respuestas de la IA), `vision\` (vistas y descripción), `pieza.stl`, `metricas.json`, `vonmises.png`, `decision.json` |
@@ -98,6 +98,25 @@ la J, para que la combinación de varios cortes no deje restos. Una cara de cort
 como superficie nueva (antes se colaba y dejaba láminas de 0,1-0,3 mm). Si la receta de la ejecución anterior no cumple
 las reglas actuales, el programa la reconstruye cambio a cambio, quita los que no se pueden arreglar y calcula la pieza
 resultante (iteración 000) antes de seguir.
+
+## Diseño libre, sin esquinas vivas e instrucciones en inglés (16/12/2026)
+
+- **Turnos:** los pasos automáticos (ESO y ampliación) solo quitan material, así que se alternan con la IA: después
+  de cada paso automático la siguiente vuelta es siempre de Qwen. Sus instrucciones le dan libertad total de diseño
+  dentro de las restricciones: poner nervios y cartelas, quitar una parte entera y sustituirla por otra geometría o
+  rediseñar una zona en una sola propuesta.
+- **Sin esquinas vivas:** todo lo que se resta (de la IA o de ESO) sale con las esquinas redondeadas por
+  construcción, con radio 3 mm (o el mayor que quepa). Es una apertura morfológica exacta de la forma con una "gota":
+  círculo con punta a 45° hacia arriba, de modo que el techo de los huecos sigue siendo imprimible (esa punta de 45°
+  es la única esquina que queda). En extrusiones solo se redondea el perfil, para que el hueco siga atravesando.
+  Lo que se SUMA no se redondea solo en su unión con la pieza: la IA tiene la instrucción de poner la cartela.
+  Las piezas heredadas no se redondean a posteriori (reaplicar 80 cambios con otras reglas deja aletas de 0,01 mm
+  donde las limpiezas antiguas ya no encajan): se parte de su STL exacto y el redondeo vale para los cambios nuevos.
+- **Zonas protegidas nuevas:** anillo del bulón hasta r 13 mm y el entorno de 5 mm de las franjas de apoyo
+  delanteras (zonas excluidas de la métrica). Si una pieza heredada había quitado material ahí, se repone como en la
+  J al arrancar y se recalcula.
+- **Idioma:** las instrucciones fijas de Qwen (pieza, reglas, formato, lecciones, sugerencias y herramientas) están
+  en inglés, que sigue mejor; contesta el análisis, el porqué y las lecciones en español. Las claves del JSON no cambian.
 
 ## Pasos automáticos sin IA: ESO y ampliación (`automatico.py`)
 

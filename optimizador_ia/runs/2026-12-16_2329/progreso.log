@@ -1,0 +1,60 @@
+[23:29:27] Evaluador calibrado con la J: k normal 0.971 (205.5 MPa en bruto), k fina 0.857 (232.7 MPa en bruto) -> 199,5 MPa del informe
+[23:29:28] Pieza J: 2.1870 kg; 448 puntos protegidos (taladros, asientos, bulon)
+[23:29:42]   la mejor pieza de 2026-12-16_2256 (2.0496 kg) se calculo con condiciones antiguas (version 2) y habia quitado 4.2 g en zonas ahora protegidas (entorno de las franjas de apoyo y del bulon): se reponen como en la J; se recalcula (2.0538 kg) con las condiciones identicas a Workbench J
+[23:29:53]   superficie remallada: 31460 triangulos (10 s)
+[23:29:53]   el mallador de volumen fallo (HXT 3D mesh failed); se repite con Delaunay
+[23:29:53]   fallo el mallado (PLC Error:  A segment and a facet intersect at point); se remalla la superficie con h 3.36
+[23:30:04]   fallo el mallado (PLC Error:  Two facets intersect at point); se remalla la superficie con h 3.71
+[23:30:22]   malla h=3.5: 122706 nodos, 68826 tetraedros, 1 superficies (9 s)
+[23:30:22]   selecciones: BASE 4960, PERNO1 468, ARANDELA1 224, PERNO2 990, ARANDELA2 344, PERNO3 454, ARANDELA3 186, PERNO4 993, ARANDELA4 345, BULON 1566 | asientos z = 7.88, 17.89, 7.88, 17.89
+[23:30:23] Lanzando MAPDL: model.inp (timeout 1800s)
+[23:30:30]   [fase] 3  /PREP7
+[23:30:34]   [fase] 261904  /SOLU
+[23:30:34]   [solver] 261907  EQSLV,SPARSE
+[23:30:34]   [fase] 261914  /POST1
+[23:30:34]   [AVISO] *** WARNING ***                         ELAPSED TIME =       8.186   TIME= 23:30:32
+[23:30:34]   [malla] NUMBER OF ELEMENTS GENERATED=        722
+[23:30:34]   [malla] NUMBER OF ELEMENTS GENERATED=         80
+[23:30:34]   [malla] NUMBER OF ELEMENTS GENERATED=        142
+[23:30:34]   [malla] NUMBER OF ELEMENTS GENERATED=         66
+[23:30:34]   [malla] NUMBER OF ELEMENTS GENERATED=        143
+[23:30:34]   [malla] NUMBER OF ELEMENTS GENERATED=       2160
+[23:30:34]   [fase] ***** ROUTINE COMPLETED *****  ELAPSED TIME =         8.668
+[23:30:34]   [solver] USE SPARSE MATRIX DIRECT SOLVER
+[23:30:35]   [AVISO] *** WARNING ***                         ELAPSED TIME =       9.067   TIME= 23:30:33
+[23:30:35]   [solver] EQUATION SOLVER OPTION. . . . . . . . . . . . .SPARSE
+[23:30:39]   [solver] SPARSE MATRIX DIRECT SOLVER.
+[23:30:40]   [solver] Equation solver memory allocated                     =  2105.179 MB
+[23:30:40]   [solver] Equation solver memory required for in-core mode     =  2016.705 MB
+[23:30:40]   [solver] Equation solver memory required for out-of-core mode =   585.308 MB
+[23:30:40]   [solver] The Sparse Matrix Solver is currently running in the in-core memory
+[23:30:48]   [solver] Sparse solver maximum pivot= 275824919 at node 40479 UX.
+[23:30:48]   [solver] Sparse solver minimum pivot= 59.9751081 at node 47975 UX.
+[23:30:48]   [solver] Sparse solver minimum pivot in absolute value= 59.9751081 at node 47975
+[23:34:39]   [fase] ***** ROUTINE COMPLETED *****  ELAPSED TIME =       255.029
+[23:34:40]   [AVISO] *** WARNING ***                         ELAPSED TIME =     256.276   TIME= 23:34:40
+[23:34:40]   [AVISO] *** WARNING ***                         ELAPSED TIME =     256.291   TIME= 23:34:40
+[23:34:40]   [AVISO] *** WARNING ***                         ELAPSED TIME =     256.310   TIME= 23:34:40
+[23:34:40]   [fase] ***** ROUTINE COMPLETED *****  ELAPSED TIME =       256.507
+[23:34:52]   [fase] Elapsed time spent pre-processing model (/PREP7)  :        1.1 seconds
+[23:34:52]   [solver] Elapsed time in equation solver                :      152.2 seconds
+[23:34:52]   [fase] Elapsed time spent post-processing model (/POST1) :        1.5 seconds
+[23:34:52]   [solver] Equation solver used                              :            Sparse (symmetric)
+[23:34:52]   [solver] Sparse direct equation solver computational rate  :       38.6 Gflops
+[23:34:52] MAPDL termino: estado=ok codigo=0 tiempo=269.2s
+[23:34:53]   masa 2.0538 kg | metrica 192.4 MPa (bruta 198.2) en [-18.76, -46.65, 26.51] | u 0.096 mm | 122706 nodos | 310 s
+[23:34:53] Se continua desde la pieza reconstruida: 2.0538 kg, 192.4 MPa
+[23:34:53] Memoria: 10 lecciones y 96 experiencias de ejecuciones anteriores (en C:\Users\hugof\Desktop\Universidad\MSD\Trabajo\optimizador_ia\memoria)
+[23:34:54]   (Discord: el canal 'ejecuciones' no es un foro; sus mensajes van seguidos, sin un post por ejecucion)
+[23:35:10] === Iteracion 1 (ESO, sin IA): pieza actual 2.0538 kg, 192.4 MPa; 3 recorte(s), -11.9 g
+
+----- PASO AUTOMATICO: ESO --------------------------------------------------
+Optimizacion estructural evolutiva (ESO): se quitan las 3 celdas de 12 mm con menos tension del ultimo calculo (por debajo de 60 MPa en todos sus nodos) con huecos de forma pura que atraviesan la placa por su direccion mas fina. Margen antes del paso: 23 MPa. Ajustes: ajuste automatico: alargar no bastaba; la forma se aleja 6.2 mm en la direccion [0.51, -0.86, 0.0] de la cara problematica | ajuste automatico: el corte dejaba un trozo suelto de 0.0 g, que se quita tambien
+- placa de 3 mm con normal Z en (47; -52; 2)
+- placa de 13 mm con normal X en (39; -97; 9)
+- placa de 9 mm con normal Z en (31; 9; 4)
+
+[23:35:20]   superficie remallada: 31656 triangulos (10 s)
+[23:35:29]   malla h=3.5: 128001 nodos, 71938 tetraedros, 1 superficies (9 s)
+[23:35:29]   128001 nodos > 127970: se engrosan los refinos x1.08 y el tamano general a 3.56 mm
+[23:35:38]   superficie remallada: 30680 triangulos (9 s)

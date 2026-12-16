@@ -118,10 +118,81 @@ def _poligono(pts, nombre):
 
 
 # ---------------------------------------------------------------- primitivas
-def forma(d):
+R_REDONDEO = 3.0         # radio de acuerdo de las esquinas de todo lo que se quita (sin esquinas vivas)
+
+
+def _gota(r, arriba, plano=None, seg=32):
+    """Elemento estructurante: circulo de radio r con punta a 45 grados hacia arriba (gota imprimible). En 3D es una
+    esfera con cono; si plano = (eu, ev) es una gota plana en ese plano (solo redondea el perfil de una extrusion)."""
+    if plano is None:
+        m = mf.Manifold.batch_hull([mf.Manifold.sphere(r, seg),
+                                    mf.Manifold.sphere(1e-4, 4).translate(tuple(np.asarray(arriba, float) * r * 2 ** 0.5))])
+        return np.asarray(m.to_mesh().vert_properties)[:, :3]
+    eu, ev = plano
+    a = np.linspace(0, 2 * np.pi, seg, endpoint=False)
+    pts = [r * (np.cos(t) * eu + np.sin(t) * ev) for t in a]
+    w = np.array([arriba @ eu, arriba @ ev])
+    if np.linalg.norm(w) > 0.3:               # la vertical cae en el plano del perfil: punta hacia arriba
+        w /= np.linalg.norm(w)
+        pts.append(r * 2 ** 0.5 * (w[0] * eu + w[1] * ev))
+    return np.array(pts)
+
+
+def redondear_convexa(s, B):
+    """Apertura morfologica exacta de un solido convexo s con el elemento B (puntos): erosion (cada plano de cara se
+    mete segun la funcion soporte de B) y dilatacion (envolvente de las sumas). Redondea todas las aristas/esquinas
+    salientes de s con el radio de B. Devuelve None si s es demasiado pequeno para ese radio."""
+    from scipy.spatial import HalfspaceIntersection
+    from scipy.optimize import linprog
+    me = s.to_mesh()
+    P, F = np.asarray(me.vert_properties)[:, :3], np.asarray(me.tri_verts)
+    n = np.cross(P[F[:, 1]] - P[F[:, 0]], P[F[:, 2]] - P[F[:, 0]])
+    a = np.linalg.norm(n, axis=1)
+    k = a > 1e-10
+    n = n[k] / a[k, None]
+    d = np.einsum("ij,ij->i", n, P[F[k, 0]])
+    nd = np.unique(np.round(np.c_[n, d], 6), axis=0)
+    n, d = nd[:, :3], nd[:, 3] - (nd[:, :3] @ B.T).max(1)
+    res = linprog(np.r_[0, 0, 0, -1], A_ub=np.c_[n, np.ones(len(n))], b_ub=d, bounds=[(None, None)] * 3 + [(0, None)])
+    if not res.success or res.x[3] < 1e-3:
+        return None
+    E = HalfspaceIntersection(np.c_[n, -d], res.x[:3]).intersections
+    return mf.Manifold.hull_points(((E[:, None, :] + B[None, :, :]).reshape(-1, 3)).tolist())
+
+
+def _es_convexa(s):
+    v = s.volume()
+    return v > 0 and mf.Manifold.batch_hull([s]).volume() - v < 1e-4 * v + 1e-6
+
+
+def _redondear_forma(s, d):
+    """Sin esquinas vivas en lo que se quita: perfil de extrusiones y cajas redondeados con R_REDONDEO
+    (o el mayor radio que quepa), con punta a 45 grados hacia arriba (techos imprimibles). Cilindros, conos, esferas
+    y ranuras ya son redondos."""
+    f = d.get("forma")
+    if f not in ("extrusion", "caja") or not _es_convexa(s):        # las envolventes las pone el programa para quitar laminas finas enteras: no se redondean
+        return s
+    plano = None
+    if f == "extrusion":
+        mk = _marco(_v(d.get("origen"), nombre="origen"), d.get("normal", [0, 0, 1]), d.get("eje_x"))
+        plano = (mk[:, 0], mk[:, 1])
+    for r in (R_REDONDEO, 2.0, 1.5, 1.0, 0.75):
+        try:
+            t = redondear_convexa(s, _gota(r, np.array([0.0, 0.0, 1.0]), plano))
+        except Exception:
+            t = None
+        if t is not None and not t.is_empty() and t.volume() > 0.5 * s.volume():
+            return t
+    return s
+
+
+def forma(d, redondeo=False):
     """Forma de la IA. Opcional "barrido": [dx, dy, dz] alarga la forma en esa direccion (envolvente convexa de la
-    forma y de su copia desplazada); lo usa tambien el ajuste automatico para atravesar laminas finas."""
+    forma y de su copia desplazada); lo usa tambien el ajuste automatico para atravesar laminas finas.
+    Con redondeo (todo lo que se resta), las esquinas de la forma se redondean (ver _redondear_forma)."""
     s = _forma_base(d)
+    if redondeo:
+        s = _redondear_forma(s, d)
     if isinstance(d, dict) and d.get("barrido") is not None:
         b = d.get("barrido")
         vs = b if (isinstance(b, list) and b and isinstance(b[0], (list, tuple))) else [b]   # un vector o una lista
@@ -197,10 +268,10 @@ def _forma_base(d):
     raise OperacionInvalida(f"forma {f} no implementada")
 
 
-def _union(formas):
+def _union(formas, redondeo=False):
     if not isinstance(formas, list) or not formas or len(formas) > 500:
         raise OperacionInvalida("'formas' debe ser una lista con al menos una forma (como mucho 500)")
-    return mf.Manifold.batch_boolean([forma(d) for d in formas], mf.OpType.Add)
+    return mf.Manifold.batch_boolean([forma(d, redondeo) for d in formas], mf.OpType.Add)
 
 
 # ---------------------------------------------------------------- operaciones
@@ -249,7 +320,7 @@ def aplicar(M, op, ref=None):
     t = op.get("tipo")
     v0 = M.volume()
     if t in ("restar", "sumar"):
-        h = _union(op.get("formas"))
+        h = _union(op.get("formas"), redondeo=(t == "restar"))
         if ref is not None:
             h = h - ref.reservado if t == "restar" else h - ref.libre
         r = M - h if t == "restar" else M + h

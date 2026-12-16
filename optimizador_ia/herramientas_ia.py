@@ -16,29 +16,29 @@ import geometria_ops as go
 DEFINICIONES = [
     {"type": "function", "function": {
         "name": "medir_material",
-        "description": "Mide donde hay material a lo largo de una recta que pasa por 'punto' con direccion 'direccion'. "
-                       "Devuelve cada tramo de material (desde, hasta, espesor en mm). Sirve para saber el espesor de una "
-                       "placa o nervio y donde empieza y acaba antes de colocar un hueco.",
+        "description": "Measures where there is material along a line through 'punto' with direction 'direccion'. "
+                       "Returns each stretch of material (from, to, thickness in mm). Use it to know the thickness of a "
+                       "plate or rib and where it starts and ends before placing a hole or adding a rib.",
         "parameters": {"type": "object", "properties": {
-            "punto": {"type": "array", "items": {"type": "number"}, "description": "[x, y, z] en mm"},
-            "direccion": {"type": "array", "items": {"type": "number"}, "description": "[dx, dy, dz], por ejemplo [1,0,0]"}},
+            "punto": {"type": "array", "items": {"type": "number"}, "description": "[x, y, z] in mm"},
+            "direccion": {"type": "array", "items": {"type": "number"}, "description": "[dx, dy, dz], for example [1,0,0]"}},
             "required": ["punto", "direccion"]}}},
     {"type": "function", "function": {
         "name": "tension_en",
-        "description": "Tension de von Mises (MPa) del ultimo calculo en el material a menos de 'radio' mm de 'punto': "
-                       "media, maximo y numero de nodos. Si no hay material cerca lo dice.",
+        "description": "Von Mises stress (MPa) of the last calculation in the material within 'radio' mm of 'punto': "
+                       "mean, maximum and number of nodes. If there is no material nearby it says so.",
         "parameters": {"type": "object", "properties": {
-            "punto": {"type": "array", "items": {"type": "number"}, "description": "[x, y, z] en mm"},
-            "radio": {"type": "number", "description": "radio en mm (por defecto 6)"}},
+            "punto": {"type": "array", "items": {"type": "number"}, "description": "[x, y, z] in mm"},
+            "radio": {"type": "number", "description": "radius in mm (default 6)"}},
             "required": ["punto"]}}},
     {"type": "function", "function": {
         "name": "probar_cambio",
-        "description": "Prueba UNA operacion del lenguaje geometrico sobre la pieza actual sin calcular con Ansys: dice si "
-                       "cumple todas las restricciones (y si no, por que), cuantos gramos quita o anade y a que tension "
-                       "trabajaba el material que quitaria. Usala antes de proponer: solo propon cambios que hayan salido VALIDOS.",
+        "description": "Tests ONE operation of the geometric language on the current part without an Ansys calculation: says whether "
+                       "it meets all the constraints (and if not, why), how many grams it removes or adds and at what stress "
+                       "the removed material was working. Use it before proposing: only propose changes that came out VALID.",
         "parameters": {"type": "object", "properties": {
-            "operacion": {"type": "object", "description": "una operacion con el mismo formato que en la respuesta final "
-                                                          "(tipo, formas / cerca_de, distancia); sin zona ni porque"}},
+            "operacion": {"type": "object", "description": "one operation in the same format as in the final answer "
+                                                          "(tipo, formas / cerca_de, distancia); without zona or porque"}},
             "required": ["operacion"]}}},
 ]
 

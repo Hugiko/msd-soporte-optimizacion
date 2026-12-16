@@ -37,113 +37,125 @@ ESO_K_MAX = 12                                       # ... y como mucho (se dobl
 ESO_PAUSA = 3                                        # vueltas de IA sin ESO cuando ESO no encuentra nada o falla el calculo
 AMPL_MAX = 3                                         # ampliaciones seguidas de un mismo recorte
 
-RESUMEN_FISICO = """PIEZA: soporte de acero S235 (E = 210 GPa, nu = 0,3, densidad 7850 kg/m3) impreso/fabricado en una pieza.
-Ejes: Z hacia arriba, la cara de apoyo es el plano z = 0 (base). Unidades: mm, N, MPa.
-CARGA: 42 258 N en -X (practicamente horizontal) aplicada por un bulon de diametro 19 que pasa por los dos orificios
-de las orejetas (centro del bulon en (-20,9; -74,7; 44,7), eje casi paralelo a Y). Se reparte a las caras de los dos orificios.
-CAMINO DE LA CARGA: bulon -> dos orejetas verticales (espesor 6,4 mm) -> cartelas, almas y cupula -> base -> 4 pernos M10.
-APOYOS (los mismos que en Workbench): la base solo apoya a compresion sobre una placa rigida (puede despegarse), y
-tambien dos franjas de 1 mm de alto en la parte baja de la cara delantera; los 4 taladros de perno impiden el
-movimiento radial y tangencial (axial libre); las cabezas de los pernos fijan uz = 0 en la cara de asiento de cada
-perno (corona de r 5,3 a 8 en los delanteros, cara del cajeado hasta r ~10 en los traseros). Pernos 1 (0; 0) y 3
-(0; -148,1) delanteros con collar; pernos 2 (52,0; 1,6) y 4 (38,1; -147,0) traseros en un cajeado.
-CRITERIO: von Mises maximo <= 215 MPa (fuera de las zonas excluidas, las mismas que en Workbench: z < 2 mm; r < 10,3 mm
-de los pernos 1 y 3 y r < 14 mm de los 2 y 4 hasta z = 25; r < 12,5 mm alrededor del bulon en las orejetas; 5 mm
-alrededor de las franjas de apoyo delanteras). OBJETIVO: bajar la masa todo lo posible sin pasar de 215 MPa.
-EXPERIENCIA PREVIA (informe): cortar las cartelas, el alma central o las orejetas dispara la tension; el material que
-sobra suele estar en zonas poco cargadas lejos del camino de la carga (por ejemplo partes de la base entre pernos o
-zonas macizas con tension media baja). Quitar poco material en zonas muy cargadas no compensa."""
+RESUMEN_FISICO = """PART: S235 steel bracket (E = 210 GPa, nu = 0.3, density 7850 kg/m3), made (3D printed) as a single piece.
+Axes: Z up; the support face is the plane z = 0 (base). Units: mm, N, MPa.
+LOAD: 42 258 N in -X (practically horizontal) applied by a 19 mm diameter pin that passes through the two holes of the
+lugs (pin centre at (-20.9; -74.7; 44.7), axis almost parallel to Y). It is distributed over the faces of both holes.
+LOAD PATH: pin -> two vertical lugs (6.4 mm thick) -> gussets, webs and dome -> base -> 4 M10 bolts.
+SUPPORTS (the same as in the Ansys Workbench model): the base rests on a rigid plate in compression only (it can lift
+off), and also two 1 mm high strips at the bottom of the front face; the 4 bolt holes prevent radial and tangential
+movement (axial free); the bolt heads fix uz = 0 on the seat face of each bolt (ring r 5.3 to 8 on the front bolts,
+counterbore face up to r ~10 on the rear ones). Bolts 1 (0; 0) and 3 (0; -148.1) are at the front with a collar;
+bolts 2 (52.0; 1.6) and 4 (38.1; -147.0) are at the rear in a counterbore.
+CRITERION: max von Mises <= 215 MPa (outside the excluded zones, the same as in Workbench: z < 2 mm; r < 10.3 mm around
+bolts 1 and 3 and r < 14 mm around bolts 2 and 4 up to z = 25; r < 12.5 mm around the pin in the lugs; 5 mm around the
+front support strips). GOAL: reduce the mass as much as possible without exceeding 215 MPa.
+PREVIOUS EXPERIENCE (report): cutting the gussets, the central web or the lugs makes the stress shoot up; surplus
+material is usually in lightly loaded zones far from the load path (for example parts of the base between bolts, or
+solid zones with low mean stress). Removing a little material in highly loaded zones does not pay off.
+LANGUAGE: these instructions are in English, but the data and the program's messages may be in Spanish. Write ALL your
+text fields ("analisis", "zona", "porque", "explicacion" and lessons) IN SPANISH. JSON keys and values stay exactly as
+specified (Spanish keys such as "tipo", "restar", "formas")."""
 
-REGLAS = """RESTRICCIONES FIJAS (lo que el programa no puede arreglar solo se rechaza sin calcular):
-- INTOCABLE (el programa lo respeta solo, por construccion: no tienes que esquivarlo): los 4 pernos no se mueven;
-  todo el macizo de cada perno (radio 13,5 mm en los pernos 1 y 3 y 17 mm en los 2 y 4, a cualquier altura: material
-  bajo la arandela y collar alrededor de la cabeza), el espacio encima de cada asiento (arandela y cabeza), los 2
-  orificios del bulon y el anillo de las orejetas a su alrededor. No gastes cambios ahi: no quitan nada. Puedes cortar o anadir
-  pegado a ellos: tu forma se recorta automaticamente contra esas zonas.
-- La caja envolvente no puede crecer en X ni en Z y no puede pasar de 180 mm en Y.
-- Trozos sueltos y cavidades cerradas: no te preocupes, el programa quita solo el trozo que quede suelto tras un corte
-  y rellena la cavidad cerrada (te lo dice en las notas de ajuste).
-- Los techos de los huecos deben estar a 45 grados o mas respecto a la horizontal (imprimible en 3D): un taladro horizontal
-  redondo NO cumple; usa formas con techo en punta (por ejemplo una extrusion con perfil en forma de rombo o de gota)
-  o huecos verticales/abiertos hacia arriba.
-- Formas geometricas puras (las primitivas del lenguaje), ninguna cota menor de 1,5 mm.
-LIBERTADES:
-- No hay espesor minimo de pared: si una pared o un trozo de placa sobra, quitalo entero; el calculo dira si aguanta.
-  (Solo los restos de menos de 1,5 mm que deje un corte se quitan automaticamente: no se pueden mallar.)
-- No hay minimo de masa: un cambio que quita poco pero BAJA la tension tambien vale.
-- Usa las herramientas todas las veces que necesites.
-ERES UN DISENADOR, NO SOLO ALGUIEN QUE QUITA MATERIAL. Cualquier modificacion vale si al final hay menos masa o menos
-tension. Ideas (combinalas como quieras; NO hay limite de operaciones por propuesta: las que hagan falta):
-- Reforzar y aligerar a la vez: "sumar" un nervio, cartela o redondeo donde la tension es alta y, en la MISMA
-  propuesta, "restar" mas material en otro sitio que ahora trabaja menos. Cuenta la masa neta.
-- Reforzar ahora para aligerar despues: un nervio que baja el maximo te da margen para quitar mas en las siguientes vueltas.
-- Redistribuir: cambiar una placa gruesa por una fina con nervios, vaciar un macizo dejando una celosia, etc.
-- Suavizar concentraciones de tension: un redondeo/chaflan (extrusion triangular sumada en una esquina interior)
-  baja el pico local.
-- Mover caras con "desplazar_cara" para adelgazar o engrosar una placa.
-CRITERIO DE ACEPTACION tras el calculo: metrica <= 215 MPa y ademas (la masa neta baja) o (la tension baja mas de 8 MPa,
-  que es el ruido de malla, y la masa sube como mucho 2 g por cada MPa que baja, con un tope de 40 g).
-COMO HACER HUECOS QUE CUMPLAN A LA PRIMERA (techos >= 45 grados):
-- Los techos se cumplen por como dibujas la forma, no despues. Solo hay tres maneras de que un hueco no tenga techo
-  plano: (1) es vertical y pasante; (2) esta abierto hacia arriba; (3) su parte de arriba es en punta (rombo/gota).
-- Lo que SUMAS tambien tiene que cumplir: sus caras de abajo a 45 grados o mas (un nervio que nace del material y sube,
-  o una cartela triangular, cumplen; una repisa horizontal en el aire no).
-- EJEMPLO 4, cartela triangular de 8 mm sumada en la esquina interior entre el nervio vertical (cara x = 19,3) y la
-  base (cara z = 2,5) en y = -112, de 6 mm de ancho (VALIDO, +1,2 g, en una zona que trabaja a 27 MPa de media):
+REGLAS = """FIXED CONSTRAINTS (whatever the program cannot fix by itself is rejected without being calculated):
+- UNTOUCHABLE (the program enforces it by construction: you do not need to avoid it): the 4 bolts do not move; the whole
+  solid around each bolt (radius 13.5 mm for bolts 1 and 3 and 17 mm for bolts 2 and 4, at any height: material under
+  the washer and the collar around the head), the space above each seat (washer and head), the 2 pin holes and the
+  ring of the lugs around them, and the front support strips with 5 mm around them. Do not waste changes there: they
+  remove nothing. You can cut or add right next to them: your shape is automatically trimmed against those zones.
+- The bounding box cannot grow in X or Z and cannot exceed 180 mm in Y.
+- Loose pieces and closed cavities: do not worry, the program removes any piece left loose after a cut and fills any
+  closed cavity (it tells you in the adjustment notes).
+- Hole ceilings must be at 45 degrees or more from the horizontal (3D printable): a round horizontal hole does NOT
+  comply; use shapes with a pointed top (for example an extrusion with a rhombus or teardrop profile) or vertical
+  holes / holes open upwards.
+- Pure geometric shapes (the primitives of the language), no dimension smaller than 1.5 mm.
+FREEDOMS:
+- There is no minimum wall thickness: if a wall or a piece of plate is surplus, remove it entirely; the calculation
+  will tell whether it holds. (Only remnants thinner than 1.5 mm left by a cut are removed automatically: they cannot be meshed.)
+- There is no minimum mass: a change that removes little but LOWERS the stress is also valid.
+- Use the tools as many times as you need.
+YOU ARE A DESIGNER, NOT JUST SOMEONE WHO REMOVES MATERIAL. You have full design freedom within the constraints above:
+you can add ribs, gussets or reinforcements, remove an ENTIRE part of the piece (a plate, a rib, a solid block) and
+replace it with a different geometry (ribs, lattice, arch, thinner plate with ribs...), or completely change the shape
+of a zone. There is no need to go step by step: a large redesign in a single proposal (with all the "restar" and
+"sumar" operations it needs) is valid; the calculation decides whether it holds. Any modification is valid if in the
+end there is less mass or less stress. The program's automatic steps (ESO) already keep removing lightly loaded
+material: YOU BRING THE DESIGN IDEAS that a trimming algorithm cannot see.
+NO SHARP CORNERS: everything you subtract is automatically rounded at its corners (radius 3 mm, or the largest that
+fits; hole ceilings end in a 45 degree point so they are printable). What you ADD needs its fillet where it joins the
+piece: add a gusset or a triangular extrusion in the inner corner where the rib grows out of the material.
+Ideas (combine them as you like; there is NO limit of operations per proposal: as many as needed):
+- Reinforce and lighten at the same time: "sumar" a rib, gusset or fillet where the stress is high and, in the SAME
+  proposal, "restar" more material elsewhere that now works less. Count the net mass.
+- Reinforce now to lighten later: a rib that lowers the maximum gives you margin to remove more in the next rounds.
+- Redistribute: replace a thick plate with a thin one with ribs, hollow out a solid block leaving a lattice, etc.
+- Smooth stress concentrations: a fillet/chamfer (triangular extrusion added in an inner corner) lowers the local peak.
+- Move faces with "desplazar_cara" to thin or thicken a plate.
+ACCEPTANCE CRITERION after the calculation: metric <= 215 MPa and also (the net mass goes down) or (the stress goes
+  down by more than 8 MPa, which is the mesh noise, and the mass goes up by at most 2 g per MPa gained, capped at 40 g).
+HOW TO MAKE HOLES THAT COMPLY THE FIRST TIME (ceilings >= 45 degrees):
+- Ceilings comply because of how you draw the shape, not afterwards. There are only three ways for a hole not to have
+  a flat ceiling: (1) it is vertical and goes through; (2) it is open upwards; (3) its top is pointed (rhombus/teardrop).
+- What you ADD must also comply: its lower faces at 45 degrees or more (a rib growing upwards out of the material, or a
+  triangular gusset, comply; a horizontal shelf hanging in the air does not).
+- EXAMPLE 4, 8 mm triangular gusset added in the inner corner between the vertical rib (face x = 19.3) and the base
+  (face z = 2.5) at y = -112, 6 mm wide (VALID, +1.2 g, in a zone working at 27 MPa mean):
   {"tipo": "sumar", "formas": [{"forma": "extrusion", "origen": [19, -109, 2.3], "normal": [0, -1, 0],
   "eje_x": [1, 0, 0], "puntos": [[0, 0], [8, 0], [0, 8]], "profundidad": 6}]}
-  Antes de sumar, localiza la esquina con medir_material (donde acaba el material en dos direcciones).
-- EJEMPLO 1, taladro vertical pasante en la placa de base (de z 0 a ~11):
+  Before adding, locate the corner with medir_material (where the material ends in two directions).
+- EXAMPLE 1, vertical through hole in the base plate (from z 0 to ~11):
   {"tipo": "restar", "formas": [{"forma": "cilindro", "centro": [25, -15, 5], "eje": [0, 0, 1], "radio": 6, "altura": 40}]}
-- EJEMPLO 2, ventana en rombo que atraviesa un nervio vertical de normal X (centro del rombo en y=-140, z=12):
+- EXAMPLE 2, rhombus window through a vertical rib with normal X (rhombus centre at y=-140, z=12):
   {"tipo": "restar", "formas": [{"forma": "extrusion", "origen": [-25, -140, 12], "normal": [1, 0, 0], "eje_x": [0, 1, 0],
    "puntos": [[0, -8], [6, 0], [0, 8], [-6, 0]], "profundidad": 30}]}
-  (los puntos son [u, v] en el plano: u segun eje_x, v hacia arriba; la profundidad atraviesa el nervio entero)
-- EJEMPLO 3, rebaje abierto hacia arriba en una placa: caja cuya cara superior sobresale por encima del material.
-- Un hueco "ciego" metido dentro de una placa deja un techo plano encima: hazlo PASANTE (mas largo que el espesor,
-  sobresaliendo por ambos lados) o abierto hacia arriba.
-- En la placa de base (z de 0 a ~11) lo natural son taladros o ventanas VERTICALES pasantes (eje [0,0,1], altura 30).
-- En un nervio o pared vertical, una ventana pasante horizontal necesita techo en punta: extrusion con perfil de
-  rombo o de gota cuyo eje largo sea vertical (con "normal" perpendicular al nervio y profundidad mayor que su espesor).
-- Usa los rangos de material de cada zona y medir_material para saber donde esta el material y cuanto mide.
+  (the points are [u, v] in the plane: u along eje_x, v upwards; the depth goes through the whole rib)
+- EXAMPLE 3, pocket open upwards in a plate: a box ("caja") whose upper face sticks out above the material.
+- A "blind" hole inside a plate leaves a flat ceiling above it: make it a THROUGH hole (longer than the thickness,
+  sticking out on both sides) or open upwards.
+- In the base plate (z from 0 to ~11) the natural choice is VERTICAL through holes or windows (eje [0,0,1], altura 30).
+- In a vertical rib or wall, a horizontal through window needs a pointed ceiling: an extrusion with a rhombus or
+  teardrop profile whose long axis is vertical ("normal" perpendicular to the rib and depth larger than its thickness).
+- Use the material ranges of each zone and medir_material to know where the material is and how big it is.
 
-LENGUAJE DE OPERACIONES (eliges tu libremente que hacer, donde y con que forma; combina las primitivas que quieras):
-  {"tipo": "restar" | "sumar", "formas": [<forma>, ...], ...porque...}     (las formas de una operacion se unen entre si)
-  {"tipo": "desplazar_cara", "cerca_de": [x,y,z], "distancia": d, ...porque...}   (cara plana; d > 0 hacia fuera, d < 0 hacia dentro)
-Formas:
+OPERATION LANGUAGE (you freely choose what to do, where and with which shape; combine the primitives as you like):
+  {"tipo": "restar" | "sumar", "formas": [<forma>, ...], ...porque...}     (the shapes of one operation are united)
+  {"tipo": "desplazar_cara", "cerca_de": [x,y,z], "distancia": d, ...porque...}   (flat face; d > 0 outwards, d < 0 inwards)
+  ("restar" = subtract material, "sumar" = add material)
+Shapes ("forma"): cilindro = cylinder, cono = cone, caja = box, ranura = slot, esfera = sphere, extrusion, revolucion = revolution:
   {"forma": "cilindro", "centro": [x,y,z], "eje": [ex,ey,ez], "radio": r, "altura": h}
   {"forma": "cono", "centro": [x,y,z], "eje": [...], "radio1": r1, "radio2": r2, "altura": h}
   {"forma": "caja", "centro": [x,y,z], "tamano": [a,b,c], "giro": [rx,ry,rz]}
   {"forma": "ranura", "centro": [x,y,z], "eje_largo": [...], "normal": [...], "longitud": L, "ancho": w, "profundidad": p}
   {"forma": "esfera", "centro": [x,y,z], "radio": r}
   {"forma": "extrusion", "origen": [x,y,z], "normal": [...], "eje_x": [...], "puntos": [[u,v], ...], "profundidad": p}
-  {"forma": "revolucion", "origen": [x,y,z], "eje": [...], "eje_r": [...], "puntos": [[r,h], ...], "angulo": grados}
-Cualquier forma admite ademas "barrido": [dx,dy,dz], que la alarga en esa direccion (por ejemplo para que un hueco
- salga por una cara). Si un hueco tuyo deja una lamina fina, el programa lo alarga solo hasta quitarla y te lo dice.
- Si algo que SUMAS queda con la cara de abajo en el aire, el programa lo prolonga hacia abajo hasta apoyarlo en la pieza.
-(el centro de cilindro, cono, caja, ranura y esfera es el centro geometrico de la forma; la extrusion parte del plano
- que pasa por "origen" y avanza "profundidad" segun "normal". En la extrusion, u va segun "eje_x" y v segun el
- producto vectorial normal x eje_x: normal [1,0,0] con eje_x [0,1,0] da v hacia +Z (arriba); normal [0,-1,0] con
- eje_x [1,0,0] tambien da v hacia +Z; normal [0,1,0] con eje_x [1,0,0] da v hacia -Z (abajo). Un redondeo o un chaflan se hacen con estas mismas
- primitivas: por ejemplo "sumar" una extrusion de perfil triangular en una esquina interior.)"""
+  {"forma": "revolucion", "origen": [x,y,z], "eje": [...], "eje_r": [...], "puntos": [[r,h], ...], "angulo": degrees}
+Any shape also accepts "barrido": [dx,dy,dz], which stretches it in that direction (for example so that a hole exits
+ through a face). If a hole of yours leaves a thin skin, the program stretches it by itself until it is removed and tells you.
+ If something you ADD has its lower face hanging in the air, the program extends it downwards until it rests on the piece.
+(the centre of cilindro, cono, caja, ranura and esfera is the geometric centre of the shape; the extrusion starts at the
+ plane through "origen" and advances "profundidad" along "normal". In the extrusion, u goes along "eje_x" and v along the
+ cross product normal x eje_x: normal [1,0,0] with eje_x [0,1,0] gives v towards +Z (up); normal [0,-1,0] with
+ eje_x [1,0,0] also gives v towards +Z; normal [0,1,0] with eje_x [1,0,0] gives v towards -Z (down). A fillet or a
+ chamfer is made with these same primitives: for example "sumar" a triangular-profile extrusion in an inner corner.)"""
 
-FORMATO = """CADA OPERACION LLEVA SU PORQUE, con tres campos obligatorios:
-  "zona": que zona tocas y el DATO que lo justifica, citado de la lista de zonas (centro y tension media/maxima),
-  "porque": la razon fisica (camino de la carga, que material trabaja y cual no, por que baja la tension o la masa),
-  "efecto_esperado": {"masa_g": cambio de masa que esperas en gramos (negativo si quitas),
-                      "tension": "baja" | "igual" | "sube poco" | "sube", "explicacion": "una frase"}
-Las predicciones se comparan despues con el calculo y se te devuelven: aprende de las que fallen.
-HERRAMIENTAS (si estan disponibles, USALAS antes de responder; no cuestan calculo de Ansys):
-  medir_material(punto, direccion): donde empieza y acaba el material en esa recta (espesores reales);
-  tension_en(punto, radio): tension del ultimo calculo alrededor de un punto;
-  probar_cambio(operacion): aplica y valida UNA operacion y dice si cumple, cuantos gramos quita y a que tension
-    trabajaba ese material. Mide primero, prueba despues y entrega SOLO cambios que hayan salido VALIDOS.
-RESPONDE SOLO con un JSON:
-{"analisis": "2-4 frases: que ves en los datos (y en la descripcion del mapa de tensiones) y que estrategia sigues",
- "operaciones": [ {"tipo": ..., ...geometria..., "zona": "...", "porque": "...", "efecto_esperado": {...}}, ... ]}   (todas las que quieras, minimo 1)
- Para muchos cambios iguales con la misma razon (por ejemplo 20 taladros de aligeramiento en una placa) pon una sola
- operacion con muchas formas en "formas": se unen entre si y comparten el porque. Escribe el porque corto y concreto."""
-
+FORMATO = """EVERY OPERATION CARRIES ITS REASON, with three mandatory fields (written in Spanish):
+  "zona": which zone you touch and the DATA that justifies it, quoted from the list of zones (centre and mean/max stress),
+  "porque": the physical reason (load path, which material works and which does not, why the stress or the mass goes down),
+  "efecto_esperado": {"masa_g": expected mass change in grams (negative if you remove),
+                      "tension": "baja" | "igual" | "sube poco" | "sube", "explicacion": "one sentence"}
+  ("tension": baja = goes down, igual = same, sube poco = goes up a little, sube = goes up)
+The predictions are compared afterwards with the calculation and returned to you: learn from the ones that fail.
+TOOLS (if available, USE THEM before answering; they do not cost an Ansys calculation):
+  medir_material(punto, direccion): where the material starts and ends along that line (real thicknesses);
+  tension_en(punto, radio): stress of the last calculation around a point;
+  probar_cambio(operacion): applies and validates ONE operation and says whether it complies, how many grams it
+    removes and at what stress that material was working. Measure first, test afterwards and deliver ONLY changes that came out VALID.
+ANSWER ONLY with a JSON:
+{"analisis": "2-4 sentences in Spanish: what you see in the data (and in the description of the stress map) and which strategy you follow",
+ "operaciones": [ {"tipo": ..., ...geometry..., "zona": "...", "porque": "...", "efecto_esperado": {...}}, ... ]}   (as many as you want, at least 1)
+ For many identical changes with the same reason (for example 20 lightening holes in a plate) use a single operation
+ with many shapes in "formas": they are united and share the reason. Keep the reason short and concrete."""
 
 # ---------------------------------------------------------------- utilidades
 def ahora():
@@ -556,7 +568,10 @@ def pieza_de_partida(pieza_J, val, base_actual, log, ref):
                     s = go.aplicar(s, o, ref)
             ult = pasos[-1]
             stl = os.path.join(runs, d, "mejor_pieza.stl")
-            if receta.get("reglas", 1) == REGLAS_VERSION and os.path.exists(stl):
+            if os.path.exists(stl):
+                # (con reglas nuevas tampoco se reaplica la receta: reaplicar 80 cambios con otras reglas, p. ej. con
+                # esquinas redondeadas, deja aletas de 0,01 mm donde las limpiezas antiguas ya no encajan; las reglas
+                # nuevas se aplican a los cambios desde aqui)
                 # la pieza se toma de su STL (malla exacta del solido) y, si quito material en zonas que ahora estan
                 # protegidas, ese material se repone tal como estaba en la J. Si eso o las condiciones de calculo han
                 # cambiado, se recalcula antes de seguir (sin reajustar los cambios: eso alteraria la geometria)
@@ -566,14 +581,16 @@ def pieza_de_partida(pieza_J, val, base_actual, log, ref):
                 if abs(go.masa_kg(s2) - ult["masa_kg"]) <= 0.0005:
                     s3 = s2 + (pieza_J ^ ref.reservado)
                     repuesto_g = (go.masa_kg(s3) - go.masa_kg(s2)) * 1000
-                    otras_cond = receta.get("condiciones", 1) != CONDICIONES_VERSION
+                    otras_cond = (receta.get("condiciones", 1) != CONDICIONES_VERSION
+                                  or receta.get("reglas", 1) != REGLAS_VERSION)
                     if repuesto_g > 0.05 or otras_cond:
                         log(f"  la mejor pieza de {d} ({go.masa_kg(s2):.4f} kg)"
-                            + (f" se calculo con condiciones antiguas (version {receta.get('condiciones', 1)})" if otras_cond else "")
+                            + (f" se hizo con reglas/condiciones anteriores (reglas v{receta.get('reglas', 1)}, condiciones v{receta.get('condiciones', 1)})" if otras_cond else "")
                             + (f"{' y' if otras_cond else ''} habia quitado {repuesto_g:.1f} g en zonas ahora protegidas "
                                f"(entorno de las franjas de apoyo y del bulon): se reponen como en la J" if repuesto_g > 0.05 else "")
                             + f"; se recalcula ({go.masa_kg(s3):.4f} kg) con las condiciones identicas a Workbench J")
                         return s3, None, None, pasos
+                    s = s2                     # la pieza es la del STL (exacta), no la de reaplicar la receta
             problema = None
             if abs(go.masa_kg(s) - ult["masa_kg"]) > 0.0005:
                 problema = f"no reproduce su masa ({go.masa_kg(s):.4f} frente a {ult['masa_kg']:.4f} kg)"
@@ -583,8 +600,8 @@ def pieza_de_partida(pieza_J, val, base_actual, log, ref):
                 problema = (f"se calculo con condiciones antiguas (version {receta.get('condiciones', 1)}, ahora "
                             f"{CONDICIONES_VERSION}: identicas a Workbench J); se vuelve a calcular")
             if problema:
-                log(f"  la mejor pieza de {d} {problema}: se reconstruye aplicando sus cambios con las reglas actuales")
-                return reconstruir(pieza_J, pasos, ref, log)
+                log(f"  la mejor pieza de {d} {problema}: se reaplican sus cambios tal cual con las reglas actuales")
+                return reaplicar(pieza_J, pasos, ref, log)
             it_dir = os.path.join(runs, ult["ejecucion"], f"{ult['iteracion']:03d}")
             carpeta = os.path.join(it_dir, "calculo_fino" if os.path.isdir(os.path.join(it_dir, "calculo_fino")) else "calculo")
             m = json.load(open(os.path.join(it_dir, "metricas.json")))
@@ -600,8 +617,54 @@ def pieza_de_partida(pieza_J, val, base_actual, log, ref):
     return pieza_J, os.path.dirname(VALIDACION), val, []
 
 
-REGLAS_VERSION = 2      # subir cuando cambien las reglas geometricas: las recetas viejas se reconstruyen solas
+REGLAS_VERSION = 3      # subir cuando cambien las reglas geometricas: las recetas viejas se reaplican solas
+                        # (3: esquinas redondeadas en todo lo que se quita y nuevas zonas protegidas)
 CONDICIONES_VERSION = 2  # condiciones de calculo; 2 = identicas a Workbench J (SYS-9): las piezas heredadas se recalculan
+
+
+def limpieza_final(s, nuevos, ref):
+    """Restos finos que solo aparecen al mirar la pieza entera se quitan con envolventes (se anaden al ultimo paso)."""
+    for _ in range(6):
+        err = go.validar(s, ref)
+        if not err or not go.ULTIMOS_FINOS or not nuevos:
+            break
+        formas = []
+        for g in go._grupos_finos(go.ULTIMOS_FINOS):
+            try:
+                go.forma({"forma": "envolvente", "puntos": g}); formas.append({"forma": "envolvente", "puntos": g})
+            except go.OperacionInvalida:
+                pass
+        if not formas:
+            break
+        op = {"tipo": "restar", "formas": formas, "zona": "limpieza automatica", "porque": "restos de lamina fina que no trabajan",
+              "efecto_esperado": {"masa_g": 0, "tension": "igual"}}
+        s = go.aplicar(s, op, ref)
+        nuevos[-1] = dict(nuevos[-1], operaciones=nuevos[-1]["operaciones"] + [op], masa_kg=go.masa_kg(s))
+    return s, nuevos
+
+
+def reaplicar(pieza_J, pasos, ref, log):
+    """Vuelve a aplicar sobre la J los cambios de una receta TAL CUAL (sin reajustarlos) con las reglas actuales (zonas
+    protegidas, esquinas redondeadas...); los que ya no se pueden aplicar se quitan y al final se limpian los restos
+    finos. La pieza resultante hay que calcularla (carpeta None)."""
+    s, nuevos, quitados = pieza_J, [], 0
+    for p in pasos:
+        ops = []
+        for o in p["operaciones"]:
+            try:
+                s = go.aplicar(s, o, ref)
+                ops.append(o)
+            except Exception:
+                quitados += 1
+        if ops:
+            nuevos.append(dict(p, operaciones=ops, masa_kg=go.masa_kg(s)))
+    s, nuevos = limpieza_final(s, nuevos, ref)
+    if not nuevos:
+        log("  (ningun cambio de la receta se puede aplicar); se parte de la J")
+        return pieza_J, os.path.dirname(VALIDACION), json.load(open(VALIDACION)), []
+    log(f"  reaplicada con las reglas actuales: {go.masa_kg(s):.4f} kg con {sum(len(p['operaciones']) for p in nuevos)} cambios "
+        f"({quitados} ya no se pueden aplicar y se quitan); hay que calcularla")
+    return s, None, None, nuevos
 
 
 def reconstruir(pieza_J, pasos, ref, log):
@@ -622,23 +685,7 @@ def reconstruir(pieza_J, pasos, ref, log):
                 ops.append(o2)
         if ops:
             nuevos.append(dict(p, operaciones=ops, masa_kg=go.masa_kg(s)))
-    # limpieza final: restos finos que solo aparecen al mirar la pieza entera se quitan con envolventes
-    for _ in range(3):
-        err = go.validar(s, ref)
-        if not err or not go.ULTIMOS_FINOS or not nuevos:
-            break
-        formas = []
-        for g in go._grupos_finos(go.ULTIMOS_FINOS):
-            try:
-                go.forma({"forma": "envolvente", "puntos": g}); formas.append({"forma": "envolvente", "puntos": g})
-            except go.OperacionInvalida:
-                pass
-        if not formas:
-            break
-        op = {"tipo": "restar", "formas": formas, "zona": "limpieza automatica", "porque": "restos de lamina fina que no trabajan",
-              "efecto_esperado": {"masa_g": 0, "tension": "igual"}}
-        s = go.aplicar(s, op, ref)
-        nuevos[-1] = dict(nuevos[-1], operaciones=nuevos[-1]["operaciones"] + [op], masa_kg=go.masa_kg(s))
+    s, nuevos = limpieza_final(s, nuevos, ref)
     if not nuevos:
         log("  (ningun cambio de la receta cumple las reglas actuales); se parte de la J")
         return pieza_J, os.path.dirname(VALIDACION), json.load(open(VALIDACION)), []
@@ -653,26 +700,28 @@ MAX_LECCIONES = 10
 CTX_POR_MODELO = {"nemotron": 32768}    # modelos hibridos Mamba: la memoria por token es muy pequena
 CTX = 12288            # ventana de contexto de qwen3:14b (el prompt con memoria ronda 7-9k tokens)
 
-PROMPT_LECCIONES = """Eres el mismo ingeniero que propone las modificaciones del soporte (pieza J, S235, 42 258 N, limite 215 MPa).
-Mantienes una lista de LECCIONES que se guarda en disco y que leeras al empezar cada optimizacion futura.
-Reglas para la lista:
-- Maximo """ + str(MAX_LECCIONES) + """ lecciones, cada una de UNA frase (menos de 200 caracteres), concretas y con lugares y medidas
-  (coordenadas, espesores, tipo de forma, gramos, MPa). Nada de generalidades como "hay que tener cuidado".
-- Solo lo que DEMUESTRAN los resultados: que tipo de hueco pasa o no pasa las comprobaciones y donde, que zonas
-  suben la tension al aligerarlas y cuales no, cuanto pesa de verdad un cambio frente a lo que esperabas.
-- Una leccion POSITIVA ("esto funciona") solo si el cambio se CALCULO y fue ACEPTADO (bajo la masa o la tension);
-  cita la masa real, no la que tu esperabas. Si la masa real fue ~0 g, la forma quedo fuera del material: eso es un
-  ERROR tuyo de colocacion y se apunta como leccion negativa (donde quedo fuera y por que).
-- Las propuestas RECHAZADAS sin calcular solo dan lecciones negativas (que no hacer y por que se rechazo).
-- Una sola leccion por zona: si ya hay una de esa zona, reescribela en vez de anadir otra.
-- Las variaciones de tension de menos de 8 MPa son ruido de malla, no un efecto de tu cambio.
-- Si lo que acaba de pasar contradice una leccion, corrigela. Fusiona las repetidas. Si sobran, quita las menos utiles.
-REGLAS VIGENTES (cualquier leccion que las contradiga es de una version antigua del programa: BORRALA):
-- NO hay espesor minimo de pared: una pared que sobra se puede quitar entera. Solo se eliminan solos los restos de
-  menos de 1,5 mm. Los rechazos antiguos por "paredes de menos de 4 mm" ya no valen.
-- Pernos, asientos de arandela y bulon se protegen solos; los trozos sueltos se quitan solos y las cavidades se rellenan.
-- Siguen vigentes: techos >= 45 grados, caja envolvente y limite de 215 MPa.
-RESPONDE SOLO con un JSON: {"lecciones": ["...", "..."]}"""
+PROMPT_LECCIONES = """You are the same engineer who proposes the modifications of the bracket (part J, S235, 42 258 N, limit 215 MPa).
+You keep a list of LESSONS that is saved to disk and that you will read at the start of every future optimisation.
+Rules for the list (WRITE THE LESSONS IN SPANISH):
+- At most """ + str(MAX_LECCIONES) + """ lessons, each ONE sentence (under 200 characters), concrete and with places and measures
+  (coordinates, thicknesses, type of shape, grams, MPa). No generalities such as "be careful".
+- Only what the results PROVE: which type of hole passes the checks or not and where, which zones raise the stress
+  when lightened and which do not, how much a change really weighs compared with what you expected.
+- A POSITIVE lesson ("this works") only if the change was CALCULATED and ACCEPTED (it lowered the mass or the stress);
+  quote the real mass, not the one you expected. If the real mass was ~0 g, the shape was outside the material: that is
+  YOUR placement ERROR and is recorded as a negative lesson (where it fell outside and why).
+- Proposals REJECTED without calculation only give negative lessons (what not to do and why it was rejected).
+- A single lesson per zone: if there is already one for that zone, rewrite it instead of adding another.
+- Stress variations below 8 MPa are mesh noise, not an effect of your change.
+- If what just happened contradicts a lesson, correct it. Merge repeated ones. If there are too many, drop the least useful.
+- Also keep lessons about DESIGN changes (ribs, gussets, replacing a zone): which ones lowered the stress and by how much.
+RULES IN FORCE (any lesson that contradicts them comes from an old version of the program: DELETE IT):
+- There is NO minimum wall thickness: a surplus wall can be removed entirely. Only remnants thinner than 1.5 mm are
+  removed automatically. Old rejections for "walls thinner than 4 mm" are no longer valid.
+- Bolts, washer seats and pin are protected automatically; loose pieces are removed and cavities are filled automatically.
+- Everything subtracted gets rounded corners automatically (radius 3 mm); you have full freedom to add material and redesign zones.
+- Still in force: ceilings >= 45 degrees, bounding box and the 215 MPa limit.
+ANSWER ONLY with a JSON: {"lecciones": ["...", "..."]}"""
 
 
 _OBSOLETA = re.compile(r"(pared|espesor)[^.]*(?<![\d,.])4 ?mm|(?<![\d,.])4 ?mm[^.]*(pared|espesor)|espesor minimo|espesor mínimo|"
@@ -722,20 +771,22 @@ def sugerencia_diseno(resultados_g, tipos_usados, m0):
     ultimo_suma = next((g for g in reversed(resultados_g) if g != 0.0), 0.0) > 0.1
     if (ultimo_suma and margen > 15) or margen > 25:
         # ya se reforzo y hay margen: toca cobrarlo quitando material, no seguir sumando
-        return (f"\nSUGERENCIA DEL PROGRAMA: ahora hay {margen:.0f} MPa de "
-                "margen hasta 215 (quiza porque un refuerzo anterior alivio la pieza). Esta vuelta aprovechalo: QUITA material (huecos, adelgazar placas, rebajar nervios) en las "
-                "zonas de baja tension, sobre todo las que el refuerzo alivio. No sigas anadiendo. Con este margen no te "
-                "limites a recortes de 1 g: atrevete con huecos o rebajes GRANDES (10-30 g, muchas formas a la vez) y "
-                "comprueba la masa con probar_cambio; si se pasa de 215 el calculo lo descarta sin dano.\n")
+        return (f"\nPROGRAM HINT: there are now {margen:.0f} MPa of margin up to 215 (perhaps because an earlier "
+                "reinforcement relieved the part). Use it this round: REMOVE material (holes, thinner plates, lower ribs) "
+                "in the low-stress zones, especially those the reinforcement relieved, or REDESIGN a whole zone more "
+                "lightly. With this margin do not limit yourself to 1 g trims: go for LARGE holes, pockets or redesigns "
+                "(10-30 g, many shapes at once) and check the mass with probar_cambio; if it exceeds 215 the calculation "
+                "simply discards it.\n")
     solo_restar = len(tipos_usados) >= 2 and all(t <= {"restar"} for t in tipos_usados[-3:])
     agotado = len(resultados_g) >= 2 and all(-3.0 < g <= 0.0 for g in resultados_g[-2:])
     if not (solo_restar or agotado):
         return ""
-    return ("\nSUGERENCIA DEL PROGRAMA: " + ("los ultimos cambios apenas quitan masa; " if agotado else "") +
-            ("hasta ahora solo has restado. " if solo_restar else "") + "Esta vuelta prueba una IDEA DE DISENO: por ejemplo, "
-            f"sumar un nervio o cartela que alivie la zona del maximo ({m0['max_xyz']}) y, en la MISMA propuesta, restar "
-            "un hueco grande en una zona amplia de baja tension que ese refuerzo permita quitar; o cambiar una placa gruesa "
-            "por una fina con nervios. Comprueba la masa neta con probar_cambio.\n")
+    return ("\nPROGRAM HINT: " + ("the last changes hardly remove any mass; " if agotado else "") +
+            ("so far you have only subtracted. " if solo_restar else "") + "This round try a DESIGN IDEA: for example "
+            f"add a rib or gusset that relieves the zone of the maximum ({m0['max_xyz']}) and, in the SAME proposal, "
+            "subtract a large hole in a wide low-stress zone that the reinforcement allows you to remove; replace a thick "
+            "plate with a thin one with ribs; or remove a whole part and rebuild it with a lighter geometry. Check the "
+            "net mass with probar_cambio.\n")
 
 
 class Memoria:
@@ -1118,9 +1169,9 @@ def main():
               "parar_optimizacion.bat o cierra esta ventana)\033[0m", flush=True)
     signal.signal(signal.SIGINT, _ctrl_c)
     ap = argparse.ArgumentParser()
-    ap.add_argument("--iteraciones", type=int, default=10)
-    ap.add_argument("--sin-mejora", type=int, default=4)
-    ap.add_argument("--horas", type=float, default=8.0)
+    ap.add_argument("--iteraciones", type=int, default=300)
+    ap.add_argument("--sin-mejora", type=int, default=12)
+    ap.add_argument("--horas", type=float, default=24.0)
     ap.add_argument("--mensaje-app", default=None)
     ap.add_argument("--prueba", action="store_true")
     ap.add_argument("--relanzado", type=int, default=0, help=argparse.SUPPRESS)   # lo pone vigilante.py tras una caida
@@ -1228,6 +1279,7 @@ def main():
         tipos_usados = []          # tipos de operacion de cada propuesta calculada
         # pasos automaticos sin IA (automatico.py): ESO y amplificacion de los recortes aceptados
         eso = dict(k=ESO_K0, pausa=0, vetadas=set(), tam=10.0, activo=a.eso)
+        turno = dict(ultimo_auto=False)
         ampl = dict(ops=None, veces=0)
 
         def calcular_auto(nuevo, ops, etiqueta, analisis):
@@ -1367,8 +1419,12 @@ def main():
                     if sin_mejora >= a.sin_mejora:
                         log(f"{sin_mejora} iteraciones seguidas sin mejora"); break
                     try:
-                        if paso_automatico():
+                        # los pasos automaticos (ESO, ampliacion) solo quitan material: se alternan con la IA, que tiene
+                        # siempre su turno despues de cada uno para disenar (nervios, refuerzos, cambiar zonas enteras)
+                        if not turno["ultimo_auto"] and paso_automatico():
+                            turno["ultimo_auto"] = True
                             continue
+                        turno["ultimo_auto"] = False
                     except Exception:
                         # un fallo del paso automatico no para nada: se apaga un rato y sigue la IA
                         log("  fallo del paso automatico; se deja a la IA unas vueltas:\n" + traceback.format_exc()[-1500:])
