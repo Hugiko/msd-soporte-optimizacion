@@ -99,6 +99,20 @@ como superficie nueva (antes se colaba y dejaba láminas de 0,1-0,3 mm). Si la r
 las reglas actuales, el programa la reconstruye cambio a cambio, quita los que no se pueden arreglar y calcula la pieza
 resultante (iteración 000) antes de seguir.
 
+## Pasos automáticos sin IA: ESO y ampliación (`automatico.py`)
+
+Antes de cada vuelta de Qwen, si la pieza tiene más de 12 MPa de margen hasta 215, el programa puede hacer un paso por su cuenta:
+
+- **Ampliación (búsqueda en línea).** Si se acaba de aceptar un recorte (de Qwen o de ESO) y queda margen, se prueba el mismo recorte con la sección 1,3 veces mayor. Hasta 3 veces seguidas, o hasta que el cálculo diga que no.
+- **ESO (Evolutionary Structural Optimization, Xie y Steven, 1993).** Con el campo de tensiones del último cálculo, el programa busca las celdas de 12 mm cuyos nodos están todos por debajo de 60 MPa, empezando por las menos cargadas. En cada una abre un hueco de forma pura que atraviesa la placa por su dirección más fina: un cilindro vertical si la placa es horizontal, un rombo con techos a más de 45° si es vertical.
+  - Como en ESO, quita k celdas a la vez: empieza con 3 y dobla tras cada paso aceptado, hasta 12.
+  - Si el resultado pasa de 215 MPa, k se reduce a la mitad. Si falla incluso con una sola celda, esa celda se descarta.
+  - Si no quedan celdas, ESO descansa 3 vueltas y sigue Qwen.
+
+Los huecos se escriben en el mismo lenguaje geométrico que usa Qwen: pasan las mismas comprobaciones y ajustes automáticos, la receta se reconstruye igual y las zonas protegidas se respetan por construcción. A Qwen le llegan en el historial marcados como «paso automático del programa». En el panel aparecen con la etiqueta «automático».
+
+Para desactivarlos: `--sin-eso` y `--sin-ampliar`.
+
 ## Panel web público
 
 **https://hugiko.github.io/msd-soporte-optimizacion/**: cualquiera con el enlace lo ve, también desde el móvil.

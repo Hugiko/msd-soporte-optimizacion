@@ -542,9 +542,27 @@ def evaluar(pieza, carpeta, h=3.5, fina=False, punto_max=None, logfile=None, tim
             try:
                 nodes, tets, tris, cara_de, caras = mallar_superficie(P, T, hh, ref, logfile, alg3d=1)
             except Exception as e2:
-                log(f"  Delaunay tambien fallo ({e2}); se remalla la superficie con h {hh * 0.96:.2f}", logfile)
-                P, T = remallar_superficie(P0, T0, hh * 0.96, ref)
-                nodes, tets, tris, cara_de, caras = mallar_superficie(P, T, hh, ref, logfile, alg3d=1)
+                # se prueban varios tamanos de superficie (cambia la triangulacion sin cambiar la pieza): una pieza
+                # que no malla con h 3,5 suele mallar con un 5-10 % mas o menos
+                ultimo = e2
+                for fs in (0.96, 1.06, 0.92, 1.10, 1.14):
+                    log(f"  fallo el mallado ({str(ultimo)[:80]}); se remalla la superficie con h {hh * fs:.2f}", logfile)
+                    try:
+                        P, T = remallar_superficie(P0, T0, hh * fs, ref)
+                    except Exception as e3:
+                        ultimo = e3
+                        continue
+                    for alg in (10, 1):
+                        try:
+                            nodes, tets, tris, cara_de, caras = mallar_superficie(P, T, hh, ref, logfile, alg3d=alg)
+                            break
+                        except Exception as e3:
+                            ultimo = e3
+                    else:
+                        continue
+                    break
+                else:
+                    raise RuntimeError(f"no se consigue mallar la pieza con ningun tamano de superficie ({ultimo})")
         if len(nodes) <= NODOS_MAX:
             break
         if n_prev is not None and len(nodes) >= n_prev:

@@ -161,8 +161,16 @@ class Registro:
         with open(self.path, "a", encoding="utf-8") as f:
             f.write(texto + "\n")
 
+    espejo = None            # funcion (titulo, texto) que lo copia a Discord (#razonamiento)
+    NO_ESPEJO = ("INSTRUCCIONES FIJAS", "LO QUE SE LE MANDA", "LECCIONES QUE LEE", "LECCIONES GUARDADAS")
+
     def bloque(self, titulo, texto, color="36"):
         """Texto largo (lo que se manda a la IA o lo que responde) en pantalla y en el registro."""
+        if self.espejo and not titulo.startswith(self.NO_ESPEJO):
+            try:
+                self.espejo(titulo, texto)
+            except Exception:                              # noqa: BLE001
+                pass
         cab = f"\n----- {titulo} " + "-" * max(0, 70 - len(titulo))
         print(f"\033[{color}m{cab}\033[0m\n{texto}\n", flush=True)
         self.archivo(f"{cab}\n{texto}\n")
@@ -830,7 +838,8 @@ class Memoria:
             return
         self.lecciones = nuevas
         if getattr(self, "avisos", None):
-            self.avisos.texto(f"Iteracion {n}: lecciones actualizadas", "\n".join(f"• {l}" for l in nuevas)[:3500], 0x6A1B9A)
+            self.avisos.texto(f"Iteracion {n}: lecciones actualizadas", "\n".join(f"• {l}" for l in nuevas)[:3500], 0x6A1B9A,
+                              canal="razonamiento")
         with open(self.f_lec, "w", encoding="utf-8") as f:
             f.write(f"# Lecciones de Qwen (actualizado {datetime.datetime.now():%Y-%m-%d %H:%M}, ejecucion {self.ejecucion}, "
                     f"iteracion {n})\n\n" + "\n".join(f"- {l}" for l in nuevas) + "\n")
@@ -903,17 +912,30 @@ class GitHub:
 
 
 class Avisos:
-    """Mensajes por el webhook del programa antiguo (canal 'todo') y estado en vivo en el mensaje del boton de la app."""
+    """Mensajes a Discord, cada tipo en su canal (webhooks en discord_webhooks.json; si falta uno, va a 'todo'):
+      estado        UN mensaje que se edita: masa, tension, fase, iteracion (lo que se mira desde el movil)
+      mejoras       solo los cambios ACEPTADOS, con su imagen
+      ejecuciones   canal de FORO: un post por ejecucion con todas sus iteraciones, el resumen y el STL final
+      alertas       caidas, errores, ejecucion terminada o que no arranca
+      razonamiento  el detalle: herramientas de Qwen, ajustes automaticos, rechazos, lecciones (agrupado)
+    Y ademas el estado en vivo en el mensaje del boton de la app (bot de Discord)."""
+    PANEL = "https://hugiko.github.io/msd-soporte-optimizacion/"
+    J_KG, J_MPA = 2.187, 199.5
 
-    def __init__(self, log, prueba=False, mensaje_app=None):
+    def __init__(self, log, prueba=False, mensaje_app=None, ejecucion=""):
         self.log = log
         self.n = None
+        self.ejecucion = ejecucion
+        self.hilo = None
+        self.razones = []
+        self.img_estado = None
+        self.vivo = dict(iteracion=0, masa=None, metrica=None, fase="arrancando", decision="", terminado=False)
         try:
             import discord_notify
             hooks = json.load(open(os.path.join(RAIZ, "discord_webhooks.json"), encoding="utf-8-sig"))
             self.n = discord_notify.DiscordNotifier(
-                {"todo": hooks.get("todo")}, os.path.join(AQUI, "discord_estado.json"), log,
-                prefix="[PRUEBA] " if prueba else "[IA local] ")
+                {k: hooks.get(k) for k in ("todo", "estado", "mejoras", "ejecuciones", "alertas", "razonamiento")},
+                os.path.join(AQUI, "discord_estado.json"), log, prefix="[PRUEBA] " if prueba else "")
         except Exception as e:
             log(f"(Discord desactivado: {type(e).__name__})")
         self.app = None
@@ -925,18 +947,107 @@ class Avisos:
             except Exception:
                 pass
 
-    def iteracion(self, titulo, color, campos, descripcion, imagen):
-        if self.n:
-            emb = dict(title=self.n.prefix + titulo, color=color, fields=campos, description=descripcion[:3000],
-                       timestamp=datetime.datetime.utcnow().isoformat())
-            if imagen:
-                emb["image"] = dict(url=f"attachment://{os.path.basename(imagen)}")
-            self.n.q.put(("todo", dict(embeds=[emb]), [imagen] if imagen else [], None))
+    # ------------------------------------------------------------------ envio
+    def _canal(self, c):
+        return c if self.n and c in self.n.hooks else "todo"
 
-    def texto(self, titulo, descripcion, color=0x1F6FB5):
-        self.iteracion(titulo, color, [], descripcion, None)
+    def _enviar(self, canal, titulo, color, campos=(), descripcion="", imagen=None, archivos=(), contenido=None):
+        if not self.n:
+            return
+        c = self._canal(canal)
+        emb = dict(title=(self.n.prefix + titulo)[:256], color=color, fields=list(campos), description=descripcion[:4000],
+                   timestamp=datetime.datetime.utcnow().isoformat())
+        files = [f for f in archivos if f and os.path.exists(f)]
+        if imagen and os.path.exists(imagen):
+            emb["image"] = dict(url=f"attachment://{os.path.basename(imagen)}")
+            files = [imagen] + files
+        payload = dict(embeds=[emb])
+        if contenido:
+            payload["content"] = contenido[:1900]
+        hilo = None
+        if c == "ejecuciones" and self.ejecucion:
+            hilo = (f"hilo_{self.ejecucion}", self.hilo or f"Ejecucion {self.ejecucion}")
+        self.n.q.put((c, payload, files, None, hilo))
+
+    # ------------------------------------------------------------------ tipos de mensaje
+    def inicio(self, titulo, descripcion, masa, metrica):
+        """Abre el post de esta ejecucion en el foro (su nombre lleva la pieza de partida)."""
+        self.hilo = f"{self.ejecucion} · desde {masa:.4f} kg / {metrica:.0f} MPa"
+        self._enviar("ejecuciones", titulo, 0x1F6FB5, descripcion=descripcion + f"\n\n[Panel en directo]({self.PANEL})")
+
+    def iteracion(self, titulo, color, campos, descripcion, imagen):
+        self.vaciar_razonamiento()
+        self._enviar("ejecuciones", titulo, color, campos, descripcion, imagen)
+        if "ACEPTADA" in titulo:
+            # en #mejoras, solo lo esencial: que cambio, cuanto y por que (sin el contraste largo)
+            corto = descripcion.split("\n**PREDICCION")[0].split("\n**Prediccion")[0][:1500]
+            self._enviar("mejoras", titulo.replace("Iteracion", f"{self.ejecucion} · it"), color, campos, corto, imagen)
+
+    def texto(self, titulo, descripcion, color=0x1F6FB5, canal="ejecuciones"):
+        self._enviar(canal, titulo, color, descripcion=descripcion)
+
+    def alerta(self, titulo, descripcion, color=0xC0392B):
+        self._enviar("alertas", titulo, color, descripcion=f"**Ejecucion {self.ejecucion}**\n" + descripcion)
+
+    def razonar(self, titulo, texto):
+        """El detalle va agrupado: un mensaje cada ~3500 caracteres o al acabar la iteracion."""
+        if not self.n or "razonamiento" not in self.n.hooks:
+            return
+        trozo = f"**{titulo[:120]}**\n{texto.strip()[:1200]}"
+        if sum(len(r) for r in self.razones) + len(trozo) > 3600:
+            self.vaciar_razonamiento()
+        self.razones.append(trozo)
+
+    def vaciar_razonamiento(self):
+        if self.razones:
+            self._enviar("razonamiento", f"{self.ejecucion} · it {self.vivo['iteracion']}", 0x546E7A,
+                         descripcion="\n\n".join(self.razones))
+            self.razones = []
+
+    def archivo(self, titulo, descripcion, ruta):
+        if ruta and os.path.exists(ruta) and os.path.getsize(ruta) < 9.5e6:
+            self._enviar("ejecuciones", titulo, 0x1E3A5F, descripcion=descripcion, archivos=[ruta])
+
+    def estado(self, fase=None, **k):
+        """Actualiza el mensaje unico de #estado (se edita, no se repite)."""
+        if fase:
+            self.vivo["fase"] = fase
+        self.vivo.update({c: v for c, v in k.items() if v is not None})
+        if not self.n or "estado" not in self.n.hooks:
+            return
+        v = self.vivo
+        campos = []
+        if v["masa"]:
+            dg = (v["masa"] - self.J_KG) * 1000
+            campos += [dict(name="Masa", value=f"**{v['masa']:.4f} kg**\n{dg:+.1f} g ({dg / self.J_KG / 10:+.1f} %) frente a J", inline=True),
+                       dict(name="Von Mises max.", value=f"**{v['metrica']:.1f} MPa**\nmargen {ev.LIMITE - v['metrica']:.1f} MPa hasta 215", inline=True)]
+        campos += [dict(name="Iteracion", value=str(v["iteracion"]), inline=True),
+                   dict(name="Ahora", value=str(v["fase"])[:300] or "-", inline=False)]
+        if v["decision"]:
+            campos.append(dict(name="Ultima decision", value=str(v["decision"])[:300], inline=False))
+        emb = dict(title=f"Optimizador Soporte 6 · {'terminado' if v['terminado'] else 'en marcha'}",
+                   url=self.PANEL, color=0x1E3A5F if v["terminado"] else 0x1A9850, fields=campos,
+                   description=f"Ejecucion {self.ejecucion} · [panel en directo]({self.PANEL})",
+                   footer=dict(text="Se edita solo · resultado experimental: verificar en Workbench"),
+                   timestamp=datetime.datetime.utcnow().isoformat())
+        files = []
+        if self.img_estado and os.path.exists(self.img_estado):
+            emb["image"] = dict(url=f"attachment://{os.path.basename(self.img_estado)}")
+            files = [self.img_estado]
+        self.n.q.put(("estado", dict(embeds=[emb]), files, "estado_mensaje_id", None))
 
     def app_estado(self, iteracion, masa, metrica, decision, imagen=None, terminado=False):
+        if imagen:
+            self.img_estado = imagen
+        self.vivo["iteracion"] = iteracion
+        if decision.startswith("Iteracion") or terminado:
+            self.vivo["decision"] = decision
+        calculando = "alculando" in decision            # la masa de una pieza que se esta calculando no es la actual
+        try:
+            self.estado(fase=decision, masa=None if calculando else (masa or None),
+                        metrica=None if calculando else (metrica or None), terminado=terminado)
+        except Exception as e:                             # noqa: BLE001
+            self.log(f"  (Discord estado: {type(e).__name__})")
         """Edita el mensaje '!optimizar' que envio la app (mismo webhook dedicado): la app lo consulta cada 5 s."""
         if not self.app:
             return
@@ -966,6 +1077,7 @@ class Avisos:
 
     def fin(self):
         if self.n:
+            self.vaciar_razonamiento()
             self.n.flush()
 
 
@@ -1011,11 +1123,12 @@ def main():
     if os.path.exists(PARAR):
         os.remove(PARAR)
     guardar_estado(en_marcha=True, carpeta=base, iteracion=0, iteraciones=a.iteraciones, inicio=fecha, fase="arrancando")
-    avisos = Avisos(log, a.prueba, a.mensaje_app)
+    avisos = Avisos(log, a.prueba, a.mensaje_app, ejecucion=fecha)
+    log.espejo = avisos.razonar
     if a.relanzado:
         log(f"*** El optimizador se cayo de golpe (fallo de memoria en una libreria nativa) y el vigilante lo ha "
             f"relanzado (caida {a.relanzado}); continua desde la mejor pieza guardada")
-        avisos.texto("Optimizador relanzado tras una caida",
+        avisos.alerta("Optimizador relanzado tras una caida",
                      f"El proceso se cerro de golpe (fallo nativo, caida {a.relanzado}). Se ha relanzado solo y continua "
                      "desde la mejor pieza guardada.", color=0xE67E22)
     github = GitHub(log, activo=not a.sin_github)
@@ -1075,10 +1188,12 @@ def main():
             go.a_polydata(solido0).save(os.path.join(base, "mejor_pieza.stl"))
         memoria = Memoria(log, fecha)
         memoria.avisos = avisos
-        avisos.texto("Optimizacion con IA local: inicio",
+        avisos.inicio("Inicio de la ejecucion",
                      f"Modelo {MODELO}. Pieza de partida ({'J' if not receta else str(len(receta)) + ' pasos aceptados desde la J'}): "
                      f"{met0['masa_cad_kg']:.4f} kg, metrica {met0['metrica_MPa']:.1f} MPa "
-                     f"(limite {ev.LIMITE:.0f}). Hasta {a.iteraciones} iteraciones.")
+                     f"(limite {ev.LIMITE:.0f}). Hasta {a.iteraciones} iteraciones. Pasos automaticos: "
+                     f"{'ESO' if a.eso else 'sin ESO'}, {'ampliacion' if a.ampliar else 'sin ampliacion'}.",
+                     met0["masa_cad_kg"], met0["metrica_MPa"])
         avisos.app_estado(0, met0["masa_cad_kg"], met0["metrica_MPa"], "Arrancando: la IA estudia la pieza de partida")
 
         errores_seguidos = 0
@@ -1237,6 +1352,8 @@ def main():
                     m0 = actual["metricas"]
                     guardar_estado(iteracion=n, fase="preguntando a la IA", masa_kg=m0["masa_cad_kg"], metrica_MPa=m0["metrica_MPa"])
                     log(f"=== Iteracion {n}: pieza actual {m0['masa_cad_kg']:.4f} kg, {m0['metrica_MPa']:.1f} MPa")
+                    avisos.vivo["iteracion"] = n
+                    avisos.estado(fase=f"Iteracion {n}: Qwen estudia la pieza y propone un cambio")
 
                     sup = go.a_polydata(actual["solido"])
                     altas, bajas = zonas(actual["carpeta"], sup, ref=ref)
@@ -1351,7 +1468,7 @@ def main():
                                           f"estrategia (otra forma, p. ej. un cilindro vertical pasante; otro tamano; o alejate de la cara "
                                           f"que da problemas) y comprueba con probar_cambio que sale VALIDO antes de responder.")
                                 log.bloque("POSIBLE ATASCO", atasco.strip(), "35")
-                                avisos.texto(f"Iteracion {n}: posible atasco", atasco.strip(), 0xFB8C00)
+                                avisos.texto(f"Iteracion {n}: posible atasco", atasco.strip(), 0xFB8C00, canal="razonamiento")
                         mensajes = mensajes[:2] + [dict(role="user", content=
                             "INTENTOS ANTERIORES DE ESTA VUELTA, YA RECHAZADOS (no los repitas; aprende del motivo):\n" + rechazos_txt +
                             atasco + "\nPropon otra modificacion distinta (usa medir_material y probar_cambio) con el mismo formato JSON.")]
@@ -1454,7 +1571,7 @@ def main():
             except Exception:
                 errores_seguidos += 1
                 log(f"ERROR en la iteracion {n} ({errores_seguidos} seguido(s)); se continua con la siguiente:\n" + traceback.format_exc())
-                avisos.texto("Optimizacion con IA local: error en una iteracion", traceback.format_exc()[-1200:], 0xC0392B)
+                avisos.alerta(f"Error en la iteracion {n} (se sigue con la siguiente)", traceback.format_exc()[-1200:])
                 if errores_seguidos >= 3:
                     raise
                 sin_mejora += 1
@@ -1466,15 +1583,18 @@ def main():
                + ("Mejor pieza en mejor_pieza.stl y receta de operaciones en mejor_receta.json (resultado experimental: verificar en Workbench antes de usarla)."
                   if actual["n"] else "En esta ejecucion ninguna propuesta mejoro la pieza de partida."))
         log(txt)
-        avisos.texto("Optimizacion con IA local: fin", txt, 0x1E3A5F)
+        avisos.texto("Fin de la ejecucion", txt, 0x1E3A5F)
+        avisos.archivo("Mejor pieza de esta ejecucion (STL)", "Resultado experimental: verificar en Workbench antes de usarla.",
+                       os.path.join(base, "mejor_pieza.stl"))
+        avisos.alerta("Ejecucion terminada", txt, 0x1E3A5F)
         avisos.app_estado(n, mm["masa_cad_kg"], mm["metrica_MPa"], "Terminada. " + txt[:400], terminado=True)
     except SystemExit as e:
         log(f"PARADA: {e}")
-        avisos.texto("Optimizacion con IA local: no arranca", str(e), 0xC0392B)
+        avisos.alerta("El optimizador no arranca", str(e))
         avisos.app_estado(0, 0, 0, f"No arranca: {e}", terminado=True)
     except Exception:
         log("ERROR:\n" + traceback.format_exc())
-        avisos.texto("Optimizacion con IA local: error", traceback.format_exc()[-1500:], 0xC0392B)
+        avisos.alerta("El optimizador se ha parado por un error", traceback.format_exc()[-1500:])
     finally:
         guardar_estado(en_marcha=False, fase="terminada")
         avisos.fin()
