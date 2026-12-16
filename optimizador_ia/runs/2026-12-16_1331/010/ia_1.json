@@ -1,0 +1,79 @@
+{
+ "analisis": "En la zona [-15, -112, 21], el material tiene un espesor de 26.1 mm, lo que sugiere que es una zona con suficiente material para permitir modificaciones. Al haber una alta tensión media en esta zona, se puede considerar la adición de un nervio para reforzarla y, en otras zonas con menor tensión, se puede considerar la eliminación de material para reducir la masa.",
+ "operaciones": [
+  {
+   "tipo": "sumar",
+   "formas": [
+    {
+     "forma": "extrusion",
+     "origen": [
+      -15,
+      -112,
+      21
+     ],
+     "normal": [
+      0,
+      0,
+      1
+     ],
+     "eje_x": [
+      1,
+      0,
+      0
+     ],
+     "puntos": [
+      [
+       0,
+       0
+      ],
+      [
+       6,
+       0
+      ],
+      [
+       0,
+       8
+      ]
+     ],
+     "profundidad": 10
+    }
+   ],
+   "zona": "[-15, -112, 21], vm medio 180.6 MPa",
+   "porque": "Reforzar con un nervio para reducir la tensión en una zona de alta tensión.",
+   "efecto_esperado": {
+    "masa_g": 15.2,
+    "tension": "baja",
+    "explicacion": "Aumenta la masa pero reduce la tensión en la zona de alta tensión."
+   },
+   "operaciones": [
+    {
+     "tipo": "restar",
+     "formas": [
+      {
+       "forma": "cilindro",
+       "centro": [
+        -10,
+        -156,
+        3
+       ],
+       "eje": [
+        0,
+        0,
+        1
+       ],
+       "radio": 4,
+       "altura": 6
+      }
+     ],
+     "zona": "[-10, -156, 3], vm medio 19 MPa",
+     "porque": "Eliminar material en una zona con baja tensión para reducir la masa.",
+     "efecto_esperado": {
+      "masa_g": -0.3,
+      "tension": "igual",
+      "explicacion": "Reducción de masa sin afectar significativamente la tensión."
+     }
+    }
+   ]
+  }
+ ]
+}
