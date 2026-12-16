@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.despliegue.outputs.page_url }}
+      url: ${{ steps.intento1.outputs.page_url || steps.intento2.outputs.page_url }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -26,5 +26,13 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: optimizador_ia/panel
-      - id: despliegue
+      # a veces el artefacto recien subido aun no es visible para deploy-pages: se espera y se reintenta
+      - run: sleep 15
+      - id: intento1
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+      - if: steps.intento1.outcome == 'failure'
+        run: sleep 45
+      - id: intento2
+        if: steps.intento1.outcome == 'failure'
         uses: actions/deploy-pages@v5
