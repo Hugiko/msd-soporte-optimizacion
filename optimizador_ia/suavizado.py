@@ -22,6 +22,44 @@ H = 0.25             # mm: tamano del voxel
 CELDA = 30.0         # mm: tamano de las cajas locales
 
 
+def _gota_esferas(r, signo, h):
+    """Gota como union de esferas: la de radio r en el origen y otras cada vez menores hacia signo*z, con los lados a
+    45 grados (punta a r*sqrt(2)). Devuelve [(dz en voxeles, radio en mm)]."""
+    out = []
+    for t in (0.0, 0.2, 0.4, 0.6, 0.8):
+        rk = r * (1 - t)
+        dz = signo * (r * 2 ** 0.5 * t)       # centro de la esfera: el cono de 45 grados es tangente a todas
+        out.append((int(round(dz / h)), max(rk, h)))
+    return out
+
+
+def _desplazar(a, dz):
+    """a desplazado dz voxeles en z (lo que entra es False)."""
+    if dz == 0:
+        return a
+    b = np.zeros_like(a)
+    if dz > 0:
+        b[:, :, dz:] = a[:, :, :-dz]
+    else:
+        b[:, :, :dz] = a[:, :, -dz:]
+    return b
+
+
+def _apertura(A, elem, h):
+    """Apertura morfologica del conjunto A con el elemento union de esferas (dz, r): (A erosion B) dilatacion B."""
+    E = None
+    for dz, r in elem:
+        e = _desplazar(ndi.distance_transform_edt(A, sampling=h) > r, -dz)
+        E = e if E is None else (E & e)
+    if not E.any():
+        return np.zeros_like(A)
+    O = None
+    for dz, r in elem:
+        o = _desplazar(ndi.distance_transform_edt(~E, sampling=h) <= r, dz)
+        O = o if O is None else (O | o)
+    return O & A
+
+
 def _superficie_nueva(M, J, tol=0.05):
     """Centros de los triangulos de M que no estan sobre la superficie de la J (lo que han creado los cambios)."""
     import vtk
@@ -65,9 +103,10 @@ def _blob(mask, origen, h, hinchar):
     return None if b.is_empty() or b.volume() < 0.05 else b
 
 
-def suavizar(M, J, ref=None, r_abrir=R_ABRIR, r_cerrar=R_CERRAR, h=H, log=None):
-    """Devuelve (pieza redondeada, gramos quitados, gramos anadidos). Si no hay superficie nueva, devuelve M tal cual."""
-    pts, area = _superficie_nueva(M, J)
+def suavizar(M, base, ref=None, r_abrir=R_ABRIR, r_cerrar=R_CERRAR, h=H, log=None):
+    """Redondea el entorno de la superficie de M que no estaba en 'base' (la pieza anterior; la J para una pieza
+    heredada). Devuelve (pieza redondeada, gramos quitados, gramos anadidos)."""
+    pts, area = _superficie_nueva(M, base)
     if len(pts) == 0:
         return M, 0.0, 0.0
     rmax = max(r_abrir, r_cerrar)
@@ -84,14 +123,12 @@ def suavizar(M, J, ref=None, r_abrir=R_ABRIR, r_cerrar=R_CERRAR, h=H, log=None):
         dentro = (np.asarray(M.winding_number(G)) > 0.5).reshape(n)
         if not dentro.any():
             continue
-        # apertura del material: erosion (distancia interior > r) y dilatacion (distancia a lo erosionado <= r)
-        d_in = ndi.distance_transform_edt(dentro, sampling=h)
-        ero = d_in > r_abrir
-        abierto = ndi.distance_transform_edt(~ero, sampling=h) <= r_abrir
-        # cierre: apertura del vacio
-        d_out = ndi.distance_transform_edt(~dentro, sampling=h)
-        ero_v = d_out > r_cerrar
-        cerrado = ~(ndi.distance_transform_edt(~ero_v, sampling=h) <= r_cerrar)
+        # apertura del material con una gota con la punta hacia ABAJO: quita picos y redondea aristas salientes; las
+        # aristas de abajo quedan a 45 grados (sin techos nuevos)
+        abierto = _apertura(dentro, _gota_esferas(r_abrir, -1, h), h)
+        # cierre = apertura del vacio con una gota con la punta hacia ARRIBA: acuerdo redondo en las esquinas de
+        # suelo y chaflan a 45 grados en las de techo (imprimible)
+        cerrado = ~_apertura(~dentro, _gota_esferas(r_cerrar, +1, h), h)
         # solo cerca de la superficie nueva de esta caja y lejos del borde de la caja
         sem = np.zeros(n, bool)
         k = np.floor((pts - lo) / h + 0.5).astype(int)
@@ -150,6 +187,9 @@ def suavizar(M, J, ref=None, r_abrir=R_ABRIR, r_cerrar=R_CERRAR, h=H, log=None):
         # lo anadido solo rellena esquinas: se recorta a la caja envolvente de la pieza
         caja = mf.Manifold.cube(tuple(bb[3:] - bb[:3]), False).translate(tuple(bb[:3]))
         R = R + (Pn ^ caja)
+    import geometria_ops as go
+    if go.n_superficies(R) > 1:
+        R = go._limpiar_sueltos(R, ref)
     v2 = R.volume()
     rho = 7.85e-3
     if log:
