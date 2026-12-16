@@ -99,6 +99,42 @@ como superficie nueva (antes se colaba y dejaba láminas de 0,1-0,3 mm). Si la r
 las reglas actuales, el programa la reconstruye cambio a cambio, quita los que no se pueden arreglar y calcula la pieza
 resultante (iteración 000) antes de seguir.
 
+## Panel web público
+
+**https://hugiko.github.io/msd-soporte-optimizacion/**: cualquiera con el enlace lo ve, también desde el móvil.
+Muestra:
+- la pieza actual en 3D, coloreada por von Mises (0–215 MPa), con el máximo marcado;
+- la masa y la tensión frente a la J;
+- la evolución de cada cambio aceptado;
+- las últimas vueltas, con lo que propuso Qwen y lo que decidió el cálculo;
+- las lecciones de la memoria.
+
+Cómo se actualiza:
+1. Antes de cada subida a GitHub, `panel.py` regenera `panel/datos.json`, `panel/pieza.bin` (superficie con la
+   tensión en cada vértice) y `panel/pieza.png`.
+2. El workflow `.github/workflows/panel.yml` publica `optimizador_ia/panel` en GitHub Pages, en aproximadamente
+   1 minuto.
+
+No hace falta tener ningún servidor encendido, y solo se muestran ejecuciones con las reglas actuales.
+
+## Reanudación tras un apagado o reinicio
+
+Mientras hay una optimización en marcha existe el fichero `EN_CURSO`, con sus argumentos.
+
+Para que se reanude sola:
+1. Ejecuta **una vez** `instalar_reanudacion.bat`. Crea la tarea de Windows «MSD optimizador IA - reanudar», que se
+   lanza al iniciar sesión.
+2. Si el PC se reinicia a mitad (por ejemplo, por Windows Update, como el 15-12 a las 04:11), al volver a entrar
+   en Windows se espera 90 s a que arranque Ollama y se relanza con los mismos argumentos. Continúa desde la mejor
+   pieza guardada.
+
+Cuándo no se reanuda:
+- si se cierra la ventana a mano;
+- si se pide parar (`parar_optimizacion.bat` o `!parar`);
+- si termina de forma normal.
+
+Para quitar la tarea: `desinstalar_reanudacion.bat`.
+
 ## Copia en GitHub (automática)
 
 Tras cada iteración y al terminar, el programa sube `optimizador_ia/` al repositorio del proyecto

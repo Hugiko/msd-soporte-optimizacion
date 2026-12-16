@@ -1,5 +1,5 @@
 {
-"generado": "2026-12-16T13:28:42",
+"generado": "2026-12-16T13:40:01",
 "limite_MPa": 215.0,
 "J": {
 "masa_kg": 2.187,
@@ -7,29 +7,29 @@
 },
 "estado": {
 "en_marcha": true,
-"iteracion": 6,
-"iteraciones": 20,
-"inicio": "2026-12-15_0307",
+"iteracion": 1,
+"iteraciones": 40,
+"inicio": "2026-12-16_1331",
 "fase": "calculando con MAPDL",
-"actualizado": "2026-12-15T04:05:53",
+"actualizado": "2026-12-16T13:34:19",
 "masa_kg": 2.123689036009595,
 "metrica_MPa": 177.06891375870407,
 "ultima_decision": "ACEPTADA"
 },
 "pieza": {
-"id": "2026-12-15_0307/005",
-"ejecucion": "2026-12-15_0307",
-"iteracion": 5,
-"masa_kg": 2.123689036009595,
-"metrica_MPa": 177.06891375870407,
+"id": "2026-12-16_1331/001",
+"ejecucion": "2026-12-16_1331",
+"iteracion": 1,
+"masa_kg": 2.122378804284311,
+"metrica_MPa": 174.68342626481507,
 "max_xyz": [
 24.0,
 -137.45,
 19.69
 ],
 "tiene_png": true,
-"nv": 14832,
-"nt": 29828,
+"nv": 14869,
+"nt": 29910,
 "caja": [
 [
 -41.4900016784668,
@@ -38,16 +38,16 @@
 ],
 [
 67.30999755859375,
-16.780000686645508,
+16.809999465942383,
 64.80000305175781
 ]
 ]
 },
 "resumen": {
-"vueltas": 40,
-"aceptadas": 21,
+"vueltas": 41,
+"aceptadas": 22,
 "descartadas": 5,
-"ejecuciones": 9
+"ejecuciones": 10
 },
 "aceptados": [
 {
@@ -514,6 +514,28 @@
 "formas": 1,
 "porque": "Esta zona tiene baja tensión y está lejos del camino de la carga, por lo que es adecuado para aligerar la pieza sin afectar su integridad estructural.",
 "zona": "centro (62; -49; 3) vm medio 1 MPa, max 4 MPa"
+}
+]
+},
+{
+"ejecucion": "2026-12-16_1331",
+"iteracion": 1,
+"decision": "ACEPTADA",
+"masa_kg": 2.122378804284311,
+"metrica_MPa": 174.68342626481507,
+"max_xyz": [
+24.0,
+-137.45,
+19.69
+],
+"analisis": "La zona en [-17; 13; 2] tiene un espesor de 3 mm en dirección Z, lo que sugiere que es una placa delgada con baja tensión. Dado el margen de seguridad actual, se puede considerar quitar material en esta zona para reducir la masa sin comprometer la integridad estructural. Se propone crear un hueco pasante vertical en esta zona para aligerar la pieza.",
+"historial": "it 1: ACEPTADA: masa -1.3 g. Porque de la IA: restar en centro (-17; 13; 2) vm medio 1 MPa, max 19 MPa | porque: Esta zona tiene baja tensión y se puede aligerar sin afectar significativamente la integridad estructural. | espera -3 g y tension sube poco. PREDICCION frente a RESULTADO: masa: predijiste -3 g y el cambio real es -1 g; el material que quitas trabajaba a 7 MPa de media (maximo 21 MPa, 17 nodos); tension: esperabas 'sube poco' y NO ha ido asi ('baja': 177.1 -> 174.7 MPa, maximo en [24.0, -137.45, 19.69]) Cambios quitados antes de calcular: ajuste automatico: alargar no bastaba; la forma se aleja 2.1 mm en la direccion [-0.94, -0.34, 0.0] de la cara problematica | ajuste automatico: la forma 1 se alarga 2.0 mm en la direccion [0.0, 0.0, 1.0] para abrir hacia arriba un techo plano (quedaban 2.0 mm de material encima) (barrido [[0.0, 0.0.",
+"cambios": [
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "Esta zona tiene baja tensión y se puede aligerar sin afectar significativamente la integridad estructural.",
+"zona": "centro (-17; 13; 2) vm medio 1 MPa, max 19 MPa"
 }
 ]
 }
@@ -1341,9 +1363,32 @@
 "zona": "zona con vm medio 35 MPa y maximo 69 MPa"
 }
 ]
+},
+{
+"ejecucion": "2026-12-16_1331",
+"iteracion": 1,
+"decision": "ACEPTADA",
+"masa_kg": 2.122378804284311,
+"metrica_MPa": 174.68342626481507,
+"max_xyz": [
+24.0,
+-137.45,
+19.69
+],
+"analisis": "La zona en [-17; 13; 2] tiene un espesor de 3 mm en dirección Z, lo que sugiere que es una placa delgada con baja tensión. Dado el margen de seguridad actual, se puede considerar quitar material en esta zona para reducir la masa sin comprometer la integridad estructural. Se propone crear un hueco pasante vertical en esta zona para aligerar la pieza.",
+"historial": "it 1: ACEPTADA: masa -1.3 g. Porque de la IA: restar en centro (-17; 13; 2) vm medio 1 MPa, max 19 MPa | porque: Esta zona tiene baja tensión y se puede aligerar sin afectar significativamente la integridad estructural. | espera -3 g y tension sube poco. PREDICCION frente a RESULTADO: masa: predijiste -3 g y el cambio real es -1 g; el material que quitas trabajaba a 7 MPa de media (maximo 21 MPa, 17 nodos); tension: esperabas 'sube poco' y NO ha ido asi ('baja': 177.1 -> 174.7 MPa, maximo en [24.0, -137.45, 19.69]) Cambios quitados antes de calcular: ajuste automatico: alargar no bastaba; la forma se aleja 2.1 mm en la direccion [-0.94, -0.34, 0.0] de la cara problematica | ajuste automatico: la forma 1 se alarga 2.0 mm en la direccion [0.0, 0.0, 1.0] para abrir hacia arriba un techo plano (quedaban 2.0 mm de material encima) (barrido [[0.0, 0.0.",
+"cambios": [
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "Esta zona tiene baja tensión y se puede aligerar sin afectar significativamente la integridad estructural.",
+"zona": "centro (-17; 13; 2) vm medio 1 MPa, max 19 MPa"
+}
+]
 }
 ],
 "lecciones": [
+"Restar cilindro en (-19, 12, 2) radio 4 altura 10 reduce masa en -1 g y mantiene tensión en 174.7 MPa en zona con vm medio 7 MPa.",
 "Restar cilindro en (62, -49, 3) radio 4 altura 25 reduce masa en -0.4 g y mantiene tensión en 177.1 MPa en zona con vm medio 1 MPa.",
 "Restar cilindro en (-15, -111, 24) radio 4 altura 10 reduce masa en -1 g y mantiene tensión en 177.1 MPa en zona con vm medio 5 MPa.",
 "Restar cilindro en (62, -48, 8) radio 4 altura 10 reduce masa en -1 g y mantiene tensión en 177.1 MPa en zona con vm medio 5 MPa.",
@@ -1352,7 +1397,6 @@
 "Restar cilindro en (61, -86, 12) radio 4 altura 10 reduce masa en -5.6 g y mantiene tensión baja (170.8 -> 176.7 MPa) en zona con vm medio 9 MPa.",
 "Restar cilindro en (15, 17, 12) radio 4 altura 10 reduce masa en -5.6 g y mantiene tensión baja (170.8 -> 176.7 MPa) en zona con vm medio 9 MPa.",
 "Restar cilindro en (66, -43, 8) radio 4 altura 10 reduce masa en -5.6 g y mantiene tensión baja (170.8 -> 176.7 MPa) en zona con vm medio 9 MPa.",
-"Restar cilindro en (-9, -156, 3) radio 4 altura 10 reduce masa en -5.6 g y mantiene tensión baja (170.8 -> 176.7 MPa) en zona con vm medio 9 MPa.",
 "Sumar nervios en zonas de alta tensión, como en [-15.36, -111.72, 20.54], reduce la tensión máxima de 191 MPa a 180.6 MPa con un aumento de masa de +15.2 g."
 ]
 }

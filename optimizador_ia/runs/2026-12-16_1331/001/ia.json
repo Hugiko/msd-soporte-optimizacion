@@ -1,0 +1,32 @@
+{
+ "analisis": "La zona en [-17; 13; 2] tiene un espesor de 3 mm en dirección Z, lo que sugiere que es una placa delgada con baja tensión. Dado el margen de seguridad actual, se puede considerar quitar material en esta zona para reducir la masa sin comprometer la integridad estructural. Se propone crear un hueco pasante vertical en esta zona para aligerar la pieza.",
+ "operaciones": [
+  {
+   "tipo": "restar",
+   "formas": [
+    {
+     "forma": "cilindro",
+     "centro": [
+      -17,
+      13,
+      2.5
+     ],
+     "eje": [
+      0,
+      0,
+      1
+     ],
+     "radio": 4,
+     "altura": 10
+    }
+   ],
+   "zona": "centro (-17; 13; 2) vm medio 1 MPa, max 19 MPa",
+   "porque": "Esta zona tiene baja tensión y se puede aligerar sin afectar significativamente la integridad estructural.",
+   "efecto_esperado": {
+    "masa_g": -3,
+    "tension": "sube poco",
+    "explicacion": "El hueco pasante reducirá la masa en aproximadamente 3 gramos sin causar un aumento significativo en la tensión."
+   }
+  }
+ ]
+}
