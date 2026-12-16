@@ -1,53 +1,53 @@
 {
-"generado": "2026-12-16T21:03:47",
+"generado": "2026-12-16T21:07:56",
 "limite_MPa": 215.0,
 "J": {
 "masa_kg": 2.187,
 "metrica_MPa": 199.5
 },
 "estado": {
-"en_marcha": false,
-"iteracion": 2,
+"en_marcha": true,
+"iteracion": 1,
 "iteraciones": 60,
-"inicio": "2026-12-16_2046",
-"fase": "terminada",
-"actualizado": "2026-12-16T21:03:43",
+"inicio": "2026-12-16_2104",
+"fase": "ESO: calculando con MAPDL",
+"actualizado": "2026-12-16T21:04:22",
 "masa_kg": 2.0803536588566853,
 "metrica_MPa": 184.71356249091605,
 "ultima_decision": "DESCARTADA (supera 215 MPa)"
 },
 "pieza": {
-"id": "2026-12-16_1331/015",
-"ejecucion": "2026-12-16_1331",
-"iteracion": 15,
-"masa_kg": 2.0803536588566853,
-"metrica_MPa": 184.71356249091605,
+"id": "2026-12-16_2104/001",
+"ejecucion": "2026-12-16_2104",
+"iteracion": 1,
+"masa_kg": 2.06496000931895,
+"metrica_MPa": 183.8654750736625,
 "max_xyz": [
--18.27,
--45.7,
-26.76
+-18.61,
+-46.29,
+26.59
 ],
 "tiene_png": true,
-"nv": 15229,
-"nt": 30630,
+"nv": 14946,
+"nt": 30080,
 "caja": [
 [
--41.4900016784668,
+-41.459999084472656,
 -162.86000061035156,
 -0.009999999776482582
 ],
 [
 67.30999755859375,
-16.780000686645508,
+16.770000457763672,
 64.80000305175781
 ]
 ]
 },
 "resumen": {
-"vueltas": 60,
-"aceptadas": 35,
+"vueltas": 61,
+"aceptadas": 36,
 "descartadas": 8,
-"ejecuciones": 11
+"ejecuciones": 12
 },
 "aceptados": [
 {
@@ -836,31 +836,43 @@
 "zona": "Zona 3: [62, -36, 3]"
 }
 ]
-}
-],
-"vueltas": [
+},
 {
-"ejecucion": "2026-12-14_2150",
+"ejecucion": "2026-12-16_2104",
 "iteracion": 1,
-"decision": "DESCARTADA (supera 215 MPa)",
-"masa_kg": 2.1332264477436587,
-"metrica_MPa": 328.09859149346613,
+"decision": "ACEPTADA",
+"masa_kg": 2.06496000931895,
+"metrica_MPa": 183.8654750736625,
 "max_xyz": [
-21.21,
--111.26,
-35.61
+-18.61,
+-46.29,
+26.59
 ],
-"analisis": "La zona con el maximo de tension esta en [-15.36, -111.72, 20.54] con una tension de 190 MPa. Esta zona esta en una placa de 10 mm de espesor con normal X. La medición del material indica que hay material desde [-25.9, -111.7, 20.5] hasta [-22.6, -111.7, 20.5] (3.3 mm), desde [-15.4, -111.7, 20.5] hasta [-15.4, -111.7, 20.5] (0.0 mm), desde [10.5, -111.7, 20.5] hasta [19.5, -111.7, 20.5] (9.1 mm), desde [35.7, -111.7, 20.5] hasta [47.7, -111.7, 20.5] (12.0 mm) y desde [52.4, -111.7, 20.5] hasta [55.7, -111.7, 20.5] (3.3 mm). La estrategia sera aligerar la pieza en zonas de baja tension y refor",
-"historial": "it 1: DESCARTADA (supera 215 MPa): masa -6.3 g. Porque de la IA: restar en centro (-15.36, -111.72, 20.54) vm medio 85 MPa, maximo 190 MPa | porque: Esta zona tiene alta tension y es importante para la estructura, por lo que se debe reforzar. | espera -0.5 g y tension sube poco. PREDICCION frente a RESULTADO: masa: predijiste -0 g y el cambio real es -6 g; el material que quitas trabajaba a 49 MPa de media (maximo 73 MPa, 28 nodos); tension: esperabas 'sube poco' y ha ido asi ('sube': 190.3 -> 328.1 MPa, maximo en [21.21, -111.26, 35.61]) Cambios quitados antes de calcular: ajuste automatico: alargar no bastaba; la forma se aleja 2.1 mm en la direccion [1.0, 0.0, 0.0] de la cara problematica | ajuste automatico: la forma 1 se alarga 10.4 mm en la direccion [0.0, 0.0, 1.0] para abrir hacia arriba un techo plano (quedaban 10.4 mm de material encima) (barrido [[0.0, 0.0, .",
+"analisis": "Optimizacion estructural evolutiva (ESO): se quitan las 3 celdas de 12 mm con menos tension del ultimo calculo (por debajo de 60 MPa en todos sus nodos) con huecos de forma pura que atraviesan la placa por su direccion mas fina. Margen antes del paso: 30 MPa. Ajustes: ajuste automatico: queda una lamina de 0.1 mm cerca de [6.8, 7.6, 9.0]; no trabaja, asi que se quita entera (4 zona(s)) | ajuste automatico: queda una lamina de 0.1 mm cerca de [14.1, 9.2, 15.9]; no trabaja, asi que se quita entera (3 zona(s)) | ajuste automatico: queda una lamina de 0.1 mm cerca de",
+"historial": "it 1: ACEPTADA [ESO, paso automatico del programa, no tuyo]: masa -15.4 g, 184.7 -> 183.9 MPa (maximo en [-18.61, -46.29, 26.59]). Recortes en: placa de 5 mm con normal X en (12; 7; 13); placa de 22 mm con normal X en (54; -19; 7); placa de 20 mm con normal Y en (57; -16; 19)",
 "cambios": [
 {
 "tipo": "restar",
+"formas": 10,
+"porque": "paso automatico ESO: la celda trabaja a 1 MPa de media y 10 MPa como maximo (limite 215); el material poco cargado apenas lleva carga y se puede quitar",
+"zona": "placa de 5 mm con normal X en (12; 7; 13)"
+},
+{
+"tipo": "restar",
 "formas": 1,
-"porque": "Esta zona tiene alta tension y es importante para la estructura, por lo que se debe reforzar.",
-"zona": "centro (-15.36, -111.72, 20.54) vm medio 85 MPa, maximo 190 MPa"
+"porque": "paso automatico ESO: la celda trabaja a 1 MPa de media y 10 MPa como maximo (limite 215); el material poco cargado apenas lleva carga y se puede quitar",
+"zona": "placa de 22 mm con normal X en (54; -19; 7)"
+},
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "paso automatico ESO: la celda trabaja a 1 MPa de media y 11 MPa como maximo (limite 215); el material poco cargado apenas lleva carga y se puede quitar",
+"zona": "placa de 20 mm con normal Y en (57; -16; 19)"
 }
 ]
-},
+}
+],
+"vueltas": [
 {
 "ejecucion": "2026-12-14_2150",
 "iteracion": 2,
@@ -2114,6 +2126,40 @@
 "formas": 1,
 "porque": "La operación se ha realizado en una zona donde el material está presente, evitando la formación de láminas finas y garantizando que el techo tenga al menos 45 grados.",
 "zona": "zona cercana a (-15; -158; 17), material presente en [-15.0, -141.0, 17.0] hasta [-15.0, -126.2, 17.0]"
+}
+]
+},
+{
+"ejecucion": "2026-12-16_2104",
+"iteracion": 1,
+"decision": "ACEPTADA",
+"masa_kg": 2.06496000931895,
+"metrica_MPa": 183.8654750736625,
+"max_xyz": [
+-18.61,
+-46.29,
+26.59
+],
+"analisis": "Optimizacion estructural evolutiva (ESO): se quitan las 3 celdas de 12 mm con menos tension del ultimo calculo (por debajo de 60 MPa en todos sus nodos) con huecos de forma pura que atraviesan la placa por su direccion mas fina. Margen antes del paso: 30 MPa. Ajustes: ajuste automatico: queda una lamina de 0.1 mm cerca de [6.8, 7.6, 9.0]; no trabaja, asi que se quita entera (4 zona(s)) | ajuste automatico: queda una lamina de 0.1 mm cerca de [14.1, 9.2, 15.9]; no trabaja, asi que se quita entera (3 zona(s)) | ajuste automatico: queda una lamina de 0.1 mm cerca de",
+"historial": "it 1: ACEPTADA [ESO, paso automatico del programa, no tuyo]: masa -15.4 g, 184.7 -> 183.9 MPa (maximo en [-18.61, -46.29, 26.59]). Recortes en: placa de 5 mm con normal X en (12; 7; 13); placa de 22 mm con normal X en (54; -19; 7); placa de 20 mm con normal Y en (57; -16; 19)",
+"cambios": [
+{
+"tipo": "restar",
+"formas": 10,
+"porque": "paso automatico ESO: la celda trabaja a 1 MPa de media y 10 MPa como maximo (limite 215); el material poco cargado apenas lleva carga y se puede quitar",
+"zona": "placa de 5 mm con normal X en (12; 7; 13)"
+},
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "paso automatico ESO: la celda trabaja a 1 MPa de media y 10 MPa como maximo (limite 215); el material poco cargado apenas lleva carga y se puede quitar",
+"zona": "placa de 22 mm con normal X en (54; -19; 7)"
+},
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "paso automatico ESO: la celda trabaja a 1 MPa de media y 11 MPa como maximo (limite 215); el material poco cargado apenas lleva carga y se puede quitar",
+"zona": "placa de 20 mm con normal Y en (57; -16; 19)"
 }
 ]
 }
