@@ -556,17 +556,24 @@ def pieza_de_partida(pieza_J, val, base_actual, log, ref):
                     s = go.aplicar(s, o, ref)
             ult = pasos[-1]
             stl = os.path.join(runs, d, "mejor_pieza.stl")
-            if (receta.get("reglas", 1) == REGLAS_VERSION and receta.get("condiciones", 1) != CONDICIONES_VERSION
-                    and os.path.exists(stl)):
-                # solo han cambiado las condiciones de calculo: se recalcula LA MISMA pieza (su STL es la malla exacta
-                # del solido), sin reaplicar los cambios (el reajuste con las zonas protegidas nuevas cambia la geometria)
+            if receta.get("reglas", 1) == REGLAS_VERSION and os.path.exists(stl):
+                # la pieza se toma de su STL (malla exacta del solido) y, si quito material en zonas que ahora estan
+                # protegidas, ese material se repone tal como estaba en la J. Si eso o las condiciones de calculo han
+                # cambiado, se recalcula antes de seguir (sin reajustar los cambios: eso alteraria la geometria)
                 import pyvista as pv
                 mm = pv.read(stl)
                 s2 = go.desde_malla(np.asarray(mm.points, float), np.asarray(mm.faces).reshape(-1, 4)[:, 1:])
                 if abs(go.masa_kg(s2) - ult["masa_kg"]) <= 0.0005:
-                    log(f"  la mejor pieza de {d} ({go.masa_kg(s2):.4f} kg) se calculo con condiciones antiguas (version "
-                        f"{receta.get('condiciones', 1)}); se recalcula tal cual con las condiciones identicas a Workbench J")
-                    return s2, None, None, pasos
+                    s3 = s2 + (pieza_J ^ ref.reservado)
+                    repuesto_g = (go.masa_kg(s3) - go.masa_kg(s2)) * 1000
+                    otras_cond = receta.get("condiciones", 1) != CONDICIONES_VERSION
+                    if repuesto_g > 0.05 or otras_cond:
+                        log(f"  la mejor pieza de {d} ({go.masa_kg(s2):.4f} kg)"
+                            + (f" se calculo con condiciones antiguas (version {receta.get('condiciones', 1)})" if otras_cond else "")
+                            + (f"{' y' if otras_cond else ''} habia quitado {repuesto_g:.1f} g en zonas ahora protegidas "
+                               f"(entorno de las franjas de apoyo y del bulon): se reponen como en la J" if repuesto_g > 0.05 else "")
+                            + f"; se recalcula ({go.masa_kg(s3):.4f} kg) con las condiciones identicas a Workbench J")
+                        return s3, None, None, pasos
             problema = None
             if abs(go.masa_kg(s) - ult["masa_kg"]) > 0.0005:
                 problema = f"no reproduce su masa ({go.masa_kg(s):.4f} frente a {ult['masa_kg']:.4f} kg)"
