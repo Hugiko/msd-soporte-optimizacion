@@ -1,5 +1,5 @@
 {
-"generado": "2026-12-16T21:25:14",
+"generado": "2026-12-16T21:31:52",
 "limite_MPa": 215.0,
 "J": {
 "masa_kg": 2.187,
@@ -7,29 +7,29 @@
 },
 "estado": {
 "en_marcha": true,
-"iteracion": 5,
+"iteracion": 7,
 "iteraciones": 60,
 "inicio": "2026-12-16_2104",
 "fase": "ESO: calculando con MAPDL",
-"actualizado": "2026-12-16T21:21:39",
+"actualizado": "2026-12-16T21:28:19",
 "masa_kg": 2.0646581369505803,
 "metrica_MPa": 191.08757382767595,
-"ultima_decision": "ACEPTADA"
+"ultima_decision": "DESCARTADA (supera 215 MPa) (ESO)"
 },
 "pieza": {
-"id": "2026-12-16_2104/004",
+"id": "2026-12-16_2104/007",
 "ejecucion": "2026-12-16_2104",
-"iteracion": 4,
-"masa_kg": 2.0646581369505803,
-"metrica_MPa": 191.08757382767595,
+"iteracion": 7,
+"masa_kg": 2.0605239766904595,
+"metrica_MPa": 196.25904430321208,
 "max_xyz": [
--18.48,
--46.03,
-26.65
+-18.57,
+-46.2,
+26.61
 ],
 "tiene_png": true,
-"nv": 15454,
-"nt": 31096,
+"nv": 15597,
+"nt": 31390,
 "caja": [
 [
 -41.4900016784668,
@@ -44,8 +44,8 @@
 ]
 },
 "resumen": {
-"vueltas": 65,
-"aceptadas": 37,
+"vueltas": 67,
+"aceptadas": 38,
 "descartadas": 11,
 "ejecuciones": 12
 },
@@ -892,42 +892,31 @@
 "zona": "centro (57; -56; 3) vm medio 0 MPa, max 15 MPa"
 }
 ]
-}
-],
-"vueltas": [
-{
-"ejecucion": "2026-12-14_2317",
-"iteracion": 2,
-"decision": "SIN CALCULO",
-"masa_kg": null,
-"metrica_MPa": null,
-"max_xyz": null,
-"analisis": "",
-"historial": "",
-"cambios": []
 },
 {
-"ejecucion": "2026-12-14_2328",
-"iteracion": 1,
+"ejecucion": "2026-12-16_2104",
+"iteracion": 7,
 "decision": "ACEPTADA",
-"masa_kg": 2.1390379196779428,
-"metrica_MPa": 190.40959594624948,
+"masa_kg": 2.0605239766904595,
+"metrica_MPa": 196.25904430321208,
 "max_xyz": [
--15.36,
--111.72,
-20.54
+-18.57,
+-46.2,
+26.61
 ],
-"analisis": "La operación propuesta no es válida debido a problemas con el techo de los huecos, que no cumplen con el requisito de tener un ángulo de 45 grados o más respecto a la horizontal. Para resolver esto, se debe ajustar la forma de los huecos, asegurando que atraviesen completamente la pieza o tengan un perfil en punta (como un rombo o una gota). En este caso, se propone un cambio en la forma de los huecos para cumplir con los requisitos de impresión 3D y garantizar que no se dejen capas finas que no se puedan mallar.",
-"historial": "it 1: ACEPTADA: masa -0.5 g. Porque de la IA: restar en Zonas de baja tensión (54, -61, 30), (58, -61, 23), (61, -61, 16), (15, -158, 12), (3, -162, 13), (6, 15, 13), (-6, 12, 17), (11, 9, 13) | porque: Estas zonas tienen tensiones bajas, lo que permite quitar material sin comprometer la integridad estructural. La carga no pasa por estas áreas, por lo que no afectan al camino de la carga. Los huecos se han ajustado para | espera -10 g y tension igual. PREDICCION frente a RESULTADO: masa: predijiste -10 g y el cambio real es -1 g; el material que quitas trabajaba a 5 MPa de media (maximo 13 MPa, 11 nodos); tension: esperabas 'igual' y ha ido asi ('igual': 190.3 -> 190.4 MPa, maximo en [-15.36, -111.72, 20.54]) Cambios quitados antes de calcular: ajuste automatico: alargar no bastaba; la forma se aleja 6.2 mm en la direccion [-1.0, -0.05, 0.0] de la cara problematica.",
+"analisis": "Optimizacion estructural evolutiva (ESO): se quitan las 1 celdas de 12 mm con menos tension del ultimo calculo (por debajo de 60 MPa en todos sus nodos) con huecos de forma pura que atraviesan la placa por su direccion mas fina. Margen antes del paso: 24 MPa. Ajustes: ajuste automatico: queda una lamina de 0.4 mm cerca de [21.5, -89.4, 5.9]; no trabaja, asi que se quita entera (3 zona(s)) | ajuste automatico: queda una lamina de 0.1 mm cerca de [31.8, -84.8, 1.8]; no trabaja, asi que se quita entera (3 zona(s)) | ajuste automatico: queda una lamina de 0.1 mm cerc",
+"historial": "it 7: ACEPTADA [ESO, paso automatico del programa, no tuyo]: masa -4.1 g, 191.1 -> 196.3 MPa (maximo en [-18.57, -46.2, 26.61]). Recortes en: placa de 6 mm con normal X en (28; -86; 7)",
 "cambios": [
 {
 "tipo": "restar",
-"formas": 8,
-"porque": "Estas zonas tienen tensiones bajas, lo que permite quitar material sin comprometer la integridad estructural. La carga no pasa por estas áreas, por lo que no afectan al camino de la carga. Los huecos se han ajustado para cumplir con el requisito de techo a 45 grados o más.",
-"zona": "Zonas de baja tensión (54, -61, 30), (58, -61, 23), (61, -61, 16), (15, -158, 12), (3, -162, 13), (6, 15, 13), (-6, 12, "
+"formas": 10,
+"porque": "paso automatico ESO: la celda trabaja a 1 MPa de media y 16 MPa como maximo (limite 215); el material poco cargado apenas lleva carga y se puede quitar",
+"zona": "placa de 6 mm con normal X en (28; -86; 7)"
 }
 ]
-},
+}
+],
+"vueltas": [
 {
 "ejecucion": "2026-12-14_2328",
 "iteracion": 2,
@@ -2249,6 +2238,58 @@
 "formas": 1,
 "porque": "paso automatico ESO: la celda trabaja a 2 MPa de media y 17 MPa como maximo (limite 215); el material poco cargado apenas lleva carga y se puede quitar",
 "zona": "placa de 12 mm con normal X en (52; -98; 7)"
+}
+]
+},
+{
+"ejecucion": "2026-12-16_2104",
+"iteracion": 6,
+"decision": "SIN CALCULO",
+"masa_kg": null,
+"metrica_MPa": null,
+"max_xyz": null,
+"analisis": "Las zonas con menor tensión (vm medio < 25 MPa) son candidatas ideales para aligerar la pieza sin comprometer su resistencia. La zona en [-8; 11; 12] tiene una tensión muy baja y un espesor de 6 mm, lo que sugiere que se puede reducir su masa quitando material sin afectar significativamente la estructura. Además, otras zonas como [-19; -148; 5] y [50; -52; 3] también son candidatas para aligeramiento, ya que tienen tensiones bajas y espesores moderados. La estrategia será quitar material en estas zonas para reducir la masa total de la pieza, siempre asegurando que las tensiones no superen el l",
+"historial": "",
+"cambios": [
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "Esta zona tiene una tensión muy baja y no está sometida a esfuerzos significativos. Al quitar material aquí, se reduce la masa sin afectar la resistencia de la pieza.",
+"zona": "centro (-8; 11; 12) vm medio 0 MPa, max 20 MPa"
+},
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "Esta zona tiene una tensión baja y un espesor moderado. Al quitar material aquí, se reduce la masa sin afectar significativamente la estructura.",
+"zona": "centro (-19; -148; 5) vm medio 1 MPa, max 31 MPa"
+},
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "Esta zona tiene una tensión baja y un espesor moderado. Al quitar material aquí, se reduce la masa sin afectar significativamente la estructura.",
+"zona": "centro (50; -52; 3) vm medio 1 MPa, max 17 MPa"
+}
+]
+},
+{
+"ejecucion": "2026-12-16_2104",
+"iteracion": 7,
+"decision": "ACEPTADA",
+"masa_kg": 2.0605239766904595,
+"metrica_MPa": 196.25904430321208,
+"max_xyz": [
+-18.57,
+-46.2,
+26.61
+],
+"analisis": "Optimizacion estructural evolutiva (ESO): se quitan las 1 celdas de 12 mm con menos tension del ultimo calculo (por debajo de 60 MPa en todos sus nodos) con huecos de forma pura que atraviesan la placa por su direccion mas fina. Margen antes del paso: 24 MPa. Ajustes: ajuste automatico: queda una lamina de 0.4 mm cerca de [21.5, -89.4, 5.9]; no trabaja, asi que se quita entera (3 zona(s)) | ajuste automatico: queda una lamina de 0.1 mm cerca de [31.8, -84.8, 1.8]; no trabaja, asi que se quita entera (3 zona(s)) | ajuste automatico: queda una lamina de 0.1 mm cerc",
+"historial": "it 7: ACEPTADA [ESO, paso automatico del programa, no tuyo]: masa -4.1 g, 191.1 -> 196.3 MPa (maximo en [-18.57, -46.2, 26.61]). Recortes en: placa de 6 mm con normal X en (28; -86; 7)",
+"cambios": [
+{
+"tipo": "restar",
+"formas": 10,
+"porque": "paso automatico ESO: la celda trabaja a 1 MPa de media y 16 MPa como maximo (limite 215); el material poco cargado apenas lleva carga y se puede quitar",
+"zona": "placa de 6 mm con normal X en (28; -86; 7)"
 }
 ]
 }

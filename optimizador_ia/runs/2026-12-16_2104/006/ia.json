@@ -1,0 +1,86 @@
+{
+ "analisis": "Las zonas con menor tensión (vm medio < 25 MPa) son candidatas ideales para aligerar la pieza sin comprometer su resistencia. La zona en [-8; 11; 12] tiene una tensión muy baja y un espesor de 6 mm, lo que sugiere que se puede reducir su masa quitando material sin afectar significativamente la estructura. Además, otras zonas como [-19; -148; 5] y [50; -52; 3] también son candidatas para aligeramiento, ya que tienen tensiones bajas y espesores moderados. La estrategia será quitar material en estas zonas para reducir la masa total de la pieza, siempre asegurando que las tensiones no superen el límite de 215 MPa.",
+ "operaciones": [
+  {
+   "tipo": "restar",
+   "formas": [
+    {
+     "forma": "cilindro",
+     "centro": [
+      -8,
+      11,
+      12
+     ],
+     "eje": [
+      0,
+      0,
+      1
+     ],
+     "radio": 3,
+     "altura": 12
+    }
+   ],
+   "zona": "centro (-8; 11; 12) vm medio 0 MPa, max 20 MPa",
+   "porque": "Esta zona tiene una tensión muy baja y no está sometida a esfuerzos significativos. Al quitar material aquí, se reduce la masa sin afectar la resistencia de la pieza.",
+   "efecto_esperado": {
+    "masa_g": -0.3,
+    "tension": "igual",
+    "explicacion": "El material quitado trabajaba a 0 MPa de media (maximo 1 MPa, 24 nodos)."
+   }
+  },
+  {
+   "tipo": "restar",
+   "formas": [
+    {
+     "forma": "cilindro",
+     "centro": [
+      -19,
+      -148,
+      5
+     ],
+     "eje": [
+      0,
+      0,
+      1
+     ],
+     "radio": 4,
+     "altura": 8
+    }
+   ],
+   "zona": "centro (-19; -148; 5) vm medio 1 MPa, max 31 MPa",
+   "porque": "Esta zona tiene una tensión baja y un espesor moderado. Al quitar material aquí, se reduce la masa sin afectar significativamente la estructura.",
+   "efecto_esperado": {
+    "masa_g": -0.2,
+    "tension": "igual",
+    "explicacion": "El material quitado trabajaba a 1 MPa de media (maximo 31 MPa, 24 nodos)."
+   }
+  },
+  {
+   "tipo": "restar",
+   "formas": [
+    {
+     "forma": "cilindro",
+     "centro": [
+      50,
+      -52,
+      3
+     ],
+     "eje": [
+      0,
+      0,
+      1
+     ],
+     "radio": 3,
+     "altura": 80
+    }
+   ],
+   "zona": "centro (50; -52; 3) vm medio 1 MPa, max 17 MPa",
+   "porque": "Esta zona tiene una tensión baja y un espesor moderado. Al quitar material aquí, se reduce la masa sin afectar significativamente la estructura.",
+   "efecto_esperado": {
+    "masa_g": -0.1,
+    "tension": "igual",
+    "explicacion": "El material quitado trabajaba a 1 MPa de media (maximo 17 MPa, 24 nodos)."
+   }
+  }
+ ]
+}
