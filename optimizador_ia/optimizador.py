@@ -20,6 +20,7 @@ sys.path.insert(0, os.path.join(RAIZ, "scripts"))
 import evaluador as ev            # noqa: E402
 import geometria_ops as go        # noqa: E402
 import vision                     # noqa: E402
+import automatico                 # noqa: E402
 
 MODELO = "qwen3:14b"
 OLLAMA = "http://127.0.0.1:11434"
@@ -30,6 +31,11 @@ RUIDO_MPA = 8.0                                      # ruido de la metrica entre
 G_POR_MPA = 2.0                                      # si baja la tension, se acepta que la masa suba hasta 2 g por MPa ganado
 MAX_MASA_POR_TENSION_G = 40.0                        # ... con un tope de 40 g por paso
 MARGEN_FINA = 10.0                                   # a menos de 10 MPa del limite se confirma con malla fina
+MARGEN_AUTO = 12.0                                   # pasos automaticos (ESO, amplificacion) solo con mas margen que esto
+ESO_K0 = 3                                           # celdas que quita el primer paso ESO
+ESO_K_MAX = 12                                       # ... y como mucho (se dobla tras cada paso aceptado)
+ESO_PAUSA = 3                                        # vueltas de IA sin ESO cuando ESO no encuentra nada o falla el calculo
+AMPL_MAX = 3                                         # ampliaciones seguidas de un mismo recorte
 
 RESUMEN_FISICO = """PIEZA: soporte de acero S235 (E = 210 GPa, nu = 0,3, densidad 7850 kg/m3) impreso/fabricado en una pieza.
 Ejes: Z hacia arriba, la cara de apoyo es el plano z = 0 (base). Unidades: mm, N, MPa.
@@ -984,6 +990,10 @@ def main():
     ap.add_argument("--modelo", default=None, help="modelo de Ollama que propone (por defecto MODELO)")
     ap.add_argument("--sin-herramientas", dest="herramientas", action="store_false",
                     help="la IA propone sin poder medir ni probar cambios antes")
+    ap.add_argument("--sin-eso", dest="eso", action="store_false",
+                    help="sin el paso automatico ESO (quitar el material menos cargado sin preguntar a la IA)")
+    ap.add_argument("--sin-ampliar", dest="ampliar", action="store_false",
+                    help="sin la ampliacion automatica de los recortes aceptados")
     ap.add_argument("--desde-J", dest="desde_J", action="store_true",
                     help="empezar de la pieza J en vez de continuar desde la mejor pieza de la ejecucion anterior")
     a = ap.parse_args()
@@ -1074,6 +1084,135 @@ def main():
         errores_seguidos = 0
         resultados_g = []          # masa ganada por iteracion calculada (para ver si los recortes se agotan)
         tipos_usados = []          # tipos de operacion de cada propuesta calculada
+        # pasos automaticos sin IA (automatico.py): ESO y amplificacion de los recortes aceptados
+        eso = dict(k=ESO_K0, pausa=0, vetadas=set(), tam=10.0, activo=a.eso)
+        ampl = dict(ops=None, veces=0)
+
+        def calcular_auto(nuevo, ops, etiqueta, analisis):
+            """Calcula una pieza generada por un paso automatico y decide (mismo criterio que las propuestas de la IA)."""
+            nonlocal actual, n
+            m0 = actual["metricas"]
+            n += 1
+            it = os.path.join(base, f"{n:03d}")
+            os.makedirs(it, exist_ok=True)
+            prop = dict(analisis=analisis, operaciones=ops, automatico=etiqueta)
+            json.dump(prop, open(os.path.join(it, "ia.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+            dm_prev = (go.masa_kg(nuevo) - m0["masa_cad_kg"]) * 1000
+            log(f"=== Iteracion {n} ({etiqueta}, sin IA): pieza actual {m0['masa_cad_kg']:.4f} kg, {m0['metrica_MPa']:.1f} MPa; "
+                f"{len(ops)} recorte(s), {dm_prev:+.1f} g")
+            log.bloque(f"PASO AUTOMATICO: {etiqueta}", analisis + "\n" + "\n".join(f"- {o.get('zona', '')}" for o in ops), "36")
+            step = os.path.join(it, "pieza.stl")
+            go.a_polydata(nuevo).save(step)
+            guardar_estado(iteracion=n, fase=f"{etiqueta}: calculando con MAPDL")
+            avisos.app_estado(n, go.masa_kg(nuevo), m0["metrica_MPa"], f"{etiqueta}: calculando")
+            while ansys_ocupado():
+                log("  Ansys esta abierto: se espera a que se cierre para calcular (licencia de una sesion)")
+                time.sleep(60)
+            try:
+                m = ev.evaluar(nuevo, os.path.join(it, "calculo"), logfile=log.path)
+                carpeta_calc = os.path.join(it, "calculo")
+                if m["metrica_MPa"] <= ev.LIMITE and ev.LIMITE - m["metrica_MPa"] < MARGEN_FINA:
+                    log("  cerca del limite: confirmacion con malla fina")
+                    m = ev.evaluar(nuevo, os.path.join(it, "calculo_fino"), fina=True, punto_max=m["candidatos_xyz"], logfile=log.path)
+                    carpeta_calc = os.path.join(it, "calculo_fino")
+            except Exception as e:
+                log(f"  fallo del calculo: {e}")
+                json.dump(dict(decision="FALLO DEL CALCULO", historial=f"it {n} ({etiqueta}): fallo del calculo"),
+                          open(os.path.join(it, "decision.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+                return False, None
+            img = ev.imagen(carpeta_calc, f"Iteracion {n} ({etiqueta})", os.path.join(it, "vonmises.png"))
+            json.dump(m, open(os.path.join(it, "metricas.json"), "w"), indent=1)
+            dm = m["masa_cad_kg"] - m0["masa_cad_kg"]
+            acepta = m["metrica_MPa"] <= ev.LIMITE and dm * 1000 < -0.1
+            decision = "ACEPTADA" if acepta else ("DESCARTADA (supera 215 MPa)" if m["metrica_MPa"] > ev.LIMITE else "DESCARTADA")
+            log(f"  {decision}: {m['masa_cad_kg']:.4f} kg ({dm * 1000:+.1f} g), {m['metrica_MPa']:.1f} MPa (maximo en {m['max_xyz']})")
+            texto_h = (f"it {n}: {decision} [{etiqueta}, paso automatico del programa, no tuyo]: masa {dm * 1000:+.1f} g, "
+                       f"{m0['metrica_MPa']:.1f} -> {m['metrica_MPa']:.1f} MPa (maximo en {m['max_xyz']}). Recortes en: "
+                       + "; ".join(str(o.get("zona", "")) for o in ops)[:400])
+            historial.append(texto_h)
+            if acepta:
+                actual = dict(solido=nuevo, carpeta=carpeta_calc, metricas=m, n=n)
+                shutil.copy(step, os.path.join(base, "mejor_pieza.stl"))
+                receta.append(dict(ejecucion=fecha, iteracion=n, operaciones=ops, masa_kg=m["masa_cad_kg"], metrica_MPa=m["metrica_MPa"],
+                                   automatico=etiqueta))
+                json.dump(dict(partida="pieza J (Workbench SYS-9)", reglas=REGLAS_VERSION, pasos=receta),
+                          open(os.path.join(base, "mejor_receta.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+            json.dump(dict(decision=decision, historial=texto_h), open(os.path.join(it, "decision.json"), "w", encoding="utf-8"),
+                      indent=1, ensure_ascii=False)
+            memoria.guardar(n, m0["masa_cad_kg"], prop, texto_h[:700])
+            campos = [dict(name="Masa", value=f"{m['masa_cad_kg']:.4f} kg ({dm * 1000:+.1f} g)", inline=True),
+                      dict(name="Métrica", value=f"{m['metrica_MPa']:.1f} MPa", inline=True),
+                      dict(name="Decisión", value=decision, inline=True)]
+            avisos.iteracion(f"Iteracion {n} ({etiqueta}): {decision}", 0x1A9850 if acepta else 0xD73027, campos,
+                             f"**Paso automatico (sin IA):** {analisis[:900]}\n**Recortes:** " +
+                             "; ".join(str(o.get("zona", "")) for o in ops)[:900], img)
+            mm = actual["metricas"]
+            avisos.app_estado(n, mm["masa_cad_kg"], mm["metrica_MPa"], f"Iteracion {n} ({etiqueta}): {decision}", img)
+            github.subir(f"Optimizador IA {fecha}, iteracion {n} ({etiqueta}): {decision.split(' (')[0].lower()}, "
+                         f"{mm['masa_cad_kg']:.4f} kg, {mm['metrica_MPa']:.1f} MPa")
+            guardar_estado(masa_kg=mm["masa_cad_kg"], metrica_MPa=mm["metrica_MPa"], ultima_decision=f"{decision} ({etiqueta})")
+            return acepta, m
+
+        def preparar_ampliacion(ops, metrica):
+            """Tras aceptar un recorte con margen, la siguiente vuelta prueba el mismo recorte mas grande."""
+            ok = (a.ampliar and ops and all(isinstance(o, dict) and o.get("tipo") == "restar" for o in ops)
+                  and ev.LIMITE - metrica > MARGEN_AUTO)
+            ampl.update(ops=ops if ok else None, veces=ampl["veces"] if ok else 0)
+
+        def paso_automatico():
+            """Hace un paso automatico si toca. Devuelve True si ha gastado una iteracion."""
+            m0 = actual["metricas"]
+            margen = ev.LIMITE - m0["metrica_MPa"]
+            # 1. amplificacion del ultimo recorte aceptado
+            if ampl["ops"] is not None and ampl["veces"] < AMPL_MAX:
+                ops_prev, ampl["ops"] = ampl["ops"], None
+                guardar_estado(iteracion=n + 1, fase="amplificacion automatica: preparando")
+                r = automatico.ampliar(actual["solido"], ops_prev, ref)
+                if r is not None:
+                    nuevo, ops = r
+                    ampl["veces"] += 1
+                    acepta, m = calcular_auto(nuevo, ops, "amplificacion",
+                                              f"El recorte anterior se acepto con {margen:.0f} MPa de margen: se prueba el mismo con la "
+                                              f"seccion {automatico.F_AMPLIAR:.1f} veces mayor (busqueda en linea, intento {ampl['veces']}).")
+                    if acepta:
+                        preparar_ampliacion(ops, m["metrica_MPa"])
+                    else:
+                        ampl["veces"] = 0
+                    return True
+                ampl["veces"] = 0
+            # 2. ESO: quitar el material menos cargado
+            if not eso["activo"] or margen <= MARGEN_AUTO:
+                return False
+            if eso["pausa"] > 0:
+                eso["pausa"] -= 1
+                return False
+            guardar_estado(iteracion=n + 1, fase="ESO: buscando el material menos cargado")
+            nuevo, ops, claves, notas = automatico.candidatos_eso(actual["solido"], actual["carpeta"], ref, eso["vetadas"],
+                                                                  eso["k"], eso["tam"], log=log)
+            if not ops:
+                log(f"  ESO: no quedan celdas poco cargadas donde quepa un hueco; se deja a la IA ({ESO_PAUSA} vueltas)")
+                eso["pausa"] = ESO_PAUSA
+                return False
+            acepta, m = calcular_auto(
+                nuevo, ops, "ESO",
+                f"Optimizacion estructural evolutiva (ESO): se quitan las {len(ops)} celdas de 12 mm con menos tension del "
+                f"ultimo calculo (por debajo de {automatico.VM_MAX_CELDA:.0f} MPa en todos sus nodos) con huecos de forma pura "
+                f"que atraviesan la placa por su direccion mas fina. Margen antes del paso: {margen:.0f} MPa."
+                + (f" Ajustes: {' | '.join(notas)[:300]}" if notas else ""))
+            if acepta:
+                eso["k"] = min(eso["k"] * 2, ESO_K_MAX)
+                preparar_ampliacion(ops, m["metrica_MPa"])
+            elif m is None:
+                eso["pausa"] = ESO_PAUSA
+            elif len(ops) == 1:
+                eso["vetadas"].update(claves)          # ni solo: esa celda no se puede quitar
+                eso["k"] = ESO_K0
+            else:
+                eso["k"] = max(1, len(ops) // 2)       # tasa evolutiva: la mitad de celdas en el siguiente paso
+            if not acepta:
+                eso["pausa"] = max(eso["pausa"], 1)    # entre dos intentos fallidos de ESO, una vuelta de la IA
+            return True
+
         while True:
             # una excepcion inesperada en una iteracion no para la optimizacion: se apunta, se espera y se sigue
             # (si falla 3 veces seguidas, algo va mal de verdad y se para)
@@ -1085,6 +1224,13 @@ def main():
                         log("Tiempo maximo alcanzado"); break
                     if sin_mejora >= a.sin_mejora:
                         log(f"{sin_mejora} iteraciones seguidas sin mejora"); break
+                    try:
+                        if paso_automatico():
+                            continue
+                    except Exception:
+                        # un fallo del paso automatico no para nada: se apaga un rato y sigue la IA
+                        log("  fallo del paso automatico; se deja a la IA unas vueltas:\n" + traceback.format_exc()[-1500:])
+                        eso["pausa"], ampl["ops"] = ESO_PAUSA, None
                     n += 1
                     it = os.path.join(base, f"{n:03d}")
                     os.makedirs(it, exist_ok=True)
@@ -1275,6 +1421,9 @@ def main():
                     # la pieza aceptada se guarda ANTES de lo lento (lecciones, Discord): si se corta aqui, no se pierde
                     if acepta:
                         actual = dict(solido=nuevo, carpeta=carpeta_calc, metricas=m, n=n)
+                        if baja_masa:
+                            preparar_ampliacion(prop["operaciones"], m["metrica_MPa"])
+                        eso["pausa"] = 0          # pieza nueva, campo de tensiones nuevo: ESO vuelve a mirar
                         shutil.copy(step, os.path.join(base, "mejor_pieza.stl"))
                         receta.append(dict(ejecucion=fecha, iteracion=n, operaciones=prop["operaciones"], masa_kg=m["masa_cad_kg"], metrica_MPa=m["metrica_MPa"]))
                         json.dump(dict(partida="pieza J (Workbench SYS-9)", reglas=REGLAS_VERSION, pasos=receta), open(os.path.join(base, "mejor_receta.json"), "w", encoding="utf-8"),

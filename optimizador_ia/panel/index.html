@@ -96,7 +96,7 @@ footer { margin-top: 24px; color: var(--ink2); font-size: 13px; }
   <header>
     <div>
       <h1>Soporte 6 · optimizador con IA local</h1>
-      <div class="sub">Qwen 3 (14B) propone cambios de diseño · MAPDL los calcula · todo automático · MSD, Universidad de Zaragoza</div>
+      <div class="sub">Qwen 3 (14B) propone cambios de diseño · pasos automáticos ESO quitan el material menos cargado · MAPDL lo calcula · todo automático · MSD, Universidad de Zaragoza</div>
     </div>
     <div>
       <span id="estado" class="pill"><span class="dot"></span><span id="estado-txt">Cargando…</span></span>
@@ -135,7 +135,7 @@ footer { margin-top: 24px; color: var(--ink2); font-size: 13px; }
   <section class="dos">
     <div class="card box">
       <h2>Últimas vueltas</h2>
-      <p class="hint">Lo que propuso Qwen y lo que decidió el cálculo.</p>
+      <p class="hint">Lo que propuso Qwen (o el paso automático ESO / ampliación) y lo que decidió el cálculo.</p>
       <div class="lista" id="vueltas"></div>
     </div>
     <div class="card box">
@@ -345,6 +345,7 @@ async function refrescar() {
     const ok = (v.decision || "").startsWith("ACEPTADA"), no = (v.decision || "").startsWith("DESCARTADA");
     const cambios = (v.cambios || []).map((c) => `<li><b>${esc(c.tipo)}</b> (${c.formas} forma${c.formas === 1 ? "" : "s"}) ${c.zona ? "· " + esc(c.zona) : ""}${c.porque ? " — " + esc(c.porque) : ""}</li>`).join("");
     return `<div class="vuelta"><div class="cab"><b>${esc(v.ejecucion)} · it ${v.iteracion}</b>
+      <span class="badge">${v.automatico ? "automático: " + esc(v.automatico) : "Qwen"}</span>
       <span class="badge ${ok ? "ok" : no ? "no" : ""}">${esc((v.decision || "").toLowerCase())}</span>
       ${v.masa_kg != null ? `<span>${fmt(v.masa_kg, 4)} kg</span><span>${fmt(v.metrica_MPa, 1)} MPa</span>` : "<span>sin calcular</span>"}</div>
       ${v.analisis ? `<p>${esc(v.analisis)}</p>` : ""}${cambios ? `<ul>${cambios}</ul>` : ""}</div>`;

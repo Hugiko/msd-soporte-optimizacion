@@ -68,6 +68,7 @@ def _vueltas():
                         masa_kg=m.get("masa_cad_kg") if m else None, metrica_MPa=m.get("metrica_MPa") if m else None,
                         max_xyz=m.get("max_xyz") if m else None,
                         analisis=(ia.get("analisis") or "")[:600] if isinstance(ia, dict) else "",
+                        automatico=(ia.get("automatico") or "") if isinstance(ia, dict) else "",
                         historial=(dec.get("historial") or "")[:900])
             ops = ia.get("operaciones") if isinstance(ia, dict) else None
             if isinstance(ops, list):
