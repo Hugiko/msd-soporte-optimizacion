@@ -555,6 +555,18 @@ def pieza_de_partida(pieza_J, val, base_actual, log, ref):
                 for o in p["operaciones"]:
                     s = go.aplicar(s, o, ref)
             ult = pasos[-1]
+            stl = os.path.join(runs, d, "mejor_pieza.stl")
+            if (receta.get("reglas", 1) == REGLAS_VERSION and receta.get("condiciones", 1) != CONDICIONES_VERSION
+                    and os.path.exists(stl)):
+                # solo han cambiado las condiciones de calculo: se recalcula LA MISMA pieza (su STL es la malla exacta
+                # del solido), sin reaplicar los cambios (el reajuste con las zonas protegidas nuevas cambia la geometria)
+                import pyvista as pv
+                mm = pv.read(stl)
+                s2 = go.desde_malla(np.asarray(mm.points, float), np.asarray(mm.faces).reshape(-1, 4)[:, 1:])
+                if abs(go.masa_kg(s2) - ult["masa_kg"]) <= 0.0005:
+                    log(f"  la mejor pieza de {d} ({go.masa_kg(s2):.4f} kg) se calculo con condiciones antiguas (version "
+                        f"{receta.get('condiciones', 1)}); se recalcula tal cual con las condiciones identicas a Workbench J")
+                    return s2, None, None, pasos
             problema = None
             if abs(go.masa_kg(s) - ult["masa_kg"]) > 0.0005:
                 problema = f"no reproduce su masa ({go.masa_kg(s):.4f} frente a {ult['masa_kg']:.4f} kg)"
