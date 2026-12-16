@@ -1,0 +1,50 @@
+{
+ "analisis": "En la zona con coordenadas (55; -90; 24), se observa que hay material con un espesor de 3 mm en dirección X, lo que sugiere que podría ser un buen candidato para aligerar la pieza. Además, en la zona (56; -95; 3), se encuentra material con un espesor de 5 mm en dirección Y, lo que también indica una posibilidad de reducción de masa. Estas zonas tienen un bajo estado de tensión, por lo que es adecuado eliminar material sin comprometer la integridad de la pieza. La estrategia propuesta es restar material en estas zonas para reducir la masa sin afectar significativamente la tensión.",
+ "operaciones": [
+  {
+   "tipo": "restar",
+   "formas": [
+    {
+     "forma": "extrusion",
+     "origen": [
+      56,
+      -95,
+      3
+     ],
+     "normal": [
+      0,
+      1,
+      0
+     ],
+     "eje_x": [
+      1,
+      0,
+      0
+     ],
+     "puntos": [
+      [
+       0,
+       0
+      ],
+      [
+       5,
+       0
+      ],
+      [
+       0,
+       5
+      ]
+     ],
+     "profundidad": 5
+    }
+   ],
+   "zona": "centro (56; -95; 3) vm medio 0 MPa, max 10 MPa; material X 54..58 (5 mm), Y -113..-91 (23 mm), Z 0..7 (7 mm); es una placa de 5 mm de espesor con normal X; un hueco pasante segun X cabe en Y -113..-91 y Z 0..7 (la placa entera)",
+   "porque": "Esta zona tiene un bajo estado de tensión, por lo que es adecuado eliminar material sin comprometer la integridad de la pieza.",
+   "efecto_esperado": {
+    "masa_g": -0.5,
+    "tension": "igual",
+    "explicacion": "Se espera que la masa disminuya en 0.5 g sin que la tensión aumente significativamente."
+   }
+  }
+ ]
+}

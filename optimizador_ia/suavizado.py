@@ -20,6 +20,7 @@ R_ABRIR = 1.0        # mm: quita picos y aristas mas finas que ~2 mm (las parede
 R_CERRAR = 2.0       # mm: radio de acuerdo de las esquinas entrantes
 H = 0.25             # mm: tamano del voxel
 CELDA = 30.0         # mm: tamano de las cajas locales
+Z_MIN = 2.5          # mm: por debajo no se toca (apoyo)
 
 
 def _gota_esferas(r, signo, h):
@@ -28,7 +29,7 @@ def _gota_esferas(r, signo, h):
     out = []
     for t in (0.0, 0.2, 0.4, 0.6, 0.8):
         rk = r * (1 - t)
-        dz = signo * (r * 2 ** 0.5 * t)       # centro de la esfera: el cono de 45 grados es tangente a todas
+        dz = signo * (r * 1.6 * t)            # punta a 1,6 r: lados a ~51 grados (margen sobre los 45 imprimibles)
         out.append((int(round(dz / h)), max(rk, h)))
     return out
 
@@ -141,6 +142,8 @@ def suavizar(M, base, ref=None, r_abrir=R_ABRIR, r_cerrar=R_CERRAR, h=H, log=Non
         mb = int(np.ceil(2 * rmax / h))
         borde[mb:-mb, mb:-mb, mb:-mb] = True
         zona = cerca & borde
+        # la zona de apoyo (z < 2,5) no se toca: cambiaria la cara de apoyo y sus aristas de abajo serian techos
+        zona &= (ax[2] > Z_MIN).reshape(1, 1, -1)
         quitar = dentro & ~abierto & zona
         poner = cerrado & ~dentro & zona
         if ref is not None and (quitar.any() or poner.any()):
@@ -189,7 +192,12 @@ def suavizar(M, base, ref=None, r_abrir=R_ABRIR, r_cerrar=R_CERRAR, h=H, log=Non
         R = R + (Pn ^ caja)
     import geometria_ops as go
     if go.n_superficies(R) > 1:
-        R = go._limpiar_sueltos(R, ref)
+        # restos numericos de las operaciones booleanas (cascaras casi sin volumen) y trozos sueltos: se queda el
+        # cuerpo principal (las cavidades cerradas se rellenan)
+        partes = sorted(R.decompose(), key=lambda q: -q.volume())
+        R = partes[0]
+        if go.n_superficies(R) > 1:
+            R = go._limpiar_sueltos(R, ref)
     v2 = R.volume()
     rho = 7.85e-3
     if log:
