@@ -4737,3 +4737,431 @@ CAMBIO 1: restar
 - Restar cilindro en (-15, -112, 4) radio 2.55 altura 2 reduce masa -0.2 g pero sube tensión a 186.5 MPa en [-14.53, -92.69, 30.6] (vm medio 34 MPa)
 
 [20:08:06] === Iteracion 15: pieza actual 2.1063 kg, 183.4 MPa
+[20:08:07]   vision: 4 vistas del mapa de tensiones en C:\Users\hugof\Desktop\Universidad\MSD\Trabajo\optimizador_ia\runs\2026-12-16_1331\015\vision
+[20:08:10]   GitHub: subido (Optimizador IA 2026-12-16_1331, iteracion 14: aceptada, 2.1063 kg, 183.4 MPa)
+----- Lo que ve qwen3-vl:8b-instruct en el mapa de tensiones
+En la vista frontal, las zonas rojas y amarillas están en las orejetas superiores (x≈40-60, y≈-20, z≈40-60) y en el centro del cuerpo (x≈-100, y≈-100, z≈30-50). En la vista trasera, las zonas rojas se concentran en las orejetas traseras (x≈-100, y≈-20, z≈40-60). Las zonas azules son las partes más gruesas y alejadas de las orejetas, como los laterales y la base (x≈-160 a -100, y≈-120 a -20, z≈0-20). La carga parece pasar desde las orejetas hacia la base a través de los ejes centrales y los puntos de unión, mostrando tensiones altas en las orejetas y disminuyendo hacia la base.
+
+[20:08:22]   Lo que ve qwen3-vl:8b-instruct en el mapa de tensiones: respuesta en 15 s (prompt de 4525 tokens de 8192)
+
+----- LECCIONES QUE LEE QWEN EN ESTA ITERACION ------------------------------
+- Restar extrusion en (-15, 0, 7) hacia (1, 0, 0) prof 7 perfil 3x7x7 mm reduce masa -0.4 g pero sube tensión a 183.4 MPa en [-14.45, -56.34, 31.3] (vm medio 37 MPa)
+- Restar cilindro en (-19, -157, 2) radio 5 altura 10 reduce masa -4.7 g y baja tensión a 172.4 MPa en [24.0, -137.45, 19.69] (vm medio 186.5 MPa)
+- Evitar restar material en zonas cercanas a puntos de alta tensión, como en [-13.83, -92.67, 30.91] donde la tensión subió a 180.6 MPa al quitar material que trabajaba a 19 MPa
+- Restar cilindro en (-10, -156, 3) radio 4 altura 6 reduce masa -0.3 g y mantiene tensión en 173.8 MPa en zona con vm medio 19 MPa
+- Restar cilindro en (60, -89, 12) radio 4 altura 22 reduce masa -0.9 g y mantiene tensión en 171.0 MPa en zona con vm medio 19 MPa
+- Restar cilindro en (65, -31, 3) radio 4 altura 22 reduce masa -0.9 g y mantiene tensión en 171.0 MPa en zona con vm medio 19 MPa
+- Restar cilindro en (-3, 17, 19) radio 4 altura 22 reduce masa -0.9 g y mantiene tensión en 171.0 MPa en zona con vm medio 19 MPa
+- Sumar extrusion en (-15, -112, 21) hacia (0, 0, 1) prof 10 perfil 6x8 mm aumenta masa +15.2 g y reduce tensión en zona con vm medio 180.6 MPa
+- Restar cilindro en (-15, -112, 15) radio 1.87 altura 20 reduce masa -2.2 g pero sube tensión a 183.8 MPa en [-14.45, -56.34, 31.3] (vm medio 30 MPa)
+- Restar cilindro en (-15, -112, 4) radio 2.55 altura 2 reduce masa -0.2 g pero sube tensión a 186.5 MPa en [-14.53, -92.69, 30.6] (vm medio 34 MPa)
+
+
+----- LO QUE SE LE MANDA A QWEN EN LA ITERACION 15 --------------------------
+ESTADO ACTUAL: masa 2.1063 kg, metrica 183.4 MPa (margen 31.6 MPa) con el maximo en [-14.45, -56.34, 31.3].
+Caja envolvente actual: X -41.5..67.3, Y -162.9..16.8, Z -0.0..64.8 mm.
+Taladros de perno (eje vertical, radio ~5,2): 1: (0.0; 0.0) asiento a z = 7.9; 2: (52.0; 1.6) asiento a z = 17.9; 3: (0.0; -148.1) asiento a z = 7.9; 4: (38.1; -147.0) asiento a z = 17.9.
+Orificios del bulon (radio 9,56, eje (-0,03; 1; 0)): centros (-21,4; -60,4; 44,7) y (-20,5; -89,0; 44,7); las orejetas de 6,4 mm de espesor rodean esos orificios.
+ZONAS QUE MAS TRABAJAN (tension alta: cuidado al quitar material aqui):
+- centro (-15; -59; 26) vm medio 14 MPa, max 183 MPa; material X -32..33 (64 mm), Y -65..-52 (13 mm), Z 22..38 (16 mm); es una placa de 13 mm de espesor con normal Y; un hueco pasante segun Y cabe en X -32..33 y Z 22..38 (la placa entera)
+- centro (-20; -90; 25) vm medio 15 MPa, max 167 MPa; material X -30..-7 (23 mm), Y -120..-85 (35 mm), Z 3..35 (32 mm); es una placa de 23 mm de espesor con normal X; un hueco pasante segun X cabe en Y -120..-85 y Z 3..35 (la placa entera)
+- centro (-19; -115; 25) vm medio 6 MPa, max 164 MPa; material X -22..1 (24 mm), Y -120..-85 (35 mm), Z 13..31 (18 mm); es una placa de 18 mm de espesor con normal Z; un hueco pasante segun Z cabe en X -22..1 y Y -120..-85 (la placa entera); OJO, cerca esta el perno 3 en (0; -148): su macizo (r 13,5 mm en los pernos 1 y 3, 17 mm en los 2 y 4) esta protegido y lo que cortes dentro no quita nada
+- centro (-2; -88; 50) vm medio 18 MPa, max 158 MPa; material X -13..25 (38 mm), Y -92..-85 (8 mm), Z 25..58 (33 mm); es una placa de 8 mm de espesor con normal Y; un hueco pasante segun Y cabe en X -13..25 y Z 25..58 (la placa entera)
+- centro (-8; -60; 51) vm medio 19 MPa, max 157 MPa; material X -14..21 (36 mm), Y -64..-56 (8 mm), Z 25..59 (34 mm); es una placa de 8 mm de espesor con normal Y; un hueco pasante segun Y cabe en X -14..21 y Z 25..59 (la placa entera)
+- centro (-13; -40; 26) vm medio 11 MPa, max 157 MPa; material X -21..-4 (17 mm), Y -44..-18 (27 mm), Z 22..29 (7 mm); es una placa de 7 mm de espesor con normal Z; un hueco pasante segun Z cabe en X -21..-4 y Y -44..-18 (la placa entera)
+- centro (-8; -60; 52) vm medio 16 MPa, max 157 MPa; material X -16..17 (32 mm), Y -64..-56 (8 mm), Z 25..60 (35 mm); es una placa de 8 mm de espesor con normal Y; un hueco pasante segun Y cabe en X -16..17 y Z 25..60 (la placa entera)
+- centro (-1; -89; 30) vm medio 11 MPa, max 155 MPa; material X -34..37 (71 mm), Y -106..-81 (25 mm), Z 25..58 (33 mm); es una placa de 25 mm de espesor con normal Y; un hueco pasante segun Y cabe en X -34..37 y Z 25..58 (la placa entera)
+ZONAS QUE MENOS TRABAJAN (vm medio < 25 MPa, candidatas a aligerar):
+- centro (-8; 11; 12) vm medio 0 MPa, max 21 MPa; material X -8..8 (16 mm), Y 8..13 (6 mm), Z 0..12 (12 mm); es una placa de 6 mm de espesor con normal Y; un hueco pasante segun Y cabe en X -8..8 y Z 0..12 (la placa entera); OJO, cerca esta el perno 1 en (0; 0): su macizo (r 13,5 mm en los pernos 1 y 3, 17 mm en los 2 y 4) esta protegido y lo que cortes dentro no quita nada
+- centro (-20; -148; 4) vm medio 0 MPa, max 23 MPa; material X -24..-5 (18 mm), Y -152..-135 (17 mm), Z 1..9 (8 mm); es una placa de 8 mm de espesor con normal Z; un hueco pasante segun Z cabe en X -24..-5 y Y -152..-135 (la placa entera); OJO, cerca esta el perno 3 en (0; -148): su macizo (r 13,5 mm en los pernos 1 y 3, 17 mm en los 2 y 4) esta protegido y lo que cortes dentro no quita nada
+- centro (-15; 1; 16) vm medio 1 MPa, max 29 MPa; material X -17..-11 (6 mm), Y -27..4 (31 mm), Z 13..22 (9 mm); es una placa de 6 mm de espesor con normal X; un hueco pasante segun X cabe en Y -27..4 y Z 13..22 (la placa entera); OJO, cerca esta el perno 1 en (0; 0): su macizo (r 13,5 mm en los pernos 1 y 3, 17 mm en los 2 y 4) esta protegido y lo que cortes dentro no quita nada
+- centro (11; 12; 14) vm medio 1 MPa, max 7 MPa; material X 10..13 (4 mm), Y 2..13 (11 mm), Z 0..22 (22 mm); es una placa de 4 mm de espesor con normal X; un hueco pasante segun X cabe en Y 2..13 y Z 0..22 (la placa entera); OJO, cerca esta el perno 1 en (0; 0): su macizo (r 13,5 mm en los pernos 1 y 3, 17 mm en los 2 y 4) esta protegido y lo que cortes dentro no quita nada
+- centro (-8; 13; 12) vm medio 1 MPa, max 17 MPa; material X -8..-7 (1 mm), Y 8..13 (6 mm), Z 0..12 (12 mm); es una placa de 1 mm de espesor con normal X; un hueco pasante segun X cabe en Y 8..13 y Z 0..12 (la placa entera); OJO, cerca esta el perno 1 en (0; 0): su macizo (r 13,5 mm en los pernos 1 y 3, 17 mm en los 2 y 4) esta protegido y lo que cortes dentro no quita nada
+- centro (-18; 1; 4) vm medio 1 MPa, max 42 MPa; material X -23..-5 (18 mm), Y -24..8 (32 mm), Z 1..14 (13 mm); es una placa de 13 mm de espesor con normal Z; un hueco pasante segun Z cabe en X -23..-5 y Y -24..8 (la placa entera); OJO, cerca esta el perno 1 en (0; 0): su macizo (r 13,5 mm en los pernos 1 y 3, 17 mm en los 2 y 4) esta protegido y lo que cortes dentro no quita nada
+- centro (-0; -162; 3) vm medio 1 MPa, max 13 MPa; material X -0..0 (0 mm), Y -163..-162 (1 mm), Z 0..3 (3 mm); es una placa de 0 mm de espesor con normal X; demasiado pequena para un hueco pasante; OJO, cerca esta el perno 3 en (0; -148): su macizo (r 13,5 mm en los pernos 1 y 3, 17 mm en los 2 y 4) esta protegido y lo que cortes dentro no quita nada
+- centro (57; -56; 2) vm medio 1 MPa, max 20 MPa; material X 45..58 (13 mm), Y -57..-41 (15 mm), Z 0..3 (3 mm); es una placa de 3 mm de espesor con normal Z; un hueco pasante segun Z cabe en X 45..58 y Y -57..-41 (la placa entera)
+DESCRIPCION DEL MAPA DE TENSIONES (otro modelo que ha mirado las imagenes):
+En la vista frontal, las zonas rojas y amarillas están en las orejetas superiores (x≈40-60, y≈-20, z≈40-60) y en el centro del cuerpo (x≈-100, y≈-100, z≈30-50). En la vista trasera, las zonas rojas se concentran en las orejetas traseras (x≈-100, y≈-20, z≈40-60). Las zonas azules son las partes más gruesas y alejadas de las orejetas, como los laterales y la base (x≈-160 a -100, y≈-120 a -20, z≈0-20). La carga parece pasar desde las orejetas hacia la base a través de los ejes centrales y los puntos de unión, mostrando tensiones altas en las orejetas y disminuyendo hacia la base.
+HISTORIAL (con tus predicciones frente a los resultados):
+it 3: ACEPTADA: masa -3.8 g. Porque de la IA: restar en Zonas de baja tensión: (-13; 12; 2), (-13; -161; 3), (62; -36; 3), (-6; -161; 3), (57; -93; 12), (-6; 12; 19) | porque: Estas zonas tienen baja tensión y se pueden aligerar sin afectar significativamente la integridad estructural. Los huecos pasantes en estas áreas permitirán reducir la masa de la pieza. | espera -10 g y tension sube poco. PREDICCION frente a RESULTADO: masa: predijiste -10 g y el cambio real es -4 g; el material que quitas trabajaba a 10 MPa de media (maximo 55 MPa, 119 nodos); tension: esperabas 'sube poco' y ha ido asi ('sube poco': 174.9 -> 183.2 MPa, maximo en [-14.45, -56.34, 31.3]) Cambios quitados antes de calcular: ajuste automatico: alargar no bastaba; la forma se aleja 6.2 mm en la direccion [0.6, 0.8, -0.0] de la cara problematica | ajuste automatico: la forma 3 se alarga 6.1 mm en la direccion [0.0, 0.0, 1.0] para abrir hacia arriba un techo plano (quedaban 6.1 mm de material encima) (barrido [[0.0, 0.0, 6.
+it 4: ACEPTADA: masa -0.9 g. Porque de la IA: restar en zona con vm medio 10 MPa | porque: El material en esta zona no esta sometido a tensiones elevadas, por lo que es posible quitarlo sin comprometer la integridad estructural de la pieza. | espera -14.5 g y tension baja. PREDICCION frente a RESULTADO: masa: predijiste -14 g y el cambio real es -1 g; el material que quitas trabajaba a 19 MPa de media (maximo 79 MPa, 97 nodos); tension: esperabas 'baja' y ha ido asi ('baja': 183.2 -> 171.0 MPa, maximo en [-13.83, -92.67, 30.91]) Cambios quitados antes de calcular: ajuste automatico: alargar no bastaba; la forma se aleja 6.3 mm en la direccion [0.51, 0.86, -0.0] de la cara problematica.
+it 5: ACEPTADA: masa -0.3 g. Porque de la IA: restar en zona con vm medio 19 MPa | porque: el material trabaja a baja tensión y se puede quitar sin comprometer la estructura | espera -0.9 g y tension igual || sumar en zona con vm medio 180.6 MPa | porque: reforzar para reducir la tensión local | espera 15.2 g y tension baja || restar en zona con vm medio 19 MPa | porque: el material trabaja a baja tensión y se puede quitar sin comprometer la estructura | espera -0.9 g y tension igual. PREDICCION frente a RESULTADO: masa: predijiste +13 g y el cambio real es -0 g; el material que quitas trabajaba a 12 MPa de media (maximo 36 MPa, 36 nodos); tension: esperabas 'baja, igual' y NO ha ido asi ('sube poco': 171.0 -> 173.8 MPa, maximo en [24.0, -137.45, 19.69])
+it 6: DESCARTADA (supera 215 MPa): masa -7.0 g. Porque de la IA: restar en zona con vm medio 0 MPa, max 7 MPa; zona con vm medio 1 MPa, max 18 MPa; zona con vm medio 1 MPa, max 33 MPa; zona con vm medio 1 MPa, max 1 | porque: Estas zonas tienen tensiones bajas y son adecuadas para aligerar la pieza sin comprometer la integridad estructural. Los huecos pasantes en estas áreas permitirán reducir la masa de la pieza. | espera -10 g y tension sube poco. PREDICCION frente a RESULTADO: masa: predijiste -10 g y el cambio real es -7 g; el material que quitas trabajaba a 11 MPa de media (maximo 94 MPa, 363 nodos); tension: esperabas 'sube poco' y ha ido asi ('sube': 173.8 -> 228.2 MPa, maximo en [58.8, -30.58, 3.18]) Cambios quitados antes de calcular: ajuste automatico: el corte dejaba un trozo suelto de 0.1 g, que se quita tambien | ajuste automatico: la forma 4 se alarga 16.4 mm en la direccion [0.0, 0.0, 1.0] para abrir hacia arriba un techo plano (quedaban 16.4 mm de material encima) (barrido [[0.0, 0.0, 16.39]]) | ajuste automatico: la forma.
+it 7: ACEPTADA: masa -0.4 g. Porque de la IA: sumar en zona con vm medio 180.6 MPa | porque: reforzar la zona de alta tensión para reducir la tensión máxima | espera 15.2 g y tension baja || restar en zona con vm medio 19 MPa | porque: aligerar la pieza en una zona de baja tensión | espera -0.3 g y tension igual || restar en zona con vm medio 19 MPa | porque: aligerar la pieza en una zona de baja tensión | espera -0.9 g y tension igual || restar en zona con vm medio 19 MPa | porque: aligerar la pieza en una zona de baja tensión | espera -0.. PREDICCION frente a RESULTADO: masa: predijiste +10 g y el cambio real es -0 g; el material que quitas trabajaba a 26 MPa de media (maximo 104 MPa, 72 nodos); tension: esperabas 'baja, igual, sube poco' y ha ido asi ('igual': 173.8 -> 173.0 MPa, maximo en [-18.48, -46.03, 26.65]) Cambios quitados antes de calcular: cambio 6 (zona con vm medio 19 MPa): la resta no quita material (las formas no tocan la pieza) | cambio 7 (zona con vm medio 19 MPa): la resta no quita material (las formas no tocan la pieza) | cambio 8 (zona con vm medio 19 MPa): la resta no quita material (las formas no tocan la pieza) | cambio 9 .
+it 8: ACEPTADA: masa -0.9 g. Porque de la IA: restar en zona con vm medio 6 MPa | porque: la zona tiene una tensión media baja y un espesor considerable, lo que permite aligeramiento sin comprometer la integridad estructural | espera -0.9 g y tension igual. PREDICCION frente a RESULTADO: masa: predijiste -1 g y el cambio real es -1 g; el material que quitas trabajaba a 6 MPa de media (maximo 45 MPa, 105 nodos); tension: esperabas 'igual' y ha ido asi ('igual': 173.0 -> 174.2 MPa, maximo en [-18.48, -46.03, 26.65])
+it 9: ACEPTADA: masa -0.4 g. Porque de la IA: restar en base, entre pernos | porque: zonas con tension media baja, no afectan al camino de la carga | espera -3.0 g y tension igual. PREDICCION frente a RESULTADO: masa: predijiste -3 g y el cambio real es -0 g; el material que quitas trabajaba a 17 MPa de media (maximo 101 MPa, 52 nodos); tension: esperabas 'igual' y NO ha ido asi ('baja': 174.2 -> 170.8 MPa, maximo en [24.0, -137.45, 19.69])
+it 10: ACEPTADA: masa -2.2 g. Porque de la IA: restar en zona con vm medio 30 MPa | porque: El material en esta zona trabaja a una tensión media baja y puede ser aligerado sin comprometer la estructura. | espera -2.2 g y tension baja. PREDICCION frente a RESULTADO: masa: predijiste -2 g y el cambio real es -2 g; el material que quitas trabajaba a 30 MPa de media (maximo 51 MPa, 12 nodos); tension: esperabas 'baja' y NO ha ido asi ('sube': 170.8 -> 183.8 MPa, maximo en [-14.45, -56.34, 31.3]) Cambios quitados antes de calcular: ajuste automatico: el corte dejaba una cavidad cerrada de 2.8 g, que se rellena.
+it 11: ACEPTADA: masa -0.9 g. Porque de la IA: restar en zona con vm medio 11 MPa | porque: esta zona tiene tensiones bajas y no esta en el camino de la carga, por lo tanto quitar material aqui no afectara la integridad estructural | espera -0.9 g y tension igual. PREDICCION frente a RESULTADO: masa: predijiste -1 g y el cambio real es -1 g; el material que quitas trabajaba a 11 MPa de media (maximo 47 MPa, 60 nodos); tension: esperabas 'igual' y NO ha ido asi ('baja': 183.8 -> 174.1 MPa, maximo en [-14.45, -56.34, 31.3]) Cambios quitados antes de calcular: ajuste automatico: el corte dejaba un trozo suelto de 0.0 g, que se quita tambien.
+it 12: ACEPTADA: masa -0.2 g. Porque de la IA: restar en zona con vm medio 34 MPa | porque: quitar material en zona con tension media no afecta la integridad estructural | espera -0.2 g y tension igual. PREDICCION frente a RESULTADO: masa: predijiste -0 g y el cambio real es -0 g; el material que quitas trabajaba a 34 MPa de media (maximo 79 MPa, 16 nodos); tension: esperabas 'igual' y NO ha ido asi ('sube': 174.1 -> 186.5 MPa, maximo en [-14.53, -92.69, 30.6])
+it 13: ACEPTADA: masa -4.7 g. Porque de la IA: restar en Zonas con tensiones bajas (0–9 MPa), no en el camino de la carga, y cerca de pernos protegidos | porque: Estas zonas tienen tensiones muy bajas, no están en el camino de la carga, y están cerca de pernos protegidos, lo que permite quitar material sin comprometer la integridad estructural. | espera -5.4 g y tension igual. PREDICCION frente a RESULTADO: masa: predijiste -5 g y el cambio real es -5 g; el material que quitas trabajaba a 10 MPa de media (maximo 125 MPa, 377 nodos); tension: esperabas 'igual' y NO ha ido asi ('baja': 186.5 -> 172.4 MPa, maximo en [24.0, -137.45, 19.69]) Cambios quitados antes de calcular: ajuste automatico: el corte dejaba un trozo suelto de 0.1 g, que se quita tambien | ajuste automatico: la forma 1 se alarga 1.9 mm en la direccion [0.0, 0.0, 1.0] para abrir hacia arriba un techo plano (quedaban 1.9 mm de material encima) (barrido [[0.0, 0.0, 1.93]]) | ajuste automatico: la forma 2 .
+it 14: ACEPTADA: masa -0.4 g. Porque de la IA: restar en Zona 3: (-15; 0; 7) vm medio 1 MPa, max 44 MPa | porque: Esta zona tiene tensiones bajas y no está en el camino directo de la carga, lo que permite aligerar sin comprometer la integridad estructural. | espera -0.4 g y tension baja. PREDICCION frente a RESULTADO: masa: predijiste -0 g y el cambio real es -0 g; el material que quitas trabajaba a 37 MPa de media (maximo 67 MPa, 13 nodos); tension: esperabas 'baja' y NO ha ido asi ('sube': 172.4 -> 183.4 MPa, maximo en [-14.45, -56.34, 31.3])
+
+SUGERENCIA DEL PROGRAMA: ahora hay 32 MPa de margen hasta 215 (quiza porque un refuerzo anterior alivio la pieza). Esta vuelta aprovechalo: QUITA material (huecos, adelgazar placas, rebajar nervios) en las zonas de baja tension, sobre todo las que el refuerzo alivio. No sigas anadiendo. Con este margen no te limites a recortes de 1 g: atrevete con huecos o rebajes GRANDES (10-30 g, muchas formas a la vez) y comprueba la masa con probar_cambio; si se pasa de 215 el calculo lo descarta sin dano.
+
+Propon la siguiente modificacion.
+
+----- qwen3:14b piensa
+**Propuesta de modificación:**
+
+**Accion:** Quitar material en varias zonas de baja tensión, especialmente en las que han sido beneficiadas por refuerzos anteriores, para aligerar la pieza de forma significativa.
+
+---
+
+### **Zonas seleccionadas para aligeramiento:**
+
+1. **Zona 1:**  
+   - **Centro:** (-13; 12; 2)  
+   - **Tensión media:** 10 MPa  
+   - **Maxima:** 55 MPa  
+   - **Espesor:** 6 mm  
+   - **Dirección de hueco pasante:** Y  
+   - **Tamaño sugerido:** Hueco rectangular de 10x10 mm (en X-Z)  
+   - **Justificación:** Baja tensión y no en el camino de la carga. Aprovechar el margen de seguridad.
+
+2. **Zona 2:**  
+   - **Centro:** (-13; -161; 3)  
+   - **Tensión media:** 1 MPa  
+   - **Maxima:** 13 MPa  
+   - **Espesor:** 1 mm  
+   - **Dirección de hueco pasante:** X  
+   - **Tamaño sugerido:** Hueco rectangular de 15x15 mm (en Y-Z)  
+   - **Justificación:** Muy baja tensión y no afecta la integridad estructural.
+
+3. **Zona 3:**  
+   - **Centro:** (62; -36; 3)  
+   - **Tensión media:** 1 MPa  
+   - **Maxima:** 20 MPa  
+   - **Espesor:** 3 mm  
+   - **Dirección de hueco pasante:** Z  
+   - **Tamaño sugerido:** Hueco rectangular de 10x10 mm (en X-Y)  
+   - **Justificación:** Baja tensión y alejada de las zonas críticas.
+
+4. **Zona 4:**  
+   - **Centro:** (-6; -161; 3)  
+   - **Tensión media:** 1 MPa  
+   - **Maxima:** 13 MPa  
+   - **Espesor:** 1 mm  
+   - **Dirección de hueco pasante:** X  
+   - **Tamaño sugerido:** Hueco rectangular de 15x15 mm (en Y-Z)  
+   - **Justificación:** Baja tensión y no en el camino de la carga.
+
+5. **Zona 5:**  
+   - **Centro:** (57; -93; 12)  
+   - **Tensión media:** 1 MPa  
+   - **Maxima:** 42 MPa  
+   - **Espesor:** 13 mm  
+   - **Dirección de hueco pasante:** Z  
+   - **Tamaño sugerido:** Hueco rectangular de 10x10 mm (en X-Y)  
+   - **Justificación:** Baja tensión y con suficiente espesor para permitir rebaje.
+
+6. **Zona 6:**  
+   - **Centro:** (-6; 12; 19)  
+   - **Tensión media:** 1 MPa  
+   - **Maxima:** 17 MPa  
+   - **Espesor:** 12 mm  
+   - **Dirección de hueco pasante:** X  
+   - **Tamaño sugerido:** Hueco rectangular de 10x10 mm (en Y-Z)  
+   - **Justificación:** Baja tensión y no afecta la integridad estructural.
+
+---
+
+### **Resultado esperado:**
+
+- **Reducción de masa:** Aproximadamente **20–30 g** (dependiendo del éxito de los huecos y de la geometría).
+- **Tensión máxima esperada:** **No se espera que supere los 215 MPa**, gracias al margen de seguridad actual.
+- **Justificación del riesgo:** Todas las zonas seleccionadas tienen tensión media menor a 20 MPa, y están alejadas del camino de la carga. Además, están protegidas por pernos o no están en zonas críticas.
+
+---
+
+### **Acción recomendada:**
+
+**Ejecutar la operación:**  
+`probar_cambio(huecos=[...])` con las coordenadas y tamaños definidos arriba.  
+Si el cambio es aceptado (no supera los 215 MPa), se puede aplicar directamente.  
+Si se rechaza, se pueden revisar las dimensiones o eliminar algunas zonas de aligeramiento.
+
+---
+
+¿Deseas que te ayude a codificar esta propuesta en el formato adecuado para `probar_cambio`?
+
+[20:10:03]   qwen3:14b: 101 s, prompt de 6146 tokens de 12288
+[20:10:03]   la respuesta no es JSON valido (Expecting value: line 1 column 1 (char 0)); se le pide que la repita en JSON
+----- qwen3:14b piensa
+{
+  "analisis": "La pieza presenta zonas con tensiones bajas y espesores suficientes para permitir aligeramiento. Se propone quitar material en estas zonas para reducir masa sin comprometer la integridad estructural. Las zonas elegidas no están en el camino de la carga ni cerca de los puntos de alta tensión, lo que minimiza el riesgo de sobrepasar el criterio de von Mises.",
+  "operaciones": [
+    {
+      "tipo": "restar",
+      "formas": [
+        {
+          "forma": "caja",
+          "centro": [-13, 12, 2],
+          "tamano": [10, 10, 6],
+          "giro": [0, 0, 0]
+        },
+        {
+          "forma": "caja",
+          "centro": [-13, -161, 3],
+          "tamano": [15, 15, 1],
+          "giro": [0, 0, 0]
+        },
+        {
+          "forma": "caja",
+          "centro": [62, -36, 3],
+          "tamano": [10, 10, 3],
+          "giro": [0, 0, 0]
+        },
+        {
+          "forma": "caja",
+          "centro": [-6, -161, 3],
+          "tamano": [15, 15, 1],
+          "giro": [0, 0, 0]
+        },
+        {
+          "forma": "caja",
+          "centro": [57, -93, 12],
+          "tamano": [10, 10, 13],
+          "giro": [0, 0, 0]
+        },
+        {
+          "forma": "caja",
+          "centro": [-6, 12, 19],
+          "tamano": [10, 10, 12],
+          "giro": [0, 0, 0]
+        }
+      ],
+      "zona": "Zona 1: [-13, 12, 2]; Zona 2: [-13, -161, 3]; Zona 3: [62, -36, 3]; Zona 4: [-6, -161, 3]; Zona 5: [57, -93, 12]; Zona 6: [-6, 12, 19]",
+      "porque": "Zonas de baja tensión y no críticas, permiten aligeramiento sin comprometer la integridad estructural.",
+      "efecto_esperado": {
+        "masa_g": -25,
+        "tension": "igual",
+        "explicacion": "No se espera que la tensión supere los 215 MPa."
+      }
+    }
+  ]
+}
+
+[20:11:07]   qwen3:14b: 65 s, prompt de 6749 tokens de 12288
+
+----- EL PROGRAMA PRUEBA LA RESPUESTA: hay cambios que no valen (revision 1/4) 
+cambio 1: NO VALIDO: caja demasiado pequena
+
+----- qwen3:14b piensa
+
+
+[20:11:14]   qwen3:14b: 7 s, prompt de 8009 tokens de 12288, pide 1 herramienta(s)
+
+----- HERRAMIENTA medir_material (uso 1/40) ---------------------------------
+pide:      {"punto": [-13, 12, 2], "direccion": [0, 1, 0]}
+resultado: recta por [-13.0, 12.0, 2.0] segun [0.0, 1.0, 0.0] (el punto esta FUERA del material): material desde [-13.0, -153.1, 2.0] hasta [-13.0, -125.6, 2.0] (27.4 mm); material desde [-13.0, -121.0, 2.0] hasta [-13.0, 5.5, 2.0] (126.5 mm)
+
+----- qwen3:14b piensa
+
+
+[20:11:18]   qwen3:14b: 4 s, prompt de 8194 tokens de 12288, pide 1 herramienta(s)
+
+----- HERRAMIENTA medir_material (uso 2/40) ---------------------------------
+pide:      {"direccion": [0, 1, 0], "punto": [-13, -161, 3]}
+resultado: recta por [-13.0, -161.0, 3.0] segun [0.0, 1.0, 0.0] (el punto esta FUERA del material): material desde [-13.0, -153.1, 3.0] hasta [-13.0, -125.6, 3.0] (27.4 mm); material desde [-13.0, -121.0, 3.0] hasta [-13.0, -113.6, 3.0] (7.4 mm); material desde [-13.0, -110.4, 3.0] hasta [-13.0, 5.5, 3.0] (115.9 mm)
+
+----- qwen3:14b piensa
+
+
+[20:11:22]   qwen3:14b: 4 s, prompt de 8426 tokens de 12288, pide 1 herramienta(s)
+
+----- HERRAMIENTA medir_material (uso 3/40) ---------------------------------
+pide:      {"direccion": [0, 1, 0], "punto": [62, -36, 3]}
+resultado: recta por [62.0, -36.0, 3.0] segun [0.0, 1.0, 0.0] (el punto esta DENTRO del material): material desde [62.0, -45.0, 3.0] hasta [62.0, -42.9, 3.0] (2.1 mm); material desde [62.0, -38.0, 3.0] hasta [62.0, -33.6, 3.0] (4.3 mm); material desde [62.0, -28.3, 3.0] hasta [62.0, 13.1, 3.0] (41.4 mm)
+
+----- qwen3:14b piensa
+
+
+[20:11:25]   qwen3:14b: 4 s, prompt de 8651 tokens de 12288, pide 1 herramienta(s)
+
+----- HERRAMIENTA medir_material (uso 4/40) ---------------------------------
+pide:      {"direccion": [0, 1, 0], "punto": [-6, -161, 3]}
+resultado: recta por [-6.0, -161.0, 3.0] segun [0.0, 1.0, 0.0] (el punto esta FUERA del material): material desde [-6.0, -160.2, 3.0] hasta [-6.0, -124.5, 3.0] (35.7 mm); material desde [-6.0, -117.5, 3.0] hasta [-6.0, -79.8, 3.0] (37.8 mm); material desde [-6.0, -68.6, 3.0] hasta [-6.0, 14.7, 3.0] (83.3 mm)
+
+----- qwen3:14b piensa
+
+
+[20:11:30]   qwen3:14b: 4 s, prompt de 8803 tokens de 12288, pide 1 herramienta(s)
+
+----- HERRAMIENTA medir_material (uso 5/40) ---------------------------------
+pide:      {"punto": [57, -93, 12], "direccion": [0, 1, 0]}
+resultado: recta por [57.0, -93.0, 12.0] segun [0.0, 1.0, 0.0] (el punto esta DENTRO del material): material desde [57.0, -108.9, 12.0] hasta [57.0, -99.5, 12.0] (9.4 mm); material desde [57.0, -96.3, 12.0] hasta [57.0, -91.6, 12.0] (4.7 mm); material desde [57.0, -23.7, 12.0] hasta [57.0, 0.2, 12.0] (23.9 mm); material desde [57.0, 3.0, 12.0] hasta [57.0, 15.7, 12.0] (12.7 mm)
+
+----- qwen3:14b piensa
+
+
+[20:11:34]   qwen3:14b: 4 s, prompt de 8963 tokens de 12288, pide 1 herramienta(s)
+
+----- HERRAMIENTA medir_material (uso 6/40) ---------------------------------
+pide:      {"direccion": [0, 1, 0], "punto": [-6, 12, 19]}
+resultado: recta por [-6.0, 12.0, 19.0] segun [0.0, 1.0, 0.0] (el punto esta DENTRO del material): material desde [-6.0, -160.2, 19.0] hasta [-6.0, -157.1, 19.0] (3.1 mm); material desde [-6.0, -139.2, 19.0] hasta [-6.0, -115.6, 19.0] (23.7 mm); material desde [-6.0, -76.8, 19.0] hasta [-6.0, -71.7, 19.0] (5.1 mm); material desde [-6.0, -33.9, 19.0] hasta [-6.0, -9.0, 19.0] (24.8 mm); material desde [-6.0, 9.0, 19.0] hasta [-6.0, 12.1, 19.0] (3.1 mm)
+
+----- qwen3:14b piensa
+{
+  "analisis": "Se han identificado zonas donde el material está presente y se pueden realizar cortes seguros sin comprometer la integridad estructural. La operación se ajustará según los espesores medidos para evitar cortes en áreas críticas o con espesores insuficientes.",
+  "operaciones": [
+    {
+      "tipo": "restar",
+      "formas": [
+        {
+          "forma": "caja",
+          "centro": [62, -36, 3],
+          "tamano": [10, 10, 3],
+          "giro": [0, 0, 0]
+        },
+        {
+          "forma": "caja",
+          "centro": [-6, -161, 3],
+          "tamano": [15, 15, 1],
+          "giro": [0, 0, 0]
+        },
+        {
+          "forma": "caja",
+          "centro": [57, -93, 12],
+          "tamano": [10, 10, 13],
+          "giro": [0, 0, 0]
+        },
+        {
+          "forma": "caja",
+          "centro": [-6, 12, 19],
+          "tamano": [10, 10, 12],
+          "giro": [0, 0, 0]
+        }
+      ],
+      "zona": "Zona 3: [62, -36, 3]; Zona 4: [-6, -161, 3]; Zona 5: [57, -93, 12]; Zona 6: [-6, 12, 19]",
+      "porque": "Zonas de baja tensión y con espesores suficientes para permitir aligeramiento sin comprometer la integridad estructural.",
+      "efecto_esperado": {
+        "masa_g": -20,
+        "tension": "igual",
+        "explicacion": "No se espera que la tensión supere los 215 MPa."
+      }
+    }
+  ]
+}
+
+[20:12:25]   qwen3:14b: 51 s, prompt de 9167 tokens de 12288
+
+----- EL PROGRAMA PRUEBA LA RESPUESTA: hay cambios que no valen (revision 2/4) 
+cambio 1: NO VALIDO: caja demasiado pequena
+
+----- qwen3:14b piensa
+
+
+[20:12:31]   qwen3:14b: 6 s, prompt de 9639 tokens de 12288, pide 1 herramienta(s)
+
+----- HERRAMIENTA medir_material (uso 6/40) ---------------------------------
+pide:      {"direccion": [0, 1, 0], "punto": [62, -36, 3]}
+resultado: YA HICISTE ESTA MISMA LLAMADA y el resultado fue: recta por [62.0, -36.0, 3.0] segun [0.0, 1.0, 0.0] (el punto esta DENTRO del material): material desde [62.0, -45.0, 3.0] hasta [62.0, -42.9, 3.0] (2.1 mm); material desde [62.0, -38.0, 3.0] hasta [62.0, -33.6, 3.0] (4.3 mm); material desde [62.0, -28.3, 3.0] hasta [62.0, 13.1, 3.0] (41.4 mm). No la repitas: si el cambio es VALIDO, entrega YA tu respuesta final en JSON con 'operaciones'.
+
+----- qwen3:14b piensa
+{
+  "analisis": "La operación propuesta no es válida debido a que la caja es demasiado pequeña. Se ha medido el espesor del material en la zona [62, -36, 3], y el espesor es de 41.4 mm en ciertas partes. Se puede realizar un hueco más grande en esta zona, aprovechando el espesor disponible para aligerar la pieza sin comprometer su integridad estructural.",
+  "operaciones": [
+    {
+      "tipo": "restar",
+      "formas": [
+        {
+          "forma": "caja",
+          "centro": [62, -36, 3],
+          "tamano": [20, 20, 41.4],
+          "giro": [0, 0, 0]
+        }
+      ],
+      "zona": "Zona 3: [62, -36, 3]",
+      "porque": "Zona de baja tensión y con suficiente espesor para permitir aligeramiento sin comprometer la integridad estructural.",
+      "efecto_esperado": {
+        "masa_g": -100,
+        "tension": "igual",
+        "explicacion": "No se espera que la tensión supere los 215 MPa."
+      }
+    }
+  ]
+}
+
+[20:13:04]   qwen3:14b: 32 s, prompt de 9905 tokens de 12288
+
+----- PROPUESTA DE QWEN (ordenada) ------------------------------------------
+ANALISIS: La operación propuesta no es válida debido a que la caja es demasiado pequeña. Se ha medido el espesor del material en la zona [62, -36, 3], y el espesor es de 41.4 mm en ciertas partes. Se puede realizar un hueco más grande en esta zona, aprovechando el espesor disponible para aligerar la pieza sin comprometer su integridad estructural.
+CAMBIO 1: restar
+   zona:    Zona 3: [62, -36, 3]
+   porque:  Zona de baja tensión y con suficiente espesor para permitir aligeramiento sin comprometer la integridad estructural.
+   espera:  -100 g, tension igual - No se espera que la tensión supere los 215 MPa.
+   forma:   {"tipo": "restar", "formas": [{"forma": "caja", "centro": [62, -36, 3], "tamano": [20, 20, 41.4], "giro": [0, 0, 0]}]}
+
+
+----- AJUSTE AUTOMATICO DEL CAMBIO 1 ----------------------------------------
+ajuste automatico: la forma 1 se alarga 7.4 mm en la direccion [0.0, 0.0, 1.0] para abrir hacia arriba un techo plano (quedaban 7.4 mm de material encima) (barrido [[0.0, 0.0, 7.4]])
+ajuste automatico: la forma 1 se alarga 2.1 mm en la direccion [0.0, 0.0, 1.0] para abrir hacia arriba un techo plano (quedaban 2.1 mm de material encima) (barrido [[0.0, 0.0, 9.49]])
+ajuste automatico: el corte dejaba un trozo suelto de 0.1 g, que se quita tambien
+ajuste automatico: la forma 1 se alarga 0.7 mm en la direccion [0.0, 0.0, 1.0] para abrir hacia arriba un techo plano (quedaban 0.7 mm de material encima) (barrido [[0.0, 0.0, 10.18]])
+ajuste automatico: la forma 1 se alarga 0.2 mm en la direccion [0.0, 0.0, 1.0] para abrir hacia arriba un techo plano (quedaban 0.2 mm de material encima) (barrido [[0.0, 0.0, 10.41]])
+ajuste automatico: la forma 1 se alarga 0.3 mm en la direccion [0.0, 0.0, 1.0] para abrir hacia arriba un techo plano (quedaban 0.3 mm de material encima) (barrido [[0.0, 0.0, 10.69]])
+ajuste automatico: queda una lamina de 0.1 mm cerca de [52.3, -46.0, 31.6]; no trabaja, asi que se quita entera (2 zona(s))
+ajuste automatico: queda una lamina de 0.1 mm cerca de [52.0, -46.1, 31.8]; no trabaja, asi que se quita entera (2 zona(s))
+ajuste automatico: queda una lamina de 0.1 mm cerca de [52.4, -46.0, 31.4]; no trabaja, asi que se quita entera (2 zona(s))
+-> ahora cumple
+
+[20:13:22]   superficie remallada: 30630 triangulos (8 s)
+[20:13:28]   malla h=3.5: 127246 nodos, 72288 tetraedros, 1 superficies (6 s)
+[20:13:28]   selecciones: BASE 5082, PERNO1 452, ARANDELA1 267, PERNO2 946, ARANDELA2 299, PERNO3 466, ARANDELA3 307, PERNO4 1026, ARANDELA4 301, BULON 1566 | asientos z = 7.88, 17.89, 7.88, 17.89
+[20:13:29] Lanzando MAPDL: model.inp (timeout 1800s)
+[20:13:35]   [fase] 3  /PREP7
+[20:13:40]   [fase] 273382  /SOLU
+[20:13:40]   [solver] 273385  EQSLV,SPARSE
+[20:13:40]   [fase] 273392  /POST1
+[20:13:40]   [AVISO] *** WARNING ***                         ELAPSED TIME =       8.040   TIME= 20:13:37
+[20:13:40]   [malla] NUMBER OF ELEMENTS GENERATED=        722
+[20:13:40]   [malla] NUMBER OF ELEMENTS GENERATED=        107
+[20:13:40]   [malla] NUMBER OF ELEMENTS GENERATED=        105
+[20:13:40]   [malla] NUMBER OF ELEMENTS GENERATED=        108
+[20:13:40]   [malla] NUMBER OF ELEMENTS GENERATED=        106
+[20:13:40]   [malla] NUMBER OF ELEMENTS GENERATED=       2214
+[20:13:40]   [fase] ***** ROUTINE COMPLETED *****  ELAPSED TIME =         8.384
+[20:13:40]   [solver] USE SPARSE MATRIX DIRECT SOLVER
+[20:13:40]   [AVISO] *** WARNING ***                         ELAPSED TIME =       8.671   TIME= 20:13:38
+[20:13:40]   [solver] EQUATION SOLVER OPTION. . . . . . . . . . . . .SPARSE
+[20:13:40]   [AVISO] *** WARNING ***                         ELAPSED TIME =       9.378   TIME= 20:13:39
+[20:13:43]   [solver] SPARSE MATRIX DIRECT SOLVER.
+[20:13:45]   [solver] Equation solver memory allocated                     =  2273.721 MB
+[20:13:45]   [solver] Equation solver memory required for in-core mode     =  2177.652 MB
+[20:13:45]   [solver] Equation solver memory required for out-of-core mode =   606.587 MB
+[20:13:45]   [solver] The Sparse Matrix Solver is currently running in the in-core memory
+[20:13:51]   [solver] Sparse solver maximum pivot= 359488090 at node 17152 UY.
+[20:13:51]   [solver] Sparse solver minimum pivot= 59.9751081 at node 47827 UX.
+[20:13:51]   [solver] Sparse solver minimum pivot in absolute value= 59.9751081 at node 47827
+[20:16:21]   [fase] ***** ROUTINE COMPLETED *****  ELAPSED TIME =       171.067
+[20:16:22]   [AVISO] *** WARNING ***                         ELAPSED TIME =     172.231   TIME= 20:16:22
+[20:16:22]   [AVISO] *** WARNING ***                         ELAPSED TIME =     172.247   TIME= 20:16:22
+[20:16:22]   [AVISO] *** WARNING ***                         ELAPSED TIME =     172.262   TIME= 20:16:22
+[20:16:22]   [fase] ***** ROUTINE COMPLETED *****  ELAPSED TIME =       172.440
+[20:16:33]   [fase] Elapsed time spent pre-processing model (/PREP7)  :        0.9 seconds
+[20:16:33]   [solver] Elapsed time in equation solver                :       98.5 seconds
+[20:16:33]   [fase] Elapsed time spent post-processing model (/POST1) :        1.4 seconds
+[20:16:33]   [solver] Equation solver used                              :            Sparse (symmetric)
+[20:16:33]   [solver] Sparse direct equation solver computational rate  :       53.7 Gflops
+[20:16:33] MAPDL termino: estado=ok codigo=0 tiempo=183.8s
+[20:16:34]   masa 2.0804 kg | metrica 184.7 MPa (bruta 210.2) en [-18.27, -45.7, 26.76] | u 0.096 mm | 127246 nodos | 199 s
+[20:16:34]   ACEPTADA: 2.0804 kg (-26.0 g), 184.7 MPa
+[20:16:34]   PREDICCION frente a RESULTADO: masa: predijiste -100 g y el cambio real es -26 g; el material que quitas trabajaba a 18 MPa de media (maximo 113 MPa, 492 nodos); tension: esperabas 'igual' y ha ido asi ('igual': 183.4 -> 184.7 MPa, maximo en [-18.27, -45.7, 26.76])
+----- qwen3:14b actualiza sus lecciones
+{"lecciones": ["Restar caja en (62, -36, 3) tamano (20, 20, 41) reduce masa -26.0 g y mantiene tensión en 184.7 MPa en zona con vm medio 18 MPa", "Restar extrusion en (-15, 0, 7) hacia (1, 0, 0) prof 7 perfil 3x7x7 mm reduce masa -0.4 g pero sube tensión a 183.4 MPa en [-14.45, -56.34, 31.3] (vm medio 37 MPa)", "Restar cilindro en (-19, -157, 2) radio 5 altura 10 reduce masa -4.7 g y baja tensión a 172.4 MPa en [24.0, -137.45, 19.69] (vm medio 186.5 MPa)", "Evitar restar material en zonas cercanas a puntos de alta tensión, como en [-13.83, -92.67, 30.91] donde la tensión subió a 180.6 MPa al quitar material que trabajaba a 19 MPa", "Restar cilindro en (-10, -156, 3) radio 4 altura 6 reduce masa -0.3 g y mantiene tensión en 173.8 MPa en zona con vm medio 19 MPa", "Restar cilindro en (60, -89, 12) radio 4 altura 22 reduce masa -0.9 g y mantiene tensión en 171.0 MPa en zona con vm medio 19 MPa", "Restar cilindro en (65, -31, 3) radio 4 altura 22 reduce masa -0.9 g y mantiene tensión en 171.0 MPa en zona con vm medio 19 MPa", "Restar cilindro en (-3, 17, 19) radio 4 altura 22 reduce masa -0.9 g y mantiene tensión en 171.0 MPa en zona con vm medio 19 MPa", "Sumar extrusion en (-15, -112, 21) hacia (0, 0, 1) prof 10 perfil 6x8 mm aumenta masa +15.2 g y reduce tensión en zona con vm medio 180.6 MPa", "Restar cilindro en (-15, -112, 15) radio 1.87 altura 20 reduce masa -2.2 g pero sube tensión a 183.8 MPa en [-14.45, -56.34, 31.3] (vm medio 30 MPa)"]}
+
+[20:17:17]   qwen3:14b actualiza sus lecciones: respuesta en 43 s (prompt de 1855 tokens de 12288)
+
+----- LECCIONES GUARDADAS EN memoria\lecciones.md ---------------------------
+- Restar caja en (62, -36, 3) tamano (20, 20, 41) reduce masa -26.0 g y mantiene tensión en 184.7 MPa en zona con vm medio 18 MPa
+- Restar extrusion en (-15, 0, 7) hacia (1, 0, 0) prof 7 perfil 3x7x7 mm reduce masa -0.4 g pero sube tensión a 183.4 MPa en [-14.45, -56.34, 31.3] (vm medio 37 MPa)
+- Restar cilindro en (-19, -157, 2) radio 5 altura 10 reduce masa -4.7 g y baja tensión a 172.4 MPa en [24.0, -137.45, 19.69] (vm medio 186.5 MPa)
+- Evitar restar material en zonas cercanas a puntos de alta tensión, como en [-13.83, -92.67, 30.91] donde la tensión subió a 180.6 MPa al quitar material que trabajaba a 19 MPa
+- Restar cilindro en (-10, -156, 3) radio 4 altura 6 reduce masa -0.3 g y mantiene tensión en 173.8 MPa en zona con vm medio 19 MPa
+- Restar cilindro en (60, -89, 12) radio 4 altura 22 reduce masa -0.9 g y mantiene tensión en 171.0 MPa en zona con vm medio 19 MPa
+- Restar cilindro en (65, -31, 3) radio 4 altura 22 reduce masa -0.9 g y mantiene tensión en 171.0 MPa en zona con vm medio 19 MPa
+- Restar cilindro en (-3, 17, 19) radio 4 altura 22 reduce masa -0.9 g y mantiene tensión en 171.0 MPa en zona con vm medio 19 MPa
+- Sumar extrusion en (-15, -112, 21) hacia (0, 0, 1) prof 10 perfil 6x8 mm aumenta masa +15.2 g y reduce tensión en zona con vm medio 180.6 MPa
+- Restar cilindro en (-15, -112, 15) radio 1.87 altura 20 reduce masa -2.2 g pero sube tensión a 183.8 MPa en [-14.45, -56.34, 31.3] (vm medio 30 MPa)
+
+[20:17:17] === Iteracion 16: pieza actual 2.0804 kg, 184.7 MPa
