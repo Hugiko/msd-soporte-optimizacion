@@ -1,17 +1,17 @@
 {
-"generado": "2026-12-17T01:54:40",
+"generado": "2026-12-17T01:59:15",
 "limite_MPa": 215.0,
 "J": {
 "masa_kg": 2.187,
 "metrica_MPa": 199.5
 },
 "estado": {
-"en_marcha": false,
-"iteracion": 2,
+"en_marcha": true,
+"iteracion": 1,
 "iteraciones": 300,
-"inicio": "2026-12-17_0125",
-"fase": "terminada",
-"actualizado": "2026-12-17T01:54:30",
+"inicio": "2026-12-17_0155",
+"fase": "ESO: calculando con MAPDL",
+"actualizado": "2026-12-17T01:56:25",
 "masa_kg": 2.031258117213315,
 "metrica_MPa": 193.49552345116078,
 "ultima_decision": "DESCARTADA (supera 215 MPa)"
@@ -44,10 +44,10 @@
 ]
 },
 "resumen": {
-"vueltas": 92,
+"vueltas": 93,
 "aceptadas": 47,
-"descartadas": 18,
-"ejecuciones": 21
+"descartadas": 19,
+"ejecuciones": 22
 },
 "aceptados": [
 {
@@ -1185,29 +1185,6 @@
 }
 ],
 "vueltas": [
-{
-"ejecucion": "2026-12-15_0307",
-"iteracion": 2,
-"decision": "ACEPTADA",
-"masa_kg": 2.127564261687025,
-"metrica_MPa": 176.73133068192328,
-"max_xyz": [
-24.0,
--137.45,
-19.69
-],
-"analisis": "Las zonas candidatas a aligerar tienen tensiones bajas y no están en el camino de la carga. Es posible quitar material en estas zonas sin comprometer la integridad estructural de la pieza. La estrategia es crear huecos pasantes en estas zonas de baja tensión para reducir la masa.",
-"historial": "it 2: ACEPTADA: masa -5.6 g. Porque de la IA: restar en centro (-6; 12; 18) vm medio 1 MPa, max 8 MPa | porque: Esta zona tiene baja tensión y está lejos del camino de la carga, por lo que es adecuado para aligerar la pieza sin afectar su integridad estructural. | espera -8 g y tension baja. PREDICCION frente a RESULTADO: masa: predijiste -8 g y el cambio real es -6 g; el material que quitas trabajaba a 9 MPa de media (maximo 44 MPa, 124 nodos); tension: esperabas 'baja' y NO ha ido asi ('sube poco': 170.8 -> 176.7 MPa, maximo en [24.0, -137.45, 19.69]) Cambios quitados antes de calcular: ajuste automatico: alargar no bastaba; la forma se aleja 6.2 mm en la direccion [0.67, 0.74, 0.0] de la cara problematica | ajuste automatico: la forma 5 se alarga 11.8 mm en la direccion [0.0, 0.0, 1.0] para abrir hacia arriba un techo plano (quedaban 11.8 mm de material encima) (barrido [[0.0, 0.0.",
-"automatico": "",
-"cambios": [
-{
-"tipo": "restar",
-"formas": 8,
-"porque": "Esta zona tiene baja tensión y está lejos del camino de la carga, por lo que es adecuado para aligerar la pieza sin afectar su integridad estructural.",
-"zona": "centro (-6; 12; 18) vm medio 1 MPa, max 8 MPa"
-}
-]
-},
 {
 "ejecucion": "2026-12-15_0307",
 "iteracion": 3,
@@ -2731,6 +2708,41 @@
 "formas": 1,
 "porque": "Esta zona tiene baja tensión y está ubicada en una placa delgada que no está sometida a altas cargas. Al eliminar material aquí, se reduce la masa sin comprometer la integridad estructural.",
 "zona": "centro (55; -90; 24) vm medio 0 MPa, max 1 MPa; material X 54..57 (3 mm), Y -92..-88 (5 mm), Z 21..27 (6 mm); es una pla"
+}
+]
+},
+{
+"ejecucion": "2026-12-17_0155",
+"iteracion": 1,
+"decision": "DESCARTADA (supera 215 MPa)",
+"masa_kg": 1.999732317088482,
+"metrica_MPa": 219.2595829088372,
+"max_xyz": [
+54.38,
+-87.02,
+3.47
+],
+"analisis": "Optimizacion estructural evolutiva (ESO): se quitan las 3 celdas de 12 mm con menos tension del ultimo calculo (por debajo de 60 MPa en todos sus nodos) con huecos de forma pura que atraviesan la placa por su direccion mas fina. Margen antes del paso: 22 MPa. Ajustes: ajuste automatico: alargar no bastaba; la forma se aleja 4.1 mm en la direccion [0.43, 0.9, 0.0] de la cara problematica | ajuste automatico: alargar no bastaba; la forma se aleja 6.5 mm en la direccion [-0.77, -0.0, -0.64] de la cara problematica",
+"historial": "it 1: DESCARTADA (supera 215 MPa) [ESO, paso automatico del programa, no tuyo]: masa -31.5 g, 193.5 -> 219.3 MPa (maximo en [54.38, -87.02, 3.47]). Recortes en: placa de 29 mm con normal Z en (-12; -24; 14); placa de 24 mm con normal Y en (23; -90; 25); placa de 15 mm con normal X en (16; -104; 7)",
+"automatico": "ESO",
+"cambios": [
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "paso automatico ESO: la celda trabaja a 2 MPa de media y 20 MPa como maximo (limite 215); el material poco cargado apenas lleva carga y se puede quitar",
+"zona": "placa de 29 mm con normal Z en (-12; -24; 14)"
+},
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "paso automatico ESO: la celda trabaja a 2 MPa de media y 24 MPa como maximo (limite 215); el material poco cargado apenas lleva carga y se puede quitar",
+"zona": "placa de 24 mm con normal Y en (23; -90; 25)"
+},
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "paso automatico ESO: la celda trabaja a 2 MPa de media y 24 MPa como maximo (limite 215); el material poco cargado apenas lleva carga y se puede quitar",
+"zona": "placa de 15 mm con normal X en (16; -104; 7)"
 }
 ]
 }
