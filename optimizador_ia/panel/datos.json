@@ -1,5 +1,5 @@
 {
-"generado": "2026-12-17T03:58:42",
+"generado": "2026-12-17T04:02:55",
 "limite_MPa": 215.0,
 "J": {
 "masa_kg": 2.187,
@@ -7,45 +7,45 @@
 },
 "estado": {
 "en_marcha": true,
-"iteracion": 13,
+"iteracion": 14,
 "iteraciones": 300,
 "inicio": "2026-12-17_0155",
-"fase": "calculando con MAPDL",
-"actualizado": "2026-12-17T03:53:43",
-"masa_kg": 2.0394605683369904,
-"metrica_MPa": 212.31574542134376,
-"ultima_decision": "ACEPTADA"
-},
-"pieza": {
-"id": "2026-12-17_0155/013",
-"ejecucion": "2026-12-17_0155",
-"iteracion": 13,
+"fase": "ESO: calculando con MAPDL",
+"actualizado": "2026-12-17T03:58:52",
 "masa_kg": 2.0428846818884825,
 "metrica_MPa": 188.654922598179,
+"ultima_decision": "ACEPTADA (baja la tension)"
+},
+"pieza": {
+"id": "2026-12-17_0155/014",
+"ejecucion": "2026-12-17_0155",
+"iteracion": 14,
+"masa_kg": 2.026945261828872,
+"metrica_MPa": 186.2472888198667,
 "max_xyz": [
--14.19,
--55.8,
-29.99
+-14.09,
+-56.22,
+31.0
 ],
 "tiene_png": true,
-"nv": 15605,
-"nt": 31446,
+"nv": 15325,
+"nt": 30894,
 "caja": [
 [
 -41.459999084472656,
 -162.86000061035156,
--0.009999999776482582
+-0.0
 ],
 [
 67.30999755859375,
-16.770000457763672,
+16.75,
 64.80000305175781
 ]
 ]
 },
 "resumen": {
-"vueltas": 105,
-"aceptadas": 55,
+"vueltas": 106,
+"aceptadas": 56,
 "descartadas": 21,
 "ejecuciones": 22
 },
@@ -1456,25 +1456,32 @@
 "zona": "[55, -91, 24], vm medio 0 MPa, max 0 MPa"
 }
 ]
+},
+{
+"ejecucion": "2026-12-17_0155",
+"iteracion": 14,
+"decision": "ACEPTADA",
+"masa_kg": 2.026945261828872,
+"metrica_MPa": 186.2472888198667,
+"max_xyz": [
+-14.09,
+-56.22,
+31.0
+],
+"analisis": "Optimizacion estructural evolutiva (ESO): se quitan las 1 celdas de 12 mm con menos tension del ultimo calculo (por debajo de 60 MPa en todos sus nodos) con huecos de forma pura que atraviesan la placa por su direccion mas fina. Margen antes del paso: 26 MPa. Ajustes: ajuste automatico: alargar no bastaba; la forma se aleja 4.1 mm en la direccion [0.43, 0.9, 0.0] de la cara problematica",
+"historial": "it 14: ACEPTADA [ESO, paso automatico del programa, no tuyo]: masa -15.9 g, 188.7 -> 186.2 MPa (maximo en [-14.09, -56.22, 31.0]). Recortes en: placa de 29 mm con normal Z en (-12; -24; 14)",
+"automatico": "ESO",
+"cambios": [
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "paso automatico ESO: la celda trabaja a 2 MPa de media y 20 MPa como maximo (limite 215); el material poco cargado apenas lleva carga y se puede quitar",
+"zona": "placa de 29 mm con normal Z en (-12; -24; 14)"
+}
+]
 }
 ],
 "vueltas": [
-{
-"ejecucion": "2026-12-16_1331",
-"iteracion": 9,
-"decision": "ACEPTADA",
-"masa_kg": 2.1147787520816994,
-"metrica_MPa": 170.75368510761993,
-"max_xyz": [
-24.0,
--137.45,
-19.69
-],
-"analisis": "",
-"historial": "it 9: ACEPTADA: masa -0.4 g. Porque de la IA: restar en base, entre pernos | porque: zonas con tension media baja, no afectan al camino de la carga | espera -3.0 g y tension igual. PREDICCION frente a RESULTADO: masa: predijiste -3 g y el cambio real es -0 g; el material que quitas trabajaba a 17 MPa de media (maximo 101 MPa, 52 nodos); tension: esperabas 'igual' y NO ha ido asi ('baja': 174.2 -> 170.8 MPa, maximo en [24.0, -137.45, 19.69])",
-"automatico": "",
-"cambios": []
-},
 {
 "ejecucion": "2026-12-16_1331",
 "iteracion": 10,
@@ -3062,6 +3069,29 @@
 "formas": 1,
 "porque": "Remover material en una zona de baja tensión para reducir la masa total sin afectar la integridad estructural.",
 "zona": "[55, -91, 24], vm medio 0 MPa, max 0 MPa"
+}
+]
+},
+{
+"ejecucion": "2026-12-17_0155",
+"iteracion": 14,
+"decision": "ACEPTADA",
+"masa_kg": 2.026945261828872,
+"metrica_MPa": 186.2472888198667,
+"max_xyz": [
+-14.09,
+-56.22,
+31.0
+],
+"analisis": "Optimizacion estructural evolutiva (ESO): se quitan las 1 celdas de 12 mm con menos tension del ultimo calculo (por debajo de 60 MPa en todos sus nodos) con huecos de forma pura que atraviesan la placa por su direccion mas fina. Margen antes del paso: 26 MPa. Ajustes: ajuste automatico: alargar no bastaba; la forma se aleja 4.1 mm en la direccion [0.43, 0.9, 0.0] de la cara problematica",
+"historial": "it 14: ACEPTADA [ESO, paso automatico del programa, no tuyo]: masa -15.9 g, 188.7 -> 186.2 MPa (maximo en [-14.09, -56.22, 31.0]). Recortes en: placa de 29 mm con normal Z en (-12; -24; 14)",
+"automatico": "ESO",
+"cambios": [
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "paso automatico ESO: la celda trabaja a 2 MPa de media y 20 MPa como maximo (limite 215); el material poco cargado apenas lleva carga y se puede quitar",
+"zona": "placa de 29 mm con normal Z en (-12; -24; 14)"
 }
 ]
 }
