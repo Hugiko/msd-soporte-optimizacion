@@ -206,7 +206,7 @@ def ansys_ocupado():
     """La licencia Student solo admite una sesion: no calcular si Workbench/MAPDL ya esta abierto."""
     import subprocess
     out = subprocess.run(["tasklist"], capture_output=True, text=True).stdout.lower()
-    return [p for p in ("ansys.exe", "ansyswbu.exe", "ansyscl", "mapdl.exe") if p in out]
+    return [p for p in ("ansys.exe", "ansyswbu.exe", "ansysfww.exe", "ansyscl", "mapdl.exe") if p in out]
 
 
 # ---------------------------------------------------------------- IA local

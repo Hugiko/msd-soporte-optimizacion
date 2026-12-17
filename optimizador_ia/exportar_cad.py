@@ -19,7 +19,9 @@ import numpy as np
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
-FUZZY = 0.06          # mm
+FUZZY = 0.0           # mm (la tolerancia difusa de OCC rompe la resta con herramientas facetadas)
+EMPUJE = 0.2          # mm que se saca la piel de la herramienta fuera de la superficie de la J
+INTENTOS = [(0.01, 0.2), (0.03, 0.2), (0.03, 0.5), (0.1, 0.5)]   # (simplificacion de la malla, empuje) en mm
 ZONA_MIN = 0.5        # mm3: restos numericos de la diferencia de mallas, no son cortes
 
 
@@ -91,6 +93,55 @@ def malla_a_solido(M):
     return su if valido(su) and abs(vol(su) - vol(so)) < 1e-3 * abs(vol(so)) + 0.01 else so
 
 
+def _empujar_piel(Z, J, signo):
+    """La parte de la superficie de Z (zona quitada o anadida) que es piel de la J se desplaza EMPUJE mm hacia fuera
+    de la J (signo +1, para restar) o hacia dentro (signo -1, para sumar): asi la herramienta corta la superficie del
+    B-rep de forma transversal en vez de coincidir con ella a 0,04 mm (OpenCascade no resuelve esa casi coincidencia).
+    Las caras de los cortes (las que no son piel de la J) no se mueven."""
+    import vtk
+    import geometria_ops as go
+    P, T = go.a_malla(Z)
+    P = P.copy()
+    a, b, c = P[T[:, 0]], P[T[:, 1]], P[T[:, 2]]
+    n = np.cross(b - a, c - a)
+    n /= np.linalg.norm(n, axis=1)[:, None] + 1e-30
+    cen = (a + b + c) / 3
+    loc = vtk.vtkStaticCellLocator(); pdJ = go.a_polydata(J); loc.SetDataSet(pdJ); loc.BuildLocator()
+    PJ, TJ = go.a_malla(J)
+    nJ = np.cross(PJ[TJ[:, 1]] - PJ[TJ[:, 0]], PJ[TJ[:, 2]] - PJ[TJ[:, 0]])
+    nJ /= np.linalg.norm(nJ, axis=1)[:, None] + 1e-30
+    pc, cid, sid, d2 = [0.0, 0.0, 0.0], vtk.reference(0), vtk.reference(0), vtk.reference(0.0)
+    piel = np.zeros(len(T), bool)
+    for i in range(len(T)):
+        loc.FindClosestPoint(cen[i].tolist(), pc, cid, sid, d2)
+        # piel de la J: sobre su superficie y mirando al mismo lado (para la zona quitada) o al contrario (anadida)
+        piel[i] = float(d2) < 1e-6 and float(n[i] @ nJ[int(cid)]) * signo > 0.9
+    if not piel.any():
+        return Z
+    vn = np.zeros_like(P)
+    np.add.at(vn, T[piel].ravel(), np.repeat(n[piel] * signo, 3, axis=0))
+    mov = np.linalg.norm(vn, axis=1) > 0
+    vn[mov] /= np.linalg.norm(vn[mov], axis=1)[:, None]
+    # vertices del borde (tambien en caras de corte): se mueven DENTRO del plano de la cara de corte, para que esta
+    # se prolongue hasta fuera de la piel sin cambiar de posicion
+    nc = np.zeros_like(P)
+    np.add.at(nc, T[~piel].ravel(), np.repeat(n[~piel], 3, axis=0))
+    borde = mov & (np.linalg.norm(nc, axis=1) > 0)
+    nc[borde] /= np.linalg.norm(nc[borde], axis=1)[:, None]
+    d = vn.copy()
+    d[borde] = vn[borde] - np.einsum("ij,ij->i", vn[borde], nc[borde])[:, None] * nc[borde]
+    comp = np.einsum("ij,ij->i", d, vn)
+    ok = borde & (comp > 0.3)
+    d[ok] /= comp[ok][:, None]                     # componente EMPUJE segun la normal de la piel
+    d[borde & ~ok] = vn[borde & ~ok]
+    P[mov] += d[mov] * EMPUJE * signo
+    try:
+        Z2 = go.desde_malla(P, T)
+        return Z2 if not Z2.is_empty() and abs(Z2.volume()) > 0.5 * Z.volume() else Z
+    except Exception:
+        return Z
+
+
 def _booleana(tipo, a, b, fuzzy=FUZZY):
     la = O["TopTools_ListOfShape"](); la.Append(a)
     lb = O["TopTools_ListOfShape"](); lb.Append(b)
@@ -121,12 +172,17 @@ def exportar(stl, salida, log=None):
     for tipo, zonas in (("cut", quitar), ("fuse", poner)):
         for k, z in enumerate(sorted(zonas, key=lambda q: -q.volume())):
             t1 = time.time()
-            S = malla_a_solido(z)
-            R2 = _booleana(tipo, R, S)
-            dv = (vol(R2) - vol(R)) if R2 is not None else None
             esperado = -z.volume() if tipo == "cut" else z.volume()
-            # la diferencia de 0,04 mm entre malla y B-rep cambia un poco el volumen; mas de un 20 % es un fallo
-            if R2 is None or contar(R2, "TopAbs_SOLID") < 1 or abs(dv - esperado) > 0.2 * abs(esperado) + 2.0:
+            global EMPUJE
+            for simpl, emp in INTENTOS:
+                EMPUJE = emp
+                S = malla_a_solido(_empujar_piel(z.simplify(simpl), J, 1 if tipo == "cut" else -1))
+                R2 = _booleana(tipo, R, S)
+                dv = (vol(R2) - vol(R)) if R2 is not None else None
+                # la diferencia de 0,04 mm entre malla y B-rep cambia un poco el volumen; mas de un 15 % es un fallo
+                if R2 is not None and contar(R2, "TopAbs_SOLID") >= 1 and abs(dv - esperado) <= 0.15 * abs(esperado) + 2.0:
+                    break
+            if R2 is None or contar(R2, "TopAbs_SOLID") < 1 or abs(dv - esperado) > 0.15 * abs(esperado) + 2.0:
                 fallos.append((tipo, k, z.volume()))
                 _log(f"  {'resta' if tipo == 'cut' else 'suma'} {k + 1}: FALLO ({z.volume():.0f} mm3)", log)
                 continue
