@@ -1,5 +1,5 @@
 {
-"generado": "2026-12-17T04:02:55",
+"generado": "2026-12-17T04:24:36",
 "limite_MPa": 215.0,
 "J": {
 "masa_kg": 2.187,
@@ -7,29 +7,29 @@
 },
 "estado": {
 "en_marcha": true,
-"iteracion": 14,
+"iteracion": 15,
 "iteraciones": 300,
 "inicio": "2026-12-17_0155",
-"fase": "ESO: calculando con MAPDL",
-"actualizado": "2026-12-17T03:58:52",
-"masa_kg": 2.0428846818884825,
-"metrica_MPa": 188.654922598179,
-"ultima_decision": "ACEPTADA (baja la tension)"
-},
-"pieza": {
-"id": "2026-12-17_0155/014",
-"ejecucion": "2026-12-17_0155",
-"iteracion": 14,
+"fase": "calculando con MAPDL",
+"actualizado": "2026-12-17T04:20:23",
 "masa_kg": 2.026945261828872,
 "metrica_MPa": 186.2472888198667,
+"ultima_decision": "ACEPTADA (ESO)"
+},
+"pieza": {
+"id": "2026-12-17_0155/015",
+"ejecucion": "2026-12-17_0155",
+"iteracion": 15,
+"masa_kg": 2.021734373471479,
+"metrica_MPa": 192.80249764276934,
 "max_xyz": [
 -14.09,
 -56.22,
 31.0
 ],
 "tiene_png": true,
-"nv": 15325,
-"nt": 30894,
+"nv": 15074,
+"nt": 30380,
 "caja": [
 [
 -41.459999084472656,
@@ -44,8 +44,8 @@
 ]
 },
 "resumen": {
-"vueltas": 106,
-"aceptadas": 56,
+"vueltas": 107,
+"aceptadas": 57,
 "descartadas": 21,
 "ejecuciones": 22
 },
@@ -1479,25 +1479,68 @@
 "zona": "placa de 29 mm con normal Z en (-12; -24; 14)"
 }
 ]
+},
+{
+"ejecucion": "2026-12-17_0155",
+"iteracion": 15,
+"decision": "ACEPTADA",
+"masa_kg": 2.021734373471479,
+"metrica_MPa": 192.80249764276934,
+"max_xyz": [
+-14.09,
+-56.22,
+31.0
+],
+"analisis": "La pieza actual tiene una masa de 2.0269 kg y una metrica de 186.2 MPa, lo que le da un margen de 28.8 MPa antes de alcanzar el limite de 215 MPa. Las zonas con mayor tension se encuentran en la parte superior de las orejetas, mientras que las zonas con menor tension estan en la base y en partes internas de la pieza. Con este margen de seguridad, es posible remover material en zonas de baja tension para reducir la masa total sin comprometer la integridad estructural del componente.",
+"historial": "it 15: ACEPTADA: masa -5.2 g. Porque de la IA: restar en zona con vm medio 4 MPa | porque: Esta zona presenta una tensión media baja, lo que indica que el material no está sometido a grandes esfuerzos y, por lo tanto, se puede reducir sin comprometer la estructura. | espera -5.2 g y tension igual. PREDICCION frente a RESULTADO: masa: predijiste -5 g y el cambio real es -5 g; el material que quitas trabajaba a 4 MPa de media (maximo 31 MPa, 259 nodos); tension: esperabas 'igual' y NO ha ido asi ('sube poco': 186.2 -> 192.8 MPa, maximo en [-14.09, -56.22, 31.0]) Cambios quitados antes de calcular: ajuste automatico: el corte dejaba .",
+"automatico": "",
+"cambios": [
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "Esta zona tiene una tensión muy baja y un espesor de 3.5 mm, lo que permite la eliminación de material sin comprometer la integridad estructural del componente.",
+"zona": "zona con vm medio 0 MPa"
+},
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "Esta zona tiene una tensión muy baja y un espesor de 7.0 mm, lo que permite la eliminación de material sin comprometer la integridad estructural del componente.",
+"zona": "zona con vm medio 0 MPa"
+},
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "Esta zona tiene una tensión muy baja y un espesor de 7.9 mm, lo que permite la eliminación de material sin comprometer la integridad estructural del componente.",
+"zona": "zona con vm medio 0 MPa"
+},
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "Esta zona tiene una tensión muy baja y un espesor de 22.0 mm, lo que permite la eliminación de material sin comprometer la integridad estructural del componente.",
+"zona": "zona con vm medio 0 MPa"
+},
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "Esta zona tiene una tensión baja y un espesor de 37.3 mm, lo que permite la eliminación de material sin comprometer la integridad estructural del componente.",
+"zona": "zona con vm medio 1 MPa"
+},
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "Esta zona tiene una tensión baja y un espesor de 22.0 mm, lo que permite la eliminación de material sin comprometer la integridad estructural del componente.",
+"zona": "zona con vm medio 1 MPa"
+},
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "Esta zona tiene una tensión baja y un espesor de 9.0 mm, lo que permite la eliminación de material sin comprometer la integridad estructural del componente.",
+"zona": "zona con vm medio 1 MPa"
+}
+]
 }
 ],
 "vueltas": [
-{
-"ejecucion": "2026-12-16_1331",
-"iteracion": 10,
-"decision": "ACEPTADA",
-"masa_kg": 2.1126168163563657,
-"metrica_MPa": 183.7545875559901,
-"max_xyz": [
--14.45,
--56.34,
-31.3
-],
-"analisis": "",
-"historial": "it 10: ACEPTADA: masa -2.2 g. Porque de la IA: restar en zona con vm medio 30 MPa | porque: El material en esta zona trabaja a una tensión media baja y puede ser aligerado sin comprometer la estructura. | espera -2.2 g y tension baja. PREDICCION frente a RESULTADO: masa: predijiste -2 g y el cambio real es -2 g; el material que quitas trabajaba a 30 MPa de media (maximo 51 MPa, 12 nodos); tension: esperabas 'baja' y NO ha ido asi ('sube': 170.8 -> 183.8 MPa, maximo en [-14.45, -56.34, 31.3]) Cambios quitados antes de calcular: ajuste automatico: el corte dejaba una cavidad cerrada de 2.8 g, que se rellena.",
-"automatico": "",
-"cambios": []
-},
 {
 "ejecucion": "2026-12-16_1331",
 "iteracion": 11,
@@ -3094,6 +3137,65 @@
 "zona": "placa de 29 mm con normal Z en (-12; -24; 14)"
 }
 ]
+},
+{
+"ejecucion": "2026-12-17_0155",
+"iteracion": 15,
+"decision": "ACEPTADA",
+"masa_kg": 2.021734373471479,
+"metrica_MPa": 192.80249764276934,
+"max_xyz": [
+-14.09,
+-56.22,
+31.0
+],
+"analisis": "La pieza actual tiene una masa de 2.0269 kg y una metrica de 186.2 MPa, lo que le da un margen de 28.8 MPa antes de alcanzar el limite de 215 MPa. Las zonas con mayor tension se encuentran en la parte superior de las orejetas, mientras que las zonas con menor tension estan en la base y en partes internas de la pieza. Con este margen de seguridad, es posible remover material en zonas de baja tension para reducir la masa total sin comprometer la integridad estructural del componente.",
+"historial": "it 15: ACEPTADA: masa -5.2 g. Porque de la IA: restar en zona con vm medio 4 MPa | porque: Esta zona presenta una tensión media baja, lo que indica que el material no está sometido a grandes esfuerzos y, por lo tanto, se puede reducir sin comprometer la estructura. | espera -5.2 g y tension igual. PREDICCION frente a RESULTADO: masa: predijiste -5 g y el cambio real es -5 g; el material que quitas trabajaba a 4 MPa de media (maximo 31 MPa, 259 nodos); tension: esperabas 'igual' y NO ha ido asi ('sube poco': 186.2 -> 192.8 MPa, maximo en [-14.09, -56.22, 31.0]) Cambios quitados antes de calcular: ajuste automatico: el corte dejaba .",
+"automatico": "",
+"cambios": [
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "Esta zona tiene una tensión muy baja y un espesor de 3.5 mm, lo que permite la eliminación de material sin comprometer la integridad estructural del componente.",
+"zona": "zona con vm medio 0 MPa"
+},
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "Esta zona tiene una tensión muy baja y un espesor de 7.0 mm, lo que permite la eliminación de material sin comprometer la integridad estructural del componente.",
+"zona": "zona con vm medio 0 MPa"
+},
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "Esta zona tiene una tensión muy baja y un espesor de 7.9 mm, lo que permite la eliminación de material sin comprometer la integridad estructural del componente.",
+"zona": "zona con vm medio 0 MPa"
+},
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "Esta zona tiene una tensión muy baja y un espesor de 22.0 mm, lo que permite la eliminación de material sin comprometer la integridad estructural del componente.",
+"zona": "zona con vm medio 0 MPa"
+},
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "Esta zona tiene una tensión baja y un espesor de 37.3 mm, lo que permite la eliminación de material sin comprometer la integridad estructural del componente.",
+"zona": "zona con vm medio 1 MPa"
+},
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "Esta zona tiene una tensión baja y un espesor de 22.0 mm, lo que permite la eliminación de material sin comprometer la integridad estructural del componente.",
+"zona": "zona con vm medio 1 MPa"
+},
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "Esta zona tiene una tensión baja y un espesor de 9.0 mm, lo que permite la eliminación de material sin comprometer la integridad estructural del componente.",
+"zona": "zona con vm medio 1 MPa"
+}
+]
 }
 ],
 "lecciones": [
@@ -3104,8 +3206,8 @@
 "Evitar restar material en zonas cercanas a puntos de alta tensión, como en [-13.83, -92.67, 30.91] donde la tensión subió a 180.6 MPa al quitar material que trabajaba a 19 MPa",
 "Restar extrusión desde (-15, -121, 26) hacia (0, 1, 0) prof 5 perfil de 3 puntos de 10x10 mm reduce masa -0.6 g y mantiene tensión baja (vm medio 26 MPa)",
 "Sumar extrusión desde (-20, -46, 26) hacia (0, 0, 1) prof 10 perfil de 3 puntos de 5x5 mm reduce tensión en [-20.46, -45.68, 25.73] (vm medio 56 MPa, max 212 MPa) a 188.7 MPa",
-"Restar cilindro en (-19, -46, 6) radio 2 altura 5 reduce masa -1.2 g y sube tensión a 212.3 MPa en [-20.46, -45.68, 25.73] (vm medio 186.5 MPa)",
-"Restar cilindro en (57, -56, 2) radio 3 altura 6.6 reduce masa -0.3 g y sube tensión a 191.1 MPa en [-18.48, -46.03, 26.65] (vm medio 15 MPa)",
-"Quitar material en zonas con vm medio 18 MPa puede subir la tensión en otras zonas, como [-18.76, -46.65, 26.51] (188.2 → 192.6 MPa)"
+"Restar cilindro en (54, -94, 2) tamaño (20, 20, 20) reduce masa -5.2 g y sube tensión a 192.8 MPa en [-14.09, -56.22, 31.0] (vm medio 186.2 MPa)",
+"Quitar material en zonas con vm medio 18 MPa puede subir la tensión en otras zonas, como [-18.76, -46.65, 26.51] (188.2 → 192.6 MPa)",
+"Restar cajas muy pequeñas en zonas con vm medio 0 MPa o 1 MPa no es efectivo y puede ser rechazado por el sistema"
 ]
 }
