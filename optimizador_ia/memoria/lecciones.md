@@ -1,4 +1,4 @@
-# Lecciones de Qwen (actualizado 2026-12-17 17:27, ejecucion 2026-12-17_1639, iteracion 5)
+# Lecciones de Qwen (actualizado 2026-12-17 17:42, ejecucion 2026-12-17_1639, iteracion 7)
 
 - Restar cilindro en (-13, -124, 24) radio 5 altura 10 reduce masa -4.0 g y mantiene tensión en 200.1 MPa en [-14.45, -56.34, 31.3] (vm medio 92 MPa)
 - Restar caja en (62, -36, 3) tamaño (20, 20, 41) reduce masa -26.0 g y mantiene tensión en 184.7 MPa en zona con vm medio 18 MPa
@@ -9,4 +9,4 @@
 - Restar extrusión desde (-15, -121, 26) hacia (0, 1, 0) prof 5 perfil de 10x10 mm reduce masa -0.6 g y mantiene tensión baja (vm medio 26 MPa)
 - No restar cilindro en (-14, -56, 31) radio 1.92 altura 10: la tensión subió a 375.5 MPa (máximo en [-15.73, -54.92, 28.35]) y no se cumplió el límite de 215 MPa
 - Sumar extrusión desde (-16, -119, 27) hacia (0, 0, 1) prof 10 perfil de 3 puntos de 5x5 mm reduce tensión en [-15.82, -119.1, 26.86] (vm medio 38 MPa, max 204 MPa) a 191.7 MPa
-- No restar extrusión desde (34, -38, 7) hacia (1, 0, 0) prof 20.34 perfil de 3 puntos de 10x12 mm: la tensión subió a 232.6 MPa (máximo en [57.31, -24.65, 13.18]) y no se cumplió el límite de 215 MPa
+- No restar cilindro en (54, -88, 8) radio 3 altura 10: la tensión subió a 245.9 MPa (máximo en [45.15, -90.01, 3.46]) y no se cumplió el límite de 215 MPa
