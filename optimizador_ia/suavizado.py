@@ -106,107 +106,189 @@ def _blob(mask, origen, h, hinchar):
     return None if b.is_empty() or b.volume() < 0.05 else b
 
 
-def suavizar(M, base, ref=None, r_abrir=R_ABRIR, r_cerrar=R_CERRAR, h=H, log=None):
-    """Redondea el entorno de la superficie de M que no estaba en 'base' (la pieza anterior; la J para una pieza
-    heredada). Devuelve (pieza redondeada, gramos quitados, gramos anadidos)."""
+SESGO = 0.3          # mm: las superficies lisas no se tocan (error de la discretizacion < SESGO)
+RAMPA = 1.5          # mm: transicion suave entre la zona redondeada y la que no se toca
+BANDA = 3.5          # mm: banda alrededor de la superficie donde se calcula la distancia exacta
+MAX_VOX = 24e6       # voxeles como mucho por caja (si no, se engorda el voxel)
+
+
+def _distancia(M, pd, G, n, h):
+    """Distancia con signo (negativa dentro) de los nodos G a la superficie de M: exacta en una banda, aproximada fuera."""
+    import pyvista as pv
+    dentro = (np.asarray(M.winding_number(G)) > 0.5).reshape(n)
+    d = np.where(dentro, -ndi.distance_transform_edt(dentro, sampling=h),
+                 ndi.distance_transform_edt(~dentro, sampling=h)).astype(np.float32)
+    banda = np.abs(d) < BANDA
+    ib = np.flatnonzero(banda.ravel())
+    if len(ib):
+        q = pv.PolyData(G[ib]).compute_implicit_distance(pd)
+        ex = np.abs(np.asarray(q.point_data["implicit_distance"], np.float32))
+        dd = d.ravel()
+        dd[ib] = np.where(dentro.ravel()[ib], -ex, ex)
+        d = dd.reshape(n)
+    return d
+
+
+def _campo_apertura(conj, elem, h):
+    """Distancia aproximada (positiva fuera) a la apertura de un conjunto dado por su erosion: union de esferas (dz, r)."""
+    E = None
+    for dz, r in elem:
+        e = _desplazar(conj(r), -dz)
+        E = e if E is None else (E & e)
+    if E is None or not E.any():
+        return None
+    dist = ndi.distance_transform_edt(~E, sampling=h).astype(np.float32)
+    f = None
+    for dz, r in elem:
+        g = _desplazar_f(dist, dz) - r
+        f = g if f is None else np.minimum(f, g)
+    return ndi.gaussian_filter(f, 1.0)
+
+
+def _desplazar_f(a, dz, relleno=1e3):
+    if dz == 0:
+        return a
+    b = np.full_like(a, relleno)
+    if dz > 0:
+        b[:, :, dz:] = a[:, :, :-dz]
+    else:
+        b[:, :, :dz] = a[:, :, -dz:]
+    return b
+
+
+def _cajas(pts, marg, celda=4.0):
+    """Agrupa los puntos de superficie nueva en cajas que no se solapan (cada cambio separado en la suya)."""
+    c = np.floor(pts / celda).astype(int)
+    c0 = c.min(0)
+    occ = np.zeros(tuple(c.max(0) - c0 + 1), bool)
+    occ[tuple((c - c0).T)] = True
+    lab, nl = ndi.label(ndi.binary_dilation(occ, iterations=2), np.ones((3, 3, 3)))
+    k = lab[tuple((c - c0).T)]
+    cajas = [[pts[k == i].min(0) - marg, pts[k == i].max(0) + marg] for i in range(1, nl + 1) if (k == i).any()]
+    fusion = True
+    while fusion:                                   # las cajas que se tocan se funden
+        fusion = False
+        for i in range(len(cajas)):
+            for j in range(i + 1, len(cajas)):
+                a, b = cajas[i], cajas[j]
+                if np.all(a[0] <= b[1] + 1) and np.all(b[0] <= a[1] + 1):
+                    cajas[i] = [np.minimum(a[0], b[0]), np.maximum(a[1], b[1])]
+                    del cajas[j]
+                    fusion = True
+                    break
+            if fusion:
+                break
+    return cajas
+
+
+def suavizar(M, base, ref=None, r_abrir=R_ABRIR, r_cerrar=R_CERRAR, h=H, log=None, abrir=True, cerrar=True):
+    """Redondea el entorno de la superficie de M que no estaba en 'base' (la pieza anterior). Devuelve
+    (pieza redondeada, gramos quitados, gramos anadidos).
+
+    Metodo: en una caja alrededor de cada cambio se calcula la distancia con signo a la pieza (exacta cerca de la
+    superficie), se le aplican la apertura y el cierre morfologicos y se mezclan con la distancia original con un peso
+    que vale 1 junto a la superficie nueva y baja suavemente a 0 lejos de ella, en lo protegido, en los espacios libres
+    y en la zona de apoyo. La superficie de nivel 0 de ese campo sustituye a la pieza dentro de la caja: no hay uniones
+    tangentes entre superficies distintas (que dejarian cuchillas y rendijas de centesimas de mm), solo el corte
+    transversal por las caras de la caja, donde las dos superficies coinciden (el peso alli es 0)."""
+    import pyvista as pv
+    import geometria_ops as go
     pts, area = _superficie_nueva(M, base)
     if len(pts) == 0:
         return M, 0.0, 0.0
     rmax = max(r_abrir, r_cerrar)
-    marg = 3 * rmax + 1.0
-    bb = np.asarray(M.bounding_box(), float)
-    celdas = np.unique(np.floor(pts / CELDA).astype(int), axis=0)
-    quitar_tot, poner_tot = [], []
-    for c in celdas:
-        lo = np.maximum(c * CELDA - marg, bb[:3] - marg)
-        hi = np.minimum((c + 1) * CELDA + marg, bb[3:] + marg)
-        n = np.ceil((hi - lo) / h).astype(int) + 1
-        ax = [lo[k] + h * np.arange(n[k]) for k in range(3)]
+    D1 = 2 * rmax                                   # peso 1 hasta aqui de la superficie nueva
+    marg = D1 + RAMPA + 3.0
+    bbp = np.asarray(M.bounding_box(), float)
+    pd = go.a_polydata(M)
+    R = M
+    v0 = M.volume()
+    quitado = anadido = 0.0
+    for lo, hi in _cajas(pts, marg):
+        lo = np.maximum(lo, bbp[:3] - 2.0)
+        hi = np.minimum(hi, bbp[3:] + 2.0)
+        hh = max(h, (np.prod(hi - lo) / MAX_VOX) ** (1 / 3))
+        n = np.ceil((hi - lo) / hh).astype(int) + 1
+        ax = [lo[k] + hh * np.arange(n[k]) for k in range(3)]
         G = np.stack(np.meshgrid(*ax, indexing="ij"), -1).reshape(-1, 3)
-        dentro = (np.asarray(M.winding_number(G)) > 0.5).reshape(n)
-        if not dentro.any():
-            continue
-        # apertura del material con una gota con la punta hacia ABAJO: quita picos y redondea aristas salientes; las
-        # aristas de abajo quedan a 45 grados (sin techos nuevos)
-        abierto = _apertura(dentro, _gota_esferas(r_abrir, -1, h), h)
-        # cierre = apertura del vacio con una gota con la punta hacia ARRIBA: acuerdo redondo en las esquinas de
-        # suelo y chaflan a 45 grados en las de techo (imprimible)
-        cerrado = ~_apertura(~dentro, _gota_esferas(r_cerrar, +1, h), h)
-        # solo cerca de la superficie nueva de esta caja y lejos del borde de la caja
+        d = _distancia(M, pd, G, n, hh)
+        # peso: 1 junto a la superficie nueva, 0 a mas de D1 + RAMPA
         sem = np.zeros(n, bool)
-        k = np.floor((pts - lo) / h + 0.5).astype(int)
+        k = np.floor((pts - lo) / hh + 0.5).astype(int)
         ok = np.all((k >= 0) & (k < n), axis=1)
         sem[tuple(k[ok].T)] = True
-        if not sem.any():
-            continue
-        cerca = ndi.distance_transform_edt(~sem, sampling=h) <= 2 * rmax
-        borde = np.zeros(n, bool)
-        mb = int(np.ceil(2 * rmax / h))
-        borde[mb:-mb, mb:-mb, mb:-mb] = True
-        zona = cerca & borde
-        # la zona de apoyo (z < 2,5) no se toca: cambiaria la cara de apoyo y sus aristas de abajo serian techos
-        zona &= (ax[2] > Z_MIN).reshape(1, 1, -1)
-        quitar = dentro & ~abierto & zona
-        poner = cerrado & ~dentro & zona
-        if ref is not None and (quitar.any() or poner.any()):
-            # nunca quitar material protegido ni poner material en los espacios libres
-            iq = np.flatnonzero(quitar.ravel())
-            if len(iq):
-                prot = np.asarray(ref.reservado.winding_number(G[iq])) > 0.5
-                q = quitar.ravel(); q[iq[prot]] = False; quitar = q.reshape(n)
-            ip = np.flatnonzero(poner.ravel())
-            if len(ip):
-                lib = np.asarray(ref.libre.winding_number(G[ip])) > 0.5
-                p = poner.ravel(); p[ip[lib]] = False; poner = p.reshape(n)
-        # no crecer fuera de la caja envolvente de la pieza
-        fuera = np.zeros(n, bool)
+        w = np.clip((D1 + RAMPA - ndi.distance_transform_edt(~sem, sampling=hh)) / RAMPA, 0, 1).astype(np.float32)
+        w *= np.clip((ax[2] - Z_MIN) / 1.0, 0, 1).reshape(1, 1, -1).astype(np.float32)
+        # bordes de la caja: peso 0 (alli la superficie tiene que coincidir con la de la pieza)
+        borde = np.ones(n, np.float32)
         for kk in range(3):
             sh = [1, 1, 1]; sh[kk] = n[kk]
             g = ax[kk].reshape(sh)
-            fuera |= np.broadcast_to((g < bb[kk] + 1e-6) | (g > bb[kk + 3] - 1e-6), tuple(n))
-        poner &= ~fuera
-        # laminas de 1-2 voxeles pegadas a las paredes (ruido de la voxelizacion, no esquinas): fuera
-        est = ndi.generate_binary_structure(3, 1)
-        quitar = ndi.binary_opening(quitar, est, iterations=2)
-        poner = ndi.binary_opening(poner, est, iterations=2)
-        # restos de pocos voxeles: ruido, no esquinas
-        for arr in (quitar, poner):
-            lab, nl = ndi.label(arr)
-            if nl:
-                tam = ndi.sum(arr, lab, range(1, nl + 1))
-                arr[np.isin(lab, 1 + np.flatnonzero(tam < 6))] = False
-        bq = _blob(quitar, lo, h, hinchar=1)
-        bp = _blob(poner, lo, h, hinchar=1)
-        if bq is not None:
-            quitar_tot.append(bq)
-        if bp is not None:
-            poner_tot.append(bp)
-    v0 = M.volume()
-    R = M
-    if quitar_tot:
-        Q = mf.Manifold.batch_boolean(quitar_tot, mf.OpType.Add)
-        if ref is not None:
-            Q = Q - ref.reservado
-        R = R - Q
-    v1 = R.volume()
-    if poner_tot:
-        Pn = mf.Manifold.batch_boolean(poner_tot, mf.OpType.Add)
-        if ref is not None:
-            Pn = Pn - ref.libre
-        # lo anadido solo rellena esquinas: se recorta a la caja envolvente de la pieza
-        caja = mf.Manifold.cube(tuple(bb[3:] - bb[:3]), False).translate(tuple(bb[:3]))
-        R = R + (Pn ^ caja)
-    import geometria_ops as go
+            borde = np.minimum(borde, np.clip(np.minimum(g - lo[kk], hi[kk] - g) / RAMPA - 1.0, 0, 1))
+        w *= borde
+        if not (w > 0).any():
+            continue
+        f = d.copy()
+        act = (w > 0) & (np.abs(d) < BANDA)
+        ia = np.flatnonzero(act.ravel())
+        if abrir:
+            fO = _campo_apertura(lambda r: d < -r, _gota_esferas(r_abrir, -1, hh), hh)
+            if fO is not None:
+                wq = w.copy()
+                if ref is not None and len(ia):
+                    res = np.zeros(n, bool)
+                    res.ravel()[ia] = np.asarray(ref.reservado.winding_number(G[ia])) > 0.5
+                    wq *= np.clip(ndi.distance_transform_edt(~res, sampling=hh) / RAMPA, 0, 1)
+                f = f + wq * (np.maximum(d, fO - SESGO) - d)
+        if cerrar:
+            fA = _campo_apertura(lambda r: d > r, _gota_esferas(r_cerrar, +1, hh), hh)
+            if fA is not None:
+                fC = -fA
+                wp = w.copy()
+                if ref is not None and len(ia):
+                    lib = np.zeros(n, bool)
+                    lib.ravel()[ia] = np.asarray(ref.libre.winding_number(G[ia])) > 0.5
+                    wp *= np.clip(ndi.distance_transform_edt(~lib, sampling=hh) / RAMPA, 0, 1)
+                # no crecer fuera de la caja envolvente de la pieza
+                for kk in range(3):
+                    sh = [1, 1, 1]; sh[kk] = n[kk]
+                    g = ax[kk].reshape(sh)
+                    wp = wp * np.clip(np.minimum(g - bbp[kk], bbp[kk + 3] - g) / RAMPA, 0, 1)
+                f = f + wp * (np.minimum(d, fC + SESGO) - d)
+        cambio = np.abs(f - d)
+        if cambio.max() < 0.05:
+            continue
+        # superficie de nivel 0 (capa exterior forzada a aire para que salga cerrada)
+        f[0, :, :] = f[-1, :, :] = f[:, 0, :] = f[:, -1, :] = f[:, :, 0] = f[:, :, -1] = 1.0
+        img = pv.ImageData(dimensions=tuple(n), spacing=(hh, hh, hh), origin=tuple(lo))
+        img.point_data["f"] = f.ravel(order="F")
+        s = img.contour([0.0], scalars="f").triangulate().clean()
+        P = np.asarray(s.points, float)
+        T = np.asarray(s.faces).reshape(-1, 4)[:, 1:]
+        if np.einsum("ij,ij->i", P[T[:, 0]], np.cross(P[T[:, 1]], P[T[:, 2]])).sum() < 0:
+            T = T[:, [0, 2, 1]]                     # normales hacia fuera
+        try:
+            V = go.desde_malla(P, T)
+        except Exception as e:
+            if log:
+                log(f"  acabado: superficie no valida en una caja ({e})")
+            continue
+        B = mf.Manifold.cube(tuple(hi - lo - 4 * hh), False).translate(tuple(lo + 2 * hh))
+        antes = R.volume()
+        dentro_caja = (R ^ B).volume()
+        R = (R - B) + (V ^ B)
+        dv = R.volume() - antes
+        if log:
+            log(f"    caja {np.round(lo,1)}..{np.round(hi,1)} h={hh:.2f}: dentro {dentro_caja:.0f} mm3, V {V.volume():.0f}, V^B {(V ^ B).volume():.0f}, cambio {dv:+.1f} mm3")
+        quitado += float(((d < 0) & (f > 0)).sum()) * hh ** 3
+        anadido += float(((d > 0) & (f < 0)).sum()) * hh ** 3
     if go.n_superficies(R) > 1:
-        # restos numericos de las operaciones booleanas (cascaras casi sin volumen) y trozos sueltos: se queda el
-        # cuerpo principal (las cavidades cerradas se rellenan)
         partes = sorted(R.decompose(), key=lambda q: -q.volume())
         R = partes[0]
         if go.n_superficies(R) > 1:
             R = go._limpiar_sueltos(R, ref)
-    v2 = R.volume()
     rho = 7.85e-3
     if log:
-        log(f"  acabado sin esquinas: {len(celdas)} zonas, -{(v0 - v1) * rho:.1f} g de picos y aristas, "
-            f"+{(v2 - v1) * rho:.1f} g de acuerdos en esquinas entrantes")
-    return R, (v0 - v1) * rho, (v2 - v1) * rho
+        log(f"  acabado sin esquinas: -{quitado * rho:.1f} g de picos y aristas, +{anadido * rho:.1f} g de acuerdos "
+            f"(neto {(R.volume() - v0) * rho:+.1f} g)")
+    return R, quitado * rho, anadido * rho

@@ -1,0 +1,35 @@
+{
+ "analisis": "En la zona con coordenadas (55, -90, 24), se observa una placa delgada de 3 mm de espesor con baja tensión media (0 MPa) y máxima (1 MPa), lo que sugiere que el material no está sometido a altas cargas. Esta zona es candidata para aligeramiento sin comprometer la integridad estructural. En la zona (24, 14, 5) y (23, 14, 6), se encuentran placas delgadas con tensión media muy baja (0 MPa), lo que también las hace candidatas para aligeramiento. Sin embargo, se deben evitar zonas cerca de los pernos protegidos. Por lo tanto, se propone eliminar material en la zona (55, -90, 24), que es una placa delgada con baja tensión media y máxima, lo que permitirá reducir la masa sin afectar significativamente la tensión en la pieza.",
+ "operaciones": [
+  {
+   "tipo": "restar",
+   "formas": [
+    {
+     "forma": "caja",
+     "centro": [
+      55,
+      -90,
+      24
+     ],
+     "tamano": [
+      3,
+      5,
+      3.2
+     ],
+     "giro": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "zona": "centro (55; -90; 24) vm medio 0 MPa, max 1 MPa; material X 54..57 (3 mm), Y -92..-88 (5 mm), Z 21..27 (6 mm); es una placa de 3 mm de espesor con normal X; un hueco pasante segun X cabe en Y -92..-88 y Z 21..27 (la placa entera)",
+   "porque": "En esta zona, la tensión media es baja (0 MPa), lo que sugiere que el material no está sometido a altas cargas. Al remover material aquí, se puede reducir la masa sin comprometer la integridad estructural de la pieza.",
+   "efecto_esperado": {
+    "masa_g": -0.5,
+    "tension": "baja",
+    "explicacion": "Se espera una reducción de masa de 0.5 g y una disminución de tensión en la zona, ya que el material no está sometido a altas cargas."
+   }
+  }
+ ]
+}

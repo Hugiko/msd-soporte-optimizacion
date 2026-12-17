@@ -109,9 +109,23 @@ resultante (iteración 000) antes de seguir.
   construcción, con radio 3 mm (o el mayor que quepa). Es una apertura morfológica exacta de la forma con una "gota":
   círculo con punta a 45° hacia arriba, de modo que el techo de los huecos sigue siendo imprimible (esa punta de 45°
   es la única esquina que queda). En extrusiones solo se redondea el perfil, para que el hueco siga atravesando.
-  Lo que se SUMA no se redondea solo en su unión con la pieza: la IA tiene la instrucción de poner la cartela.
-  Las piezas heredadas no se redondean a posteriori (reaplicar 80 cambios con otras reglas deja aletas de 0,01 mm
-  donde las limpiezas antiguas ya no encajan): se parte de su STL exacto y el redondeo vale para los cambios nuevos.
+- **Acabado de la pieza cortada (`suavizado.py`, 17/12/2026):** redondear la herramienta no basta. Donde un taladro
+  redondo muerde el borde de una placa quedan picos ("dientes") y aristas vivas, y en la unión de lo que se suma
+  quedan esquinas entrantes. Por eso, antes de calcular, cada pieza candidata (de la IA, ESO o ampliación) se
+  redondea en el entorno de lo que ha cambiado respecto a la pieza anterior:
+  - una apertura morfológica de radio 1 mm quita picos y aristas salientes;
+  - un cierre de radio 2 mm pone acuerdos en las esquinas entrantes.
+
+  Se hace con vóxeles de 0,25 mm en cajas locales de 30 mm; lo quitado y lo puesto se pasan a sólidos suavizados y se
+  restan o suman a la pieza exacta. Nunca se toca lo protegido, los espacios libres ni la zona de apoyo (z < 2,5 mm).
+  Los elementos son "gotas" con la punta hacia arriba o hacia abajo, para no crear techos.
+
+  Tarda unos 30-60 s por pieza. Si el acabado crea un defecto que la pieza sin redondear no tenía, se prueba solo la
+  apertura; si tampoco cumple, se calcula la pieza sin acabado. Se toleran hasta 20 mm² de techo casi a 45° en los
+  acuerdos. La masa que se compara es la de la pieza ya redondeada. Se desactiva con `--sin-acabado`.
+- Las piezas heredadas no se redondean enteras a posteriori: reaplicar 80 cambios con otras reglas deja aletas de
+  0,01 mm donde las limpiezas antiguas ya no encajan, y el acabado de toda la pieza respecto a la J crea unos 160 mm²
+  de techo. Se parte de su STL exacto, y el acabado se aplica a cada cambio nuevo.
 - **Zonas protegidas nuevas:** anillo del bulón hasta r 13 mm y el entorno de 5 mm de las franjas de apoyo
   delanteras (zonas excluidas de la métrica). Si una pieza heredada había quitado material ahí, se repone como en la
   J al arrancar y se recalcula.

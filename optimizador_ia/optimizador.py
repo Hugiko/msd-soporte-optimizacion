@@ -622,6 +622,47 @@ REGLAS_VERSION = 3      # subir cuando cambien las reglas geometricas: las recet
 CONDICIONES_VERSION = 2  # condiciones de calculo; 2 = identicas a Workbench J (SYS-9): las piezas heredadas se recalculan
 
 
+ACABADO_POR_DEFECTO = False   # acabado sin esquinas (suavizado.py) en cada pieza candidata
+TECHO_TOL_ACABADO = 20.0   # mm2 de techo casi a 45 grados que se toleran en los acuerdos del acabado (no en los cortes)
+
+
+def _tipo_error(e):
+    return "techo" if "de techo" in e else ("lamina" if "lamina" in e else e[:60])
+
+
+def acabado_sin_esquinas(nuevo, previo, ref, log):
+    """Redondea la pieza ya cortada alrededor de lo cambiado respecto a `previo` (suavizado.py): picos y aristas vivas
+    fuera, acuerdos en las esquinas entrantes. Si el acabado crea un defecto que la pieza sin redondear no tenia (salvo
+    unos pocos mm2 de techo casi a 45 grados en los acuerdos), se prueba solo con la apertura y, si tampoco, se deja
+    la pieza como estaba. Nunca rompe la iteracion: ante cualquier fallo devuelve la pieza sin redondear."""
+    try:
+        import suavizado as sv
+        t = time.time()
+        antes = {_tipo_error(e) for e in go.validar(nuevo, ref, base=previo)}
+        for kw in (dict(), dict(cerrar=False)):
+            R, q, p = sv.suavizar(nuevo, previo, ref, log=log, **kw)
+            if R is nuevo or (q < 0.05 and p < 0.05):
+                log(f"  acabado sin esquinas: nada que redondear ({time.time() - t:.0f} s)")
+                return nuevo
+            malos = []
+            for e in go.validar(R, ref, base=previo):
+                if _tipo_error(e) in antes:
+                    continue
+                mm2 = re.search(r"hay (\d+(?:\.\d+)?) mm2 de techo", e)
+                if mm2 and float(mm2.group(1)) <= TECHO_TOL_ACABADO:
+                    continue
+                malos.append(e)
+            if not malos:
+                log(f"  acabado sin esquinas aplicado{' (solo apertura)' if kw else ''}: "
+                    f"{(go.masa_kg(R) - go.masa_kg(nuevo)) * 1000:+.1f} g ({time.time() - t:.0f} s)")
+                return R
+            log(f"  el acabado{' (solo apertura)' if kw else ''} crea defectos ({'; '.join(malos)[:200]}): se descarta")
+        return nuevo
+    except Exception as e:
+        log(f"  acabado sin esquinas no aplicado (error: {e})")
+        return nuevo
+
+
 def limpieza_final(s, nuevos, ref):
     """Restos finos que solo aparecen al mirar la pieza entera se quitan con envolventes (se anaden al ultimo paso)."""
     for _ in range(6):
@@ -1179,6 +1220,10 @@ def main():
     ap.add_argument("--modelo", default=None, help="modelo de Ollama que propone (por defecto MODELO)")
     ap.add_argument("--sin-herramientas", dest="herramientas", action="store_false",
                     help="la IA propone sin poder medir ni probar cambios antes")
+    ap.add_argument("--sin-acabado", dest="acabado", action="store_false",
+                    help="no redondear las esquinas vivas de la pieza cortada (suavizado.py)")
+    ap.add_argument("--acabado", dest="acabado", action="store_true")
+    ap.set_defaults(acabado=ACABADO_POR_DEFECTO)
     ap.add_argument("--sin-eso", dest="eso", action="store_false",
                     help="sin el paso automatico ESO (quitar el material menos cargado sin preguntar a la IA)")
     ap.add_argument("--sin-ampliar", dest="ampliar", action="store_false",
@@ -1286,6 +1331,8 @@ def main():
             """Calcula una pieza generada por un paso automatico y decide (mismo criterio que las propuestas de la IA)."""
             nonlocal actual, n
             m0 = actual["metricas"]
+            if a.acabado:
+                nuevo = acabado_sin_esquinas(nuevo, actual["solido"], ref, log)
             n += 1
             it = os.path.join(base, f"{n:03d}")
             os.makedirs(it, exist_ok=True)
@@ -1567,6 +1614,10 @@ def main():
                         avisos.app_estado(n, m0["masa_cad_kg"], m0["metrica_MPa"], "Propuesta no valida: " + "; ".join(errores)[:300])
                         continue
 
+                    # acabado: sin esquinas vivas alrededor de lo cambiado
+                    if a.acabado:
+                        guardar_estado(fase="acabado sin esquinas")
+                        nuevo = acabado_sin_esquinas(nuevo, actual["solido"], ref, log)
                     # calculo: malla rapida y, si esta cerca del limite, confirmacion con malla fina
                     step = os.path.join(it, "pieza.stl")
                     go.a_polydata(nuevo).save(step)
