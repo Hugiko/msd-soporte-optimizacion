@@ -1,0 +1,219 @@
+{
+ "analisis": "En el análisis de las zonas de alta tensión se observa que las áreas alrededor de los pernos y en las zonas de mayor carga estructural presentan valores cercanos al límite de 215 MPa. La estrategia a seguir es optimizar la masa reduciendo material en zonas de baja tensión y reforzando en áreas críticas con adiciones estratégicas de material, manteniendo siempre el cumplimiento del criterio de von Mises.",
+ "operaciones": [
+  {
+   "tipo": "restar",
+   "formas": [
+    {
+     "forma": "cilindro",
+     "centro": [
+      -13,
+      -124,
+      24
+     ],
+     "eje": [
+      0,
+      0,
+      1
+     ],
+     "radio": 5,
+     "altura": 10
+    }
+   ],
+   "zona": "[-14.45, -56.34, 31.3] (vm medio 92 MPa)",
+   "porque": "Esta zona presenta tensiones bajas y no forma parte del camino de carga principal, lo que permite eliminar material sin comprometer la integridad estructural.",
+   "efecto_esperado": {
+    "masa_g": -4.0,
+    "tension": "igual",
+    "explicacion": "La eliminación de material en esta zona no incrementa la tensión, ya que no forma parte del camino de carga principal."
+   }
+  },
+  {
+   "tipo": "restar",
+   "formas": [
+    {
+     "forma": "caja",
+     "centro": [
+      55,
+      -91,
+      24
+     ],
+     "tamano": [
+      2,
+      3,
+      3
+     ]
+    }
+   ],
+   "zona": "[52.0, -26.0, 34.07] (vm medio 0 MPa)",
+   "porque": "Esta zona tiene una tensión media muy baja y no está expuesta a cargas significativas, por lo que es viable eliminar material aquí.",
+   "efecto_esperado": {
+    "masa_g": -0.3,
+    "tension": "igual",
+    "explicacion": "La eliminación de material no afecta la tensión, ya que no forma parte del camino de carga principal."
+   }
+  },
+  {
+   "tipo": "sumar",
+   "formas": [
+    {
+     "forma": "extrusion",
+     "origen": [
+      -20,
+      -46,
+      26
+     ],
+     "normal": [
+      0,
+      0,
+      1
+     ],
+     "eje_x": [
+      1,
+      0,
+      0
+     ],
+     "puntos": [
+      [
+       0,
+       0
+      ],
+      [
+       5,
+       0
+      ],
+      [
+       0,
+       5
+      ]
+     ],
+     "profundidad": 10
+    }
+   ],
+   "zona": "[-20.46, -45.68, 25.73] (vm medio 56 MPa)",
+   "porque": "Esta zona presenta una tensión media moderada, y mediante una adición estratégica de material se puede reducir localmente la tensión máxima sin incrementar significativamente la masa.",
+   "efecto_esperado": {
+    "masa_g": 0.7,
+    "tension": "baja",
+    "explicacion": "La adición de material en esta zona disminuye la tensión local, mejorando la distribución de esfuerzos."
+   }
+  },
+  {
+   "tipo": "restar",
+   "formas": [
+    {
+     "forma": "cilindro",
+     "centro": [
+      -15,
+      -100,
+      30
+     ],
+     "eje": [
+      0,
+      0,
+      1
+     ],
+     "radio": 5,
+     "altura": 10
+    }
+   ],
+   "zona": "[-14.09, -56.22, 31.0] (vm medio 60 MPa)",
+   "porque": "Esta zona tiene una tensión media baja y no está expuesta a cargas significativas, lo que permite eliminar material sin comprometer la integridad estructural.",
+   "efecto_esperado": {
+    "masa_g": -1.4,
+    "tension": "igual",
+    "explicacion": "La eliminación de material en esta zona no incrementa la tensión, ya que no forma parte del camino de carga principal."
+   }
+  },
+  {
+   "tipo": "restar",
+   "formas": [
+    {
+     "forma": "extrusion",
+     "origen": [
+      -15,
+      -121,
+      26
+     ],
+     "normal": [
+      0,
+      1,
+      0
+     ],
+     "eje_x": [
+      1,
+      0,
+      0
+     ],
+     "puntos": [
+      [
+       0,
+       0
+      ],
+      [
+       10,
+       0
+      ],
+      [
+       0,
+       10
+      ]
+     ],
+     "profundidad": 5
+    }
+   ],
+   "zona": "[-15.82, -119.1, 26.86] (vm medio 38 MPa)",
+   "porque": "Esta zona presenta una tensión media baja y no forma parte del camino de carga principal, lo que permite eliminar material sin comprometer la integridad estructural.",
+   "efecto_esperado": {
+    "masa_g": -0.6,
+    "tension": "igual",
+    "explicacion": "La eliminación de material en esta zona no incrementa la tensión, ya que no forma parte del camino de carga principal."
+   }
+  },
+  {
+   "tipo": "sumar",
+   "formas": [
+    {
+     "forma": "extrusion",
+     "origen": [
+      -16,
+      -119,
+      27
+     ],
+     "normal": [
+      0,
+      0,
+      1
+     ],
+     "eje_x": [
+      1,
+      0,
+      0
+     ],
+     "puntos": [
+      [
+       0,
+       0
+      ],
+      [
+       5,
+       0
+      ],
+      [
+       0,
+       5
+      ]
+     ],
+     "profundidad": 10
+    }
+   ],
+   "zona": "[-15.82, -119.1, 26.86] (vm medio 38 MPa)",
+   "porque": "Esta zona presenta una tensión media moderada, y mediante una adición estratégica de material se puede reducir localmente la tensión máxima sin incrementar significativamente la masa.",
+   "efecto_esperado": {
+    "masa_g": 0.7,
+    "tension": "baja",
+    "explicacion": "La adición de material en esta zona disminuye la tensión local, mejorando la distribución de esfuerzos."
+   }
+  }
+ ]
+}
