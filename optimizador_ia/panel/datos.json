@@ -1,5 +1,5 @@
 {
-"generado": "2026-12-17T18:59:08",
+"generado": "2026-12-17T19:15:58",
 "limite_MPa": 215.0,
 "J": {
 "masa_kg": 2.187,
@@ -7,14 +7,14 @@
 },
 "estado": {
 "en_marcha": true,
-"iteracion": 18,
+"iteracion": 20,
 "iteraciones": 300,
 "inicio": "2026-12-17_1639",
-"fase": "ESO: calculando con MAPDL",
-"actualizado": "2026-12-17T18:55:46",
-"masa_kg": 1.985376990725896,
-"metrica_MPa": 201.41970090173194,
-"ultima_decision": "DESCARTADA (supera 215 MPa)"
+"fase": "amplificacion: calculando con MAPDL",
+"actualizado": "2026-12-17T19:11:50",
+"masa_kg": 1.976963152976934,
+"metrica_MPa": 200.1973936181082,
+"ultima_decision": "ACEPTADA (ESO)"
 },
 "pieza": {
 "id": "2026-12-17_1639/018",
@@ -44,9 +44,9 @@
 ]
 },
 "resumen": {
-"vueltas": 166,
+"vueltas": 168,
 "aceptadas": 79,
-"descartadas": 51,
+"descartadas": 52,
 "ejecuciones": 24
 },
 "aceptados": [
@@ -2085,88 +2085,6 @@
 "vueltas": [
 {
 "ejecucion": "2026-12-17_0155",
-"iteracion": 15,
-"decision": "ACEPTADA",
-"masa_kg": 2.021734373471479,
-"metrica_MPa": 192.80249764276934,
-"max_xyz": [
--14.09,
--56.22,
-31.0
-],
-"analisis": "La pieza actual tiene una masa de 2.0269 kg y una metrica de 186.2 MPa, lo que le da un margen de 28.8 MPa antes de alcanzar el limite de 215 MPa. Las zonas con mayor tension se encuentran en la parte superior de las orejetas, mientras que las zonas con menor tension estan en la base y en partes internas de la pieza. Con este margen de seguridad, es posible remover material en zonas de baja tension para reducir la masa total sin comprometer la integridad estructural del componente.",
-"historial": "it 15: ACEPTADA: masa -5.2 g. Porque de la IA: restar en zona con vm medio 4 MPa | porque: Esta zona presenta una tensión media baja, lo que indica que el material no está sometido a grandes esfuerzos y, por lo tanto, se puede reducir sin comprometer la estructura. | espera -5.2 g y tension igual. PREDICCION frente a RESULTADO: masa: predijiste -5 g y el cambio real es -5 g; el material que quitas trabajaba a 4 MPa de media (maximo 31 MPa, 259 nodos); tension: esperabas 'igual' y NO ha ido asi ('sube poco': 186.2 -> 192.8 MPa, maximo en [-14.09, -56.22, 31.0]) Cambios quitados antes de calcular: ajuste automatico: el corte dejaba .",
-"automatico": "",
-"cambios": [
-{
-"tipo": "restar",
-"formas": 1,
-"porque": "Esta zona tiene una tensión muy baja y un espesor de 3.5 mm, lo que permite la eliminación de material sin comprometer la integridad estructural del componente.",
-"zona": "zona con vm medio 0 MPa"
-},
-{
-"tipo": "restar",
-"formas": 1,
-"porque": "Esta zona tiene una tensión muy baja y un espesor de 7.0 mm, lo que permite la eliminación de material sin comprometer la integridad estructural del componente.",
-"zona": "zona con vm medio 0 MPa"
-},
-{
-"tipo": "restar",
-"formas": 1,
-"porque": "Esta zona tiene una tensión muy baja y un espesor de 7.9 mm, lo que permite la eliminación de material sin comprometer la integridad estructural del componente.",
-"zona": "zona con vm medio 0 MPa"
-},
-{
-"tipo": "restar",
-"formas": 1,
-"porque": "Esta zona tiene una tensión muy baja y un espesor de 22.0 mm, lo que permite la eliminación de material sin comprometer la integridad estructural del componente.",
-"zona": "zona con vm medio 0 MPa"
-},
-{
-"tipo": "restar",
-"formas": 1,
-"porque": "Esta zona tiene una tensión baja y un espesor de 37.3 mm, lo que permite la eliminación de material sin comprometer la integridad estructural del componente.",
-"zona": "zona con vm medio 1 MPa"
-},
-{
-"tipo": "restar",
-"formas": 1,
-"porque": "Esta zona tiene una tensión baja y un espesor de 22.0 mm, lo que permite la eliminación de material sin comprometer la integridad estructural del componente.",
-"zona": "zona con vm medio 1 MPa"
-},
-{
-"tipo": "restar",
-"formas": 1,
-"porque": "Esta zona tiene una tensión baja y un espesor de 9.0 mm, lo que permite la eliminación de material sin comprometer la integridad estructural del componente.",
-"zona": "zona con vm medio 1 MPa"
-}
-]
-},
-{
-"ejecucion": "2026-12-17_0155",
-"iteracion": 16,
-"decision": "DESCARTADA (supera 215 MPa)",
-"masa_kg": 2.002600243340506,
-"metrica_MPa": 301.6241472371505,
-"max_xyz": [
-44.98,
--106.04,
-38.97
-],
-"analisis": "El recorte anterior se acepto con 22 MPa de margen: se prueba el mismo con la seccion 1.3 veces mayor (busqueda en linea, intento 1).",
-"historial": "it 16: DESCARTADA (supera 215 MPa) [amplificacion, paso automatico del programa, no tuyo]: masa -19.1 g, 192.8 -> 301.6 MPa (maximo en [44.98, -106.04, 38.97]). Recortes en: zona con vm medio 4 MPa",
-"automatico": "amplificacion",
-"cambios": [
-{
-"tipo": "restar",
-"formas": 5,
-"porque": "amplificacion automatica: el recorte anterior se acepto con margen; se prueba con la seccion 1.3 veces mayor. Antes: Esta zona presenta una tensión media baja, lo que indica que el material no está sometido a grandes esfuerzos y, por lo tanto, se puede reducir sin comprometer ",
-"zona": "zona con vm medio 4 MPa"
-}
-]
-},
-{
-"ejecucion": "2026-12-17_0155",
 "iteracion": 17,
 "decision": "ACEPTADA",
 "masa_kg": 2.019232604390531,
@@ -3550,6 +3468,48 @@
 "zona": "placa de 23 mm con normal Y en (23; -90; 24)"
 }
 ]
+},
+{
+"ejecucion": "2026-12-17_1639",
+"iteracion": 19,
+"decision": "SIN CALCULO",
+"masa_kg": null,
+"metrica_MPa": null,
+"max_xyz": null,
+"analisis": "La zona con coordenadas [55, -91, 24] tiene un espesor de material de 3.7 mm en la dirección X. La zona con coordenadas [-13, -124, 24] no tiene material en la dirección X. La zona con coordenadas [62, -36, 3] tiene varios segmentos de material con espesores de 3.7 mm, 2.8 mm, 6.5 mm y 13.1 mm en la dirección X. La zona con coordenadas [-19, -157, 2] tiene un espesor de material de 33.5 mm en la dirección X. La zona con coordenadas [-20, -46, 26] tiene varios segmentos de material con espesores de 3.9 mm, 8.9 mm, 9.9 mm, 5.2 mm y 1.4 mm en la dirección Y. La estrategia es remover material en z",
+"historial": "",
+"automatico": "",
+"cambios": [
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "Esta zona tiene un espesor de material suficiente y baja tensión, por lo que remover material aquí reducirá la masa sin comprometer la integridad estructural.",
+"zona": "Zona con coordenadas [55, -91, 24] y espesor de 3.7 mm en la dirección X"
+}
+]
+},
+{
+"ejecucion": "2026-12-17_1639",
+"iteracion": 20,
+"decision": "DESCARTADA (supera 215 MPa)",
+"masa_kg": 1.971899342759473,
+"metrica_MPa": 247.84971231569082,
+"max_xyz": [
+57.31,
+-24.65,
+13.18
+],
+"analisis": "El recorte anterior se acepto con 15 MPa de margen: se prueba el mismo con la seccion 1.3 veces mayor (busqueda en linea, intento 1).",
+"historial": "it 20: DESCARTADA (supera 215 MPa) [amplificacion, paso automatico del programa, no tuyo]: masa -5.1 g, 200.2 -> 247.8 MPa (maximo en [57.31, -24.65, 13.18]). Recortes en: placa de 23 mm con normal Y en (23; -90; 24)",
+"automatico": "amplificacion",
+"cambios": [
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "amplificacion automatica: el recorte anterior se acepto con margen; se prueba con la seccion 1.3 veces mayor. Antes: paso automatico ESO: la celda trabaja a 2 MPa de media y 24 MPa como maximo (limite 215); el material poco cargado apenas lleva carga y se puede quitar",
+"zona": "placa de 23 mm con normal Y en (23; -90; 24)"
+}
+]
 }
 ],
 "lecciones": [
@@ -3562,6 +3522,6 @@
 "Restar cilindro en (-15, -100, 30) radio 5 altura 10 reduce masa -1.4 g y baja tensión en [-14.09, -56.22, 31.0] de 202.0 MPa a 193.2 MPa (vm medio 60 MPa)",
 "Restar extrusión desde (-15, -121, 26) hacia (0, 1, 0) prof 5 perfil de 10x10 mm reduce masa -0.6 g y mantiene tensión baja (vm medio 26 MPa)",
 "Sumar extrusión desde (-16, -119, 27) hacia (0, 0, 1) prof 10 perfil de 3 puntos de 5x5 mm reduce tensión en [-15.82, -119.1, 26.86] (vm medio 38 MPa, max 204 MPa) a 191.7 MPa",
-"No sumar extrusión en [-18.53, -46.11, 26.63] ya que eleva tensión de 201.4 MPa a 271.5 MPa, superando el límite de 215 MPa"
+"No restar material en (55, -91, 24) ya que la propuesta casi no cambia la pieza (+0.00 g): tus formas quedan fuera del material o dentro de zonas protegidas (macizo de los pernos, orejetas). Usa medir_material para colocarlas donde hay mate"
 ]
 }
