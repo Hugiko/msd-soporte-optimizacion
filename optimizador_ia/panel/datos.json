@@ -1,5 +1,5 @@
 {
-"generado": "2026-12-17T01:59:15",
+"generado": "2026-12-17T02:31:58",
 "limite_MPa": 215.0,
 "J": {
 "masa_kg": 2.187,
@@ -7,29 +7,29 @@
 },
 "estado": {
 "en_marcha": true,
-"iteracion": 1,
+"iteracion": 2,
 "iteraciones": 300,
 "inicio": "2026-12-17_0155",
-"fase": "ESO: calculando con MAPDL",
-"actualizado": "2026-12-17T01:56:25",
+"fase": "calculando con MAPDL",
+"actualizado": "2026-12-17T02:26:56",
 "masa_kg": 2.031258117213315,
 "metrica_MPa": 193.49552345116078,
-"ultima_decision": "DESCARTADA (supera 215 MPa)"
+"ultima_decision": "DESCARTADA (supera 215 MPa) (ESO)"
 },
 "pieza": {
-"id": "2026-12-17_0007/003",
-"ejecucion": "2026-12-17_0007",
-"iteracion": 3,
-"masa_kg": 2.031258117213315,
-"metrica_MPa": 193.49552345116078,
+"id": "2026-12-17_0155/002",
+"ejecucion": "2026-12-17_0155",
+"iteracion": 2,
+"masa_kg": 2.0288020366453132,
+"metrica_MPa": 203.53071186905763,
 "max_xyz": [
--14.19,
--55.8,
-29.99
+-15.82,
+-119.1,
+26.86
 ],
 "tiene_png": true,
-"nv": 15403,
-"nt": 31038,
+"nv": 15402,
+"nt": 31032,
 "caja": [
 [
 -41.459999084472656,
@@ -44,8 +44,8 @@
 ]
 },
 "resumen": {
-"vueltas": 93,
-"aceptadas": 47,
+"vueltas": 94,
+"aceptadas": 48,
 "descartadas": 19,
 "ejecuciones": 22
 },
@@ -1182,32 +1182,44 @@
 "zona": "placa de 8 mm con normal Z en (19; 9; 4)"
 }
 ]
-}
-],
-"vueltas": [
+},
 {
-"ejecucion": "2026-12-15_0307",
-"iteracion": 3,
+"ejecucion": "2026-12-17_0155",
+"iteracion": 2,
 "decision": "ACEPTADA",
-"masa_kg": 2.1249515282920224,
-"metrica_MPa": 177.8640176790032,
+"masa_kg": 2.0288020366453132,
+"metrica_MPa": 203.53071186905763,
 "max_xyz": [
-24.0,
--137.45,
-19.69
+-15.82,
+-119.1,
+26.86
 ],
-"analisis": "En la zona de [-15, -48, 18], la tensión media es de 56 MPa y el máximo es de 64 MPa, lo que indica que esta zona está trabajando a una tensión moderada. Sin embargo, el margen de seguridad es aún elevado (215 MPa - 64 MPa = 151 MPa), lo que sugiere que es posible aligerar esta zona sin comprometer la integridad estructural. La estrategia es remover material de esta zona, ya que está lejos del camino de la carga y no está sometida a altas tensiones.",
-"historial": "it 3: ACEPTADA: masa -2.6 g. Porque de la IA: restar en [-15, -48, 18] vm medio 56 MPa, max 64 MPa | porque: Esta zona tiene tensión moderada y está lejos del camino de la carga, por lo que es adecuado para aligerar la pieza sin afectar su integridad estructural. | espera -5.6 g y tension baja. PREDICCION frente a RESULTADO: masa: predijiste -6 g y el cambio real es -3 g; el material que quitas trabajaba a 55 MPa de media (maximo 64 MPa, 15 nodos); tension: esperabas 'baja' y NO ha ido asi ('igual': 176.7 -> 177.9 MPa, maximo en [24.0, -137.45, 19.69]) Cambios quitados antes de calcular: ajuste automatico: la forma 1 se alarga 5.0 mm en la direccion [0.0, 0.0, 1.0] para abrir hacia arriba un techo plano (quedaban 5.0 mm de material encima) (barrido [[0.0, 0.0, 4.96]]) | ajuste automatico: la forma 1 se alarga 0.8 mm en la direccion [0.0, 0.0, 1.0] para abrir hacia arriba un techo pl.",
+"analisis": "Las operaciones anteriores no son válidas porque las formas no tocan la pieza, lo que indica que las coordenadas o dimensiones de los huecos no están correctamente alineadas con el material existente. Es fundamental usar la herramienta 'medir_material' para localizar con precisión las zonas donde el material está presente y luego aplicar los cambios en esas coordenadas. Se han identificado nuevas zonas con suficiente espesor y baja tensión donde es posible remover material sin comprometer la integridad estructural.",
+"historial": "it 2: ACEPTADA: masa -2.5 g. Porque de la IA: restar en zona con tensión media de 19 MPa y espesor medido de 10 mm (medido con medir_material) | porque: Esta zona tiene baja tensión y espesor suficiente, permitiendo la remoción de material sin comprometer la integridad estructural. | espera -25.0 g y tension igual || restar en zona con tensión media de 25 MPa y espesor medido de 12 mm (medido con medir_material) | porque: Esta zona no está sometida a altas tensiones y tiene suficiente espesor para permitir la remoción de material sin compro. PREDICCION frente a RESULTADO: masa: predijiste -26 g y el cambio real es -2 g; el material que quitas trabajaba a 10 MPa de media (maximo 49 MPa, 81 nodos); tension: esperabas 'igual' y NO ha ido asi ('sube': 193.5 -> 203.5 MPa, maximo en [-15.82, -119.1, 26.86]) Cambios quitados antes de calcular: cambio 1 (zona con tensión media de 18 MPa y espeso",
 "automatico": "",
 "cambios": [
 {
 "tipo": "restar",
 "formas": 1,
-"porque": "Esta zona tiene tensión moderada y está lejos del camino de la carga, por lo que es adecuado para aligerar la pieza sin afectar su integridad estructural.",
-"zona": "[-15, -48, 18] vm medio 56 MPa, max 64 MPa"
+"porque": "Esta zona tiene baja tensión y espesor suficiente para permitir la remoción de material sin comprometer la estructura.",
+"zona": "zona con tensión media de 18 MPa y espesor medido de 8 mm (medido con medir_material)"
+},
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "Esta zona tiene baja tensión y espesor suficiente, permitiendo la remoción de material sin comprometer la integridad estructural.",
+"zona": "zona con tensión media de 19 MPa y espesor medido de 10 mm (medido con medir_material)"
+},
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "Esta zona no está sometida a altas tensiones y tiene suficiente espesor para permitir la remoción de material sin comprometer la estructura.",
+"zona": "zona con tensión media de 25 MPa y espesor medido de 12 mm (medido con medir_material)"
 }
 ]
-},
+}
+],
+"vueltas": [
 {
 "ejecucion": "2026-12-15_0307",
 "iteracion": 4,
@@ -2745,9 +2757,45 @@
 "zona": "placa de 15 mm con normal X en (16; -104; 7)"
 }
 ]
+},
+{
+"ejecucion": "2026-12-17_0155",
+"iteracion": 2,
+"decision": "ACEPTADA",
+"masa_kg": 2.0288020366453132,
+"metrica_MPa": 203.53071186905763,
+"max_xyz": [
+-15.82,
+-119.1,
+26.86
+],
+"analisis": "Las operaciones anteriores no son válidas porque las formas no tocan la pieza, lo que indica que las coordenadas o dimensiones de los huecos no están correctamente alineadas con el material existente. Es fundamental usar la herramienta 'medir_material' para localizar con precisión las zonas donde el material está presente y luego aplicar los cambios en esas coordenadas. Se han identificado nuevas zonas con suficiente espesor y baja tensión donde es posible remover material sin comprometer la integridad estructural.",
+"historial": "it 2: ACEPTADA: masa -2.5 g. Porque de la IA: restar en zona con tensión media de 19 MPa y espesor medido de 10 mm (medido con medir_material) | porque: Esta zona tiene baja tensión y espesor suficiente, permitiendo la remoción de material sin comprometer la integridad estructural. | espera -25.0 g y tension igual || restar en zona con tensión media de 25 MPa y espesor medido de 12 mm (medido con medir_material) | porque: Esta zona no está sometida a altas tensiones y tiene suficiente espesor para permitir la remoción de material sin compro. PREDICCION frente a RESULTADO: masa: predijiste -26 g y el cambio real es -2 g; el material que quitas trabajaba a 10 MPa de media (maximo 49 MPa, 81 nodos); tension: esperabas 'igual' y NO ha ido asi ('sube': 193.5 -> 203.5 MPa, maximo en [-15.82, -119.1, 26.86]) Cambios quitados antes de calcular: cambio 1 (zona con tensión media de 18 MPa y espeso",
+"automatico": "",
+"cambios": [
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "Esta zona tiene baja tensión y espesor suficiente para permitir la remoción de material sin comprometer la estructura.",
+"zona": "zona con tensión media de 18 MPa y espesor medido de 8 mm (medido con medir_material)"
+},
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "Esta zona tiene baja tensión y espesor suficiente, permitiendo la remoción de material sin comprometer la integridad estructural.",
+"zona": "zona con tensión media de 19 MPa y espesor medido de 10 mm (medido con medir_material)"
+},
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "Esta zona no está sometida a altas tensiones y tiene suficiente espesor para permitir la remoción de material sin comprometer la estructura.",
+"zona": "zona con tensión media de 25 MPa y espesor medido de 12 mm (medido con medir_material)"
+}
+]
 }
 ],
 "lecciones": [
+"Restar caja en (60, -38, 4) tamaño (18, 18, 40) reduce masa -2.5 g pero sube tensión a 203.5 MPa en [-15.82, -119.1, 26.86] (vm medio 19 MPa)",
 "Restar cilindro en (57, -56, 2) radio 3 altura 6.6 reduce masa -0.3 g y sube tensión a 191.1 MPa en [-18.48, -46.03, 26.65] (vm medio 15 MPa)",
 "Restar caja en (62, -36, 3) tamaño (20, 20, 41) reduce masa -26.0 g y mantiene tensión en 184.7 MPa en zona con vm medio 18 MPa",
 "Restar cilindro en (-19, -157, 2) radio 5 altura 10 reduce masa -4.7 g y baja tensión a 172.4 MPa en [24.0, -137.45, 19.69] (vm medio 186.5 MPa)",
@@ -2756,7 +2804,6 @@
 "Restar caja en (55, -90, 24) tamaño (3, 5, 6) + envolvente perfil de 106 puntos de 5x6 mm + envolvente perfil de 46 puntos de 5x8 mm sube tensión a 246.3 MPa en [57.31, -24.65, 13.18] (vm medio 0 MPa)",
 "Restar extrusión desde (54, -90, 24) hacia (1, 0, 0) prof 2.8 perfil de 3 puntos de 3x3 mm + envolvente perfil de 48 puntos de 3x3 mm + envolvente perfil de 54 puntos de 4x3 mm sube tensión a 215.4 MPa en [54.38, -87.02, 3.47] (vm medio 0 M",
 "Restar extrusión desde (-15, -141, 17) hacia (0, 1, 0) prof 10 perfil de 3 puntos de 10x10 mm sube tensión a 236.8 MPa en [52.0, -27.77, 6.0] (vm medio 15 MPa)",
-"Restar extrusión en (-15, 0, 7) hacia (1, 0, 0) prof 7 perfil 3x7x7 mm reduce masa -0.4 g pero sube tensión a 183.4 MPa en [-14.45, -56.34, 31.3] (vm medio 37 MPa)",
-"Restar extrusión desde (-4, 11, 12) hacia (0, 1, 0) prof 3 perfil 3x15x12 mm sube tensión a 236.1 MPa en [52.0, -27.77, 6.0] (vm medio 15 MPa)"
+"Restar extrusión en (-15, 0, 7) hacia (1, 0, 0) prof 7 perfil 3x7x7 mm reduce masa -0.4 g pero sube tensión a 183.4 MPa en [-14.45, -56.34, 31.3] (vm medio 37 MPa)"
 ]
 }
