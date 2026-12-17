@@ -1,5 +1,5 @@
 {
-"generado": "2026-12-17T16:49:29",
+"generado": "2026-12-17T17:00:26",
 "limite_MPa": 215.0,
 "J": {
 "masa_kg": 2.187,
@@ -7,14 +7,14 @@
 },
 "estado": {
 "en_marcha": true,
-"iteracion": 2,
+"iteracion": 3,
 "iteraciones": 300,
 "inicio": "2026-12-17_1639",
 "fase": "calculando con MAPDL",
-"actualizado": "2026-12-17T16:45:34",
+"actualizado": "2026-12-17T16:56:38",
 "masa_kg": 2.0178740303409692,
 "metrica_MPa": 184.2351801922767,
-"ultima_decision": "DESCARTADA (supera 215 MPa) (ESO)"
+"ultima_decision": "DESCARTADA (supera 215 MPa)"
 },
 "pieza": {
 "id": "2026-12-17_1608/002",
@@ -44,9 +44,9 @@
 ]
 },
 "resumen": {
-"vueltas": 150,
+"vueltas": 151,
 "aceptadas": 75,
-"descartadas": 40,
+"descartadas": 41,
 "ejecuciones": 24
 },
 "aceptados": [
@@ -1981,41 +1981,6 @@
 "vueltas": [
 {
 "ejecucion": "2026-12-17_0125",
-"iteracion": 1,
-"decision": "DESCARTADA (supera 215 MPa)",
-"masa_kg": 2.0123084082599916,
-"metrica_MPa": 289.5441444347463,
-"max_xyz": [
--18.02,
--37.67,
-25.69
-],
-"analisis": "Optimizacion estructural evolutiva (ESO): se quitan las 3 celdas de 12 mm con menos tension del ultimo calculo (por debajo de 60 MPa en todos sus nodos) con huecos de forma pura que atraviesan la placa por su direccion mas fina. Margen antes del paso: 22 MPa. Ajustes: ajuste automatico: queda una lamina de 0.1 mm cerca de [-14.5, -28.1, 0.2]; no trabaja, asi que se quita entera (4 zona(s)) | ajuste automatico: queda una lamina de 0.1 mm cerca de [-14.5, -28.1, 17.2]; no trabaja, asi que se quita entera (2 zona(s)) | ajuste automatico: queda una lamina de 0.1 mm c",
-"historial": "it 1: DESCARTADA (supera 215 MPa) [ESO, paso automatico del programa, no tuyo]: masa -18.9 g, 193.5 -> 289.5 MPa (maximo en [-18.02, -37.67, 25.69]). Recortes en: placa de 12 mm con normal Z en (-1; 10; 6); placa de 29 mm con normal Z en (-12; -24; 14); placa de 7 mm con normal X en (28; -59; 12)",
-"automatico": "ESO",
-"cambios": [
-{
-"tipo": "restar",
-"formas": 1,
-"porque": "paso automatico ESO: la celda trabaja a 1 MPa de media y 17 MPa como maximo (limite 215); el material poco cargado apenas lleva carga y se puede quitar",
-"zona": "placa de 12 mm con normal Z en (-1; 10; 6)"
-},
-{
-"tipo": "restar",
-"formas": 9,
-"porque": "paso automatico ESO: la celda trabaja a 2 MPa de media y 20 MPa como maximo (limite 215); el material poco cargado apenas lleva carga y se puede quitar",
-"zona": "placa de 29 mm con normal Z en (-12; -24; 14)"
-},
-{
-"tipo": "restar",
-"formas": 4,
-"porque": "paso automatico ESO: la celda trabaja a 1 MPa de media y 22 MPa como maximo (limite 215); el material poco cargado apenas lleva carga y se puede quitar",
-"zona": "placa de 7 mm con normal X en (28; -59; 12)"
-}
-]
-},
-{
-"ejecucion": "2026-12-17_0125",
 "iteracion": 2,
 "decision": "DESCARTADA (supera 215 MPa)",
 "masa_kg": 2.0302276594136237,
@@ -3527,6 +3492,22 @@
 "zona": "placa de 3 mm de espesor en (55; -90; 24)"
 }
 ]
+},
+{
+"ejecucion": "2026-12-17_1639",
+"iteracion": 3,
+"decision": "DESCARTADA (supera 215 MPa)",
+"masa_kg": 2.0176761448405656,
+"metrica_MPa": 222.74043606577473,
+"max_xyz": [
+54.38,
+-87.02,
+3.47
+],
+"analisis": "",
+"historial": "it 3: DESCARTADA (supera 215 MPa): masa -0.2 g. Porque de la IA: restar en centro (55; -90; 24) vm medio 0 MPa, max 0 MPa; material X 54..57 (3 mm), Y -92..-88 (5 mm), Z 21..27 (6 mm); es una placa de 3 mm de espeso | porque: Esta zona tiene una tensión media de 0 MPa y una tensión máxima de 0 MPa, lo que indica que no está sometida a esfuerzos significativos. Al quitar material aquí, se puede reducir la masa sin afectar la integridad estruct | espera -0.2 g y tension baja. PREDICCION frente a RESULTADO: masa: predijiste -0 g y el cambio real es -0 g; el material que quitas trabajaba a 0 MPa de media (maximo 1 MPa, 32 nodos); tension: esperabas 'baja' y NO ha ido asi ('sube': 184.2 -> 222.7 MPa, maximo en [54.38, -87.02, 3.47]) Cambios quitados antes de calcular: ajuste automatico: el corte dejaba .",
+"automatico": "",
+"cambios": []
 }
 ],
 "lecciones": [
