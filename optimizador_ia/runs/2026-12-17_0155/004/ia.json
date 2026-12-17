@@ -1,0 +1,80 @@
+{
+ "analisis": "La zona con el máximo de tensión está ubicada cerca de [-15.82, -119.1, 26.86] con un valor de von Mises de 204 MPa. Esta zona tiene un espesor de 5.6 mm y se encuentra en una placa con normal X. Dado que la tensión media en esta zona es de 38 MPa, es posible que la adición de refuerzos (como un rib o gusset) en esta zona pueda reducir la tensión local y permitir la eliminación de material en otras zonas con baja tensión. La estrategia propuesta es añadir un refuerzo en la zona de alta tensión y eliminar material en una zona con baja tensión para lograr una reducción de masa sin comprometer la integridad estructural.",
+ "operaciones": [
+  {
+   "tipo": "sumar",
+   "formas": [
+    {
+     "forma": "extrusion",
+     "origen": [
+      -15.82,
+      -119.1,
+      26.86
+     ],
+     "normal": [
+      0,
+      0,
+      1
+     ],
+     "eje_x": [
+      1,
+      0,
+      0
+     ],
+     "puntos": [
+      [
+       0,
+       0
+      ],
+      [
+       5,
+       0
+      ],
+      [
+       0,
+       5
+      ]
+     ],
+     "profundidad": 10
+    }
+   ],
+   "zona": "[-15.82, -119.1, 26.86] (vm medio 38 MPa, max 204 MPa)",
+   "porque": "Esta zona tiene un alto esfuerzo y es candidata para ser reforzada mediante la adición de un rib o gusset, lo que puede reducir la tensión local y permitir la eliminación de material en otras zonas de baja tensión.",
+   "efecto_esperado": {
+    "masa_g": 1.2,
+    "tension": "baja",
+    "explicacion": "La adición de un refuerzo puede reducir la tensión local, permitiendo una disminución en la masa global."
+   }
+  },
+  {
+   "tipo": "restar",
+   "formas": [
+    {
+     "forma": "caja",
+     "centro": [
+      55,
+      -91,
+      24
+     ],
+     "tamano": [
+      3,
+      5,
+      5
+     ],
+     "giro": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "zona": "zona con vm medio 0 MPa, max 0 MPa",
+   "porque": "Esta zona tiene una tensión muy baja y un espesor de 3 mm, lo que permite la eliminación de material sin comprometer la integridad estructural.",
+   "efecto_esperado": {
+    "masa_g": -3.0,
+    "tension": "igual",
+    "explicacion": "La eliminación de material en esta zona no afectará significativamente la tensión en la pieza, permitiendo una reducción en la masa."
+   }
+  }
+ ]
+}
