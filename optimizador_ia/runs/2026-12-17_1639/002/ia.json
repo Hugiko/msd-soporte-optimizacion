@@ -1,0 +1,32 @@
+{
+ "analisis": "La masa actual es de 2.0179 kg y la tensión máxima es de 184.2 MPa, lo que deja un margen de 30.8 MPa. Las zonas de alta tensión están en el centro de la pieza, mientras que hay varias zonas con baja tensión que podrían ser aligeradas. Se han identificado varias zonas con baja tensión, como la placa de 3 mm de espesor en (55; -90; 24) y la placa de 5 mm de espesor en (24; 14; 5), que podrían ser candidatas para aligerar. Se debe evitar quitar material en zonas de alta tensión, como las mencionadas en el análisis anterior, ya que esto podría aumentar la tensión y no cumplir con el límite de 215 MPa. La estrategia será aligerar las zonas de baja tensión y verificar si es posible reducir la masa sin afectar la integridad estructural.",
+ "operaciones": [
+  {
+   "tipo": "restar",
+   "formas": [
+    {
+     "forma": "cilindro",
+     "centro": [
+      55,
+      -90,
+      24
+     ],
+     "eje": [
+      1,
+      0,
+      0
+     ],
+     "radio": 3,
+     "altura": 10
+    }
+   ],
+   "zona": "placa de 3 mm de espesor en (55; -90; 24)",
+   "porque": "Esta zona tiene una tensión media de 0 MPa y una tensión máxima de 0 MPa, lo que indica que no está sometida a esfuerzos significativos. Al quitar material aquí, se puede reducir la masa sin afectar la integridad estructural.",
+   "efecto_esperado": {
+    "masa_g": -0.7,
+    "tension": "baja",
+    "explicacion": "Se espera una reducción de masa de 0.7 g y una disminución en la tensión en esta zona."
+   }
+  }
+ ]
+}

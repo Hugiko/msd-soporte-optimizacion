@@ -1,5 +1,5 @@
 {
-"generado": "2026-12-17T16:43:02",
+"generado": "2026-12-17T16:49:29",
 "limite_MPa": 215.0,
 "J": {
 "masa_kg": 2.187,
@@ -7,14 +7,14 @@
 },
 "estado": {
 "en_marcha": true,
-"iteracion": 1,
+"iteracion": 2,
 "iteraciones": 300,
 "inicio": "2026-12-17_1639",
-"fase": "ESO: calculando con MAPDL",
-"actualizado": "2026-12-17T16:40:16",
+"fase": "calculando con MAPDL",
+"actualizado": "2026-12-17T16:45:34",
 "masa_kg": 2.0178740303409692,
 "metrica_MPa": 184.2351801922767,
-"ultima_decision": "ACEPTADA (ESO)"
+"ultima_decision": "DESCARTADA (supera 215 MPa) (ESO)"
 },
 "pieza": {
 "id": "2026-12-17_1608/002",
@@ -44,9 +44,9 @@
 ]
 },
 "resumen": {
-"vueltas": 149,
+"vueltas": 150,
 "aceptadas": 75,
-"descartadas": 39,
+"descartadas": 40,
 "ejecuciones": 24
 },
 "aceptados": [
@@ -1981,18 +1981,6 @@
 "vueltas": [
 {
 "ejecucion": "2026-12-17_0125",
-"iteracion": 0,
-"decision": "BASE",
-"masa_kg": null,
-"metrica_MPa": null,
-"max_xyz": null,
-"analisis": "",
-"historial": "",
-"automatico": "",
-"cambios": []
-},
-{
-"ejecucion": "2026-12-17_0125",
 "iteracion": 1,
 "decision": "DESCARTADA (supera 215 MPa)",
 "masa_kg": 2.0123084082599916,
@@ -3516,6 +3504,29 @@
 "zona": "placa de 24 mm con normal Y en (24; -90; 26)"
 }
 ]
+},
+{
+"ejecucion": "2026-12-17_1639",
+"iteracion": 2,
+"decision": "DESCARTADA (supera 215 MPa)",
+"masa_kg": 2.0176761448405656,
+"metrica_MPa": 222.74043606577473,
+"max_xyz": [
+54.38,
+-87.02,
+3.47
+],
+"analisis": "La masa actual es de 2.0179 kg y la tensión máxima es de 184.2 MPa, lo que deja un margen de 30.8 MPa. Las zonas de alta tensión están en el centro de la pieza, mientras que hay varias zonas con baja tensión que podrían ser aligeradas. Se han identificado varias zonas con baja tensión, como la placa de 3 mm de espesor en (55; -90; 24) y la placa de 5 mm de espesor en (24; 14; 5), que podrían ser candidatas para aligerar. Se debe evitar quitar material en zonas de alta tensión, como las mencionadas en el análisis anterior, ya que esto podría aumentar la tensión y no cumplir con el límite de 215",
+"historial": "it 2: DESCARTADA (supera 215 MPa): masa -0.2 g. Porque de la IA: restar en placa de 3 mm de espesor en (55; -90; 24) | porque: Esta zona tiene una tensión media de 0 MPa y una tensión máxima de 0 MPa, lo que indica que no está sometida a esfuerzos significativos. Al quitar material aquí, se puede reducir la masa sin afectar la integridad estruct | espera -0.7 g y tension baja. PREDICCION frente a RESULTADO: masa: predijiste -1 g y el cambio real es -0 g; el material que quitas trabajaba a 0 MPa de media (maximo 1 MPa, 32 nodos); tension: esperabas 'baja' y NO ha ido asi ('sube': 184.2 -> 222.7 MPa, maximo en [54.38, -87.02, 3.47]) Cambios quitados antes de calcular: ajuste automatico: alargar no bastaba; la forma se aleja 4.1 mm en la direccion [-0.76, 0.64, -0.12] de la cara problematica | ajuste automatico: el corte dejaba .",
+"automatico": "",
+"cambios": [
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "Esta zona tiene una tensión media de 0 MPa y una tensión máxima de 0 MPa, lo que indica que no está sometida a esfuerzos significativos. Al quitar material aquí, se puede reducir la masa sin afectar la integridad estructural.",
+"zona": "placa de 3 mm de espesor en (55; -90; 24)"
+}
+]
 }
 ],
 "lecciones": [
@@ -3528,6 +3539,6 @@
 "Restar extrusión desde (-15, -121, 26) hacia (0, 1, 0) prof 5 perfil de 10x10 mm reduce masa -0.6 g y mantiene tensión baja (vm medio 26 MPa)",
 "No restar cilindro en (-14, -56, 31) radio 1.92 altura 10: la tensión subió a 375.5 MPa (máximo en [-15.73, -54.92, 28.35]) y no se cumplió el límite de 215 MPa",
 "Sumar extrusión desde (-16, -119, 27) hacia (0, 0, 1) prof 10 perfil de 3 puntos de 5x5 mm reduce tensión en [-15.82, -119.1, 26.86] (vm medio 38 MPa, max 204 MPa) a 191.7 MPa",
-"Restar cilindro en (-20, -120, 27) radio 5 altura 10 reduce masa -1.9 g y baja tensión de 203.5 MPa a 188.6 MPa en [-13.03, -92.66, 31.21]"
+"No restar cilindro en (52, -87, 24) radio 3 altura 10: la tensión subió a 222.7 MPa (máximo en [54.38, -87.02, 3.47]) y no se cumplió el límite de 215 MPa"
 ]
 }
