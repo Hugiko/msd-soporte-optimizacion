@@ -1,5 +1,5 @@
 {
-"generado": "2026-12-17T07:42:51",
+"generado": "2026-12-17T07:51:54",
 "limite_MPa": 215.0,
 "J": {
 "masa_kg": 2.187,
@@ -7,34 +7,34 @@
 },
 "estado": {
 "en_marcha": true,
-"iteracion": 41,
+"iteracion": 42,
 "iteraciones": 300,
 "inicio": "2026-12-17_0155",
-"fase": "calculando con MAPDL",
-"actualizado": "2026-12-17T07:38:27",
-"masa_kg": 1.9954359344299186,
-"metrica_MPa": 200.08790718787492,
+"fase": "ESO: calculando con MAPDL",
+"actualizado": "2026-12-17T07:43:05",
+"masa_kg": 1.9952392637610488,
+"metrica_MPa": 185.78032142992674,
 "ultima_decision": "ACEPTADA"
 },
 "pieza": {
-"id": "2026-12-17_0155/041",
+"id": "2026-12-17_0155/042",
 "ejecucion": "2026-12-17_0155",
-"iteracion": 41,
-"masa_kg": 1.9952392637610488,
-"metrica_MPa": 185.78032142992674,
+"iteracion": 42,
+"masa_kg": 1.9845481122795918,
+"metrica_MPa": 212.9855528223857,
 "max_xyz": [
-13.47,
--70.64,
-36.99
+33.56,
+-96.86,
+14.38
 ],
 "tiene_png": true,
-"nv": 15339,
-"nt": 30918,
+"nv": 15547,
+"nt": 31342,
 "caja": [
 [
 -41.459999084472656,
 -162.86000061035156,
--0.0
+-0.009999999776482582
 ],
 [
 67.30999755859375,
@@ -44,8 +44,8 @@
 ]
 },
 "resumen": {
-"vueltas": 133,
-"aceptadas": 68,
+"vueltas": 134,
+"aceptadas": 69,
 "descartadas": 33,
 "ejecuciones": 22
 },
@@ -1791,25 +1791,38 @@
 "zona": "[-14.45, -56.34, 31.3], tensión 200.1 MPa, espesor 9.2 mm"
 }
 ]
+},
+{
+"ejecucion": "2026-12-17_0155",
+"iteracion": 42,
+"decision": "ACEPTADA",
+"masa_kg": 1.9845481122795918,
+"metrica_MPa": 212.9855528223857,
+"max_xyz": [
+33.56,
+-96.86,
+14.38
+],
+"analisis": "Optimizacion estructural evolutiva (ESO): se quitan las 2 celdas de 12 mm con menos tension del ultimo calculo (por debajo de 60 MPa en todos sus nodos) con huecos de forma pura que atraviesan la placa por su direccion mas fina. Margen antes del paso: 29 MPa. Ajustes: ajuste automatico: alargar no bastaba; la seccion de la forma se reduce al 85 %",
+"historial": "it 42: ACEPTADA [ESO, paso automatico del programa, no tuyo]: masa -10.7 g, 185.8 -> 213.0 MPa (maximo en [33.56, -96.86, 14.38]). Recortes en: placa de 18 mm con normal X en (15; -103; 9); placa de 14 mm con normal X en (39; -97; 19)",
+"automatico": "ESO",
+"cambios": [
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "paso automatico ESO: la celda trabaja a 2 MPa de media y 25 MPa como maximo (limite 215); el material poco cargado apenas lleva carga y se puede quitar",
+"zona": "placa de 18 mm con normal X en (15; -103; 9)"
+},
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "paso automatico ESO: la celda trabaja a 2 MPa de media y 27 MPa como maximo (limite 215); el material poco cargado apenas lleva carga y se puede quitar",
+"zona": "placa de 14 mm con normal X en (39; -97; 19)"
+}
+]
 }
 ],
 "vueltas": [
-{
-"ejecucion": "2026-12-16_2329",
-"iteracion": 0,
-"decision": "BASE",
-"masa_kg": 2.0538162955915795,
-"metrica_MPa": 192.36814323204783,
-"max_xyz": [
--18.76,
--46.65,
-26.51
-],
-"analisis": "",
-"historial": "",
-"automatico": "",
-"cambios": []
-},
 {
 "ejecucion": "2026-12-16_2329",
 "iteracion": 1,
@@ -3342,6 +3355,35 @@
 "formas": 1,
 "porque": "La zona está sometida a una tensión menor que el límite permitido y tiene suficiente espesor para soportar la carga. Reducir masa aquí no compromete la integridad estructural.",
 "zona": "[-14.45, -56.34, 31.3], tensión 200.1 MPa, espesor 9.2 mm"
+}
+]
+},
+{
+"ejecucion": "2026-12-17_0155",
+"iteracion": 42,
+"decision": "ACEPTADA",
+"masa_kg": 1.9845481122795918,
+"metrica_MPa": 212.9855528223857,
+"max_xyz": [
+33.56,
+-96.86,
+14.38
+],
+"analisis": "Optimizacion estructural evolutiva (ESO): se quitan las 2 celdas de 12 mm con menos tension del ultimo calculo (por debajo de 60 MPa en todos sus nodos) con huecos de forma pura que atraviesan la placa por su direccion mas fina. Margen antes del paso: 29 MPa. Ajustes: ajuste automatico: alargar no bastaba; la seccion de la forma se reduce al 85 %",
+"historial": "it 42: ACEPTADA [ESO, paso automatico del programa, no tuyo]: masa -10.7 g, 185.8 -> 213.0 MPa (maximo en [33.56, -96.86, 14.38]). Recortes en: placa de 18 mm con normal X en (15; -103; 9); placa de 14 mm con normal X en (39; -97; 19)",
+"automatico": "ESO",
+"cambios": [
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "paso automatico ESO: la celda trabaja a 2 MPa de media y 25 MPa como maximo (limite 215); el material poco cargado apenas lleva carga y se puede quitar",
+"zona": "placa de 18 mm con normal X en (15; -103; 9)"
+},
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "paso automatico ESO: la celda trabaja a 2 MPa de media y 27 MPa como maximo (limite 215); el material poco cargado apenas lleva carga y se puede quitar",
+"zona": "placa de 14 mm con normal X en (39; -97; 19)"
 }
 ]
 }
