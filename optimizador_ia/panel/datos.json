@@ -1,5 +1,5 @@
 {
-"generado": "2026-12-17T18:37:19",
+"generado": "2026-12-17T18:49:23",
 "limite_MPa": 215.0,
 "J": {
 "masa_kg": 2.187,
@@ -7,14 +7,14 @@
 },
 "estado": {
 "en_marcha": true,
-"iteracion": 15,
+"iteracion": 16,
 "iteraciones": 300,
 "inicio": "2026-12-17_1639",
-"fase": "ESO: calculando con MAPDL",
-"actualizado": "2026-12-17T18:33:51",
+"fase": "calculando con MAPDL",
+"actualizado": "2026-12-17T18:44:52",
 "masa_kg": 1.985376990725896,
 "metrica_MPa": 201.41970090173194,
-"ultima_decision": "DESCARTADA (supera 215 MPa)"
+"ultima_decision": "DESCARTADA (supera 215 MPa) (ESO)"
 },
 "pieza": {
 "id": "2026-12-17_1639/008",
@@ -44,9 +44,9 @@
 ]
 },
 "resumen": {
-"vueltas": 163,
+"vueltas": 164,
 "aceptadas": 78,
-"descartadas": 49,
+"descartadas": 50,
 "ejecuciones": 24
 },
 "aceptados": [
@@ -2062,25 +2062,6 @@
 "vueltas": [
 {
 "ejecucion": "2026-12-17_0155",
-"iteracion": 12,
-"decision": "SIN CALCULO",
-"masa_kg": null,
-"metrica_MPa": null,
-"max_xyz": null,
-"analisis": "La zona con coordenadas [-20.46, -45.68, 25.73] tiene una tensión media de 56 MPa y un máximo de 212 MPa. Esta zona está cerca del límite de tensión admisible (215 MPa), lo que sugiere que es una zona crítica. Para reducir la tensión en esta zona, se puede considerar reforzarla con una extrusión que distribuya mejor la carga. La operación propuesta añade una extrusión triangular que se apoya en la pieza y se ajusta para evitar tensiones excesivas en áreas adyacentes.",
-"historial": "",
-"automatico": "",
-"cambios": [
-{
-"tipo": "sumar",
-"formas": 1,
-"porque": "Reforzar esta zona con una extrusión triangular distribuye mejor la carga y reduce la tensión local, lo que evita que se acerque al límite de 215 MPa.",
-"zona": "[-20.46, -45.68, 25.73] (vm medio 56 MPa, max 212 MPa)"
-}
-]
-},
-{
-"ejecucion": "2026-12-17_0155",
 "iteracion": 13,
 "decision": "ACEPTADA (baja la tension)",
 "masa_kg": 2.0428846818884825,
@@ -3529,6 +3510,29 @@
 "zona": "placa de 14 mm con normal X en (16; -105; 12)"
 }
 ]
+},
+{
+"ejecucion": "2026-12-17_1639",
+"iteracion": 16,
+"decision": "DESCARTADA (supera 215 MPa)",
+"masa_kg": 1.985156197484936,
+"metrica_MPa": 315.84457092563997,
+"max_xyz": [
+-14.84,
+-55.29,
+29.06
+],
+"analisis": "La zona mencionada tiene dos segmentos de material: uno de 3.4 mm de espesor desde z = 0.0 hasta z = 3.4 mm, y otro de 8.2 mm de espesor desde z = 22.3 hasta z = 30.5 mm. Esto indica que hay una zona sin material entre z = 3.4 mm y z = 22.3 mm. Dado que esta zona no está sometida a altas tensiones, es posible reducir la masa eliminando material en esta región sin afectar significativamente la integridad estructural. La estrategia es eliminar material en esta zona de baja tensión.",
+"historial": "it 16: DESCARTADA (supera 215 MPa): masa -0.2 g. Porque de la IA: restar en zona con vm medio 60 MPa | porque: se busca reducir la masa sin comprometer la rigidez de la estructura; la zona está en una región de baja tensión, lo que permite eliminar material sin riesgo de superar el límite de tensión. | espera -1.0 g y tension igual. PREDICCION frente a RESULTADO: masa: predijiste -1 g y el cambio real es -0 g; el material que quitas trabajaba a 140 MPa de media (maximo 188 MPa, 3 nodos); OJO: dices que la tension no sube, pero el material que quitas trabajaba a 140 MPa de media y 188 MPa de maximo (camino de la carga); tension: esperabas 'igual' y NO ha ido asi ('sube': 201.4 -> 315.8 MPa, maximo en [-14.84, -55.29, 29.06])",
+"automatico": "",
+"cambios": [
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "La zona no está sometida a altas tensiones y tiene material en ambos extremos, por lo que es posible reducir la masa sin afectar significativamente la tensión.",
+"zona": "zona con vm medio 60 MPa"
+}
+]
 }
 ],
 "lecciones": [
@@ -3541,6 +3545,6 @@
 "Restar cilindro en (-15, -100, 30) radio 5 altura 10 reduce masa -1.4 g y baja tensión en [-14.09, -56.22, 31.0] de 202.0 MPa a 193.2 MPa (vm medio 60 MPa)",
 "Restar extrusión desde (-15, -121, 26) hacia (0, 1, 0) prof 5 perfil de 10x10 mm reduce masa -0.6 g y mantiene tensión baja (vm medio 26 MPa)",
 "Sumar extrusión desde (-16, -119, 27) hacia (0, 0, 1) prof 10 perfil de 3 puntos de 5x5 mm reduce tensión en [-15.82, -119.1, 26.86] (vm medio 38 MPa, max 204 MPa) a 191.7 MPa",
-"No restar caja en (-19, -46, 27) tamaño (5, 5, 5): la tensión subió a 258.5 MPa en [-18.36, -45.84, 24.13] y superó el límite de 215 MPa"
+"No restar caja en (-14, -56, 26) tamaño (2, 2, 10): la tensión subió a 315.8 MPa en [-14.84, -55.29, 29.06] y superó el límite de 215 MPa"
 ]
 }

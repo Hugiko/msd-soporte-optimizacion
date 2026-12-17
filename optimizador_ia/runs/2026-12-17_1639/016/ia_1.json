@@ -1,0 +1,30 @@
+{
+ "analisis": "El punto seleccionado está fuera del material en la dirección Z, lo que indica que no hay material en esa ubicación. Sin embargo, hay material disponible en las coordenadas z = 0.0 a 3.4 mm y en z = 22.3 a 30.5 mm. Dado que la zona de interés se encuentra entre z = 22.3 y 30.5 mm, se propone una operación que elimine material en esa región, aprovechando que se encuentra en una zona de baja tensión.",
+ "operaciones": [
+  {
+   "tipo": "restar",
+   "formas": [
+    {
+     "forma": "caja",
+     "centro": [
+      -14,
+      -56,
+      26.4
+     ],
+     "tamano": [
+      2,
+      2,
+      10
+     ]
+    }
+   ],
+   "zona": "zona con vm medio 60 MPa",
+   "porque": "se busca reducir la masa sin comprometer la rigidez de la estructura; la zona está en una región de baja tensión, lo que permite eliminar material sin riesgo de superar el límite de tensión.",
+   "efecto_esperado": {
+    "masa_g": -1.0,
+    "tension": "igual",
+    "explicacion": "se espera que la tensión no cambie significativamente y que la masa se reduzca en aproximadamente 1 gramo."
+   }
+  }
+ ]
+}
