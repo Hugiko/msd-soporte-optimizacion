@@ -1,0 +1,32 @@
+{
+ "analisis": "La zona alrededor de [48.0, -25.0, 26.0] contiene material desde z = 3.4 mm hasta z = 33.2 mm. Sin embargo, el intento de restar un cilindro en esa ubicación no tuvo efecto significativo porque la forma no se ajustó correctamente al material. Se requiere un cambio de estrategia para garantizar que la operación afecte el material y reduzca la masa sin sobrepasar el límite de tensión.",
+ "operaciones": [
+  {
+   "tipo": "restar",
+   "formas": [
+    {
+     "forma": "cilindro",
+     "centro": [
+      48,
+      -25,
+      20
+     ],
+     "eje": [
+      0,
+      0,
+      1
+     ],
+     "radio": 2.5,
+     "altura": 10
+    }
+   ],
+   "zona": "zona con material en [48.0, -25.0, 26.0]",
+   "porque": "El material en esta zona no está completamente aprovechado y se puede reducir sin afectar significativamente la tensión en la pieza.",
+   "efecto_esperado": {
+    "masa_g": -0.0,
+    "tension": "igual",
+    "explicacion": "La operación no tuvo efecto significativo, por lo que se requiere un ajuste en la ubicación o tamaño del cilindro."
+   }
+  }
+ ]
+}

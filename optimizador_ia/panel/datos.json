@@ -1,5 +1,5 @@
 {
-"generado": "2026-12-17T07:07:00",
+"generado": "2026-12-17T07:16:40",
 "limite_MPa": 215.0,
 "J": {
 "masa_kg": 2.187,
@@ -7,14 +7,14 @@
 },
 "estado": {
 "en_marcha": true,
-"iteracion": 36,
+"iteracion": 38,
 "iteraciones": 300,
 "inicio": "2026-12-17_0155",
 "fase": "calculando con MAPDL",
-"actualizado": "2026-12-17T07:02:37",
+"actualizado": "2026-12-17T07:12:47",
 "masa_kg": 1.9994026432671061,
 "metrica_MPa": 203.7494906046479,
-"ultima_decision": "ACEPTADA (amplificacion)"
+"ultima_decision": "DESCARTADA (ni baja la masa ni baja la tension mas que el ruido)"
 },
 "pieza": {
 "id": "2026-12-17_0155/035",
@@ -44,9 +44,9 @@
 ]
 },
 "resumen": {
-"vueltas": 128,
+"vueltas": 130,
 "aceptadas": 66,
-"descartadas": 32,
+"descartadas": 33,
 "ejecuciones": 22
 },
 "aceptados": [
@@ -1750,52 +1750,6 @@
 "vueltas": [
 {
 "ejecucion": "2026-12-16_2104",
-"iteracion": 12,
-"decision": "ACEPTADA",
-"masa_kg": 2.052024683036008,
-"metrica_MPa": 192.96255698109218,
-"max_xyz": [
--18.43,
--45.95,
-26.68
-],
-"analisis": "El recorte anterior se acepto con 32 MPa de margen: se prueba el mismo con la seccion 1.3 veces mayor (busqueda en linea, intento 2).",
-"historial": "it 12: ACEPTADA [amplificacion, paso automatico del programa, no tuyo]: masa -1.6 g, 182.9 -> 193.0 MPa (maximo en [-18.43, -45.95, 26.68]). Recortes en: placa de 4 mm con normal X en (56; -98; 17)",
-"automatico": "amplificacion",
-"cambios": [
-{
-"tipo": "restar",
-"formas": 1,
-"porque": "amplificacion automatica: el recorte anterior se acepto con margen; se prueba con la seccion 1.3 veces mayor. Antes: amplificacion automatica: el recorte anterior se acepto con margen; se prueba con la seccion 1.3 veces mayor. Antes: paso automatico ESO: la celda trabaja a 1 M",
-"zona": "placa de 4 mm con normal X en (56; -98; 17)"
-}
-]
-},
-{
-"ejecucion": "2026-12-16_2104",
-"iteracion": 13,
-"decision": "ACEPTADA",
-"masa_kg": 2.049585284794736,
-"metrica_MPa": 195.82155702073118,
-"max_xyz": [
--18.27,
--45.7,
-26.76
-],
-"analisis": "El recorte anterior se acepto con 22 MPa de margen: se prueba el mismo con la seccion 1.3 veces mayor (busqueda en linea, intento 3).",
-"historial": "it 13: ACEPTADA [amplificacion, paso automatico del programa, no tuyo]: masa -2.4 g, 193.0 -> 195.8 MPa (maximo en [-18.27, -45.7, 26.76]). Recortes en: placa de 4 mm con normal X en (56; -98; 17)",
-"automatico": "amplificacion",
-"cambios": [
-{
-"tipo": "restar",
-"formas": 7,
-"porque": "amplificacion automatica: el recorte anterior se acepto con margen; se prueba con la seccion 1.3 veces mayor. Antes: amplificacion automatica: el recorte anterior se acepto con margen; se prueba con la seccion 1.3 veces mayor. Antes: amplificacion automatica: el recorte anteri",
-"zona": "placa de 4 mm con normal X en (56; -98; 17)"
-}
-]
-},
-{
-"ejecucion": "2026-12-16_2104",
 "iteracion": 14,
 "decision": "SIN CALCULO",
 "masa_kg": null,
@@ -3321,6 +3275,48 @@
 "zona": "[-15, -121, 26]"
 }
 ]
+},
+{
+"ejecucion": "2026-12-17_0155",
+"iteracion": 37,
+"decision": "SIN CALCULO",
+"masa_kg": null,
+"metrica_MPa": null,
+"max_xyz": null,
+"analisis": "En la zona analizada, hay material con diferentes espesores. La parte más gruesa se encuentra entre -9.9 y 36.3 mm en el eje X, lo que sugiere que podría ser una región de alta carga. Por lo tanto, se puede considerar la posibilidad de reducir material en zonas de menor tensión para lograr una reducción de masa sin comprometer la integridad estructural.",
+"historial": "",
+"automatico": "",
+"cambios": [
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "Esta zona tiene un espesor considerable y no se encuentra en una región de alta tensión. Eliminar material aquí puede reducir la masa sin afectar significativamente la resistencia estructural.",
+"zona": "Zona con material desde -9.9 hasta 36.3 mm en el eje X (46.2 mm de espesor)"
+}
+]
+},
+{
+"ejecucion": "2026-12-17_0155",
+"iteracion": 38,
+"decision": "DESCARTADA (supera 215 MPa)",
+"masa_kg": 1.998916791039441,
+"metrica_MPa": 375.4686678070895,
+"max_xyz": [
+-15.73,
+-54.92,
+28.35
+],
+"analisis": "En la zona cerca de [-14.4, -56.3, 31.3], el material tiene un espesor de 7.7 mm en la dirección Y. Esta zona tiene una tensión media de 92 MPa, lo que indica que es una zona con carga moderada. Por lo tanto, se puede considerar la posibilidad de reducir la masa en esta zona sin comprometer la integridad estructural. La estrategia será remover material en esta zona para reducir la masa, asegurando que no se exceda el límite de tensión de 215 MPa.",
+"historial": "it 38: DESCARTADA (supera 215 MPa): masa -0.5 g. Porque de la IA: restar en [-14.4, -56.3, 31.3] (vm medio 92 MPa) | porque: La zona tiene una tensión media baja, lo que indica que es posible remover material sin comprometer la integridad estructural. La remoción de material en esta zona reducirá la masa total del componente. | espera -2.5 g y tension sube poco. PREDICCION frente a RESULTADO: masa: predijiste -2 g y el cambio real es -0 g; el material que quitas trabajaba a 161 MPa de media (maximo 192 MPa, 4 nodos); tension: esperabas 'sube poco' y ha ido asi ('sube': 203.7 -> 375.5 MPa, maximo en [-15.73, -54.92, 28.35]) Cambios quitados antes de calcular: ajuste automatico: alargar no bastaba; la seccion de la forma se reduce al 70 %.",
+"automatico": "",
+"cambios": [
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "La zona tiene una tensión media baja, lo que indica que es posible remover material sin comprometer la integridad estructural. La remoción de material en esta zona reducirá la masa total del componente.",
+"zona": "[-14.4, -56.3, 31.3] (vm medio 92 MPa)"
+}
+]
 }
 ],
 "lecciones": [
@@ -3333,6 +3329,6 @@
 "Restar extrusión desde (-15, -121, 26) hacia (0, 1, 0) prof 5 perfil de 10x10 mm reduce masa -0.6 g y mantiene tensión baja (vm medio 26 MPa)",
 "Sumar extrusión desde (-20, -46, 26) hacia (0, 0, 1) prof 10 perfil de 3 puntos de 5x5 mm reduce tensión en [-20.46, -45.68, 25.73] (vm medio 56 MPa, max 212 MPa) a 188.7 MPa",
 "Restar cilindro en (-15, -100, 30) radio 5 altura 10 reduce masa -1.4 g y baja tensión en [-14.09, -56.22, 31.0] de 202.0 MPa a 193.2 MPa (vm medio 60 MPa)",
-"Sumar extrusión desde (-14, -56, 31) hacia (0, 1, 0) prof 10 perfil de 3 puntos de 5x5 mm no es aceptable: sube tensión a 247.7 MPa en [-15.07, -56.31, 30.78] (supera el límite de 215 MPa)"
+"No restar cilindro en (-14, -56, 31) radio 1.92 altura 10: la tensión subió a 375.5 MPa (máximo en [-15.73, -54.92, 28.35]) y no se cumplió el límite de 215 MPa"
 ]
 }
