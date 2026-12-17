@@ -1,5 +1,5 @@
 {
-"generado": "2026-12-17T07:00:26",
+"generado": "2026-12-17T07:07:00",
 "limite_MPa": 215.0,
 "J": {
 "masa_kg": 2.187,
@@ -7,14 +7,14 @@
 },
 "estado": {
 "en_marcha": true,
-"iteracion": 35,
+"iteracion": 36,
 "iteraciones": 300,
 "inicio": "2026-12-17_0155",
-"fase": "amplificacion: calculando con MAPDL",
-"actualizado": "2026-12-17T06:57:27",
-"masa_kg": 2.000084277266017,
-"metrica_MPa": 191.4446911954881,
-"ultima_decision": "DESCARTADA (supera 215 MPa)"
+"fase": "calculando con MAPDL",
+"actualizado": "2026-12-17T07:02:37",
+"masa_kg": 1.9994026432671061,
+"metrica_MPa": 203.7494906046479,
+"ultima_decision": "ACEPTADA (amplificacion)"
 },
 "pieza": {
 "id": "2026-12-17_0155/035",
@@ -44,9 +44,9 @@
 ]
 },
 "resumen": {
-"vueltas": 127,
+"vueltas": 128,
 "aceptadas": 66,
-"descartadas": 31,
+"descartadas": 32,
 "ejecuciones": 22
 },
 "aceptados": [
@@ -1750,35 +1750,6 @@
 "vueltas": [
 {
 "ejecucion": "2026-12-16_2104",
-"iteracion": 11,
-"decision": "ACEPTADA",
-"masa_kg": 2.0535978831544415,
-"metrica_MPa": 182.890069104026,
-"max_xyz": [
--18.53,
--46.11,
-26.63
-],
-"analisis": "El recorte anterior se acepto con 33 MPa de margen: se prueba el mismo con la seccion 1.3 veces mayor (busqueda en linea, intento 1).",
-"historial": "it 11: ACEPTADA [amplificacion, paso automatico del programa, no tuyo]: masa -2.3 g, 181.6 -> 182.9 MPa (maximo en [-18.53, -46.11, 26.63]). Recortes en: placa de 4 mm con normal X en (56; -98; 17); placa de 24 mm con normal Y en (51; -100; 7)",
-"automatico": "amplificacion",
-"cambios": [
-{
-"tipo": "restar",
-"formas": 1,
-"porque": "amplificacion automatica: el recorte anterior se acepto con margen; se prueba con la seccion 1.3 veces mayor. Antes: paso automatico ESO: la celda trabaja a 1 MPa de media y 16 MPa como maximo (limite 215); el material poco cargado apenas lleva carga y se puede quitar",
-"zona": "placa de 4 mm con normal X en (56; -98; 17)"
-},
-{
-"tipo": "restar",
-"formas": 8,
-"porque": "amplificacion automatica: el recorte anterior se acepto con margen; se prueba con la seccion 1.3 veces mayor. Antes: paso automatico ESO: la celda trabaja a 2 MPa de media y 17 MPa como maximo (limite 215); el material poco cargado apenas lleva carga y se puede quitar",
-"zona": "placa de 24 mm con normal Y en (51; -100; 7)"
-}
-]
-},
-{
-"ejecucion": "2026-12-16_2104",
 "iteracion": 12,
 "decision": "ACEPTADA",
 "masa_kg": 2.052024683036008,
@@ -3325,6 +3296,29 @@
 "formas": 4,
 "porque": "amplificacion automatica: el recorte anterior se acepto con margen; se prueba con la seccion 1.3 veces mayor. Antes: amplificacion automatica: el recorte anterior se acepto con margen; se prueba con la seccion 1.3 veces mayor. Antes: Esta zona tiene una tensión media baja, por",
 "zona": "[-14.4, -123.5, 31.3] (vm medio 4 MPa)"
+}
+]
+},
+{
+"ejecucion": "2026-12-17_0155",
+"iteracion": 36,
+"decision": "DESCARTADA (ni baja la masa ni baja la tension mas que el ruido)",
+"masa_kg": 2.0066497028847903,
+"metrica_MPa": 198.30224951322822,
+"max_xyz": [
+-14.09,
+-56.22,
+31.0
+],
+"analisis": "Se ha identificado una zona en la que se puede añadir material para reforzar la estructura, ya que la tensión media en esa zona es alta (26 MPa). Añadir material en esta zona puede ayudar a distribuir mejor la carga y reducir la tensión local, lo que permitirá optimizar la masa sin comprometer la seguridad estructural.",
+"historial": "it 36: DESCARTADA (ni baja la masa ni baja la tension mas que el ruido): masa +7.2 g. Porque de la IA: sumar en [-15, -121, 26] | porque: La tensión media en esta zona es alta (26 MPa), lo que sugiere que la estructura necesita refuerzo para distribuir mejor la carga y evitar concentraciones de tensión excesivas. | espera 7.2 g y tension baja. PREDICCION frente a RESULTADO: masa: predijiste +7 g y el cambio real es +7 g; tension: esperabas 'baja' y ha ido asi ('baja': 203.7 -> 198.3 MPa, maximo en [-14.09, -56.22, 31.0])",
+"automatico": "",
+"cambios": [
+{
+"tipo": "sumar",
+"formas": 1,
+"porque": "La tensión media en esta zona es alta (26 MPa), lo que sugiere que la estructura necesita refuerzo para distribuir mejor la carga y evitar concentraciones de tensión excesivas.",
+"zona": "[-15, -121, 26]"
 }
 ]
 }

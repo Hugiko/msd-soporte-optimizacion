@@ -1,4 +1,4 @@
-# Lecciones de Qwen (actualizado 2026-12-17 06:57, ejecucion 2026-12-17_0155, iteracion 34)
+# Lecciones de Qwen (actualizado 2026-12-17 07:07, ejecucion 2026-12-17_0155, iteracion 36)
 
 - Restar cilindro en (50, -50, 2) radio 2.75 altura 10 reduce masa -2.5 g y sube tensión a 202.0 MPa en [-14.45, -56.34, 31.3] (vm medio 92 MPa)
 - Restar caja en (62, -36, 3) tamaño (20, 20, 41) reduce masa -26.0 g y mantiene tensión en 184.7 MPa en zona con vm medio 18 MPa
