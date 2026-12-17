@@ -1,5 +1,5 @@
 {
-"generado": "2026-12-17T06:21:00",
+"generado": "2026-12-17T06:28:54",
 "limite_MPa": 215.0,
 "J": {
 "masa_kg": 2.187,
@@ -7,14 +7,14 @@
 },
 "estado": {
 "en_marcha": true,
-"iteracion": 28,
+"iteracion": 29,
 "iteraciones": 300,
 "inicio": "2026-12-17_0155",
-"fase": "calculando con MAPDL",
-"actualizado": "2026-12-17T06:16:27",
+"fase": "amplificacion: calculando con MAPDL",
+"actualizado": "2026-12-17T06:21:12",
 "masa_kg": 2.003443898132552,
 "metrica_MPa": 200.02588428989702,
-"ultima_decision": "ACEPTADA (amplificacion)"
+"ultima_decision": "DESCARTADA (supera 215 MPa)"
 },
 "pieza": {
 "id": "2026-12-17_0155/027",
@@ -44,9 +44,9 @@
 ]
 },
 "resumen": {
-"vueltas": 120,
+"vueltas": 121,
 "aceptadas": 63,
-"descartadas": 28,
+"descartadas": 29,
 "ejecuciones": 22
 },
 "aceptados": [
@@ -1681,29 +1681,6 @@
 "vueltas": [
 {
 "ejecucion": "2026-12-16_2104",
-"iteracion": 4,
-"decision": "ACEPTADA",
-"masa_kg": 2.0646581369505803,
-"metrica_MPa": 191.08757382767595,
-"max_xyz": [
--18.48,
--46.03,
-26.65
-],
-"analisis": "La zona en (57, -56, 3) tiene una baja tensión media y no contribuye significativamente a la resistencia estructural. Es una buena candidata para aligerar la pieza sin comprometer la integridad estructural. Se propone un taladro cilíndrico en esta zona para reducir la masa.",
-"historial": "it 4: ACEPTADA: masa -0.3 g. Porque de la IA: restar en centro (57; -56; 3) vm medio 0 MPa, max 15 MPa | porque: Esta zona tiene una tensión muy baja y no está sometida a esfuerzos significativos. Al quitar material aquí, se reduce la masa sin afectar la resistencia de la pieza. | espera -0.3 g y tension igual. PREDICCION frente a RESULTADO: masa: predijiste -0 g y el cambio real es -0 g; el material que quitas trabajaba a 0 MPa de media (maximo 1 MPa, 24 nodos); tension: esperabas 'igual' y NO ha ido asi ('sube poco': 183.9 -> 191.1 MPa, maximo en [-18.48, -46.03, 26.65])",
-"automatico": "",
-"cambios": [
-{
-"tipo": "restar",
-"formas": 1,
-"porque": "Esta zona tiene una tensión muy baja y no está sometida a esfuerzos significativos. Al quitar material aquí, se reduce la masa sin afectar la resistencia de la pieza.",
-"zona": "centro (57; -56; 3) vm medio 0 MPa, max 15 MPa"
-}
-]
-},
-{
-"ejecucion": "2026-12-16_2104",
 "iteracion": 5,
 "decision": "DESCARTADA (supera 215 MPa)",
 "masa_kg": 2.053592909248002,
@@ -3280,6 +3257,29 @@
 "formas": 1,
 "porque": "Esta zona tiene un material delgado de 3.4 mm, lo que sugiere que se puede reducir el peso quitando material sin afectar significativamente la tensión.",
 "zona": "[-14.45, -56.34, 31.3] (vm medio 92 MPa)"
+}
+]
+},
+{
+"ejecucion": "2026-12-17_0155",
+"iteracion": 29,
+"decision": "DESCARTADA (supera 215 MPa)",
+"masa_kg": 2.000450030015784,
+"metrica_MPa": 231.14312798753957,
+"max_xyz": [
+56.67,
+-19.0,
+13.0
+],
+"analisis": "El recorte anterior se acepto con 15 MPa de margen: se prueba el mismo con la seccion 1.3 veces mayor (busqueda en linea, intento 2).",
+"historial": "it 29: DESCARTADA (supera 215 MPa) [amplificacion, paso automatico del programa, no tuyo]: masa -3.0 g, 200.0 -> 231.1 MPa (maximo en [56.67, -19.0, 13.0]). Recortes en: placa de 24 mm con normal Y en (24; -90; 35)",
+"automatico": "amplificacion",
+"cambios": [
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "amplificacion automatica: el recorte anterior se acepto con margen; se prueba con la seccion 1.3 veces mayor. Antes: amplificacion automatica: el recorte anterior se acepto con margen; se prueba con la seccion 1.3 veces mayor. Antes: paso automatico ESO: la celda trabaja a 3 M",
+"zona": "placa de 24 mm con normal Y en (24; -90; 35)"
 }
 ]
 }
