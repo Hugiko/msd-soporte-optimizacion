@@ -1,5 +1,5 @@
 {
-"generado": "2026-12-17T03:43:35",
+"generado": "2026-12-17T03:58:42",
 "limite_MPa": 215.0,
 "J": {
 "masa_kg": 2.187,
@@ -7,29 +7,29 @@
 },
 "estado": {
 "en_marcha": true,
-"iteracion": 10,
+"iteracion": 13,
 "iteraciones": 300,
 "inicio": "2026-12-17_0155",
 "fase": "calculando con MAPDL",
-"actualizado": "2026-12-17T03:34:09",
-"masa_kg": 2.0406400979972488,
-"metrica_MPa": 200.07121244851308,
-"ultima_decision": "ACEPTADA (amplificacion)"
-},
-"pieza": {
-"id": "2026-12-17_0155/010",
-"ejecucion": "2026-12-17_0155",
-"iteracion": 10,
+"actualizado": "2026-12-17T03:53:43",
 "masa_kg": 2.0394605683369904,
 "metrica_MPa": 212.31574542134376,
+"ultima_decision": "ACEPTADA"
+},
+"pieza": {
+"id": "2026-12-17_0155/013",
+"ejecucion": "2026-12-17_0155",
+"iteracion": 13,
+"masa_kg": 2.0428846818884825,
+"metrica_MPa": 188.654922598179,
 "max_xyz": [
--20.46,
--45.68,
-25.73
+-14.19,
+-55.8,
+29.99
 ],
 "tiene_png": true,
-"nv": 15581,
-"nt": 31394,
+"nv": 15605,
+"nt": 31446,
 "caja": [
 [
 -41.459999084472656,
@@ -44,8 +44,8 @@
 ]
 },
 "resumen": {
-"vueltas": 102,
-"aceptadas": 54,
+"vueltas": 105,
+"aceptadas": 55,
 "descartadas": 21,
 "ejecuciones": 22
 },
@@ -1427,125 +1427,38 @@
 "zona": "[-18.6, -46.4, 26.6] (vm medio 186.5 MPa, max 204 MPa)"
 }
 ]
-}
-],
-"vueltas": [
-{
-"ejecucion": "2026-12-16_1331",
-"iteracion": 6,
-"decision": "DESCARTADA (supera 215 MPa)",
-"masa_kg": 2.1094045516368314,
-"metrica_MPa": 228.23085038912305,
-"max_xyz": [
-58.8,
--30.58,
-3.18
-],
-"analisis": "Las zonas identificadas tienen tensiones bajas y son candidatas ideales para aligerar la pieza. En particular, las zonas en [-13; 12; 2], [-13; -161; 3], [-6; -161; 3], y [62; -36; 3] muestran tensiones muy bajas y son adecuadas para quitar material sin comprometer la integridad estructural. Estas zonas también cumplen con los requisitos de los techos de huecos (45 grados o más respecto a la horizontal). La estrategia es eliminar material en estas zonas mediante la creación de huecos pasantes, lo que reducirá significativamente la masa de la pieza.",
-"historial": "it 6: DESCARTADA (supera 215 MPa): masa -7.0 g. Porque de la IA: restar en zona con vm medio 0 MPa, max 7 MPa; zona con vm medio 1 MPa, max 18 MPa; zona con vm medio 1 MPa, max 33 MPa; zona con vm medio 1 MPa, max 1 | porque: Estas zonas tienen tensiones bajas y son adecuadas para aligerar la pieza sin comprometer la integridad estructural. Los huecos pasantes en estas áreas permitirán reducir la masa de la pieza. | espera -10 g y tension sube poco. PREDICCION frente a RESULTADO: masa: predijiste -10 g y el cambio real es -7 g; el material que quitas trabajaba a 11 MPa de media (maximo 94 MPa, 363 nodos); tension: esperabas 'sube poco' y ha ido asi ('sube': 173.8 -> 228.2 MPa, maximo en [58.8, -30.58, 3.18]) Cambios quitados antes de calcular: ajuste automatico: el corte dejaba un trozo suelto de 0.1 g, que se quita tambien | ajuste automatico: la forma 4 se alarga 16.4 mm en la direccio",
-"automatico": "",
-"cambios": [
-{
-"tipo": "restar",
-"formas": 4,
-"porque": "Estas zonas tienen tensiones bajas y son adecuadas para aligerar la pieza sin comprometer la integridad estructural. Los huecos pasantes en estas áreas permitirán reducir la masa de la pieza.",
-"zona": "zona con vm medio 0 MPa, max 7 MPa; zona con vm medio 1 MPa, max 18 MPa; zona con vm medio 1 MPa, max 33 MPa; zona con v"
-}
-]
 },
 {
-"ejecucion": "2026-12-16_1331",
-"iteracion": 7,
-"decision": "ACEPTADA",
-"masa_kg": 2.116038579069924,
-"metrica_MPa": 173.0157201749402,
+"ejecucion": "2026-12-17_0155",
+"iteracion": 13,
+"decision": "ACEPTADA (baja la tension)",
+"masa_kg": 2.0428846818884825,
+"metrica_MPa": 188.654922598179,
 "max_xyz": [
--18.48,
--46.03,
-26.65
+-14.19,
+-55.8,
+29.99
 ],
-"analisis": "Las operaciones de resta no son válidas porque las formas definidas no tocan el material existente, lo que indica que las coordenadas de los huecos no están correctamente posicionadas. Es necesario utilizar la herramienta 'medir_material' para localizar con precisión las zonas donde se encuentra el material y aplicar las operaciones en esas coordenadas. La estrategia sigue siendo reforzar las zonas de alta tensión y aligerar las zonas de baja tensión, pero con ubicaciones validadas.",
-"historial": "it 7: ACEPTADA: masa -0.4 g. Porque de la IA: sumar en zona con vm medio 180.6 MPa | porque: reforzar la zona de alta tensión para reducir la tensión máxima | espera 15.2 g y tension baja || restar en zona con vm medio 19 MPa | porque: aligerar la pieza en una zona de baja tensión | espera -0.3 g y tension igual || restar en zona con vm medio 19 MPa | porque: aligerar la pieza en una zona de baja tensión | espera -0.9 g y tension igual || restar en zona con vm medio 19 MPa | porque: aligerar la pieza en una zona de baja tensión | espera -0.. PREDICCION frente a RESULTADO: masa: predijiste +10 g y el cambio real es -0 g; el material que quitas trabajaba a 26 MPa de media (maximo 104 MPa, 72 nodos); tension: esperabas 'baja, igual, sube poco' y ha ido asi ('igual': 173.8 -> 173.0 MPa, maximo en [-18.48, -46.03, 26.65]) Cambios quitados antes de calcular: cambio 6 (zona con vm medio 19 MPa)",
+"analisis": "La zona con el máximo de tensión está en [-20.46, -45.68, 25.73], donde la tensión actual es de 212.3 MPa, muy cerca del límite de 215 MPa. Para reducir la tensión en esta zona, se puede reforzar con una extrusión triangular que distribuya mejor la carga. Además, se puede remover material en una zona de baja tensión para reducir la masa total. La estrategia es reforzar la zona crítica y aligerar una zona no crítica en la misma propuesta.",
+"historial": "it 13: ACEPTADA (baja la tension): masa +3.4 g. Porque de la IA: sumar en [-20.46, -45.68, 25.73], vm medio 56 MPa, max 212 MPa | porque: Reforzar esta zona con una extrusión triangular que distribuya mejor la carga y reduzca la tensión local. | espera 4.3 g y tension baja || restar en [55, -91, 24], vm medio 0 MPa, max 0 MPa | porque: Remover material en una zona de baja tensión para reducir la masa total sin afectar la integridad estructural. | espera -2.5 g y tension igual. PREDICCION frente a RESULTADO: masa: predijiste +2 g y el cambio real es +3 g; el material que quitas trabajaba a 0 MPa de media (maximo 4 MPa, 56 nodos); tension: esperabas 'baja, igual' y ha ido asi ('baja': 212.3 -> 188.7 MPa, maximo en [-14.19, -55.8, 29.99]) Cambios quitados antes de calcular: ajuste automatico: la forma 1 se alarga 2.8 mm en la direccion [-0.71, -0.71, 0.0] para eliminar una lamina de 0.8 mm ",
 "automatico": "",
 "cambios": [
 {
 "tipo": "sumar",
 "formas": 1,
-"porque": "reforzar la zona de alta tensión para reducir la tensión máxima",
-"zona": "zona con vm medio 180.6 MPa"
+"porque": "Reforzar esta zona con una extrusión triangular que distribuya mejor la carga y reduzca la tensión local.",
+"zona": "[-20.46, -45.68, 25.73], vm medio 56 MPa, max 212 MPa"
 },
 {
 "tipo": "restar",
 "formas": 1,
-"porque": "aligerar la pieza en una zona de baja tensión",
-"zona": "zona con vm medio 19 MPa"
-},
-{
-"tipo": "restar",
-"formas": 1,
-"porque": "aligerar la pieza en una zona de baja tensión",
-"zona": "zona con vm medio 19 MPa"
-},
-{
-"tipo": "restar",
-"formas": 1,
-"porque": "aligerar la pieza en una zona de baja tensión",
-"zona": "zona con vm medio 19 MPa"
-},
-{
-"tipo": "restar",
-"formas": 1,
-"porque": "aligerar la pieza en una zona de baja tensión",
-"zona": "zona con vm medio 19 MPa"
-},
-{
-"tipo": "restar",
-"formas": 1,
-"porque": "aligerar la pieza en una zona de baja tensión",
-"zona": "zona con vm medio 19 MPa"
-},
-{
-"tipo": "restar",
-"formas": 1,
-"porque": "aligerar la pieza en una zona de baja tensión",
-"zona": "zona con vm medio 19 MPa"
-},
-{
-"tipo": "restar",
-"formas": 1,
-"porque": "aligerar la pieza en una zona de baja tensión",
-"zona": "zona con vm medio 19 MPa"
-},
-{
-"tipo": "restar",
-"formas": 1,
-"porque": "aligerar la pieza en una zona de baja tensión",
-"zona": "zona con vm medio 19 MPa"
-},
-{
-"tipo": "restar",
-"formas": 1,
-"porque": "aligerar la pieza en una zona de baja tensión",
-"zona": "zona con vm medio 19 MPa"
+"porque": "Remover material en una zona de baja tensión para reducir la masa total sin afectar la integridad estructural.",
+"zona": "[55, -91, 24], vm medio 0 MPa, max 0 MPa"
 }
 ]
-},
-{
-"ejecucion": "2026-12-16_1331",
-"iteracion": 8,
-"decision": "ACEPTADA",
-"masa_kg": 2.1151828772989436,
-"metrica_MPa": 174.2080685226537,
-"max_xyz": [
--18.48,
--46.03,
-26.65
+}
 ],
-"analisis": "",
-"historial": "it 8: ACEPTADA: masa -0.9 g. Porque de la IA: restar en zona con vm medio 6 MPa | porque: la zona tiene una tensión media baja y un espesor considerable, lo que permite aligeramiento sin comprometer la integridad estructural | espera -0.9 g y tension igual. PREDICCION frente a RESULTADO: masa: predijiste -1 g y el cambio real es -1 g; el material que quitas trabajaba a 6 MPa de media (maximo 45 MPa, 105 nodos); tension: esperabas 'igual' y ha ido asi ('igual': 173.0 -> 174.2 MPa, maximo en [-18.48, -46.03, 26.65])",
-"automatico": "",
-"cambios": []
-},
+"vueltas": [
 {
 "ejecucion": "2026-12-16_1331",
 "iteracion": 9,
@@ -3084,6 +2997,73 @@
 "zona": "[-18.6, -46.4, 26.6] (vm medio 186.5 MPa, max 204 MPa)"
 }
 ]
+},
+{
+"ejecucion": "2026-12-17_0155",
+"iteracion": 11,
+"decision": "SIN CALCULO",
+"masa_kg": null,
+"metrica_MPa": null,
+"max_xyz": null,
+"analisis": "En la zona alrededor de [-20.5, -45.7, 25.7], el von Mises medio es de 61 MPa, con un máximo de 212 MPa, lo cual está muy cerca del límite de 215 MPa. Esta zona parece estar trabajando cerca del límite de resistencia, por lo que se puede considerar la posibilidad de reforzarla o redistribuir el material para disminuir la tensión y así poder reducir la masa sin superar el límite de 215 MPa. La estrategia podría incluir la adición de refuerzos en esta zona y la eliminación de material en otras áreas que no estén sometidas a altas tensiones.",
+"historial": "",
+"automatico": "",
+"cambios": [
+{
+"tipo": "sumar",
+"formas": 1,
+"porque": "esta zona está trabajando cerca del límite de 215 MPa, por lo que se puede reforzar para disminuir la tensión y así poder reducir la masa sin superar el límite de 215 MPa",
+"zona": "alrededor de [-20.5, -45.7, 25.7] con vm medio 61 MPa y maximo 212 MPa"
+}
+]
+},
+{
+"ejecucion": "2026-12-17_0155",
+"iteracion": 12,
+"decision": "SIN CALCULO",
+"masa_kg": null,
+"metrica_MPa": null,
+"max_xyz": null,
+"analisis": "La zona con coordenadas [-20.46, -45.68, 25.73] tiene una tensión media de 56 MPa y un máximo de 212 MPa. Esta zona está cerca del límite de tensión admisible (215 MPa), lo que sugiere que es una zona crítica. Para reducir la tensión en esta zona, se puede considerar reforzarla con una extrusión que distribuya mejor la carga. La operación propuesta añade una extrusión triangular que se apoya en la pieza y se ajusta para evitar tensiones excesivas en áreas adyacentes.",
+"historial": "",
+"automatico": "",
+"cambios": [
+{
+"tipo": "sumar",
+"formas": 1,
+"porque": "Reforzar esta zona con una extrusión triangular distribuye mejor la carga y reduce la tensión local, lo que evita que se acerque al límite de 215 MPa.",
+"zona": "[-20.46, -45.68, 25.73] (vm medio 56 MPa, max 212 MPa)"
+}
+]
+},
+{
+"ejecucion": "2026-12-17_0155",
+"iteracion": 13,
+"decision": "ACEPTADA (baja la tension)",
+"masa_kg": 2.0428846818884825,
+"metrica_MPa": 188.654922598179,
+"max_xyz": [
+-14.19,
+-55.8,
+29.99
+],
+"analisis": "La zona con el máximo de tensión está en [-20.46, -45.68, 25.73], donde la tensión actual es de 212.3 MPa, muy cerca del límite de 215 MPa. Para reducir la tensión en esta zona, se puede reforzar con una extrusión triangular que distribuya mejor la carga. Además, se puede remover material en una zona de baja tensión para reducir la masa total. La estrategia es reforzar la zona crítica y aligerar una zona no crítica en la misma propuesta.",
+"historial": "it 13: ACEPTADA (baja la tension): masa +3.4 g. Porque de la IA: sumar en [-20.46, -45.68, 25.73], vm medio 56 MPa, max 212 MPa | porque: Reforzar esta zona con una extrusión triangular que distribuya mejor la carga y reduzca la tensión local. | espera 4.3 g y tension baja || restar en [55, -91, 24], vm medio 0 MPa, max 0 MPa | porque: Remover material en una zona de baja tensión para reducir la masa total sin afectar la integridad estructural. | espera -2.5 g y tension igual. PREDICCION frente a RESULTADO: masa: predijiste +2 g y el cambio real es +3 g; el material que quitas trabajaba a 0 MPa de media (maximo 4 MPa, 56 nodos); tension: esperabas 'baja, igual' y ha ido asi ('baja': 212.3 -> 188.7 MPa, maximo en [-14.19, -55.8, 29.99]) Cambios quitados antes de calcular: ajuste automatico: la forma 1 se alarga 2.8 mm en la direccion [-0.71, -0.71, 0.0] para eliminar una lamina de 0.8 mm ",
+"automatico": "",
+"cambios": [
+{
+"tipo": "sumar",
+"formas": 1,
+"porque": "Reforzar esta zona con una extrusión triangular que distribuya mejor la carga y reduzca la tensión local.",
+"zona": "[-20.46, -45.68, 25.73], vm medio 56 MPa, max 212 MPa"
+},
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "Remover material en una zona de baja tensión para reducir la masa total sin afectar la integridad estructural.",
+"zona": "[55, -91, 24], vm medio 0 MPa, max 0 MPa"
+}
+]
 }
 ],
 "lecciones": [
@@ -3093,9 +3073,9 @@
 "Restar caja en (57, -92, 25) tamaño (3, 5, 5) no reduce masa (esperado -2 g, real +16 g) y no afecta significativamente la tensión (vm medio 0 MPa)",
 "Evitar restar material en zonas cercanas a puntos de alta tensión, como en [-13.83, -92.67, 30.91] donde la tensión subió a 180.6 MPa al quitar material que trabajaba a 19 MPa",
 "Restar extrusión desde (-15, -121, 26) hacia (0, 1, 0) prof 5 perfil de 3 puntos de 10x10 mm reduce masa -0.6 g y mantiene tensión baja (vm medio 26 MPa)",
+"Sumar extrusión desde (-20, -46, 26) hacia (0, 0, 1) prof 10 perfil de 3 puntos de 5x5 mm reduce tensión en [-20.46, -45.68, 25.73] (vm medio 56 MPa, max 212 MPa) a 188.7 MPa",
 "Restar cilindro en (-19, -46, 6) radio 2 altura 5 reduce masa -1.2 g y sube tensión a 212.3 MPa en [-20.46, -45.68, 25.73] (vm medio 186.5 MPa)",
 "Restar cilindro en (57, -56, 2) radio 3 altura 6.6 reduce masa -0.3 g y sube tensión a 191.1 MPa en [-18.48, -46.03, 26.65] (vm medio 15 MPa)",
-"Restar cilindro en (-18, -46, 25) radio 2 altura 3.6 no es aceptable: sube tensión a 217.2 MPa en [-20.04, -44.72, 25.94] (vm medio 15 MPa)",
 "Quitar material en zonas con vm medio 18 MPa puede subir la tensión en otras zonas, como [-18.76, -46.65, 26.51] (188.2 → 192.6 MPa)"
 ]
 }

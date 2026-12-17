@@ -1,0 +1,77 @@
+{
+ "analisis": "La zona con el máximo de tensión está en [-20.46, -45.68, 25.73], donde la tensión actual es de 212.3 MPa, muy cerca del límite de 215 MPa. Para reducir la tensión en esta zona, se puede reforzar con una extrusión triangular que distribuya mejor la carga. Además, se puede remover material en una zona de baja tensión para reducir la masa total. La estrategia es reforzar la zona crítica y aligerar una zona no crítica en la misma propuesta.",
+ "operaciones": [
+  {
+   "tipo": "sumar",
+   "formas": [
+    {
+     "forma": "extrusion",
+     "origen": [
+      -20.46,
+      -45.68,
+      25.73
+     ],
+     "normal": [
+      0,
+      0,
+      1
+     ],
+     "eje_x": [
+      1,
+      0,
+      0
+     ],
+     "puntos": [
+      [
+       0,
+       0
+      ],
+      [
+       5,
+       0
+      ],
+      [
+       0,
+       5
+      ]
+     ],
+     "profundidad": 10
+    }
+   ],
+   "zona": "[-20.46, -45.68, 25.73], vm medio 56 MPa, max 212 MPa",
+   "porque": "Reforzar esta zona con una extrusión triangular que distribuya mejor la carga y reduzca la tensión local.",
+   "efecto_esperado": {
+    "masa_g": 4.3,
+    "tension": "baja",
+    "explicacion": "Aumenta la rigidez local y distribuye la carga mejor, reduciendo la tensión."
+   }
+  },
+  {
+   "tipo": "restar",
+   "formas": [
+    {
+     "forma": "cilindro",
+     "centro": [
+      55,
+      -91,
+      24
+     ],
+     "eje": [
+      0,
+      0,
+      1
+     ],
+     "radio": 3,
+     "altura": 5
+    }
+   ],
+   "zona": "[55, -91, 24], vm medio 0 MPa, max 0 MPa",
+   "porque": "Remover material en una zona de baja tensión para reducir la masa total sin afectar la integridad estructural.",
+   "efecto_esperado": {
+    "masa_g": -2.5,
+    "tension": "igual",
+    "explicacion": "No afecta significativamente la tensión ya que la zona está en baja tensión."
+   }
+  }
+ ]
+}
