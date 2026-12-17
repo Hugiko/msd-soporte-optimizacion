@@ -420,3 +420,146 @@ Optimizacion estructural evolutiva (ESO): se quitan las 3 celdas de 12 mm con me
 [16:36:15]   masa 2.0179 kg | metrica 184.2 MPa (bruta 214.9) en [-12.42, -92.63, 31.56] | u 0.096 mm | 123327 nodos | 186 s
 [16:36:16]   ACEPTADA: 2.0179 kg (-9.0 g), 184.2 MPa (maximo en [-12.42, -92.63, 31.56])
 [16:36:16] === Iteracion 3: pieza actual 2.0179 kg, 184.2 MPa
+[16:36:18]   vision: 4 vistas del mapa de tensiones en C:\Users\hugof\Desktop\Universidad\MSD\Trabajo\optimizador_ia\runs\2026-12-17_1608\003\vision
+[16:36:21]   GitHub: subido (Optimizador IA 2026-12-17_1608, iteracion 2 (ESO): aceptada, 2.0179 kg, 184.2 MPa)
+----- Lo que ve qwen3-vl:8b-instruct en el mapa de tensiones
+En la vista frontal, las zonas rojas y amarillas se concentran en las orejetas superiores (x≈-14.3, y≈-73.1, z≈48.6) y en el centro del cuerpo (x≈-14.3, y≈-118.0, z≈16.7). En la vista trasera, el área roja más intensa está en la parte superior de las orejetas (x≈-14.3, y≈-73.1, z≈48.6). Las zonas azules, que indican baja tensión, se encuentran en la base (z=0) y en las zonas internas del cuerpo, especialmente en las áreas con huecos. La carga parece pasar desde las orejetas hacia abajo, concentrándose en la base, con una transición de color rojo a azul a medida que se acerca a la superficie de apoyo.
+
+[16:36:32]   Lo que ve qwen3-vl:8b-instruct en el mapa de tensiones: respuesta en 15 s (prompt de 4525 tokens de 8192)
+
+----- LECCIONES QUE LEE QWEN EN ESTA ITERACION ------------------------------
+- Restar cilindro en (-13, -124, 24) radio 5 altura 10 reduce masa -4.0 g y mantiene tensión en 200.1 MPa en [-14.45, -56.34, 31.3] (vm medio 92 MPa)
+- Restar caja en (62, -36, 3) tamaño (20, 20, 41) reduce masa -26.0 g y mantiene tensión en 184.7 MPa en zona con vm medio 18 MPa
+- Restar cilindro en (-19, -157, 2) radio 5 altura 10 reduce masa -4.7 g y baja tensión a 172.4 MPa en [24.0, -137.45, 19.69] (vm medio 186.5 MPa)
+- Sumar extrusión desde (-20, -46, 26) hacia (0, 0, 1) prof 10 perfil de 3 puntos de 5x5 mm reduce tensión en [-20.46, -45.68, 25.73] (vm medio 56 MPa, max 212 MPa) a 188.7 MPa
+- Evitar restar material en zonas cercanas a puntos de alta tensión, como en [-13.83, -92.67, 30.91] donde la tensión subió a 180.6 MPa al quitar material que trabajaba a 19 MPa
+- Restar cilindro en (-15, -100, 30) radio 5 altura 10 reduce masa -1.4 g y baja tensión en [-14.09, -56.22, 31.0] de 202.0 MPa a 193.2 MPa (vm medio 60 MPa)
+- Restar extrusión desde (-15, -121, 26) hacia (0, 1, 0) prof 5 perfil de 10x10 mm reduce masa -0.6 g y mantiene tensión baja (vm medio 26 MPa)
+- No restar cilindro en (-14, -56, 31) radio 1.92 altura 10: la tensión subió a 375.5 MPa (máximo en [-15.73, -54.92, 28.35]) y no se cumplió el límite de 215 MPa
+- Sumar extrusión desde (-16, -119, 27) hacia (0, 0, 1) prof 10 perfil de 3 puntos de 5x5 mm reduce tensión en [-15.82, -119.1, 26.86] (vm medio 38 MPa, max 204 MPa) a 191.7 MPa
+- Restar cilindro en (-20, -120, 27) radio 5 altura 10 reduce masa -1.9 g y baja tensión de 203.5 MPa a 188.6 MPa en [-13.03, -92.66, 31.21]
+
+
+----- LO QUE SE LE MANDA A QWEN EN LA ITERACION 3 ---------------------------
+ESTADO ACTUAL: masa 2.0179 kg, metrica 184.2 MPa (margen 30.8 MPa) con el maximo en [-12.42, -92.63, 31.56].
+Caja envolvente actual: X -41.5..67.3, Y -162.9..16.8, Z -0.0..64.8 mm.
+Taladros de perno (eje vertical, radio ~5,2): 1: (0.0; 0.0) asiento a z = 7.9; 2: (52.0; 1.6) asiento a z = 17.9; 3: (0.0; -148.1) asiento a z = 7.9; 4: (38.1; -147.0) asiento a z = 17.9.
+Orificios del bulon (radio 9,56, eje (-0,03; 1; 0)): centros (-21,4; -60,4; 44,7) y (-20,5; -89,0; 44,7); las orejetas de 6,4 mm de espesor rodean esos orificios.
+ZONAS QUE MAS TRABAJAN (tension alta: cuidado al quitar material aqui):
+- centro (-14; -89; 27) vm medio 15 MPa, max 184 MPa; material X -31..37 (68 mm), Y -110..-85 (26 mm), Z 22..37 (16 mm); es una placa de 16 mm de espesor con normal Z; un hueco pasante segun Z cabe en X -31..37 y Y -110..-85 (la placa entera)
+- centro (-13; -59; 28) vm medio 16 MPa, max 182 MPa; material X -33..32 (65 mm), Y -64..-52 (13 mm), Z 23..40 (17 mm); es una placa de 13 mm de espesor con normal Y; un hueco pasante segun Y cabe en X -33..32 y Z 23..40 (la placa entera)
+- centro (-2; -89; 30) vm medio 13 MPa, max 175 MPa; material X -34..36 (70 mm), Y -107..-81 (26 mm), Z 25..58 (33 mm); es una placa de 26 mm de espesor con normal Y; un hueco pasante segun Y cabe en X -34..36 y Z 25..58 (la placa entera)
+- centro (-0; -59; 33) vm medio 12 MPa, max 167 MPa; material X -37..33 (70 mm), Y -65..-44 (20 mm), Z 0..57 (57 mm); es una placa de 20 mm de espesor con normal Y; un hueco pasante segun Y cabe en X -37..33 y Z 0..57 (la placa entera)
+- centro (-12; -41; 26) vm medio 11 MPa, max 166 MPa; material X -20..-4 (16 mm), Y -45..-18 (27 mm), Z 23..30 (7 mm); es una placa de 7 mm de espesor con normal Z; un hueco pasante segun Z cabe en X -20..-4 y Y -45..-18 (la placa entera)
+- centro (48; -25; 18) vm medio 9 MPa, max 166 MPa; material X 44..53 (10 mm), Y -54..-2 (52 mm), Z 4..34 (30 mm); es una placa de 10 mm de espesor con normal X; un hueco pasante segun X cabe en Y -54..-2 y Z 4..34 (la placa entera); OJO, cerca esta el perno 2 en (52; 2): su macizo (r 13,5 mm en los pernos 1 y 3, 17 mm en los 2 y 4) esta protegido y lo que cortes dentro no quita nada
+- centro (49; -22; 25) vm medio 8 MPa, max 156 MPa; material X 41..57 (16 mm), Y -52..-14 (37 mm), Z 9..31 (22 mm); es una placa de 16 mm de espesor con normal X; un hueco pasante segun X cabe en Y -52..-14 y Z 9..31 (la placa entera); OJO, cerca esta el perno 2 en (52; 2): su macizo (r 13,5 mm en los pernos 1 y 3, 17 mm en los 2 y 4) esta protegido y lo que cortes dentro no quita nada
+- centro (-1; -60; 52) vm medio 18 MPa, max 153 MPa; material X -15..19 (34 mm), Y -64..-56 (8 mm), Z 22..57 (35 mm); es una placa de 8 mm de espesor con normal Y; un hueco pasante segun Y cabe en X -15..19 y Z 22..57 (la placa entera)
+ZONAS QUE MENOS TRABAJAN (vm medio < 25 MPa, candidatas a aligerar):
+- centro (55; -90; 24) vm medio 0 MPa, max 0 MPa; material X 54..57 (3 mm), Y -92..-88 (5 mm), Z 21..27 (6 mm); es una placa de 3 mm de espesor con normal X; un hueco pasante segun X cabe en Y -92..-88 y Z 21..27 (la placa entera)
+- centro (24; 14; 5) vm medio 0 MPa, max 7 MPa; material X 14..27 (12 mm), Y 10..16 (5 mm), Z 0..8 (8 mm); es una placa de 5 mm de espesor con normal Y; un hueco pasante segun Y cabe en X 14..27 y Z 0..8 (la placa entera); OJO, cerca esta el perno 1 en (0; 0) y el perno 2 en (52; 2): su macizo (r 13,5 mm en los pernos 1 y 3, 17 mm en los 2 y 4) esta protegido y lo que cortes dentro no quita nada
+- centro (23; 14; 6) vm medio 0 MPa, max 3 MPa; material X 14..26 (12 mm), Y 10..16 (6 mm), Z 0..8 (8 mm); es una placa de 6 mm de espesor con normal Y; un hueco pasante segun Y cabe en X 14..26 y Z 0..8 (la placa entera); OJO, cerca esta el perno 1 en (0; 0) y el perno 2 en (52; 2): su macizo (r 13,5 mm en los pernos 1 y 3, 17 mm en los 2 y 4) esta protegido y lo que cortes dentro no quita nada
+- centro (56; -95; 3) vm medio 0 MPa, max 8 MPa; material X 54..58 (5 mm), Y -113..-91 (23 mm), Z 0..7 (7 mm); es una placa de 5 mm de espesor con normal X; un hueco pasante segun X cabe en Y -113..-91 y Z 0..7 (la placa entera)
+- centro (-8; 12; 12) vm medio 0 MPa, max 11 MPa; material X -8..-7 (1 mm), Y 11..13 (2 mm), Z 0..12 (12 mm); es una placa de 1 mm de espesor con normal X; demasiado pequena para un hueco pasante; OJO, cerca esta el perno 1 en (0; 0): su macizo (r 13,5 mm en los pernos 1 y 3, 17 mm en los 2 y 4) esta protegido y lo que cortes dentro no quita nada
+- centro (11; 12; 14) vm medio 0 MPa, max 3 MPa; material X 10..13 (4 mm), Y 10..13 (3 mm), Z 0..22 (22 mm); es una placa de 3 mm de espesor con normal Y; un hueco pasante segun Y cabe en X 10..13 y Z 0..22 (la placa entera); OJO, cerca esta el perno 1 en (0; 0): su macizo (r 13,5 mm en los pernos 1 y 3, 17 mm en los 2 y 4) esta protegido y lo que cortes dentro no quita nada
+- centro (50; -49; 2) vm medio 1 MPa, max 13 MPa; material X 28..58 (30 mm), Y -51..-33 (18 mm), Z 0..3 (3 mm); es una placa de 3 mm de espesor con normal Z; un hueco pasante segun Z cabe en X 28..58 y Y -51..-33 (la placa entera)
+- centro (36; -137; 30) vm medio 1 MPa, max 6 MPa; material X 35..41 (6 mm); OJO, cerca esta el perno 3 en (0; -148) y el perno 4 en (38; -147): su macizo (r 13,5 mm en los pernos 1 y 3, 17 mm en los 2 y 4) esta protegido y lo que cortes dentro no quita nada
+DESCRIPCION DEL MAPA DE TENSIONES (otro modelo que ha mirado las imagenes):
+En la vista frontal, las zonas rojas y amarillas se concentran en las orejetas superiores (x≈-14.3, y≈-73.1, z≈48.6) y en el centro del cuerpo (x≈-14.3, y≈-118.0, z≈16.7). En la vista trasera, el área roja más intensa está en la parte superior de las orejetas (x≈-14.3, y≈-73.1, z≈48.6). Las zonas azules, que indican baja tensión, se encuentran en la base (z=0) y en las zonas internas del cuerpo, especialmente en las áreas con huecos. La carga parece pasar desde las orejetas hacia abajo, concentrándose en la base, con una transición de color rojo a azul a medida que se acerca a la superficie de apoyo.
+HISTORIAL (con tus predicciones frente a los resultados):
+it 1: ACEPTADA: masa -1.9 g. Porque de la IA: restar en centro (-20; -116; 28) vm medio 6 MPa, max 204 MPa | porque: Esta zona está trabajando cerca del límite de tensión admisible, y al ser una placa de 9 mm de espesor, es posible remover material sin comprometer la integridad estructural. Este cambio permitirá reducir la masa del dis | espera -4.0 g y tension igual. PREDICCION frente a RESULTADO: masa: predijiste -4 g y el cambio real es -2 g; el material que quitas trabajaba a 22 MPa de media (maximo 204 MPa, 20 nodos); OJO: dices que la tension no sube, pero el material que quitas trabajaba a 22 MPa de media y 204 MPa de maximo (camino de la carga); tension: esperabas 'igual' y NO ha ido asi ('baja': 203.5 -> 188.6 MPa, maximo en [-13.03, -92.66, 31.21]) Cambios quitados antes de calcular: ajuste automatico: queda una lamina de 0.1 mm cerca de [-22.4, -115.6, 28.0]; no trabaja, asi que se quita entera (1 zona(s)) | ajuste automatico: queda una lamina de 0.1 mm cerca de [-22.4, -115.6, 28.0]; no trabaja, asi que se quita entera (1 zona(s)) | ajuste automatico: queda una lamina de 0.1 m.
+it 2: ACEPTADA [ESO, paso automatico del programa, no tuyo]: masa -9.0 g, 188.6 -> 184.2 MPa (maximo en [-12.42, -92.63, 31.56]). Recortes en: placa de 14 mm con normal X en (51; -44; 7); placa de 7 mm con normal X en (14; -1; 15); placa de 8 mm con normal X en (28; -59; 9)
+
+PROGRAM HINT: there are now 31 MPa of margin up to 215 (perhaps because an earlier reinforcement relieved the part). Use it this round: REMOVE material (holes, thinner plates, lower ribs) in the low-stress zones, especially those the reinforcement relieved, or REDESIGN a whole zone more lightly. With this margin do not limit yourself to 1 g trims: go for LARGE holes, pockets or redesigns (10-30 g, many shapes at once) and check the mass with probar_cambio; if it exceeds 215 the calculation simply discards it.
+
+Propon la siguiente modificacion.
+
+----- qwen3:14b piensa
+
+
+[16:36:56]   qwen3:14b: 24 s, prompt de 10071 tokens de 12288, pide 1 herramienta(s)
+
+----- HERRAMIENTA medir_material (uso 1/40) ---------------------------------
+pide:      {"punto": [-14, -89, 27], "direccion": [0, 1, 0]}
+resultado: recta por [-14.0, -89.0, 27.0] segun [0.0, 1.0, 0.0] (el punto esta DENTRO del material): material desde [-14.0, -126.4, 27.0] hasta [-14.0, -113.6, 27.0] (12.8 mm); material desde [-14.0, -110.4, 27.0] hasta [-14.0, -84.6, 27.0] (25.8 mm); material desde [-14.0, -64.5, 27.0] hasta [-14.0, -51.9, 27.0] (12.6 mm); material desde [-14.0, -44.1, 27.0] hasta [-14.0, -20.3, 27.0] (23.8 mm)
+
+----- qwen3:14b piensa
+
+
+[16:37:01]   qwen3:14b: 5 s, prompt de 10355 tokens de 12288, pide 1 herramienta(s)
+
+----- HERRAMIENTA medir_material (uso 2/40) ---------------------------------
+pide:      {"direccion": [0, 1, 0], "punto": [-13, -59, 28]}
+resultado: recta por [-13.0, -59.0, 28.0] segun [0.0, 1.0, 0.0] (el punto esta DENTRO del material): material desde [-13.0, -122.6, 28.0] hasta [-13.0, -84.8, 28.0] (37.8 mm); material desde [-13.0, -64.2, 28.0] hasta [-13.0, -51.5, 28.0] (12.8 mm); material desde [-13.0, -44.5, 28.0] hasta [-13.0, -22.0, 28.0] (22.6 mm)
+
+----- qwen3:14b piensa
+
+
+[16:37:06]   qwen3:14b: 5 s, prompt de 10591 tokens de 12288, pide 1 herramienta(s)
+
+----- HERRAMIENTA medir_material (uso 3/40) ---------------------------------
+pide:      {"direccion": [0, 1, 0], "punto": [-2, -89, 30]}
+resultado: recta por [-2.0, -89.0, 30.0] segun [0.0, 1.0, 0.0] (el punto esta DENTRO del material): material desde [-2.0, -125.5, 30.0] hasta [-2.0, -111.1, 30.0] (14.4 mm); material desde [-2.0, -108.2, 30.0] hasta [-2.0, -81.9, 30.0] (26.3 mm); material desde [-2.0, -67.0, 30.0] hasta [-2.0, -43.3, 30.0] (23.7 mm); material desde [-2.0, -33.3, 30.0] hasta [-2.0, -22.4, 30.0] (10.9 mm)
+
+----- qwen3:14b piensa
+
+
+[16:37:11]   qwen3:14b: 5 s, prompt de 10865 tokens de 12288, pide 1 herramienta(s)
+
+----- HERRAMIENTA medir_material (uso 4/40) ---------------------------------
+pide:      {"direccion": [0, 1, 0], "punto": [-1, -60, 52]}
+resultado: recta por [-1.0, -60.0, 52.0] segun [0.0, 1.0, 0.0] (el punto esta DENTRO del material): material desde [-1.0, -92.2, 52.0] hasta [-1.0, -84.6, 52.0] (7.6 mm); material desde [-1.0, -63.6, 52.0] hasta [-1.0, -56.0, 52.0] (7.6 mm)
+
+----- qwen3:14b piensa
+
+
+[16:37:16]   qwen3:14b: 5 s, prompt de 10876 tokens de 12288, pide 1 herramienta(s)
+
+----- HERRAMIENTA medir_material (uso 5/40) ---------------------------------
+pide:      {"direccion": [0, 1, 0], "punto": [55, -90, 24]}
+resultado: recta por [55.0, -90.0, 24.0] segun [0.0, 1.0, 0.0] (el punto esta DENTRO del material): material desde [55.0, -109.1, 24.0] hasta [55.0, -102.5, 24.0] (6.6 mm); material desde [55.0, -92.7, 24.0] hasta [55.0, -87.5, 24.0] (5.2 mm); material desde [55.0, -26.0, 24.0] hasta [55.0, -13.5, 24.0] (12.5 mm); material desde [55.0, -11.1, 24.0] hasta [55.0, -8.5, 24.0] (2.5 mm)
+
+----- qwen3:14b piensa
+
+
+[16:37:22]   qwen3:14b: 5 s, prompt de 11033 tokens de 12288, pide 1 herramienta(s)
+
+----- HERRAMIENTA medir_material (uso 6/40) ---------------------------------
+pide:      {"direccion": [0, 1, 0], "punto": [24, 14, 5]}
+resultado: recta por [24.0, 14.0, 5.0] segun [0.0, 1.0, 0.0] (el punto esta DENTRO del material): material desde [24.0, -162.6, 5.0] hasta [24.0, -146.7, 5.0] (16.0 mm); material desde [24.0, -103.1, 5.0] hasta [24.0, -89.2, 5.0] (13.9 mm); material desde [24.0, -61.4, 5.0] hasta [24.0, -60.1, 5.0] (1.3 mm); material desde [24.0, -58.3, 5.0] hasta [24.0, -45.2, 5.0] (13.1 mm); material desde [24.0, 0.6, 5.0] hasta [24.0, 7.6, 5.0] (6.9 mm); material desde [24.0, 10.5, 5.0] hasta [24.0, 16.0, 5.0] (5.5 mm)
+
+----- qwen3:14b piensa
+
+
+[16:37:27]   qwen3:14b: 6 s, prompt de 11229 tokens de 12288, pide 1 herramienta(s)
+
+----- HERRAMIENTA medir_material (uso 7/40) ---------------------------------
+pide:      {"direccion": [0, 1, 0], "punto": [23, 14, 6]}
+resultado: recta por [23.0, 14.0, 6.0] segun [0.0, 1.0, 0.0] (el punto esta DENTRO del material): material desde [23.0, -162.6, 6.0] hasta [23.0, -147.3, 6.0] (15.4 mm); material desde [23.0, -104.8, 6.0] hasta [23.0, -90.0, 6.0] (14.8 mm); material desde [23.0, -56.9, 6.0] hasta [23.0, -43.5, 6.0] (13.4 mm); material desde [23.0, 0.7, 6.0] hasta [23.0, 7.3, 6.0] (6.6 mm); material desde [23.0, 10.4, 6.0] hasta [23.0, 15.9, 6.0] (5.5 mm)
+
+----- qwen3:14b piensa
+
+
+[16:37:33]   qwen3:14b: 6 s, prompt de 11475 tokens de 12288, pide 1 herramienta(s)
+
+----- HERRAMIENTA medir_material (uso 8/40) ---------------------------------
+pide:      {"direccion": [0, 1, 0], "punto": [56, -95, 3]}
+resultado: recta por [56.0, -95.0, 3.0] segun [0.0, 1.0, 0.0] (el punto esta DENTRO del material): material desde [56.0, -113.0, 3.0] hasta [56.0, -89.0, 3.0] (24.0 mm); material desde [56.0, -88.0, 3.0] hasta [56.0, -87.9, 3.0] (0.1 mm); material desde [56.0, -53.2, 3.0] hasta [56.0, -47.0, 3.0] (6.2 mm); material desde [56.0, -24.9, 3.0] hasta [56.0, -20.7, 3.0] (4.2 mm); material desde [56.0, -17.3, 3.0] hasta [56.0, -1.7, 3.0] (15.6 mm); material desde [56.0, 4.9, 3.0] hasta [56.0, 16.3, 3.0] (11.4 mm)
+
+----- qwen3:14b piensa
+
+
+[16:37:40]   qwen3:14b: 7 s, prompt de 11667 tokens de 12288, pide 1 herramienta(s)
+
+----- HERRAMIENTA medir_material (uso 9/40) ---------------------------------
+pide:      {"direccion": [0, 1, 0], "punto": [-8, 12, 12]}
+resultado: recta por [-8.0, 12.0, 12.0] segun [0.0, 1.0, 0.0] (el punto esta DENTRO del material): material desde [-8.0, -159.0, 12.0] hasta [-8.0, -155.4, 12.0] (3.6 mm); material desde [-8.0, -141.2, 12.0] hasta [-8.0, -125.4, 12.0] (15.8 mm); material desde [-8.0, -24.8, 12.0] hasta [-8.0, -6.9, 12.0] (17.9 mm); material desde [-8.0, 7.3, 12.0] hasta [-8.0, 10.9, 12.0] (3.5 mm); material desde [-8.0, 11.0, 12.0] hasta [-8.0, 12.0, 12.0] (1.0 mm)
+
+----- qwen3:14b piensa
+
+
+[16:37:46]   qwen3:14b: 6 s, prompt de 11740 tokens de 12288, pide 1 herramienta(s)
+
+----- HERRAMIENTA medir_material (uso 10/40) --------------------------------
+pide:      {"direccion": [0, 1, 0], "punto": [50, -49, 2]}
+resultado: recta por [50.0, -49.0, 2.0] segun [0.0, 1.0, 0.0] (el punto esta DENTRO del material): material desde [50.0, -156.1, 2.0] hasta [50.0, -121.6, 2.0] (34.5 mm); material desde [50.0, -50.8, 2.0] hasta [50.0, -32.7, 2.0] (18.1 mm); material desde [50.0, -23.7, 2.0] hasta [50.0, -19.8, 2.0] (3.9 mm); material desde [50.0, -18.2, 2.0] hasta [50.0, -3.1, 2.0] (15.0 mm); material desde [50.0, 6.3, 2.0] hasta [50.0, 16.5, 2.0] (10.2 mm)
+
