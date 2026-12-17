@@ -1,5 +1,5 @@
 {
-"generado": "2026-12-17T06:14:08",
+"generado": "2026-12-17T06:21:00",
 "limite_MPa": 215.0,
 "J": {
 "masa_kg": 2.187,
@@ -7,14 +7,14 @@
 },
 "estado": {
 "en_marcha": true,
-"iteracion": 27,
+"iteracion": 28,
 "iteraciones": 300,
 "inicio": "2026-12-17_0155",
-"fase": "amplificacion: calculando con MAPDL",
-"actualizado": "2026-12-17T06:11:05",
-"masa_kg": 2.0058841989551777,
-"metrica_MPa": 183.0668317310274,
-"ultima_decision": "DESCARTADA (supera 215 MPa)"
+"fase": "calculando con MAPDL",
+"actualizado": "2026-12-17T06:16:27",
+"masa_kg": 2.003443898132552,
+"metrica_MPa": 200.02588428989702,
+"ultima_decision": "ACEPTADA (amplificacion)"
 },
 "pieza": {
 "id": "2026-12-17_0155/027",
@@ -44,9 +44,9 @@
 ]
 },
 "resumen": {
-"vueltas": 119,
+"vueltas": 120,
 "aceptadas": 63,
-"descartadas": 27,
+"descartadas": 28,
 "ejecuciones": 22
 },
 "aceptados": [
@@ -1681,59 +1681,6 @@
 "vueltas": [
 {
 "ejecucion": "2026-12-16_2104",
-"iteracion": 3,
-"decision": "DESCARTADA (supera 215 MPa)",
-"masa_kg": 2.0349702740405697,
-"metrica_MPa": 236.17169707860415,
-"max_xyz": [
--14.55,
--28.03,
-4.48
-],
-"analisis": "Optimizacion estructural evolutiva (ESO): se quitan las 6 celdas de 12 mm con menos tension del ultimo calculo (por debajo de 60 MPa en todos sus nodos) con huecos de forma pura que atraviesan la placa por su direccion mas fina. Margen antes del paso: 31 MPa. Ajustes: ajuste automatico: alargar no bastaba; la forma se aleja 6.2 mm en la direccion [-0.0, -0.77, -0.64] de la cara problematica | ajuste automatico: queda una lamina de 0.1 mm cerca de [26.9, -94.9, 2.0]; no trabaja, asi que se quita entera (5 zona(s)) | ajuste automatico: queda una lamina de 0.1 mm ce",
-"historial": "it 3: DESCARTADA (supera 215 MPa) [ESO, paso automatico del programa, no tuyo]: masa -30.0 g, 183.9 -> 236.2 MPa (maximo en [-14.55, -28.03, 4.48]). Recortes en: placa de 3 mm con normal Z en (51; -51; 2); placa de 6 mm con normal X en (28; -87; 8); placa de 4 mm con normal X en (56; -98; 17); placa de 24 mm con normal Y en (51; -100; 7); placa de 29 mm con normal Z en (-12; -24; 14); placa de 9 mm con normal Z en (32; 9; 4)",
-"automatico": "ESO",
-"cambios": [
-{
-"tipo": "restar",
-"formas": 1,
-"porque": "paso automatico ESO: la celda trabaja a 0 MPa de media y 15 MPa como maximo (limite 215); el material poco cargado apenas lleva carga y se puede quitar",
-"zona": "placa de 3 mm con normal Z en (51; -51; 2)"
-},
-{
-"tipo": "restar",
-"formas": 13,
-"porque": "paso automatico ESO: la celda trabaja a 1 MPa de media y 15 MPa como maximo (limite 215); el material poco cargado apenas lleva carga y se puede quitar",
-"zona": "placa de 6 mm con normal X en (28; -87; 8)"
-},
-{
-"tipo": "restar",
-"formas": 1,
-"porque": "paso automatico ESO: la celda trabaja a 1 MPa de media y 16 MPa como maximo (limite 215); el material poco cargado apenas lleva carga y se puede quitar",
-"zona": "placa de 4 mm con normal X en (56; -98; 17)"
-},
-{
-"tipo": "restar",
-"formas": 8,
-"porque": "paso automatico ESO: la celda trabaja a 2 MPa de media y 17 MPa como maximo (limite 215); el material poco cargado apenas lleva carga y se puede quitar",
-"zona": "placa de 24 mm con normal Y en (51; -100; 7)"
-},
-{
-"tipo": "restar",
-"formas": 9,
-"porque": "paso automatico ESO: la celda trabaja a 2 MPa de media y 17 MPa como maximo (limite 215); el material poco cargado apenas lleva carga y se puede quitar",
-"zona": "placa de 29 mm con normal Z en (-12; -24; 14)"
-},
-{
-"tipo": "restar",
-"formas": 1,
-"porque": "paso automatico ESO: la celda trabaja a 2 MPa de media y 17 MPa como maximo (limite 215); el material poco cargado apenas lleva carga y se puede quitar",
-"zona": "placa de 9 mm con normal Z en (32; 9; 4)"
-}
-]
-},
-{
-"ejecucion": "2026-12-16_2104",
 "iteracion": 4,
 "decision": "ACEPTADA",
 "masa_kg": 2.0646581369505803,
@@ -3312,6 +3259,29 @@
 "zona": "placa de 24 mm con normal Y en (24; -90; 35)"
 }
 ]
+},
+{
+"ejecucion": "2026-12-17_0155",
+"iteracion": 28,
+"decision": "DESCARTADA (supera 215 MPa)",
+"masa_kg": 2.002969704306987,
+"metrica_MPa": 352.6337586079057,
+"max_xyz": [
+-15.76,
+-54.98,
+28.37
+],
+"analisis": "En la zona [-14.45, -56.34, 31.3], hay dos secciones de material: una delgada de 3.4 mm de espesor y otra más gruesa de 9.2 mm. En la zona [16, 14, 4], hay tres secciones de material con espesores de 14.7 mm, 5.2 mm y 25.8 mm. Estas mediciones sugieren que hay oportunidades para reducir el peso quitando material de las secciones más delgadas, siempre que no se afecte la integridad estructural. La estrategia será remover material de las zonas con menor espesor y bajar la tensión en las zonas críticas mediante la adición de refuerzos.",
+"historial": "it 28: DESCARTADA (supera 215 MPa): masa -0.5 g. Porque de la IA: restar en [-14.45, -56.34, 31.3] (vm medio 92 MPa) | porque: Esta zona tiene un material delgado de 3.4 mm, lo que sugiere que se puede reducir el peso quitando material sin afectar significativamente la tensión. | espera -2.5 g y tension sube poco. PREDICCION frente a RESULTADO: masa: predijiste -2 g y el cambio real es -0 g; el material que quitas trabajaba a 168 MPa de media (maximo 200 MPa, 5 nodos); tension: esperabas 'sube poco' y ha ido asi ('sube': 200.0 -> 352.6 MPa, maximo en [-15.76, -54.98, 28.37]) Cambios quitados antes de calcular: ajuste automatico: alargar no bastaba; la seccion de la forma se reduce al 70 %.",
+"automatico": "",
+"cambios": [
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "Esta zona tiene un material delgado de 3.4 mm, lo que sugiere que se puede reducir el peso quitando material sin afectar significativamente la tensión.",
+"zona": "[-14.45, -56.34, 31.3] (vm medio 92 MPa)"
+}
+]
 }
 ],
 "lecciones": [
@@ -3324,6 +3294,6 @@
 "Restar extrusión desde (-15, -121, 26) hacia (0, 1, 0) prof 5 perfil de 10x10 mm reduce masa -0.6 g y mantiene tensión baja (vm medio 26 MPa)",
 "Sumar extrusión desde (-20, -46, 26) hacia (0, 0, 1) prof 10 perfil de 3 puntos de 5x5 mm reduce tensión en [-20.46, -45.68, 25.73] (vm medio 56 MPa, max 212 MPa) a 188.7 MPa",
 "Restar cilindro en (-15, -100, 30) radio 5 altura 10 reduce masa -1.4 g y baja tensión en [-14.09, -56.22, 31.0] de 202.0 MPa a 193.2 MPa (vm medio 60 MPa)",
-"No restar material en [-15, -141, 17] porque sube tensión a 236.7 MPa (vm medio 186.5 MPa), aunque el material trabajaba a 15 MPa de media (maximo 45 MPa)"
+"No restar material en [-14.45, -56.34, 31.3] porque sube tensión a 352.6 MPa (vm medio 92 MPa), aunque el material trabajaba a 168 MPa de media (maximo 200 MPa)"
 ]
 }
