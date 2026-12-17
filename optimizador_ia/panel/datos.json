@@ -1,5 +1,5 @@
 {
-"generado": "2026-12-17T05:54:06",
+"generado": "2026-12-17T06:00:01",
 "limite_MPa": 215.0,
 "J": {
 "masa_kg": 2.187,
@@ -7,45 +7,45 @@
 },
 "estado": {
 "en_marcha": true,
-"iteracion": 24,
+"iteracion": 25,
 "iteraciones": 300,
 "inicio": "2026-12-17_0155",
-"fase": "calculando con MAPDL",
-"actualizado": "2026-12-17T05:50:10",
+"fase": "ESO: calculando con MAPDL",
+"actualizado": "2026-12-17T05:54:07",
 "masa_kg": 2.0160344479772907,
 "metrica_MPa": 193.76700709066654,
-"ultima_decision": "DESCARTADA (supera 215 MPa)"
+"ultima_decision": "DESCARTADA (ni baja la masa ni baja la tension mas que el ruido)"
 },
 "pieza": {
-"id": "2026-12-17_0155/021",
+"id": "2026-12-17_0155/025",
 "ejecucion": "2026-12-17_0155",
-"iteracion": 21,
-"masa_kg": 2.0160344479772907,
-"metrica_MPa": 193.76700709066654,
+"iteracion": 25,
+"masa_kg": 2.0058841989551777,
+"metrica_MPa": 183.0668317310274,
 "max_xyz": [
--14.09,
--56.22,
-31.0
+-15.12,
+-55.89,
+29.68
 ],
 "tiene_png": true,
-"nv": 15143,
-"nt": 30522,
+"nv": 15426,
+"nt": 31092,
 "caja": [
 [
 -41.459999084472656,
 -162.86000061035156,
--0.0
+-0.009999999776482582
 ],
 [
 67.30999755859375,
-16.75,
+16.770000457763672,
 64.80000305175781
 ]
 ]
 },
 "resumen": {
-"vueltas": 116,
-"aceptadas": 61,
+"vueltas": 117,
+"aceptadas": 62,
 "descartadas": 26,
 "ejecuciones": 22
 },
@@ -1630,32 +1630,32 @@
 "zona": "zona con vm medio 18 MPa"
 }
 ]
-}
-],
-"vueltas": [
+},
 {
-"ejecucion": "2026-12-16_2046",
-"iteracion": 2,
-"decision": "DESCARTADA (supera 215 MPa)",
-"masa_kg": 2.073121394413594,
-"metrica_MPa": 236.8209426159111,
+"ejecucion": "2026-12-17_0155",
+"iteracion": 25,
+"decision": "ACEPTADA",
+"masa_kg": 2.0058841989551777,
+"metrica_MPa": 183.0668317310274,
 "max_xyz": [
-52.0,
--27.77,
-6.0
+-15.12,
+-55.89,
+29.68
 ],
-"analisis": "La zona cercana a (-15; -158; 17) tiene una estructura con múltiples tramos de material en la dirección Y. Para restar material de forma válida, se debe ubicar la operación en una posición donde el material esté presente y se garantice que no se forme una lámina fina. Se ha elegido una ubicación en la cual hay material presente y se ha aplicado una extrusión con un techo que cumple con el requisito de 45 grados.",
-"historial": "it 2: DESCARTADA (supera 215 MPa): masa -7.2 g. Porque de la IA: restar en zona cercana a (-15; -158; 17), material presente en [-15.0, -141.0, 17.0] hasta [-15.0, -126.2, 17.0] | porque: La operación se ha realizado en una zona donde el material está presente, evitando la formación de láminas finas y garantizando que el techo tenga al menos 45 grados. | espera -1 g y tension igual. PREDICCION frente a RESULTADO: masa: predijiste -1 g y el cambio real es -7 g; el material que quitas trabajaba a 23 MPa de media (maximo 40 MPa, 32 nodos); tension: esperabas 'igual' y NO ha ido asi ('sube': 184.7 -> 236.8 MPa, maximo en [52.0, -27.77, 6.0]) Cambios quitados antes de calcular: ajuste automatico: la forma 1 se alarga 4.5 mm en la direccion [0.0, 0.0, 1.0] para abrir hacia arriba un techo plano (quedaban 4.5 mm de material encima) (barrido [[0.0, 0.0, 4.51]]) | ajuste automatico: la forma 1 se",
-"automatico": "",
+"analisis": "Optimizacion estructural evolutiva (ESO): se quitan las 1 celdas de 12 mm con menos tension del ultimo calculo (por debajo de 60 MPa en todos sus nodos) con huecos de forma pura que atraviesan la placa por su direccion mas fina. Margen antes del paso: 21 MPa.",
+"historial": "it 25: ACEPTADA [ESO, paso automatico del programa, no tuyo]: masa -10.2 g, 193.8 -> 183.1 MPa (maximo en [-15.12, -55.89, 29.68]). Recortes en: placa de 24 mm con normal Y en (24; -90; 35)",
+"automatico": "ESO",
 "cambios": [
 {
 "tipo": "restar",
 "formas": 1,
-"porque": "La operación se ha realizado en una zona donde el material está presente, evitando la formación de láminas finas y garantizando que el techo tenga al menos 45 grados.",
-"zona": "zona cercana a (-15; -158; 17), material presente en [-15.0, -141.0, 17.0] hasta [-15.0, -126.2, 17.0]"
+"porque": "paso automatico ESO: la celda trabaja a 3 MPa de media y 21 MPa como maximo (limite 215); el material poco cargado apenas lleva carga y se puede quitar",
+"zona": "placa de 24 mm con normal Y en (24; -90; 35)"
 }
 ]
-},
+}
+],
+"vueltas": [
 {
 "ejecucion": "2026-12-16_2104",
 "iteracion": 1,
@@ -3288,6 +3288,29 @@
 "formas": 1,
 "porque": "Reforzar esta zona con alta tensión puede mejorar la distribución del esfuerzo y permitir la eliminación de material en otras áreas sin comprometer la integridad estructural.",
 "zona": "[-14.09, -56.22, 31], tensión media 107 MPa, máximo 194 MPa"
+}
+]
+},
+{
+"ejecucion": "2026-12-17_0155",
+"iteracion": 25,
+"decision": "ACEPTADA",
+"masa_kg": 2.0058841989551777,
+"metrica_MPa": 183.0668317310274,
+"max_xyz": [
+-15.12,
+-55.89,
+29.68
+],
+"analisis": "Optimizacion estructural evolutiva (ESO): se quitan las 1 celdas de 12 mm con menos tension del ultimo calculo (por debajo de 60 MPa en todos sus nodos) con huecos de forma pura que atraviesan la placa por su direccion mas fina. Margen antes del paso: 21 MPa.",
+"historial": "it 25: ACEPTADA [ESO, paso automatico del programa, no tuyo]: masa -10.2 g, 193.8 -> 183.1 MPa (maximo en [-15.12, -55.89, 29.68]). Recortes en: placa de 24 mm con normal Y en (24; -90; 35)",
+"automatico": "ESO",
+"cambios": [
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "paso automatico ESO: la celda trabaja a 3 MPa de media y 21 MPa como maximo (limite 215); el material poco cargado apenas lleva carga y se puede quitar",
+"zona": "placa de 24 mm con normal Y en (24; -90; 35)"
 }
 ]
 }
