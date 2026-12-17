@@ -1,5 +1,5 @@
 {
-"generado": "2026-12-17T05:08:47",
+"generado": "2026-12-17T05:34:19",
 "limite_MPa": 215.0,
 "J": {
 "masa_kg": 2.187,
@@ -7,25 +7,25 @@
 },
 "estado": {
 "en_marcha": true,
-"iteracion": 20,
+"iteracion": 21,
 "iteraciones": 300,
 "inicio": "2026-12-17_0155",
-"fase": "amplificacion: calculando con MAPDL",
-"actualizado": "2026-12-17T05:05:23",
-"masa_kg": 2.0178442863108472,
-"metrica_MPa": 193.23141655695446,
-"ultima_decision": "ACEPTADA"
-},
-"pieza": {
-"id": "2026-12-17_0155/020",
-"ejecucion": "2026-12-17_0155",
-"iteracion": 20,
+"fase": "calculando con MAPDL",
+"actualizado": "2026-12-17T05:30:04",
 "masa_kg": 2.016755887589653,
 "metrica_MPa": 185.95270432008127,
+"ultima_decision": "ACEPTADA (amplificacion)"
+},
+"pieza": {
+"id": "2026-12-17_0155/021",
+"ejecucion": "2026-12-17_0155",
+"iteracion": 21,
+"masa_kg": 2.0160344479772907,
+"metrica_MPa": 193.76700709066654,
 "max_xyz": [
--14.57,
--55.76,
-29.74
+-14.09,
+-56.22,
+31.0
 ],
 "tiene_png": true,
 "nv": 15143,
@@ -44,8 +44,8 @@
 ]
 },
 "resumen": {
-"vueltas": 112,
-"aceptadas": 60,
+"vueltas": 113,
+"aceptadas": 61,
 "descartadas": 23,
 "ejecuciones": 22
 },
@@ -1607,28 +1607,32 @@
 "zona": "[-15.0, -100.0, 26.0] (vm medio 60 MPa)"
 }
 ]
-}
-],
-"vueltas": [
+},
 {
-"ejecucion": "2026-12-16_1331",
-"iteracion": 16,
-"decision": "SIN CALCULO",
-"masa_kg": null,
-"metrica_MPa": null,
-"max_xyz": null,
-"analisis": "Se observa que hay zonas con tensiones muy bajas y suficiente espesor para permitir aligeramiento sin comprometer la integridad estructural. La estrategia es quitar material en estas zonas mediante huecos pasantes, aprovechando el margen de seguridad de 30 MPa hasta 215 MPa.",
-"historial": "",
+"ejecucion": "2026-12-17_0155",
+"iteracion": 21,
+"decision": "ACEPTADA",
+"masa_kg": 2.0160344479772907,
+"metrica_MPa": 193.76700709066654,
+"max_xyz": [
+-14.09,
+-56.22,
+31.0
+],
+"analisis": "La operación propuesta no es válida debido al uso de la forma 'barrido', que no es reconocida por el programa. Es necesario evitar formas no admitidas y asegurar que las operaciones se realicen con las primitivas permitidas. Se propone restar un cilindro en una zona con bajo esfuerzo para reducir la masa sin comprometer la integridad estructural.",
+"historial": "it 21: ACEPTADA: masa -0.7 g. Porque de la IA: restar en zona con vm medio 18 MPa | porque: El material en esta zona trabaja a baja tensión y su eliminación no afecta significativamente la integridad estructural del componente. | espera -0.7 g y tension baja. PREDICCION frente a RESULTADO: masa: predijiste -1 g y el cambio real es -1 g; el material que quitas trabajaba a 0 MPa de media (maximo 14 MPa, 36 nodos); tension: esperabas 'baja' y NO ha ido asi ('sube poco': 186.0 -> 193.8 MPa, maximo en [-14.09, -56.22, 31.0]) Cambios quitados antes de calcular: ajuste automatico: queda una lamina de 0.1 mm cerca de [54.7, -52.4, 1.1]; no trabaja, asi que se quita entera (1 zona(s)) | ajuste automatico: la forma 1 se alarga 1.1 mm en la direccion [0.0, 0.0, 1.0] para abrir hacia arriba un techo plano (quedaban 1.1 mm de material encima) (barrido [[0.0, 0.0,.",
 "automatico": "",
 "cambios": [
 {
 "tipo": "restar",
-"formas": 5,
-"porque": "Estas zonas tienen tensiones muy bajas y están protegidas por pernos; es posible quitar material sin afectar la integridad estructural.",
-"zona": "Zonas con tensiones bajas y espesor suficiente"
+"formas": 1,
+"porque": "El material en esta zona trabaja a baja tensión y su eliminación no afecta significativamente la integridad estructural del componente.",
+"zona": "zona con vm medio 18 MPa"
 }
 ]
-},
+}
+],
+"vueltas": [
 {
 "ejecucion": "2026-12-16_1331",
 "iteracion": 17,
@@ -3279,6 +3283,29 @@
 "zona": "[-15.0, -100.0, 26.0] (vm medio 60 MPa)"
 }
 ]
+},
+{
+"ejecucion": "2026-12-17_0155",
+"iteracion": 21,
+"decision": "ACEPTADA",
+"masa_kg": 2.0160344479772907,
+"metrica_MPa": 193.76700709066654,
+"max_xyz": [
+-14.09,
+-56.22,
+31.0
+],
+"analisis": "La operación propuesta no es válida debido al uso de la forma 'barrido', que no es reconocida por el programa. Es necesario evitar formas no admitidas y asegurar que las operaciones se realicen con las primitivas permitidas. Se propone restar un cilindro en una zona con bajo esfuerzo para reducir la masa sin comprometer la integridad estructural.",
+"historial": "it 21: ACEPTADA: masa -0.7 g. Porque de la IA: restar en zona con vm medio 18 MPa | porque: El material en esta zona trabaja a baja tensión y su eliminación no afecta significativamente la integridad estructural del componente. | espera -0.7 g y tension baja. PREDICCION frente a RESULTADO: masa: predijiste -1 g y el cambio real es -1 g; el material que quitas trabajaba a 0 MPa de media (maximo 14 MPa, 36 nodos); tension: esperabas 'baja' y NO ha ido asi ('sube poco': 186.0 -> 193.8 MPa, maximo en [-14.09, -56.22, 31.0]) Cambios quitados antes de calcular: ajuste automatico: queda una lamina de 0.1 mm cerca de [54.7, -52.4, 1.1]; no trabaja, asi que se quita entera (1 zona(s)) | ajuste automatico: la forma 1 se alarga 1.1 mm en la direccion [0.0, 0.0, 1.0] para abrir hacia arriba un techo plano (quedaban 1.1 mm de material encima) (barrido [[0.0, 0.0,.",
+"automatico": "",
+"cambios": [
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "El material en esta zona trabaja a baja tensión y su eliminación no afecta significativamente la integridad estructural del componente.",
+"zona": "zona con vm medio 18 MPa"
+}
+]
 }
 ],
 "lecciones": [
@@ -3288,9 +3315,9 @@
 "Sumar extrusión desde (-16, -119, 27) hacia (0, 0, 1) prof 10 perfil de 3 puntos de 5x5 mm reduce tensión en [-15.82, -119.1, 26.86] (vm medio 38 MPa, max 204 MPa) a 191.7 MPa",
 "Restar caja en (57, -92, 25) tamaño (3, 5, 5) no reduce masa (esperado -2 g, real +16 g) y no afecta significativamente la tensión (vm medio 0 MPa)",
 "Evitar restar material en zonas cercanas a puntos de alta tensión, como en [-13.83, -92.67, 30.91] donde la tensión subió a 180.6 MPa al quitar material que trabajaba a 19 MPa",
-"Restar extrusión desde (-15, -121, 26) hacia (0, 1, 0) prof 5 perfil de 3 puntos de 10x10 mm reduce masa -0.6 g y mantiene tensión baja (vm medio 26 MPa)",
+"Restar extrusión desde (-15, -121, 26) hacia (0, 1, 0) prof 5 perfil de 10x10 mm reduce masa -0.6 g y mantiene tensión baja (vm medio 26 MPa)",
 "Sumar extrusión desde (-20, -46, 26) hacia (0, 0, 1) prof 10 perfil de 3 puntos de 5x5 mm reduce tensión en [-20.46, -45.68, 25.73] (vm medio 56 MPa, max 212 MPa) a 188.7 MPa",
 "Restar cilindro en (-15, -100, 30) radio 5 altura 10 reduce masa -1.4 g y baja tensión en [-14.09, -56.22, 31.0] de 202.0 MPa a 193.2 MPa (vm medio 60 MPa)",
-"Quitar material en zonas con vm medio 18 MPa puede subir la tensión en otras zonas, como [-18.76, -46.65, 26.51] (188.2 → 192.6 MPa)"
+"Restar cilindro en (54, -50, 2) radio 2.5 altura 3.2 reduce masa -1 g pero sube tensión a 193.8 MPa en [-14.09, -56.22, 31.0] (vm medio 186 MPa)"
 ]
 }
