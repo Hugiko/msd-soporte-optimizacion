@@ -1,8 +1,10 @@
 """Lanza optimizador.py y, si el proceso muere de golpe (un fallo de memoria en una libreria nativa: gmsh, pymeshlab,
 manifold3d...), lo vuelve a lanzar. El optimizador continua solo desde la mejor pieza guardada.
 
-No relanza si termino bien (codigo 0), si paro por un error controlado (codigo 1: Ansys abierto, Ollama sin
-responder, 3 errores seguidos...), si se le pidio parar (fichero PARAR) o tras MAX_RELANZAMIENTOS caidas.
+MODO CONTINUO: cuando una ejecucion termina (12 iteraciones sin mejora, horas, iteraciones) empieza otra a los 30 s
+desde la mejor pieza; tras un error controlado (codigo 1: Ansys abierto, Ollama sin responder...) reintenta a los
+5 min. Solo para si se pide (fichero PARAR: parar_optimizacion.bat o !parar en Discord), si se cierra la ventana o
+tras MAX_RELANZAMIENTOS caidas de golpe seguidas.
 
 Reanudacion tras un reinicio del PC (p. ej. Windows Update): mientras la optimizacion esta en marcha existe el
 fichero EN_CURSO con sus argumentos. Si el PC se apaga o reinicia a mitad, el fichero se queda y, al iniciar
@@ -55,15 +57,38 @@ def main():
     with open(EN_CURSO, "w", encoding="utf-8") as f:
         f.write(subprocess.list2cmdline(args))
     caidas = 0
+    vuelta = 0
     try:
         while True:
             extra = ["--relanzado", str(caidas)] if caidas else []
+            t0 = time.time()
             r = subprocess.call([sys.executable, "-u", os.path.join(AQUI, "optimizador.py"), *args, *extra], cwd=AQUI)
-            if r in (0, 1):
-                return r
             if os.path.exists(PARAR):
-                print(f"\n[vigilante] el optimizador termino con codigo {r} y se habia pedido parar: no se relanza", flush=True)
+                print(f"\n[vigilante] el optimizador termino (codigo {r}) y se habia pedido parar: no se relanza", flush=True)
+                try:
+                    os.remove(PARAR)
+                except OSError:
+                    pass
                 return r
+            if time.time() - t0 > 1800:
+                caidas = 0                        # una ejecucion larga y sana: el contador de caidas vuelve a cero
+            if r in (0, 1):
+                # MODO CONTINUO: al acabar una ejecucion (sin mejora, horas, iteraciones) o tras un error controlado
+                # (Ansys abierto, Ollama sin responder...) se empieza otra desde la mejor pieza. Solo para con PARAR
+                # (parar_optimizacion.bat o !parar en Discord) o cerrando la ventana.
+                vuelta += 1
+                espera = 30 if r == 0 else 300
+                print(f"\n[vigilante] la ejecucion termino (codigo {r}); modo continuo: se empieza otra en {espera} s "
+                      f"(vuelta {vuelta}). Para parar: parar_optimizacion.bat", flush=True)
+                for _ in range(espera):
+                    if os.path.exists(PARAR):
+                        break
+                    time.sleep(1)
+                if os.path.exists(PARAR):
+                    print("[vigilante] se pidio parar: no se relanza", flush=True)
+                    os.remove(PARAR)
+                    return r
+                continue
             caidas += 1
             print(f"\n[vigilante] el optimizador se cayo de golpe (codigo {r}, {r & 0xFFFFFFFF:#x}); "
                   f"caida {caidas} de {MAX_RELANZAMIENTOS}", flush=True)

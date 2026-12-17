@@ -1263,6 +1263,55 @@ def puerta_workbench(pasos, n, log, avisos):
         return None
 
 
+def partida_verificada(receta, log, avisos):
+    """La pieza de partida debe valer en Workbench. Si sus ultimos pasos no se comprobaron (ejecuciones antiguas o
+    pasos automaticos de antes de que tambien pasaran el juez), se comprueba la receta entera y, si no cumple, se
+    busca por biseccion el prefijo mas largo que cumple (entre el ultimo paso ya verificado y el final).
+    Devuelve el numero de pasos que se quedan (len(receta) si vale toda), o None si no se pudo comprobar."""
+    k = max((i + 1 for i, p in enumerate(receta) if p.get("workbench_MPa") is not None), default=0)
+    if k == len(receta):
+        return k
+    log(f"La pieza de partida tiene {len(receta) - k} paso(s) sin comprobar en Workbench (del {k + 1} al {len(receta)}): se comprueba")
+
+    def prueba(j):
+        r = puerta_workbench(receta[:j], f"partida {j} pasos", log, avisos)
+        if r is None:
+            raise RuntimeError("comprobacion no disponible")
+        if r.get("ok") and r.get("cumple"):
+            receta[j - 1]["workbench_MPa"] = r["metrica_MPa"]
+            return True
+        return False
+
+    try:
+        if prueba(len(receta)):
+            return len(receta)
+        bien, mal = k, len(receta)
+        while mal - bien > 1:
+            mitad = (bien + mal) // 2
+            if prueba(mitad):
+                bien = mitad
+            else:
+                mal = mitad
+        log(f"  Workbench: valen los {bien} primeros pasos; se descartan los {len(receta) - bien} siguientes")
+        return bien
+    except RuntimeError:
+        log("  no se pudo comprobar la pieza de partida en Workbench: se sigue con ella tal cual")
+        return None
+
+
+def cargar_paso(receta, j, pieza_J, val):
+    """Solido, carpeta de calculo y metricas de la pieza que deja el paso j de la receta (j = 0: la J)."""
+    if j == 0:
+        return pieza_J, os.path.dirname(VALIDACION), val
+    p = receta[j - 1]
+    it_dir = os.path.join(AQUI, "runs", p["ejecucion"], f"{p['iteracion']:03d}")
+    carpeta = os.path.join(it_dir, "calculo_fino" if os.path.isdir(os.path.join(it_dir, "calculo_fino")) else "calculo")
+    import pyvista as pv
+    mm = pv.read(os.path.join(it_dir, "pieza.stl"))
+    s = go.desde_malla(np.asarray(mm.points, float), np.asarray(mm.faces).reshape(-1, 4)[:, 1:])
+    return s, carpeta, json.load(open(os.path.join(it_dir, "metricas.json")))
+
+
 def main():
     if os.name == "nt":
         os.system("")                 # activa los colores ANSI en la consola de Windows
@@ -1366,6 +1415,17 @@ def main():
                 else:
                     log("  la pieza reconstruida no vale (supera el limite o no se pudo calcular): se parte de la J")
                     solido0, carpeta0, met0, receta = pieza, os.path.dirname(VALIDACION), val, []
+            if a.cad and receta:
+                j = partida_verificada(receta, log, avisos)
+                if j is not None and j < len(receta):
+                    try:
+                        solido0, carpeta0, met0 = cargar_paso(receta, j, pieza, val)
+                        receta = receta[:j]
+                        log(f"Se continua desde la pieza de {j} pasos (verificada en Workbench): "
+                            f"{met0['masa_cad_kg']:.4f} kg, {met0['metrica_MPa']:.1f} MPa")
+                    except Exception as e:
+                        log(f"  no se pudo cargar la pieza de {j} pasos ({type(e).__name__}: {e}): se parte de la J")
+                        solido0, carpeta0, met0, receta = pieza, os.path.dirname(VALIDACION), val, []
         if a.acabado and receta and not any(p.get("automatico") == "acabado" for p in receta):
             solido0, carpeta0, met0 = acabado_heredada(solido0, carpeta0, met0, pieza, receta, ref, base, log)
         actual = dict(solido=solido0, carpeta=carpeta0, metricas=met0, n=0)
@@ -1432,7 +1492,15 @@ def main():
             json.dump(m, open(os.path.join(it, "metricas.json"), "w"), indent=1)
             dm = m["masa_cad_kg"] - m0["masa_cad_kg"]
             acepta = m["metrica_MPa"] <= ev.LIMITE and dm * 1000 < -0.1
-            decision = "ACEPTADA" if acepta else ("DESCARTADA (supera 215 MPa)" if m["metrica_MPa"] > ev.LIMITE else "DESCARTADA")
+            r_wb, no_wb = None, ""
+            if acepta and a.cad:        # los pasos automaticos pasan el mismo juez que los de la IA
+                r_wb = puerta_workbench(receta + [dict(ejecucion=fecha, iteracion=n, operaciones=ops, masa_kg=m["masa_cad_kg"],
+                                                       metrica_MPa=m["metrica_MPa"], automatico=etiqueta)], n, log, avisos)
+                if r_wb is not None and not r_wb.get("cumple"):
+                    acepta = False
+                    no_wb = (f"DESCARTADA (Workbench da {r_wb['metrica_MPa']:.0f} MPa en {r_wb['max_xyz']})" if r_wb.get("ok")
+                             else "DESCARTADA (no se puede mallar en Workbench)")
+            decision = "ACEPTADA" if acepta else (no_wb or ("DESCARTADA (supera 215 MPa)" if m["metrica_MPa"] > ev.LIMITE else "DESCARTADA"))
             log(f"  {decision}: {m['masa_cad_kg']:.4f} kg ({dm * 1000:+.1f} g), {m['metrica_MPa']:.1f} MPa (maximo en {m['max_xyz']})")
             texto_h = (f"it {n}: {decision} [{etiqueta}, paso automatico del programa, no tuyo]: masa {dm * 1000:+.1f} g, "
                        f"{m0['metrica_MPa']:.1f} -> {m['metrica_MPa']:.1f} MPa (maximo en {m['max_xyz']}). Recortes en: "
@@ -1443,6 +1511,10 @@ def main():
                 shutil.copy(step, os.path.join(base, "mejor_pieza.stl"))
                 receta.append(dict(ejecucion=fecha, iteracion=n, operaciones=ops, masa_kg=m["masa_cad_kg"], metrica_MPa=m["metrica_MPa"],
                                    automatico=etiqueta))
+                if r_wb and r_wb.get("ok"):
+                    receta[-1]["workbench_MPa"] = r_wb["metrica_MPa"]
+                    shutil.copy(r_wb["scdocx"], os.path.join(base, "mejor_pieza_workbench.scdocx"))
+                    json.dump(dict(r_wb, iteracion=n), open(os.path.join(base, "cad_workbench.json"), "w"), indent=1)
                 json.dump(dict(partida="pieza J (Workbench SYS-9)", reglas=REGLAS_VERSION, condiciones=CONDICIONES_VERSION, pasos=receta),
                           open(os.path.join(base, "mejor_receta.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
             json.dump(dict(decision=decision, historial=texto_h), open(os.path.join(it, "decision.json"), "w", encoding="utf-8"),
@@ -1814,8 +1886,7 @@ def main():
         avisos.fin()
         github.subir(f"Optimizador IA {fecha}: fin de la ejecucion")
         github.esperar()
-        if os.path.exists(PARAR):
-            os.remove(PARAR)
+        # (el fichero PARAR se deja: lo lee y lo borra vigilante.py para no relanzar; al arrancar se borra igualmente)
 
 
 if __name__ == "__main__":
