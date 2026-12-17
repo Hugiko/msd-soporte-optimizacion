@@ -1,5 +1,5 @@
 {
-"generado": "2026-12-17T23:08:03",
+"generado": "2026-12-17T23:42:01",
 "limite_MPa": 215.0,
 "J": {
 "masa_kg": 2.187,
@@ -7,14 +7,14 @@
 },
 "estado": {
 "en_marcha": true,
-"iteracion": 8,
+"iteracion": 9,
 "iteraciones": 300,
 "inicio": "2026-12-17_2022",
-"fase": "comprobacion en Workbench (it 8)",
-"actualizado": "2026-12-17T22:10:13",
+"fase": "comprobacion en Workbench (it 9)",
+"actualizado": "2026-12-17T23:26:16",
 "masa_kg": 2.0178740303409692,
 "metrica_MPa": 184.2351801922767,
-"ultima_decision": "DESCARTADA (supera 215 MPa) (ESO)"
+"ultima_decision": "DESCARTADA (Workbench, que es la referencia, da 237 MPa en [53.21, -85.29, 1.98]: suele ser una arista viva entrante que deja el cambio)"
 },
 "pieza": {
 "id": "2026-12-17_1639/018",
@@ -44,9 +44,9 @@
 ]
 },
 "resumen": {
-"vueltas": 177,
+"vueltas": 178,
 "aceptadas": 79,
-"descartadas": 59,
+"descartadas": 60,
 "ejecuciones": 25
 },
 "aceptados": [
@@ -2085,29 +2085,6 @@
 "vueltas": [
 {
 "ejecucion": "2026-12-17_0155",
-"iteracion": 26,
-"decision": "DESCARTADA (supera 215 MPa)",
-"masa_kg": 2.0037615633674744,
-"metrica_MPa": 236.7312281003276,
-"max_xyz": [
-57.31,
--24.65,
-13.18
-],
-"analisis": "El punto [-15, -158, 17] está fuera del material, pero hay material presente en la zona cercana, específicamente entre [-15.0, -141.0, 17.0] y [-15.0, -126.2, 17.0] con un espesor de 14.8 mm. Esta información indica que es posible remover material en esta zona siempre que se evite comprometer la integridad estructural. La estrategia será remover material en esta zona con cuidado.",
-"historial": "it 26: DESCARTADA (supera 215 MPa): masa -2.1 g. Porque de la IA: restar en [-15, -141, 17], vm medio 186.5 MPa | porque: La zona tiene material con espesor considerable, lo que sugiere que podría soportar la remoción de material sin causar un aumento significativo en la tensión. El objetivo es reducir la masa del componente sin comprometer | espera -0.6 g y tension baja. PREDICCION frente a RESULTADO: masa: predijiste -1 g y el cambio real es -2 g; el material que quitas trabajaba a 15 MPa de media (maximo 45 MPa, 12 nodos); tension: esperabas 'baja' y NO ha ido asi ('sube': 183.1 -> 236.7 MPa, maximo en [57.31, -24.65, 13.18]) Cambios quitados antes de calcular: ajuste automatico: la forma 1 se alarga 3.4 mm en la direccion [0.0, 0.0, 1.0] para abrir hacia arriba un techo plano (quedaban 3.4 mm de material encima) (barrido [[0.0, 0.0, 3.42]]) | ajuste automatico: la forma 1 se alarga 3",
-"automatico": "",
-"cambios": [
-{
-"tipo": "restar",
-"formas": 1,
-"porque": "La zona tiene material con espesor considerable, lo que sugiere que podría soportar la remoción de material sin causar un aumento significativo en la tensión. El objetivo es reducir la masa del componente sin comprometer su integridad estructural.",
-"zona": "[-15, -141, 17], vm medio 186.5 MPa"
-}
-]
-},
-{
-"ejecucion": "2026-12-17_0155",
 "iteracion": 27,
 "decision": "ACEPTADA",
 "masa_kg": 2.003443898132552,
@@ -3513,6 +3490,41 @@
 "zona": "zona con coordenadas (55; -90; 24)"
 }
 ]
+},
+{
+"ejecucion": "2026-12-17_2022",
+"iteracion": 9,
+"decision": "DESCARTADA (Workbench, que es la referencia, da 229 MPa en [24.0, -137.0, 16.02]: suele ser una arista viva entrante que deja el cambio)",
+"masa_kg": 2.015411633848091,
+"metrica_MPa": 184.76106557817283,
+"max_xyz": [
+-12.25,
+-92.71,
+31.34
+],
+"analisis": "El análisis de las zonas revela que hay material presente en varias secciones, lo que sugiere que es posible reducir la masa eliminando material en zonas que no están sometidas a altas tensiones. La estrategia es identificar áreas con material redundante y eliminarlas cuidadosamente para reducir el peso sin comprometer la integridad estructural.",
+"historial": "it 9: DESCARTADA (Workbench, que es la referencia, da 229 MPa en [24.0, -137.0, 16.02]: suele ser una arista viva entrante que deja el cambio): masa -2.5 g. Porque de la IA: restar en Zona con material presente en [-13, -133.2, 24] con un espesor de 7.6 mm | porque: El material en esta zona no está sometido a altas tensiones y puede ser eliminado para reducir la masa sin comprometer la integridad estructural. | espera -4.0 g y tension igual. PREDICCION frente a RESULTADO: masa: predijiste -4 g y el cambio real es -2 g; el material que quitas trabajaba a 15 MPa de media (maximo 35 MPa, 17 nodos); tension: esperabas 'igual' y ha ido asi ('igual': 184.2 -> 184.8 MPa, maximo en [-12.25, -92.71, 31.34]) Cambios quitados antes de calcular: cambio 1 (Zona con material presente en [-16.5, -36, 3] con un espesor): caja demasiado pequena | cambio 2 (Zona con material presente en [-6.7, -36, 3] con",
+"automatico": "",
+"cambios": [
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "El material en esta zona no está sometido a altas tensiones y puede ser eliminado para reducir la masa sin comprometer la integridad estructural.",
+"zona": "Zona con material presente en [-16.5, -36, 3] con un espesor de 3.7 mm"
+},
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "El material en esta zona no está sometido a altas tensiones y puede ser eliminado para reducir la masa sin comprometer la integridad estructural.",
+"zona": "Zona con material presente en [-6.7, -36, 3] con un espesor de 2.8 mm"
+},
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "El material en esta zona no está sometido a altas tensiones y puede ser eliminado para reducir la masa sin comprometer la integridad estructural.",
+"zona": "Zona con material presente en [-13, -133.2, 24] con un espesor de 7.6 mm"
+}
+]
 }
 ],
 "lecciones": [
@@ -3525,6 +3537,6 @@
 "Restar cilindro en (-15, -100, 30) radio 5 altura 10 reduce masa -1.4 g y baja tensión en [-14.09, -56.22, 31.0] de 202.0 MPa a 193.2 MPa (vm medio 60 MPa)",
 "Restar extrusión desde (-15, -121, 26) hacia (0, 1, 0) prof 5 perfil de 10x10 mm reduce masa -0.6 g y mantiene tensión baja (vm medio 26 MPa)",
 "Sumar extrusión desde (-16, -119, 27) hacia (0, 0, 1) prof 10 perfil de 3 puntos de 5x5 mm reduce tensión en [-15.82, -119.1, 26.86] (vm medio 38 MPa, max 204 MPa) a 191.7 MPa",
-"No restar caja en (55, -90, 24) tamaño (3, 5, 6): la tensión subió de 184.2 MPa a 197.0 MPa (ruido de malla +-8 MPa), aunque se esperaba que no variara"
+"No restar cilindro en (-11, -137, 25) radio 7.6 altura 10: la tensión subió de 184.2 MPa a 184.8 MPa (ruido de malla +-8 MPa), aunque se esperaba que no variara; masa real -2.5 g, no -4.0 g"
 ]
 }
