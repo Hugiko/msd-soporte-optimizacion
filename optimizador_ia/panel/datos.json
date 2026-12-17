@@ -1,5 +1,5 @@
 {
-"generado": "2026-12-17T03:16:33",
+"generado": "2026-12-17T03:28:20",
 "limite_MPa": 215.0,
 "J": {
 "masa_kg": 2.187,
@@ -7,29 +7,29 @@
 },
 "estado": {
 "en_marcha": true,
-"iteracion": 7,
+"iteracion": 8,
 "iteraciones": 300,
 "inicio": "2026-12-17_0155",
-"fase": "ESO: calculando con MAPDL",
-"actualizado": "2026-12-17T03:13:39",
+"fase": "calculando con MAPDL",
+"actualizado": "2026-12-17T03:24:01",
 "masa_kg": 2.0429602379937806,
 "metrica_MPa": 188.16470551587088,
-"ultima_decision": "ACEPTADA"
+"ultima_decision": "DESCARTADA (supera 215 MPa) (ESO)"
 },
 "pieza": {
-"id": "2026-12-17_0155/006",
+"id": "2026-12-17_0155/008",
 "ejecucion": "2026-12-17_0155",
-"iteracion": 6,
-"masa_kg": 2.0429602379937806,
-"metrica_MPa": 188.16470551587088,
+"iteracion": 8,
+"masa_kg": 2.041493811402862,
+"metrica_MPa": 192.6175936980935,
 "max_xyz": [
--13.43,
--55.87,
-30.53
+-18.76,
+-46.65,
+26.51
 ],
 "tiene_png": true,
-"nv": 15306,
-"nt": 30844,
+"nv": 15548,
+"nt": 31324,
 "caja": [
 [
 -41.459999084472656,
@@ -44,8 +44,8 @@
 ]
 },
 "resumen": {
-"vueltas": 99,
-"aceptadas": 51,
+"vueltas": 100,
+"aceptadas": 52,
 "descartadas": 21,
 "ejecuciones": 22
 },
@@ -1292,32 +1292,68 @@
 "zona": "centro (55; -89; 23) vm medio 0 MPa, max 0 MPa"
 }
 ]
-}
-],
-"vueltas": [
+},
 {
-"ejecucion": "2026-12-16_1331",
-"iteracion": 3,
+"ejecucion": "2026-12-17_0155",
+"iteracion": 8,
 "decision": "ACEPTADA",
-"masa_kg": 2.1176081305464427,
-"metrica_MPa": 183.21798686627113,
+"masa_kg": 2.041493811402862,
+"metrica_MPa": 192.6175936980935,
 "max_xyz": [
--14.45,
--56.34,
-31.3
+-18.76,
+-46.65,
+26.51
 ],
-"analisis": "Las zonas de baja tensión identificadas, como (-13; 12; 2), (-13; -161; 3), (62; -36; 3), (-6; -161; 3), (57; -93; 12), y (-6; 12; 19), tienen espesores significativos y están lejos del camino de la carga. Estas áreas son candidatas ideales para aligerar la pieza sin comprometer su integridad estructural. Se puede proceder a crear huecos pasantes en estas zonas, aprovechando el margen de seguridad actual de 40 MPa.",
-"historial": "it 3: ACEPTADA: masa -3.8 g. Porque de la IA: restar en Zonas de baja tensión: (-13; 12; 2), (-13; -161; 3), (62; -36; 3), (-6; -161; 3), (57; -93; 12), (-6; 12; 19) | porque: Estas zonas tienen baja tensión y se pueden aligerar sin afectar significativamente la integridad estructural. Los huecos pasantes en estas áreas permitirán reducir la masa de la pieza. | espera -10 g y tension sube poco. PREDICCION frente a RESULTADO: masa: predijiste -10 g y el cambio real es -4 g; el material que quitas trabajaba a 10 MPa de media (maximo 55 MPa, 119 nodos); tension: esperabas 'sube poco' y ha ido asi ('sube poco': 174.9 -> 183.2 MPa, maximo en [-14.45, -56.34, 31.3]) Cambios quitados antes de calcular: ajuste automatico: alargar no bastaba; la forma se aleja 6.2 mm en la direccion [0.6, 0.8, -0.0] de la cara problematica | ajuste automatico: la forma 3 se alarga 6.1 mm en la direccion [0.0, 0.0",
+"analisis": "En la zona de [55, -89, 12], hay material con espesores de 4.8 mm, 9.4 mm, 14.8 mm y 1.2 mm. En [24, 14, 5], hay material con espesores de 16.0 mm, 13.9 mm, 16.2 mm, 6.9 mm y 5.5 mm. En [56, -95, 3], hay material con espesores de 32.9 mm, 33.8 mm y 5.1 mm. En [24, 14, 6], hay material con espesores de 15.8 mm, 12.9 mm, 15.9 mm, 6.8 mm y 5.5 mm. En [-8, 12, 12], hay material con espesores de 14.4 mm, 5.2 mm y 21.6 mm. En [11, 12, 15], hay material con espesores de 21.3 mm, 33.7 mm, 31.7 mm, 21.3 mm y 4.5 mm. En [31, -139, 25], hay material con espesores de 3.4 mm y 3.4 mm. La estrategia es redu",
+"historial": "it 8: ACEPTADA: masa -1.5 g. Porque de la IA: restar en zona con vm medio 18 MPa | porque: Quitar material en esta zona no afectará significativamente la tensión, ya que el material está trabajando a baja tensión y el espesor es suficiente. | espera -2.5 g y tension igual || restar en zona con vm medio 18 MPa | porque: Quitar material en esta zona no afectará significativamente la tensión, ya que el material está trabajando a baja tensión y el espesor es suficiente. | espera -2.5 g y tension igual || restar en zona con vm medio 18 MPa | por. PREDICCION frente a RESULTADO: masa: predijiste -18 g y el cambio real es -1 g; el material que quitas trabajaba a 2 MPa de media (maximo 35 MPa, 85 nodos); tension: esperabas 'igual' y NO ha ido asi ('sube poco': 188.2 -> 192.6 MPa, maximo en [-18.76, -46.65, 26.51]) Cambios quitados antes de calcular: ajuste automatico: el corte dejaba un trozo sue",
 "automatico": "",
 "cambios": [
 {
 "tipo": "restar",
-"formas": 6,
-"porque": "Estas zonas tienen baja tensión y se pueden aligerar sin afectar significativamente la integridad estructural. Los huecos pasantes en estas áreas permitirán reducir la masa de la pieza.",
-"zona": "Zonas de baja tensión: (-13; 12; 2), (-13; -161; 3), (62; -36; 3), (-6; -161; 3), (57; -93; 12), (-6; 12; 19)"
+"formas": 1,
+"porque": "Quitar material en esta zona no afectará significativamente la tensión, ya que el material está trabajando a baja tensión y el espesor es suficiente.",
+"zona": "zona con vm medio 18 MPa"
+},
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "Quitar material en esta zona no afectará significativamente la tensión, ya que el material está trabajando a baja tensión y el espesor es suficiente.",
+"zona": "zona con vm medio 18 MPa"
+},
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "Quitar material en esta zona no afectará significativamente la tensión, ya que el material está trabajando a baja tensión y el espesor es suficiente.",
+"zona": "zona con vm medio 18 MPa"
+},
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "Quitar material en esta zona no afectará significativamente la tensión, ya que el material está trabajando a baja tensión y el espesor es suficiente.",
+"zona": "zona con vm medio 18 MPa"
+},
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "Quitar material en esta zona no afectará significativamente la tensión, ya que el material está trabajando a baja tensión y el espesor es suficiente.",
+"zona": "zona con vm medio 18 MPa"
+},
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "Quitar material en esta zona no afectará significativamente la tensión, ya que el material está trabajando a baja tensión y el espesor es suficiente.",
+"zona": "zona con vm medio 18 MPa"
+},
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "Quitar material en esta zona no afectará significativamente la tensión, ya que el material está trabajando a baja tensión y el espesor es suficiente.",
+"zona": "zona con vm medio 18 MPa"
 }
 ]
-},
+}
+],
+"vueltas": [
 {
 "ejecucion": "2026-12-16_1331",
 "iteracion": 4,
@@ -2876,6 +2912,65 @@
 "zona": "placa de 23 mm con normal Y en (24; -90; 33)"
 }
 ]
+},
+{
+"ejecucion": "2026-12-17_0155",
+"iteracion": 8,
+"decision": "ACEPTADA",
+"masa_kg": 2.041493811402862,
+"metrica_MPa": 192.6175936980935,
+"max_xyz": [
+-18.76,
+-46.65,
+26.51
+],
+"analisis": "En la zona de [55, -89, 12], hay material con espesores de 4.8 mm, 9.4 mm, 14.8 mm y 1.2 mm. En [24, 14, 5], hay material con espesores de 16.0 mm, 13.9 mm, 16.2 mm, 6.9 mm y 5.5 mm. En [56, -95, 3], hay material con espesores de 32.9 mm, 33.8 mm y 5.1 mm. En [24, 14, 6], hay material con espesores de 15.8 mm, 12.9 mm, 15.9 mm, 6.8 mm y 5.5 mm. En [-8, 12, 12], hay material con espesores de 14.4 mm, 5.2 mm y 21.6 mm. En [11, 12, 15], hay material con espesores de 21.3 mm, 33.7 mm, 31.7 mm, 21.3 mm y 4.5 mm. En [31, -139, 25], hay material con espesores de 3.4 mm y 3.4 mm. La estrategia es redu",
+"historial": "it 8: ACEPTADA: masa -1.5 g. Porque de la IA: restar en zona con vm medio 18 MPa | porque: Quitar material en esta zona no afectará significativamente la tensión, ya que el material está trabajando a baja tensión y el espesor es suficiente. | espera -2.5 g y tension igual || restar en zona con vm medio 18 MPa | porque: Quitar material en esta zona no afectará significativamente la tensión, ya que el material está trabajando a baja tensión y el espesor es suficiente. | espera -2.5 g y tension igual || restar en zona con vm medio 18 MPa | por. PREDICCION frente a RESULTADO: masa: predijiste -18 g y el cambio real es -1 g; el material que quitas trabajaba a 2 MPa de media (maximo 35 MPa, 85 nodos); tension: esperabas 'igual' y NO ha ido asi ('sube poco': 188.2 -> 192.6 MPa, maximo en [-18.76, -46.65, 26.51]) Cambios quitados antes de calcular: ajuste automatico: el corte dejaba un trozo sue",
+"automatico": "",
+"cambios": [
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "Quitar material en esta zona no afectará significativamente la tensión, ya que el material está trabajando a baja tensión y el espesor es suficiente.",
+"zona": "zona con vm medio 18 MPa"
+},
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "Quitar material en esta zona no afectará significativamente la tensión, ya que el material está trabajando a baja tensión y el espesor es suficiente.",
+"zona": "zona con vm medio 18 MPa"
+},
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "Quitar material en esta zona no afectará significativamente la tensión, ya que el material está trabajando a baja tensión y el espesor es suficiente.",
+"zona": "zona con vm medio 18 MPa"
+},
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "Quitar material en esta zona no afectará significativamente la tensión, ya que el material está trabajando a baja tensión y el espesor es suficiente.",
+"zona": "zona con vm medio 18 MPa"
+},
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "Quitar material en esta zona no afectará significativamente la tensión, ya que el material está trabajando a baja tensión y el espesor es suficiente.",
+"zona": "zona con vm medio 18 MPa"
+},
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "Quitar material en esta zona no afectará significativamente la tensión, ya que el material está trabajando a baja tensión y el espesor es suficiente.",
+"zona": "zona con vm medio 18 MPa"
+},
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "Quitar material en esta zona no afectará significativamente la tensión, ya que el material está trabajando a baja tensión y el espesor es suficiente.",
+"zona": "zona con vm medio 18 MPa"
+}
+]
 }
 ],
 "lecciones": [
@@ -2888,6 +2983,6 @@
 "Restar cilindro en (57, -56, 2) radio 3 altura 6.6 reduce masa -0.3 g y sube tensión a 191.1 MPa en [-18.48, -46.03, 26.65] (vm medio 15 MPa)",
 "Restar cilindro en (-18, -46, 25) radio 2 altura 3.6 no es aceptable: sube tensión a 217.2 MPa en [-20.04, -44.72, 25.94] (vm medio 15 MPa)",
 "Restar cilindro en (56, -86, 22) radio 3 altura 10 reduce masa -0.1 g y sube tensión a 188.2 MPa en [-13.43, -55.87, 30.53] (vm medio 0 MPa)",
-"Sumar material en zonas de alta tensión, como [-15.82, -119.1, 26.86], puede reducir la tensión local y permitir la eliminación de material en otras zonas"
+"Quitar material en zonas con vm medio 18 MPa puede subir la tensión en otras zonas, como [-18.76, -46.65, 26.51] (188.2 → 192.6 MPa)"
 ]
 }
