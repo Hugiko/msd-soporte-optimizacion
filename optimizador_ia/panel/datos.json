@@ -1,5 +1,5 @@
 {
-"generado": "2026-12-17T03:13:28",
+"generado": "2026-12-17T03:16:33",
 "limite_MPa": 215.0,
 "J": {
 "masa_kg": 2.187,
@@ -7,14 +7,14 @@
 },
 "estado": {
 "en_marcha": true,
-"iteracion": 6,
+"iteracion": 7,
 "iteraciones": 300,
 "inicio": "2026-12-17_0155",
-"fase": "calculando con MAPDL",
-"actualizado": "2026-12-17T03:05:44",
-"masa_kg": 2.0431025315205558,
-"metrica_MPa": 182.2060942074888,
-"ultima_decision": "ACEPTADA (ESO)"
+"fase": "ESO: calculando con MAPDL",
+"actualizado": "2026-12-17T03:13:39",
+"masa_kg": 2.0429602379937806,
+"metrica_MPa": 188.16470551587088,
+"ultima_decision": "ACEPTADA"
 },
 "pieza": {
 "id": "2026-12-17_0155/006",
@@ -44,9 +44,9 @@
 ]
 },
 "resumen": {
-"vueltas": 98,
+"vueltas": 99,
 "aceptadas": 51,
-"descartadas": 20,
+"descartadas": 21,
 "ejecuciones": 22
 },
 "aceptados": [
@@ -1295,29 +1295,6 @@
 }
 ],
 "vueltas": [
-{
-"ejecucion": "2026-12-16_1331",
-"iteracion": 2,
-"decision": "ACEPTADA",
-"masa_kg": 2.121434860371234,
-"metrica_MPa": 174.9136364837546,
-"max_xyz": [
-24.0,
--137.45,
-19.69
-],
-"analisis": "La pieza actual tiene un margen de 40.3 MPa, lo que permite aligerarla sin comprometer la integridad estructural. Las zonas con baja tensión, como [-13; 12; 2], [62; -36; 3], [-13; -161; 3], y [57; -93; 12], son candidatas ideales para aligeramiento. Estas zonas tienen espesores adecuados y no están cerca de zonas críticas, lo que permite la eliminación de material sin afectar significativamente la tensión. Se proponen huecos pasantes en estas áreas para reducir la masa de la pieza.",
-"historial": "it 2: ACEPTADA: masa -0.9 g. Porque de la IA: restar en centro (-13; 12; 2) vm medio 0 MPa, max 7 MPa; centro (62; -36; 3) vm medio 1 MPa, max 16 MPa; centro (-13; -161; 3) vm medio 1 MPa, max 33  | porque: Estas zonas tienen baja tensión y se pueden aligerar sin afectar significativamente la integridad estructural. Los huecos pasantes en estas áreas permitirán reducir la masa de la pieza. | espera -10 g y tension sube poco. PREDICCION frente a RESULTADO: masa: predijiste -10 g y el cambio real es -1 g; el material que quitas trabajaba a 28 MPa de media (maximo 123 MPa, 35 nodos); tension: esperabas 'sube poco' y NO ha ido asi ('igual': 174.7 -> 174.9 MPa, maximo en [24.0, -137.45, 19.69]) Cambios quitados antes de calcular: ajuste automatico: alargar no bastaba; la forma se aleja 6.2 mm en la direccion [0.6, -0.8, -0.0] de la cara problematica.",
-"automatico": "",
-"cambios": [
-{
-"tipo": "restar",
-"formas": 4,
-"porque": "Estas zonas tienen baja tensión y se pueden aligerar sin afectar significativamente la integridad estructural. Los huecos pasantes en estas áreas permitirán reducir la masa de la pieza.",
-"zona": "centro (-13; 12; 2) vm medio 0 MPa, max 7 MPa; centro (62; -36; 3) vm medio 1 MPa, max 16 MPa; centro (-13; -161; 3) vm "
-}
-]
-},
 {
 "ejecucion": "2026-12-16_1331",
 "iteracion": 3,
@@ -2868,6 +2845,35 @@
 "formas": 1,
 "porque": "Esta zona tiene una tensión muy baja y un espesor de 1.7 mm, lo que permite la eliminación de material sin comprometer la integridad estructural del componente.",
 "zona": "centro (55; -89; 23) vm medio 0 MPa, max 0 MPa"
+}
+]
+},
+{
+"ejecucion": "2026-12-17_0155",
+"iteracion": 7,
+"decision": "DESCARTADA (supera 215 MPa)",
+"masa_kg": 2.0171403681461872,
+"metrica_MPa": 231.88954148579967,
+"max_xyz": [
+45.15,
+-90.01,
+3.46
+],
+"analisis": "Optimizacion estructural evolutiva (ESO): se quitan las 2 celdas de 12 mm con menos tension del ultimo calculo (por debajo de 60 MPa en todos sus nodos) con huecos de forma pura que atraviesan la placa por su direccion mas fina. Margen antes del paso: 27 MPa. Ajustes: ajuste automatico: alargar no bastaba; la forma se aleja 4.1 mm en la direccion [0.43, 0.9, 0.0] de la cara problematica",
+"historial": "it 7: DESCARTADA (supera 215 MPa) [ESO, paso automatico del programa, no tuyo]: masa -25.8 g, 188.2 -> 231.9 MPa (maximo en [45.15, -90.01, 3.46]). Recortes en: placa de 29 mm con normal Z en (-12; -24; 14); placa de 23 mm con normal Y en (24; -90; 33)",
+"automatico": "ESO",
+"cambios": [
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "paso automatico ESO: la celda trabaja a 1 MPa de media y 18 MPa como maximo (limite 215); el material poco cargado apenas lleva carga y se puede quitar",
+"zona": "placa de 29 mm con normal Z en (-12; -24; 14)"
+},
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "paso automatico ESO: la celda trabaja a 2 MPa de media y 19 MPa como maximo (limite 215); el material poco cargado apenas lleva carga y se puede quitar",
+"zona": "placa de 23 mm con normal Y en (24; -90; 33)"
 }
 ]
 }
