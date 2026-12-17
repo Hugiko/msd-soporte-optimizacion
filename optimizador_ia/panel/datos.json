@@ -1,5 +1,5 @@
 {
-"generado": "2026-12-17T01:16:58",
+"generado": "2026-12-17T01:46:59",
 "limite_MPa": 215.0,
 "J": {
 "masa_kg": 2.187,
@@ -9,9 +9,9 @@
 "en_marcha": true,
 "iteracion": 1,
 "iteraciones": 300,
-"inicio": "2026-12-17_0113",
+"inicio": "2026-12-17_0125",
 "fase": "ESO: calculando con MAPDL",
-"actualizado": "2026-12-17T01:13:26",
+"actualizado": "2026-12-17T01:40:11",
 "masa_kg": 2.031258117213315,
 "metrica_MPa": 193.49552345116078,
 "ultima_decision": "DESCARTADA (supera 215 MPa) (ESO)"
@@ -44,10 +44,10 @@
 ]
 },
 "resumen": {
-"vueltas": 89,
+"vueltas": 91,
 "aceptadas": 47,
-"descartadas": 16,
-"ejecuciones": 20
+"descartadas": 17,
+"ejecuciones": 21
 },
 "aceptados": [
 {
@@ -1185,70 +1185,6 @@
 }
 ],
 "vueltas": [
-{
-"ejecucion": "2026-12-15_0126",
-"iteracion": 9,
-"decision": "ACEPTADA",
-"masa_kg": 2.1314032917033656,
-"metrica_MPa": 188.7373207985941,
-"max_xyz": [
--16.22,
--35.54,
-18.03
-],
-"analisis": "",
-"historial": "it 9: ACEPTADA: masa -0.2 g. Porque de la IA: restar en zona con tension baja | porque: la zona tiene una tension baja y no afecta significativamente la estructura | espera -0.2 g y tension igual. PREDICCION frente a RESULTADO: masa: predijiste -0 g y el cambio real es -0 g; el material que quitas trabajaba a 2 MPa de media (maximo 9 MPa, 49 nodos); tension: esperabas 'igual' y ha ido asi ('igual': 188.7 -> 188.7 MPa, maximo en [-16.22, -35.54, 18.03])",
-"automatico": "",
-"cambios": []
-},
-{
-"ejecucion": "2026-12-15_0126",
-"iteracion": 10,
-"decision": "ACEPTADA (baja la tension)",
-"masa_kg": 2.135704365671655,
-"metrica_MPa": 178.9295746733084,
-"max_xyz": [
-24.0,
--137.45,
-19.69
-],
-"analisis": "La zona alrededor de [-16.22, -35.54, 18.03] tiene tensiones altas y es un punto critico. La zona alrededor de [61, -48, 14] tiene espesores de material variados y puede ser una zona candidata para aligeramiento.",
-"historial": "it 10: ACEPTADA (baja la tension): masa +4.3 g. Porque de la IA: restar en zona con espesor de 3.7 mm en [61, -48, 14] | porque: quitar material en una zona con espesor suficiente para reducir la masa sin comprometer la estructura | espera -2 g y tension sube poco || sumar en zona con tension alta en [-16.22, -35.54, 18.03] | porque: reforzar la zona con tension alta para distribuir mejor la carga | espera 1.2 g y tension baja. PREDICCION frente a RESULTADO: masa: predijiste -1 g y el cambio real es +4 g; el material que quitas trabajaba a 8 MPa de media (maximo 24 MPa, 84 nodos); tension: esperabas 'baja, sube poco' y ha ido asi ('baja': 188.7 -> 178.9 MPa, maximo en [24.0, -137.45, 19.69]) Cambios quitados antes de calcular: ajuste automatico: la forma 1 se alarga 3.2 mm en la direccion [0.0, 0.0, 1.0] para abrir hacia arriba un techo plano (quedaban 3.2 mm de material encima) (barrido",
-"automatico": "",
-"cambios": [
-{
-"tipo": "restar",
-"formas": 1,
-"porque": "quitar material en una zona con espesor suficiente para reducir la masa sin comprometer la estructura",
-"zona": "zona con espesor de 3.7 mm en [61, -48, 14]"
-},
-{
-"tipo": "sumar",
-"formas": 1,
-"porque": "reforzar la zona con tension alta para distribuir mejor la carga",
-"zona": "zona con tension alta en [-16.22, -35.54, 18.03]"
-}
-]
-},
-{
-"ejecucion": "2026-12-15_0236",
-"iteracion": 1,
-"decision": "SIN CALCULO",
-"masa_kg": null,
-"metrica_MPa": null,
-"max_xyz": null,
-"analisis": "La pieza tiene un margen de seguridad de 36.1 MPa, lo que permite aligerar la estructura sin comprometer la integridad. Las zonas con baja tensión, especialmente en las áreas lejos del camino de la carga, son candidatas ideales para la eliminación de material. Por ejemplo, las zonas alrededor de (61, -53, 12) y (60, -49, 3) tienen muy poca tensión y son adecuadas para aligerar.",
-"historial": "",
-"automatico": "",
-"cambios": [
-{
-"tipo": "restar",
-"formas": 2,
-"porque": "Estas zonas tienen muy baja tensión y no están en el camino de la carga, por lo que quitar material aquí no afectará significativamente la estructura.",
-"zona": "centro (61; -53; 12) vm medio 0 MPa, max 0 MPa; material X 58..62 (4 mm), Y -57..-52 (5 mm), Z 1..13 (12 mm); es una pla"
-}
-]
-},
 {
 "ejecucion": "2026-12-15_0307",
 "iteracion": 1,
@@ -2717,6 +2653,65 @@
 ],
 "analisis": "Optimizacion estructural evolutiva (ESO): se quitan las 3 celdas de 12 mm con menos tension del ultimo calculo (por debajo de 60 MPa en todos sus nodos) con huecos de forma pura que atraviesan la placa por su direccion mas fina. Margen antes del paso: 22 MPa. Ajustes: ajuste automatico: queda una lamina de 0.1 mm cerca de [-14.5, -28.1, 0.2]; no trabaja, asi que se quita entera (4 zona(s)) | ajuste automatico: queda una lamina de 0.1 mm cerca de [-14.5, -28.1, 17.2]; no trabaja, asi que se quita entera (2 zona(s)) | ajuste automatico: queda una lamina de 0.1 mm c",
 "historial": "it 1: DESCARTADA (supera 215 MPa) [ESO, paso automatico del programa, no tuyo]: masa -19.0 g, 193.5 -> 243.9 MPa (maximo en [32.11, -59.34, 16.35]). Recortes en: placa de 12 mm con normal Z en (-1; 10; 6); placa de 29 mm con normal Z en (-12; -24; 14); placa de 7 mm con normal X en (28; -59; 12)",
+"automatico": "ESO",
+"cambios": [
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "paso automatico ESO: la celda trabaja a 1 MPa de media y 17 MPa como maximo (limite 215); el material poco cargado apenas lleva carga y se puede quitar",
+"zona": "placa de 12 mm con normal Z en (-1; 10; 6)"
+},
+{
+"tipo": "restar",
+"formas": 9,
+"porque": "paso automatico ESO: la celda trabaja a 2 MPa de media y 20 MPa como maximo (limite 215); el material poco cargado apenas lleva carga y se puede quitar",
+"zona": "placa de 29 mm con normal Z en (-12; -24; 14)"
+},
+{
+"tipo": "restar",
+"formas": 4,
+"porque": "paso automatico ESO: la celda trabaja a 1 MPa de media y 22 MPa como maximo (limite 215); el material poco cargado apenas lleva carga y se puede quitar",
+"zona": "placa de 7 mm con normal X en (28; -59; 12)"
+}
+]
+},
+{
+"ejecucion": "2026-12-17_0113",
+"iteracion": 2,
+"decision": "SIN CALCULO",
+"masa_kg": null,
+"metrica_MPa": null,
+"max_xyz": null,
+"analisis": "",
+"historial": "",
+"automatico": "",
+"cambios": []
+},
+{
+"ejecucion": "2026-12-17_0125",
+"iteracion": 0,
+"decision": "BASE",
+"masa_kg": null,
+"metrica_MPa": null,
+"max_xyz": null,
+"analisis": "",
+"historial": "",
+"automatico": "",
+"cambios": []
+},
+{
+"ejecucion": "2026-12-17_0125",
+"iteracion": 1,
+"decision": "DESCARTADA (supera 215 MPa)",
+"masa_kg": 2.0123084082599916,
+"metrica_MPa": 289.5441444347463,
+"max_xyz": [
+-18.02,
+-37.67,
+25.69
+],
+"analisis": "Optimizacion estructural evolutiva (ESO): se quitan las 3 celdas de 12 mm con menos tension del ultimo calculo (por debajo de 60 MPa en todos sus nodos) con huecos de forma pura que atraviesan la placa por su direccion mas fina. Margen antes del paso: 22 MPa. Ajustes: ajuste automatico: queda una lamina de 0.1 mm cerca de [-14.5, -28.1, 0.2]; no trabaja, asi que se quita entera (4 zona(s)) | ajuste automatico: queda una lamina de 0.1 mm cerca de [-14.5, -28.1, 17.2]; no trabaja, asi que se quita entera (2 zona(s)) | ajuste automatico: queda una lamina de 0.1 mm c",
+"historial": "it 1: DESCARTADA (supera 215 MPa) [ESO, paso automatico del programa, no tuyo]: masa -18.9 g, 193.5 -> 289.5 MPa (maximo en [-18.02, -37.67, 25.69]). Recortes en: placa de 12 mm con normal Z en (-1; 10; 6); placa de 29 mm con normal Z en (-12; -24; 14); placa de 7 mm con normal X en (28; -59; 12)",
 "automatico": "ESO",
 "cambios": [
 {

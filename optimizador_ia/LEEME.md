@@ -116,16 +116,32 @@ resultante (iteración 000) antes de seguir.
   - una apertura morfológica de radio 1 mm quita picos y aristas salientes;
   - un cierre de radio 2 mm pone acuerdos en las esquinas entrantes.
 
-  Se hace con vóxeles de 0,25 mm en cajas locales de 30 mm; lo quitado y lo puesto se pasan a sólidos suavizados y se
-  restan o suman a la pieza exacta. Nunca se toca lo protegido, los espacios libres ni la zona de apoyo (z < 2,5 mm).
+  **Método.** Para cada cambio se toma una caja a su alrededor y se calcula la distancia con signo a la pieza, en
+  vóxeles de 0,25 mm (exacta cerca de la superficie). A ese campo se le aplican la apertura y el cierre, y se mezcla
+  con el original mediante un peso:
+  - el peso vale 1 junto a la superficie nueva;
+  - baja suavemente a 0 lejos de ella, en lo protegido, en los espacios libres, en la zona de apoyo (z < 2,5 mm) y
+    en las caras de la caja.
+
+  La superficie de nivel 0 de ese campo sustituye a la pieza dentro de la caja. La rejilla tiene un plano en z = 0,
+  así que la cara de apoyo sale exacta. Sin redondear nada, reconstruir una caja cambia la pieza en menos de 1 mm³.
   Los elementos son "gotas" con la punta hacia arriba o hacia abajo, para no crear techos.
 
-  Tarda unos 30-60 s por pieza. Si el acabado crea un defecto que la pieza sin redondear no tenía, se prueba solo la
-  apertura; si tampoco cumple, se calcula la pieza sin acabado. Se toleran hasta 20 mm² de techo casi a 45° en los
-  acuerdos. La masa que se compara es la de la pieza ya redondeada. Se desactiva con `--sin-acabado`.
-- Las piezas heredadas no se redondean enteras a posteriori: reaplicar 80 cambios con otras reglas deja aletas de
-  0,01 mm donde las limpiezas antiguas ya no encajan, y el acabado de toda la pieza respecto a la J crea unos 160 mm²
-  de techo. Se parte de su STL exacto, y el acabado se aplica a cada cambio nuevo.
+  Una primera versión sumaba y restaba los acuerdos como sólidos aparte. Sus uniones quedaban casi tangentes a la
+  pieza y dejaban cuchillas y rendijas de 0,02 mm, con un pico falso de 776 MPa en MAPDL. El método del campo no
+  tiene esas uniones.
+
+  **Coste y comprobaciones.** Tarda unos 5-40 s por pieza. Si el acabado crea un defecto que la pieza sin redondear
+  no tenía, se prueba solo la apertura; si tampoco cumple, se calcula la pieza sin acabado. Se toleran hasta 20 mm²
+  de techo casi a 45°: las facetas de la reconstrucción en caras que ya estaban a 45°. La masa que se compara es la
+  de la pieza ya redondeada, así que los acuerdos cuentan. Se desactiva con `--sin-acabado`.
+- **Pieza heredada:** al arrancar, si la cadena de piezas aún no tiene acabado, se redondea una vez toda la pieza
+  respecto a la J (unos 5 min) y se calcula como iteración 000. Si cumple, se sigue desde ella y la receta lo anota
+  como paso `"automatico": "acabado"`; si no, se sigue sin redondear. No se reaplica la receta desde la J con
+  redondeo: reaplicar 80 cambios con otras reglas deja aletas de 0,01 mm donde las limpiezas antiguas ya no encajan.
+- **Mallado aislado:** gmsh a veces se caía con un fallo nativo al mallar el volumen y cerraba el optimizador entero
+  (dos veces la noche del 16 al 17/12). Ahora el mallado de volumen va en un proceso aparte: si se cae, solo falla
+  ese intento y se prueba otro algoritmo o tamaño.
 - **Zonas protegidas nuevas:** anillo del bulón hasta r 13 mm y el entorno de 5 mm de las franjas de apoyo
   delanteras (zonas excluidas de la métrica). Si una pieza heredada había quitado material ahí, se repone como en la
   J al arrancar y se recalcula.

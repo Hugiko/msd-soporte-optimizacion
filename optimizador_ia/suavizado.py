@@ -110,6 +110,7 @@ SESGO = 0.3          # mm: las superficies lisas no se tocan (error de la discre
 RAMPA = 1.5          # mm: transicion suave entre la zona redondeada y la que no se toca
 BANDA = 3.5          # mm: banda alrededor de la superficie donde se calcula la distancia exacta
 MAX_VOX = 24e6       # voxeles como mucho por caja (si no, se engorda el voxel)
+DIEZMAR = 0.8        # fraccion de triangulos de marching cubes que se eliminan (diezmado cuadrico)
 FORZAR = False        # pruebas: reconstruir la caja aunque no cambie nada
 
 
@@ -209,6 +210,8 @@ def suavizar(M, base, ref=None, r_abrir=R_ABRIR, r_cerrar=R_CERRAR, h=H, log=Non
         lo = np.maximum(lo, bbp[:3] - 2.0)
         hi = np.minimum(hi, bbp[3:] + 2.0)
         hh = max(h, (np.prod(hi - lo) / MAX_VOX) ** (1 / 3))
+        if lo[2] < 0:                               # un plano de la rejilla en z = 0 (la cara de apoyo sale exacta)
+            lo[2] = -np.ceil(-lo[2] / hh) * hh
         n = np.ceil((hi - lo) / hh).astype(int) + 1
         ax = [lo[k] + hh * np.arange(n[k]) for k in range(3)]
         G = np.stack(np.meshgrid(*ax, indexing="ij"), -1).reshape(-1, 3)
@@ -264,6 +267,14 @@ def suavizar(M, base, ref=None, r_abrir=R_ABRIR, r_cerrar=R_CERRAR, h=H, log=Non
         img = pv.ImageData(dimensions=tuple(n), spacing=(hh, hh, hh), origin=tuple(lo))
         img.point_data["f"] = f.ravel(order="F")
         s = img.contour([0.0], scalars="f").triangulate().clean()
+        if DIEZMAR:
+            # menos triangulos (los de marching cubes son diminutos y el remallado del evaluador no los engrosaria)
+            try:
+                s2 = s.decimate(DIEZMAR, volume_preservation=True).clean()
+                if s2.n_cells > 0 and s2.is_manifold:
+                    s = s2
+            except Exception:
+                pass
         P = np.asarray(s.points, float)
         T = np.asarray(s.faces).reshape(-1, 4)[:, 1:]
         if np.einsum("ij,ij->i", P[T[:, 0]], np.cross(P[T[:, 1]], P[T[:, 2]])).sum() < 0:

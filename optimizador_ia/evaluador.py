@@ -590,6 +590,33 @@ def _remallar_proceso_nuevo(P, T, h, refinos, carpeta):
     return P2, T2
 
 
+def _mallar_aislado(P, T, h, refinos, logfile=None, alg3d=10):
+    """mallar_superficie en un proceso de Python aparte: gmsh a veces se cae con un fallo nativo (acceso a memoria)
+    al mallar el volumen, y eso cerraba el optimizador entero. Aqui solo falla este intento (RuntimeError) y el
+    llamador prueba otro algoritmo o tamano."""
+    import subprocess, pickle, tempfile
+    d = tempfile.mkdtemp(prefix="malla_")
+    ent, sal = os.path.join(d, "in.pkl"), os.path.join(d, "out.npz")
+    with open(ent, "wb") as f:
+        pickle.dump((np.asarray(P), np.asarray(T), h, list(refinos), logfile, alg3d), f)
+    cod = ("import sys, pickle, numpy as np; sys.path.insert(0, sys.argv[3]); import evaluador as ev; "
+           "P, T, h, r, lf, a = pickle.load(open(sys.argv[1], 'rb')); "
+           "n, t, s, _, _ = ev.mallar_superficie(P, T, h, r, lf, alg3d=a); np.savez(sys.argv[2], n=n, t=t, s=s)")
+    try:
+        r = subprocess.run([sys.executable, "-c", cod, ent, sal, AQUI], timeout=1200,
+                           stderr=subprocess.PIPE, text=True, errors="ignore")
+        if r.returncode != 0 or not os.path.exists(sal):
+            ult = (r.stderr or "").strip().splitlines()[-1:] or [f"codigo {r.returncode & 0xFFFFFFFF:#x}"]
+            raise RuntimeError(f"el mallado de volumen fallo en su proceso ({ult[0][:200]})")
+        z = np.load(sal)
+        out = (z["n"], z["t"], z["s"], None, None)
+        z.close()
+        return out
+    finally:
+        import shutil
+        shutil.rmtree(d, ignore_errors=True)
+
+
 def _error_de_forma(carpeta):
     """True si MAPDL paro porque algun elemento no pasa el control de forma."""
     try:
@@ -629,13 +656,13 @@ def evaluar(pieza, carpeta, h=3.5, fina=False, punto_max=None, logfile=None, tim
             P, T = _remallar_proceso_nuevo(P0, T0, hh, ref, carpeta)
             log(f"  el remallado no engroso la superficie; repetido en un proceso nuevo: {len(T)} triangulos ({time.time() - t1:.0f} s)", logfile)
         try:
-            nodes, tets, tris, cara_de, caras = mallar_superficie(P, T, hh, ref, logfile)
+            nodes, tets, tris, cara_de, caras = _mallar_aislado(P, T, hh, ref, logfile)
         except Exception as e:
             # HXT falla a veces con geometrias raras: se repite con Delaunay y, si tampoco, remallando la superficie
             # con un tamano un 4 % distinto (cambia la triangulacion sin cambiar la pieza)
             log(f"  el mallador de volumen fallo ({e}); se repite con Delaunay", logfile)
             try:
-                nodes, tets, tris, cara_de, caras = mallar_superficie(P, T, hh, ref, logfile, alg3d=1)
+                nodes, tets, tris, cara_de, caras = _mallar_aislado(P, T, hh, ref, logfile, alg3d=1)
             except Exception as e2:
                 # se prueban varios tamanos de superficie (cambia la triangulacion sin cambiar la pieza): una pieza
                 # que no malla con h 3,5 suele mallar con un 5-10 % mas o menos
@@ -649,7 +676,7 @@ def evaluar(pieza, carpeta, h=3.5, fina=False, punto_max=None, logfile=None, tim
                         continue
                     for alg in (10, 1):
                         try:
-                            nodes, tets, tris, cara_de, caras = mallar_superficie(P, T, hh, ref, logfile, alg3d=alg)
+                            nodes, tets, tris, cara_de, caras = _mallar_aislado(P, T, hh, ref, logfile, alg3d=alg)
                             break
                         except Exception as e3:
                             ultimo = e3
@@ -696,7 +723,7 @@ def evaluar(pieza, carpeta, h=3.5, fina=False, punto_max=None, logfile=None, tim
                 P, T = remallar_superficie(P0, T0, hh * fh, ref)
                 for alg in ((1, 10) if k else (10, 1)):
                     try:
-                        n2, t2, s2, cara_de, caras = mallar_superficie(P, T, hh, ref, logfile, alg3d=alg)
+                        n2, t2, s2, cara_de, caras = _mallar_aislado(P, T, hh, ref, logfile, alg3d=alg)
                         break
                     except Exception as e4:
                         log(f"  el remallado h x{fh} no malla con el algoritmo {alg} ({str(e4)[:80]})", logfile)

@@ -622,7 +622,7 @@ REGLAS_VERSION = 3      # subir cuando cambien las reglas geometricas: las recet
 CONDICIONES_VERSION = 2  # condiciones de calculo; 2 = identicas a Workbench J (SYS-9): las piezas heredadas se recalculan
 
 
-ACABADO_POR_DEFECTO = False   # acabado sin esquinas (suavizado.py) en cada pieza candidata
+ACABADO_POR_DEFECTO = True    # acabado sin esquinas (suavizado.py) en cada pieza candidata
 TECHO_TOL_ACABADO = 20.0   # mm2 de techo casi a 45 grados que se toleran en los acuerdos del acabado (no en los cortes)
 
 
@@ -630,7 +630,7 @@ def _tipo_error(e):
     return "techo" if "de techo" in e else ("lamina" if "lamina" in e else e[:60])
 
 
-def acabado_sin_esquinas(nuevo, previo, ref, log):
+def acabado_sin_esquinas(nuevo, previo, ref, log, base_validar="previo"):
     """Redondea la pieza ya cortada alrededor de lo cambiado respecto a `previo` (suavizado.py): picos y aristas vivas
     fuera, acuerdos en las esquinas entrantes. Si el acabado crea un defecto que la pieza sin redondear no tenia (salvo
     unos pocos mm2 de techo casi a 45 grados en los acuerdos), se prueba solo con la apertura y, si tampoco, se deja
@@ -638,14 +638,15 @@ def acabado_sin_esquinas(nuevo, previo, ref, log):
     try:
         import suavizado as sv
         t = time.time()
-        antes = {_tipo_error(e) for e in go.validar(nuevo, ref, base=previo)}
+        bv = previo if base_validar == "previo" else base_validar
+        antes = {_tipo_error(e) for e in go.validar(nuevo, ref, base=bv)}
         for kw in (dict(), dict(cerrar=False)):
             R, q, p = sv.suavizar(nuevo, previo, ref, log=log, **kw)
             if R is nuevo or (q < 0.05 and p < 0.05):
                 log(f"  acabado sin esquinas: nada que redondear ({time.time() - t:.0f} s)")
                 return nuevo
             malos = []
-            for e in go.validar(R, ref, base=previo):
+            for e in go.validar(R, ref, base=bv):
                 if _tipo_error(e) in antes:
                     continue
                 mm2 = re.search(r"hay (\d+(?:\.\d+)?) mm2 de techo", e)
@@ -661,6 +662,37 @@ def acabado_sin_esquinas(nuevo, previo, ref, log):
     except Exception as e:
         log(f"  acabado sin esquinas no aplicado (error: {e})")
         return nuevo
+
+
+def acabado_heredada(solido0, carpeta0, met0, pieza_J, receta, ref, base, log):
+    """Una sola vez por cadena de piezas: redondea toda la pieza heredada respecto a la J (sus cortes se hicieron sin
+    acabado) y la calcula (iteracion 000). Si no cumple, sigue con la pieza sin redondear."""
+    log("Acabado sin esquinas de la pieza heredada (una sola vez): se redondea todo lo cambiado respecto a la J")
+    try:
+        s_ac = acabado_sin_esquinas(solido0, pieza_J, ref, log, base_validar=None)
+        if s_ac is solido0:
+            return solido0, carpeta0, met0
+        it0 = os.path.join(base, "000")
+        if os.path.exists(it0):
+            it0 = os.path.join(base, "000_acabado")
+        os.makedirs(it0, exist_ok=True)
+        go.a_polydata(s_ac).save(os.path.join(it0, "pieza.stl"))
+        while ansys_ocupado():
+            log("  Ansys esta abierto: se espera a que se cierre para calcular (licencia de una sesion)")
+            time.sleep(60)
+        m = ev.evaluar(s_ac, os.path.join(it0, "calculo"), logfile=log.path)
+        json.dump(m, open(os.path.join(it0, "metricas.json"), "w"), indent=1)
+        if m["metrica_MPa"] > ev.LIMITE:
+            log(f"  la pieza redondeada da {m['metrica_MPa']:.1f} MPa (> {ev.LIMITE:.0f}): se sigue con la pieza sin redondear")
+            return solido0, carpeta0, met0
+        receta.append(dict(ejecucion=os.path.basename(base), iteracion=0, operaciones=[], automatico="acabado",
+                           masa_kg=m["masa_cad_kg"], metrica_MPa=m["metrica_MPa"]))
+        log(f"  pieza heredada redondeada: {m['masa_cad_kg']:.4f} kg ({(m['masa_cad_kg'] - met0['masa_cad_kg']) * 1000:+.1f} g), "
+            f"{m['metrica_MPa']:.1f} MPa (antes {met0['metrica_MPa']:.1f}); se continua desde ella")
+        return s_ac, os.path.join(it0, "calculo"), m
+    except Exception as e:
+        log(f"  acabado de la pieza heredada no aplicado (error: {e}); se sigue sin redondear")
+        return solido0, carpeta0, met0
 
 
 def limpieza_final(s, nuevos, ref):
@@ -1301,6 +1333,8 @@ def main():
                 else:
                     log("  la pieza reconstruida no vale (supera el limite o no se pudo calcular): se parte de la J")
                     solido0, carpeta0, met0, receta = pieza, os.path.dirname(VALIDACION), val, []
+        if a.acabado and receta and not any(p.get("automatico") == "acabado" for p in receta):
+            solido0, carpeta0, met0 = acabado_heredada(solido0, carpeta0, met0, pieza, receta, ref, base, log)
         actual = dict(solido=solido0, carpeta=carpeta0, metricas=met0, n=0)
         mejor_masa = val["masa_cad_kg"]
         historial, sin_mejora, n = [], 0, 0
