@@ -1,5 +1,5 @@
 {
-"generado": "2026-12-17T19:15:58",
+"generado": "2026-12-17T19:22:50",
 "limite_MPa": 215.0,
 "J": {
 "masa_kg": 2.187,
@@ -7,14 +7,14 @@
 },
 "estado": {
 "en_marcha": true,
-"iteracion": 20,
+"iteracion": 21,
 "iteraciones": 300,
 "inicio": "2026-12-17_1639",
-"fase": "amplificacion: calculando con MAPDL",
-"actualizado": "2026-12-17T19:11:50",
+"fase": "calculando con MAPDL",
+"actualizado": "2026-12-17T19:18:33",
 "masa_kg": 1.976963152976934,
 "metrica_MPa": 200.1973936181082,
-"ultima_decision": "ACEPTADA (ESO)"
+"ultima_decision": "DESCARTADA (supera 215 MPa) (amplificacion)"
 },
 "pieza": {
 "id": "2026-12-17_1639/018",
@@ -44,9 +44,9 @@
 ]
 },
 "resumen": {
-"vueltas": 168,
+"vueltas": 169,
 "aceptadas": 79,
-"descartadas": 52,
+"descartadas": 53,
 "ejecuciones": 24
 },
 "aceptados": [
@@ -2085,29 +2085,6 @@
 "vueltas": [
 {
 "ejecucion": "2026-12-17_0155",
-"iteracion": 17,
-"decision": "ACEPTADA",
-"masa_kg": 2.019232604390531,
-"metrica_MPa": 202.01352889833402,
-"max_xyz": [
--14.45,
--56.34,
-31.3
-],
-"analisis": "El espesor de la placa en la zona de interés es de 8.8 mm. Para garantizar que el hueco sea imprimible y no deje un techo plano, se debe hacer un hueco vertical pasante con una altura mayor al espesor de la placa. Esto asegurará que el hueco atraviese completamente la placa y evite cualquier problema de impresión. La estrategia es crear un hueco vertical pasante con una altura de 15 mm, lo que garantizará que se cumplan los requisitos de impresión y se reduzca la masa sin comprometer la integridad estructural.",
-"historial": "it 17: ACEPTADA: masa -2.5 g. Porque de la IA: restar en zona con vm medio 92 MPa | porque: Esta zona tiene una tensión media baja y permite la eliminación de material sin comprometer la integridad estructural. Además, el hueco propuesto es vertical y atraviesa la placa, garantizando un techo a 45 grados o más. | espera -4.7 g y tension baja. PREDICCION frente a RESULTADO: masa: predijiste -5 g y el cambio real es -3 g; el material que quitas trabajaba a 15 MPa de media (maximo 40 MPa, 58 nodos); tension: esperabas 'baja' y NO ha ido asi ('sube poco': 192.8 -> 202.0 MPa, maximo en [-14.45, -56.34, 31.3]) Cambios quitados antes de calcular: ajuste automatico: la forma 1 se alarga 4.9 mm en la direccion [0.0, 0.0, 1.0] para abrir hacia arriba un techo plano (quedaban 4.9 mm de material encima) (barrido [[0.0, 0.0, 4.91]]) | ajuste automatico: la forma 1 se alarga 4.9 mm en la direccion [0.",
-"automatico": "",
-"cambios": [
-{
-"tipo": "restar",
-"formas": 1,
-"porque": "Se crea un hueco vertical pasante con una altura mayor al espesor de la placa para garantizar que se cumplan los requisitos de impresión y se reduzca la masa sin comprometer la integridad estructural.",
-"zona": "alrededor de [-14.1, -56.2, 31.0] (vm medio 133 MPa, max 193 MPa)"
-}
-]
-},
-{
-"ejecucion": "2026-12-17_0155",
 "iteracion": 18,
 "decision": "DESCARTADA (supera 215 MPa)",
 "masa_kg": 2.0187267149473103,
@@ -3510,6 +3487,29 @@
 "zona": "placa de 23 mm con normal Y en (23; -90; 24)"
 }
 ]
+},
+{
+"ejecucion": "2026-12-17_1639",
+"iteracion": 21,
+"decision": "DESCARTADA (supera 215 MPa)",
+"masa_kg": 1.978024136412313,
+"metrica_MPa": 240.01570587016107,
+"max_xyz": [
+-14.97,
+-56.19,
+30.5
+],
+"analisis": "La zona alrededor de [-14.45, -56.34, 31.3] tiene un von Mises medio de 133 MPa y un máximo de 200 MPa, lo que indica que es una zona con tensiones moderadas. Es posible optimizar la masa en esta región sin comprometer la integridad estructural.",
+"historial": "it 21: DESCARTADA (supera 215 MPa): masa +1.1 g. Porque de la IA: sumar en [-14.45, -56.34, 31.3] | porque: Añadir un refuerzo en esta zona puede distribuir mejor las tensiones y permitir una reducción de masa en otras áreas con menor resistencia. | espera 2.5 g y tension baja. PREDICCION frente a RESULTADO: masa: predijiste +2 g y el cambio real es +1 g; tension: esperabas 'baja' y NO ha ido asi ('sube': 200.2 -> 240.0 MPa, maximo en [-14.97, -56.19, 30.5]) Cambios quitados antes de calcular: ajuste automatico: la forma 1 se alarga 2.2 mm en la direccion [0.0, 0.0, -1.0] para apoyar sobre la pieza lo que anades (habia 1.2 mm de aire debajo) (barrido [[0.0, 0.0, -2.23]]).",
+"automatico": "",
+"cambios": [
+{
+"tipo": "sumar",
+"formas": 1,
+"porque": "Añadir un refuerzo en esta zona puede distribuir mejor las tensiones y permitir una reducción de masa en otras áreas con menor resistencia.",
+"zona": "[-14.45, -56.34, 31.3]"
+}
+]
 }
 ],
 "lecciones": [
@@ -3522,6 +3522,6 @@
 "Restar cilindro en (-15, -100, 30) radio 5 altura 10 reduce masa -1.4 g y baja tensión en [-14.09, -56.22, 31.0] de 202.0 MPa a 193.2 MPa (vm medio 60 MPa)",
 "Restar extrusión desde (-15, -121, 26) hacia (0, 1, 0) prof 5 perfil de 10x10 mm reduce masa -0.6 g y mantiene tensión baja (vm medio 26 MPa)",
 "Sumar extrusión desde (-16, -119, 27) hacia (0, 0, 1) prof 10 perfil de 3 puntos de 5x5 mm reduce tensión en [-15.82, -119.1, 26.86] (vm medio 38 MPa, max 204 MPa) a 191.7 MPa",
-"No restar material en (55, -91, 24) ya que la propuesta casi no cambia la pieza (+0.00 g): tus formas quedan fuera del material o dentro de zonas protegidas (macizo de los pernos, orejetas). Usa medir_material para colocarlas donde hay mate"
+"No sumar extrusión en [-14.45, -56.34, 31.3] ya que eleva tensión a 240 MPa (supera el límite de 215 MPa), aunque la predicción esperaba tensión baja"
 ]
 }
