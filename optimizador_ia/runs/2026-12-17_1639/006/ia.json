@@ -1,0 +1,78 @@
+{
+ "analisis": "Optimizacion estructural evolutiva (ESO): se quitan las 2 celdas de 12 mm con menos tension del ultimo calculo (por debajo de 60 MPa en todos sus nodos) con huecos de forma pura que atraviesan la placa por su direccion mas fina. Margen antes del paso: 30 MPa. Ajustes: ajuste automatico: alargar no bastaba; la forma se aleja 4.1 mm en la direccion [0.43, 0.9, 0.0] de la cara problematica",
+ "operaciones": [
+  {
+   "tipo": "restar",
+   "formas": [
+    {
+     "forma": "extrusion",
+     "origen": [
+      42.54,
+      -56.88,
+      10.45
+     ],
+     "normal": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "eje_x": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "puntos": [
+      [
+       5.0,
+       0.0
+      ],
+      [
+       0.0,
+       6.0
+      ],
+      [
+       -5.0,
+       0.0
+      ],
+      [
+       0.0,
+       -6.0
+      ]
+     ],
+     "profundidad": 13.89
+    }
+   ],
+   "zona": "placa de 8 mm con normal Y en (43; -50; 10)",
+   "porque": "paso automatico ESO: la celda trabaja a 0 MPa de media y 12 MPa como maximo (limite 215); el material poco cargado apenas lleva carga y se puede quitar",
+   "efecto_esperado": {
+    "tension": "igual"
+   }
+  },
+  {
+   "tipo": "restar",
+   "formas": [
+    {
+     "forma": "cilindro",
+     "centro": [
+      -10.26,
+      -20.02,
+      14.28
+     ],
+     "eje": [
+      0,
+      0,
+      1
+     ],
+     "radio": 5.0,
+     "altura": 34.56
+    }
+   ],
+   "zona": "placa de 29 mm con normal Z en (-12; -24; 14)",
+   "porque": "paso automatico ESO: la celda trabaja a 2 MPa de media y 18 MPa como maximo (limite 215); el material poco cargado apenas lleva carga y se puede quitar",
+   "efecto_esperado": {
+    "tension": "igual"
+   }
+  }
+ ],
+ "automatico": "ESO"
+}

@@ -1,5 +1,5 @@
 {
-"generado": "2026-12-17T17:27:20",
+"generado": "2026-12-17T17:35:35",
 "limite_MPa": 215.0,
 "J": {
 "masa_kg": 2.187,
@@ -7,45 +7,45 @@
 },
 "estado": {
 "en_marcha": true,
-"iteracion": 5,
+"iteracion": 6,
 "iteraciones": 300,
 "inicio": "2026-12-17_1639",
-"fase": "calculando con MAPDL",
-"actualizado": "2026-12-17T17:22:53",
+"fase": "ESO: calculando con MAPDL",
+"actualizado": "2026-12-17T17:27:43",
 "masa_kg": 2.016421872830742,
 "metrica_MPa": 184.79098147054083,
-"ultima_decision": "ACEPTADA (ESO)"
+"ultima_decision": "DESCARTADA (supera 215 MPa)"
 },
 "pieza": {
-"id": "2026-12-17_1639/004",
+"id": "2026-12-17_1639/006",
 "ejecucion": "2026-12-17_1639",
-"iteracion": 4,
-"masa_kg": 2.016421872830742,
-"metrica_MPa": 184.79098147054083,
+"iteracion": 6,
+"masa_kg": 1.9972876160599222,
+"metrica_MPa": 184.39796036306998,
 "max_xyz": [
--12.25,
--92.71,
-31.34
+-18.61,
+-46.29,
+26.59
 ],
 "tiene_png": true,
-"nv": 15509,
-"nt": 31250,
+"nv": 15897,
+"nt": 32038,
 "caja": [
 [
 -41.459999084472656,
 -162.86000061035156,
--0.009999999776482582
+-0.0
 ],
 [
 67.30999755859375,
-16.75,
+16.780000686645508,
 64.80000305175781
 ]
 ]
 },
 "resumen": {
-"vueltas": 153,
-"aceptadas": 76,
+"vueltas": 154,
+"aceptadas": 77,
 "descartadas": 42,
 "ejecuciones": 24
 },
@@ -1999,44 +1999,38 @@
 "zona": "placa de 3 mm con normal Z en (50; -44; 2)"
 }
 ]
-}
-],
-"vueltas": [
+},
 {
-"ejecucion": "2026-12-17_0155",
-"iteracion": 2,
+"ejecucion": "2026-12-17_1639",
+"iteracion": 6,
 "decision": "ACEPTADA",
-"masa_kg": 2.0288020366453132,
-"metrica_MPa": 203.53071186905763,
+"masa_kg": 1.9972876160599222,
+"metrica_MPa": 184.39796036306998,
 "max_xyz": [
--15.82,
--119.1,
-26.86
+-18.61,
+-46.29,
+26.59
 ],
-"analisis": "Las operaciones anteriores no son válidas porque las formas no tocan la pieza, lo que indica que las coordenadas o dimensiones de los huecos no están correctamente alineadas con el material existente. Es fundamental usar la herramienta 'medir_material' para localizar con precisión las zonas donde el material está presente y luego aplicar los cambios en esas coordenadas. Se han identificado nuevas zonas con suficiente espesor y baja tensión donde es posible remover material sin comprometer la integridad estructural.",
-"historial": "it 2: ACEPTADA: masa -2.5 g. Porque de la IA: restar en zona con tensión media de 19 MPa y espesor medido de 10 mm (medido con medir_material) | porque: Esta zona tiene baja tensión y espesor suficiente, permitiendo la remoción de material sin comprometer la integridad estructural. | espera -25.0 g y tension igual || restar en zona con tensión media de 25 MPa y espesor medido de 12 mm (medido con medir_material) | porque: Esta zona no está sometida a altas tensiones y tiene suficiente espesor para permitir la remoción de material sin compro. PREDICCION frente a RESULTADO: masa: predijiste -26 g y el cambio real es -2 g; el material que quitas trabajaba a 10 MPa de media (maximo 49 MPa, 81 nodos); tension: esperabas 'igual' y NO ha ido asi ('sube': 193.5 -> 203.5 MPa, maximo en [-15.82, -119.1, 26.86]) Cambios quitados antes de calcular: cambio 1 (zona con tensión media de 18 MPa y espeso",
-"automatico": "",
+"analisis": "Optimizacion estructural evolutiva (ESO): se quitan las 2 celdas de 12 mm con menos tension del ultimo calculo (por debajo de 60 MPa en todos sus nodos) con huecos de forma pura que atraviesan la placa por su direccion mas fina. Margen antes del paso: 30 MPa. Ajustes: ajuste automatico: alargar no bastaba; la forma se aleja 4.1 mm en la direccion [0.43, 0.9, 0.0] de la cara problematica",
+"historial": "it 6: ACEPTADA [ESO, paso automatico del programa, no tuyo]: masa -19.1 g, 184.8 -> 184.4 MPa (maximo en [-18.61, -46.29, 26.59]). Recortes en: placa de 8 mm con normal Y en (43; -50; 10); placa de 29 mm con normal Z en (-12; -24; 14)",
+"automatico": "ESO",
 "cambios": [
 {
 "tipo": "restar",
 "formas": 1,
-"porque": "Esta zona tiene baja tensión y espesor suficiente para permitir la remoción de material sin comprometer la estructura.",
-"zona": "zona con tensión media de 18 MPa y espesor medido de 8 mm (medido con medir_material)"
+"porque": "paso automatico ESO: la celda trabaja a 0 MPa de media y 12 MPa como maximo (limite 215); el material poco cargado apenas lleva carga y se puede quitar",
+"zona": "placa de 8 mm con normal Y en (43; -50; 10)"
 },
 {
 "tipo": "restar",
 "formas": 1,
-"porque": "Esta zona tiene baja tensión y espesor suficiente, permitiendo la remoción de material sin comprometer la integridad estructural.",
-"zona": "zona con tensión media de 19 MPa y espesor medido de 10 mm (medido con medir_material)"
-},
-{
-"tipo": "restar",
-"formas": 1,
-"porque": "Esta zona no está sometida a altas tensiones y tiene suficiente espesor para permitir la remoción de material sin comprometer la estructura.",
-"zona": "zona con tensión media de 25 MPa y espesor medido de 12 mm (medido con medir_material)"
+"porque": "paso automatico ESO: la celda trabaja a 2 MPa de media y 18 MPa como maximo (limite 215); el material poco cargado apenas lleva carga y se puede quitar",
+"zona": "placa de 29 mm con normal Z en (-12; -24; 14)"
 }
 ]
-},
+}
+],
+"vueltas": [
 {
 "ejecucion": "2026-12-17_0155",
 "iteracion": 3,
@@ -3512,6 +3506,35 @@
 "historial": "it 5: DESCARTADA (supera 215 MPa): masa -3.2 g. Porque de la IA: restar en placa de 14 mm con normal X | porque: La tensión en esta zona es baja, lo que permite remover material sin afectar el criterio de von Mises. | espera -9.6 g y tension baja. PREDICCION frente a RESULTADO: masa: predijiste -10 g y el cambio real es -3 g; el material que quitas trabajaba a 31 MPa de media (maximo 46 MPa, 12 nodos); tension: esperabas 'baja' y NO ha ido asi ('sube': 184.8 -> 232.6 MPa, maximo en [57.31, -24.65, 13.18]) Cambios quitados antes de calcular: ajuste automatico: alargar no bastaba; la forma se aleja 2.1 mm en la direccion [0.08, 1.0, -0.0] de la cara problematica.",
 "automatico": "",
 "cambios": []
+},
+{
+"ejecucion": "2026-12-17_1639",
+"iteracion": 6,
+"decision": "ACEPTADA",
+"masa_kg": 1.9972876160599222,
+"metrica_MPa": 184.39796036306998,
+"max_xyz": [
+-18.61,
+-46.29,
+26.59
+],
+"analisis": "Optimizacion estructural evolutiva (ESO): se quitan las 2 celdas de 12 mm con menos tension del ultimo calculo (por debajo de 60 MPa en todos sus nodos) con huecos de forma pura que atraviesan la placa por su direccion mas fina. Margen antes del paso: 30 MPa. Ajustes: ajuste automatico: alargar no bastaba; la forma se aleja 4.1 mm en la direccion [0.43, 0.9, 0.0] de la cara problematica",
+"historial": "it 6: ACEPTADA [ESO, paso automatico del programa, no tuyo]: masa -19.1 g, 184.8 -> 184.4 MPa (maximo en [-18.61, -46.29, 26.59]). Recortes en: placa de 8 mm con normal Y en (43; -50; 10); placa de 29 mm con normal Z en (-12; -24; 14)",
+"automatico": "ESO",
+"cambios": [
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "paso automatico ESO: la celda trabaja a 0 MPa de media y 12 MPa como maximo (limite 215); el material poco cargado apenas lleva carga y se puede quitar",
+"zona": "placa de 8 mm con normal Y en (43; -50; 10)"
+},
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "paso automatico ESO: la celda trabaja a 2 MPa de media y 18 MPa como maximo (limite 215); el material poco cargado apenas lleva carga y se puede quitar",
+"zona": "placa de 29 mm con normal Z en (-12; -24; 14)"
+}
+]
 }
 ],
 "lecciones": [
