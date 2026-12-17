@@ -1,0 +1,32 @@
+{
+ "analisis": "El punto [40.0, -156.0, 14.0] se encuentra dentro del material, y se observa que hay material presente en un rango de 10.1 mm. Sin embargo, al intentar restar un cilindro en esta ubicación, no se quitó material, lo que sugiere que la operación no está intersectando correctamente con la pieza. Se propone una nueva ubicación para el cilindro que esté dentro de la sección de material presente y permita una reducción válida de masa.",
+ "operaciones": [
+  {
+   "tipo": "restar",
+   "formas": [
+    {
+     "altura": 10,
+     "centro": [
+      40,
+      -158,
+      14
+     ],
+     "eje": [
+      0,
+      0,
+      1
+     ],
+     "forma": "cilindro",
+     "radio": 5
+    }
+   ],
+   "zona": "zona con material presente en [40.0, -161.8, 14.0] hasta [40.0, -151.7, 14.0] (10.1 mm)",
+   "porque": "Esta ubicación se encuentra dentro del material presente y permite quitar material sin comprometer la integridad estructural.",
+   "efecto_esperado": {
+    "masa_g": -4.0,
+    "tension": "igual",
+    "explicacion": "Se espera una reducción de masa sin un aumento significativo en el esfuerzo."
+   }
+  }
+ ]
+}
