@@ -1,5 +1,5 @@
 {
-"generado": "2026-12-17T17:00:26",
+"generado": "2026-12-17T17:06:39",
 "limite_MPa": 215.0,
 "J": {
 "masa_kg": 2.187,
@@ -7,29 +7,29 @@
 },
 "estado": {
 "en_marcha": true,
-"iteracion": 3,
+"iteracion": 4,
 "iteraciones": 300,
 "inicio": "2026-12-17_1639",
-"fase": "calculando con MAPDL",
-"actualizado": "2026-12-17T16:56:38",
+"fase": "ESO: calculando con MAPDL",
+"actualizado": "2026-12-17T17:00:27",
 "masa_kg": 2.0178740303409692,
 "metrica_MPa": 184.2351801922767,
 "ultima_decision": "DESCARTADA (supera 215 MPa)"
 },
 "pieza": {
-"id": "2026-12-17_1608/002",
-"ejecucion": "2026-12-17_1608",
-"iteracion": 2,
-"masa_kg": 2.0178740303409692,
-"metrica_MPa": 184.2351801922767,
+"id": "2026-12-17_1639/004",
+"ejecucion": "2026-12-17_1639",
+"iteracion": 4,
+"masa_kg": 2.016421872830742,
+"metrica_MPa": 184.79098147054083,
 "max_xyz": [
--12.42,
--92.63,
-31.56
+-12.25,
+-92.71,
+31.34
 ],
 "tiene_png": true,
-"nv": 15519,
-"nt": 31274,
+"nv": 15509,
+"nt": 31250,
 "caja": [
 [
 -41.459999084472656,
@@ -44,8 +44,8 @@
 ]
 },
 "resumen": {
-"vueltas": 151,
-"aceptadas": 75,
+"vueltas": 152,
+"aceptadas": 76,
 "descartadas": 41,
 "ejecuciones": 24
 },
@@ -1976,32 +1976,32 @@
 "zona": "placa de 8 mm con normal X en (28; -59; 9)"
 }
 ]
-}
-],
-"vueltas": [
+},
 {
-"ejecucion": "2026-12-17_0125",
-"iteracion": 2,
-"decision": "DESCARTADA (supera 215 MPa)",
-"masa_kg": 2.0302276594136237,
-"metrica_MPa": 246.25002627253963,
+"ejecucion": "2026-12-17_1639",
+"iteracion": 4,
+"decision": "ACEPTADA",
+"masa_kg": 2.016421872830742,
+"metrica_MPa": 184.79098147054083,
 "max_xyz": [
-57.31,
--24.65,
-13.18
+-12.25,
+-92.71,
+31.34
 ],
-"analisis": "En la zona de baja tensión en (55; -90; 24), se observa que el material tiene un espesor de 3 mm y está ubicado en una placa con normal X. Esta zona es candidata para aligerar, ya que no está sometida a altas tensiones. También se identifican otras zonas con baja tensión, como (24; 14; 5), (23; 14; 6), (11; 12; 14), (54; -49; 2) y (11; 8; 19), que pueden ser aligeradas sin comprometer la integridad estructural. La estrategia es eliminar material en estas zonas para reducir la masa total, siempre garantizando que el esfuerzo no exceda los 215 MPa.",
-"historial": "it 2: DESCARTADA (supera 215 MPa): masa -1.0 g. Porque de la IA: restar en centro (55; -90; 24) vm medio 0 MPa, max 1 MPa; material X 54..57 (3 mm), Y -92..-88 (5 mm), Z 21..27 (6 mm); es una placa de 3 mm de espeso | porque: Esta zona tiene baja tensión y está ubicada en una placa delgada que no está sometida a altas cargas. Al eliminar material aquí, se reduce la masa sin comprometer la integridad estructural. | espera -0.3 g y tension baja. PREDICCION frente a RESULTADO: masa: predijiste -0 g y el cambio real es -1 g; el material que quitas trabajaba a 0 MPa de media (maximo 4 MPa, 77 nodos); tension: esperabas 'baja' y NO ha ido asi ('sube': 193.5 -> 246.3 MPa, maximo en [57.31, -24.65, 13.18]) Cambios quitados antes de calcular: ajuste automatico: el corte dejaba un trozo suelto de 0.0 g, que se quita tambien | ajuste automatico: queda una lamina de 0.1 mm cerca de [53.7, -87.9, 24.",
-"automatico": "",
+"analisis": "Optimizacion estructural evolutiva (ESO): se quitan las 1 celdas de 12 mm con menos tension del ultimo calculo (por debajo de 60 MPa en todos sus nodos) con huecos de forma pura que atraviesan la placa por su direccion mas fina. Margen antes del paso: 31 MPa.",
+"historial": "it 4: ACEPTADA [ESO, paso automatico del programa, no tuyo]: masa -1.5 g, 184.2 -> 184.8 MPa (maximo en [-12.25, -92.71, 31.34]). Recortes en: placa de 3 mm con normal Z en (50; -44; 2)",
+"automatico": "ESO",
 "cambios": [
 {
 "tipo": "restar",
 "formas": 1,
-"porque": "Esta zona tiene baja tensión y está ubicada en una placa delgada que no está sometida a altas cargas. Al eliminar material aquí, se reduce la masa sin comprometer la integridad estructural.",
-"zona": "centro (55; -90; 24) vm medio 0 MPa, max 1 MPa; material X 54..57 (3 mm), Y -92..-88 (5 mm), Z 21..27 (6 mm); es una pla"
+"porque": "paso automatico ESO: la celda trabaja a 1 MPa de media y 13 MPa como maximo (limite 215); el material poco cargado apenas lleva carga y se puede quitar",
+"zona": "placa de 3 mm con normal Z en (50; -44; 2)"
 }
 ]
-},
+}
+],
+"vueltas": [
 {
 "ejecucion": "2026-12-17_0155",
 "iteracion": 1,
@@ -3508,6 +3508,29 @@
 "historial": "it 3: DESCARTADA (supera 215 MPa): masa -0.2 g. Porque de la IA: restar en centro (55; -90; 24) vm medio 0 MPa, max 0 MPa; material X 54..57 (3 mm), Y -92..-88 (5 mm), Z 21..27 (6 mm); es una placa de 3 mm de espeso | porque: Esta zona tiene una tensión media de 0 MPa y una tensión máxima de 0 MPa, lo que indica que no está sometida a esfuerzos significativos. Al quitar material aquí, se puede reducir la masa sin afectar la integridad estruct | espera -0.2 g y tension baja. PREDICCION frente a RESULTADO: masa: predijiste -0 g y el cambio real es -0 g; el material que quitas trabajaba a 0 MPa de media (maximo 1 MPa, 32 nodos); tension: esperabas 'baja' y NO ha ido asi ('sube': 184.2 -> 222.7 MPa, maximo en [54.38, -87.02, 3.47]) Cambios quitados antes de calcular: ajuste automatico: el corte dejaba .",
 "automatico": "",
 "cambios": []
+},
+{
+"ejecucion": "2026-12-17_1639",
+"iteracion": 4,
+"decision": "ACEPTADA",
+"masa_kg": 2.016421872830742,
+"metrica_MPa": 184.79098147054083,
+"max_xyz": [
+-12.25,
+-92.71,
+31.34
+],
+"analisis": "Optimizacion estructural evolutiva (ESO): se quitan las 1 celdas de 12 mm con menos tension del ultimo calculo (por debajo de 60 MPa en todos sus nodos) con huecos de forma pura que atraviesan la placa por su direccion mas fina. Margen antes del paso: 31 MPa.",
+"historial": "it 4: ACEPTADA [ESO, paso automatico del programa, no tuyo]: masa -1.5 g, 184.2 -> 184.8 MPa (maximo en [-12.25, -92.71, 31.34]). Recortes en: placa de 3 mm con normal Z en (50; -44; 2)",
+"automatico": "ESO",
+"cambios": [
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "paso automatico ESO: la celda trabaja a 1 MPa de media y 13 MPa como maximo (limite 215); el material poco cargado apenas lleva carga y se puede quitar",
+"zona": "placa de 3 mm con normal Z en (50; -44; 2)"
+}
+]
 }
 ],
 "lecciones": [
