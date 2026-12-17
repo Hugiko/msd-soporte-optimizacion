@@ -1,5 +1,5 @@
 {
-"generado": "2026-12-17T03:28:20",
+"generado": "2026-12-17T03:32:36",
 "limite_MPa": 215.0,
 "J": {
 "masa_kg": 2.187,
@@ -7,29 +7,29 @@
 },
 "estado": {
 "en_marcha": true,
-"iteracion": 8,
+"iteracion": 9,
 "iteraciones": 300,
 "inicio": "2026-12-17_0155",
-"fase": "calculando con MAPDL",
-"actualizado": "2026-12-17T03:24:01",
-"masa_kg": 2.0429602379937806,
-"metrica_MPa": 188.16470551587088,
-"ultima_decision": "DESCARTADA (supera 215 MPa) (ESO)"
-},
-"pieza": {
-"id": "2026-12-17_0155/008",
-"ejecucion": "2026-12-17_0155",
-"iteracion": 8,
+"fase": "amplificacion: calculando con MAPDL",
+"actualizado": "2026-12-17T03:28:31",
 "masa_kg": 2.041493811402862,
 "metrica_MPa": 192.6175936980935,
+"ultima_decision": "ACEPTADA"
+},
+"pieza": {
+"id": "2026-12-17_0155/009",
+"ejecucion": "2026-12-17_0155",
+"iteracion": 9,
+"masa_kg": 2.0406400979972488,
+"metrica_MPa": 200.07121244851308,
 "max_xyz": [
--18.76,
--46.65,
-26.51
+-18.65,
+-46.38,
+26.57
 ],
 "tiene_png": true,
-"nv": 15548,
-"nt": 31324,
+"nv": 15539,
+"nt": 31310,
 "caja": [
 [
 -41.459999084472656,
@@ -44,8 +44,8 @@
 ]
 },
 "resumen": {
-"vueltas": 100,
-"aceptadas": 52,
+"vueltas": 101,
+"aceptadas": 53,
 "descartadas": 21,
 "ejecuciones": 22
 },
@@ -1351,32 +1351,62 @@
 "zona": "zona con vm medio 18 MPa"
 }
 ]
-}
-],
-"vueltas": [
+},
 {
-"ejecucion": "2026-12-16_1331",
-"iteracion": 4,
+"ejecucion": "2026-12-17_0155",
+"iteracion": 9,
 "decision": "ACEPTADA",
-"masa_kg": 2.1167160298227903,
-"metrica_MPa": 171.03802108795898,
+"masa_kg": 2.0406400979972488,
+"metrica_MPa": 200.07121244851308,
 "max_xyz": [
--13.83,
--92.67,
-30.91
+-18.65,
+-46.38,
+26.57
 ],
-"analisis": "En las zonas con tension media baja, es posible quitar material sin afectar significativamente la tension maxima. Se identifican areas en la base y en las cartelas donde se pueden realizar taladros verticales pasantes para aligerar la pieza.",
-"historial": "it 4: ACEPTADA: masa -0.9 g. Porque de la IA: restar en zona con vm medio 10 MPa | porque: El material en esta zona no esta sometido a tensiones elevadas, por lo que es posible quitarlo sin comprometer la integridad estructural de la pieza. | espera -14.5 g y tension baja. PREDICCION frente a RESULTADO: masa: predijiste -14 g y el cambio real es -1 g; el material que quitas trabajaba a 19 MPa de media (maximo 79 MPa, 97 nodos); tension: esperabas 'baja' y ha ido asi ('baja': 183.2 -> 171.0 MPa, maximo en [-13.83, -92.67, 30.91]) Cambios quitados antes de calcular: ajuste automatico: alargar no bastaba; la forma se aleja 6.3 mm en la direccion [0.51, 0.86, -0.0] de la cara problematica.",
-"automatico": "",
+"analisis": "El recorte anterior se acepto con 22 MPa de margen: se prueba el mismo con la seccion 1.3 veces mayor (busqueda en linea, intento 1).",
+"historial": "it 9: ACEPTADA [amplificacion, paso automatico del programa, no tuyo]: masa -0.9 g, 192.6 -> 200.1 MPa (maximo en [-18.65, -46.38, 26.57]). Recortes en: zona con vm medio 18 MPa; zona con vm medio 18 MPa; zona con vm medio 18 MPa; zona con vm medio 18 MPa; zona con vm medio 18 MPa; zona con vm medio 18 MPa",
+"automatico": "amplificacion",
 "cambios": [
 {
 "tipo": "restar",
-"formas": 6,
-"porque": "El material en esta zona no esta sometido a tensiones elevadas, por lo que es posible quitarlo sin comprometer la integridad estructural de la pieza.",
-"zona": "zona con vm medio 10 MPa"
+"formas": 1,
+"porque": "amplificacion automatica: el recorte anterior se acepto con margen; se prueba con la seccion 1.3 veces mayor. Antes: Quitar material en esta zona no afectará significativamente la tensión, ya que el material está trabajando a baja tensión y el espesor es suficiente.",
+"zona": "zona con vm medio 18 MPa"
+},
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "amplificacion automatica: el recorte anterior se acepto con margen; se prueba con la seccion 1.3 veces mayor. Antes: Quitar material en esta zona no afectará significativamente la tensión, ya que el material está trabajando a baja tensión y el espesor es suficiente.",
+"zona": "zona con vm medio 18 MPa"
+},
+{
+"tipo": "restar",
+"formas": 3,
+"porque": "amplificacion automatica: el recorte anterior se acepto con margen; se prueba con la seccion 1.3 veces mayor. Antes: Quitar material en esta zona no afectará significativamente la tensión, ya que el material está trabajando a baja tensión y el espesor es suficiente.",
+"zona": "zona con vm medio 18 MPa"
+},
+{
+"tipo": "restar",
+"formas": 4,
+"porque": "amplificacion automatica: el recorte anterior se acepto con margen; se prueba con la seccion 1.3 veces mayor. Antes: Quitar material en esta zona no afectará significativamente la tensión, ya que el material está trabajando a baja tensión y el espesor es suficiente.",
+"zona": "zona con vm medio 18 MPa"
+},
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "amplificacion automatica: el recorte anterior se acepto con margen; se prueba con la seccion 1.3 veces mayor. Antes: Quitar material en esta zona no afectará significativamente la tensión, ya que el material está trabajando a baja tensión y el espesor es suficiente.",
+"zona": "zona con vm medio 18 MPa"
+},
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "amplificacion automatica: el recorte anterior se acepto con margen; se prueba con la seccion 1.3 veces mayor. Antes: Quitar material en esta zona no afectará significativamente la tensión, ya que el material está trabajando a baja tensión y el espesor es suficiente.",
+"zona": "zona con vm medio 18 MPa"
 }
 ]
-},
+}
+],
+"vueltas": [
 {
 "ejecucion": "2026-12-16_1331",
 "iteracion": 5,
@@ -2968,6 +2998,59 @@
 "tipo": "restar",
 "formas": 1,
 "porque": "Quitar material en esta zona no afectará significativamente la tensión, ya que el material está trabajando a baja tensión y el espesor es suficiente.",
+"zona": "zona con vm medio 18 MPa"
+}
+]
+},
+{
+"ejecucion": "2026-12-17_0155",
+"iteracion": 9,
+"decision": "ACEPTADA",
+"masa_kg": 2.0406400979972488,
+"metrica_MPa": 200.07121244851308,
+"max_xyz": [
+-18.65,
+-46.38,
+26.57
+],
+"analisis": "El recorte anterior se acepto con 22 MPa de margen: se prueba el mismo con la seccion 1.3 veces mayor (busqueda en linea, intento 1).",
+"historial": "it 9: ACEPTADA [amplificacion, paso automatico del programa, no tuyo]: masa -0.9 g, 192.6 -> 200.1 MPa (maximo en [-18.65, -46.38, 26.57]). Recortes en: zona con vm medio 18 MPa; zona con vm medio 18 MPa; zona con vm medio 18 MPa; zona con vm medio 18 MPa; zona con vm medio 18 MPa; zona con vm medio 18 MPa",
+"automatico": "amplificacion",
+"cambios": [
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "amplificacion automatica: el recorte anterior se acepto con margen; se prueba con la seccion 1.3 veces mayor. Antes: Quitar material en esta zona no afectará significativamente la tensión, ya que el material está trabajando a baja tensión y el espesor es suficiente.",
+"zona": "zona con vm medio 18 MPa"
+},
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "amplificacion automatica: el recorte anterior se acepto con margen; se prueba con la seccion 1.3 veces mayor. Antes: Quitar material en esta zona no afectará significativamente la tensión, ya que el material está trabajando a baja tensión y el espesor es suficiente.",
+"zona": "zona con vm medio 18 MPa"
+},
+{
+"tipo": "restar",
+"formas": 3,
+"porque": "amplificacion automatica: el recorte anterior se acepto con margen; se prueba con la seccion 1.3 veces mayor. Antes: Quitar material en esta zona no afectará significativamente la tensión, ya que el material está trabajando a baja tensión y el espesor es suficiente.",
+"zona": "zona con vm medio 18 MPa"
+},
+{
+"tipo": "restar",
+"formas": 4,
+"porque": "amplificacion automatica: el recorte anterior se acepto con margen; se prueba con la seccion 1.3 veces mayor. Antes: Quitar material en esta zona no afectará significativamente la tensión, ya que el material está trabajando a baja tensión y el espesor es suficiente.",
+"zona": "zona con vm medio 18 MPa"
+},
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "amplificacion automatica: el recorte anterior se acepto con margen; se prueba con la seccion 1.3 veces mayor. Antes: Quitar material en esta zona no afectará significativamente la tensión, ya que el material está trabajando a baja tensión y el espesor es suficiente.",
+"zona": "zona con vm medio 18 MPa"
+},
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "amplificacion automatica: el recorte anterior se acepto con margen; se prueba con la seccion 1.3 veces mayor. Antes: Quitar material en esta zona no afectará significativamente la tensión, ya que el material está trabajando a baja tensión y el espesor es suficiente.",
 "zona": "zona con vm medio 18 MPa"
 }
 ]
