@@ -1,5 +1,5 @@
 {
-"generado": "2026-12-17T20:57:09",
+"generado": "2026-12-17T21:16:36",
 "limite_MPa": 215.0,
 "J": {
 "masa_kg": 2.187,
@@ -7,14 +7,14 @@
 },
 "estado": {
 "en_marcha": true,
-"iteracion": 1,
+"iteracion": 2,
 "iteraciones": 300,
 "inicio": "2026-12-17_2022",
-"fase": "ESO: calculando con MAPDL",
-"actualizado": "2026-12-17T20:54:25",
-"masa_kg": 1.976963152976934,
-"metrica_MPa": 200.1973936181082,
-"ultima_decision": "DESCARTADA (supera 215 MPa)"
+"fase": "comprobacion en Workbench (it 2)",
+"actualizado": "2026-12-17T21:03:01",
+"masa_kg": 2.0178740303409692,
+"metrica_MPa": 184.2351801922767,
+"ultima_decision": "DESCARTADA (supera 215 MPa) (ESO)"
 },
 "pieza": {
 "id": "2026-12-17_1639/018",
@@ -44,9 +44,9 @@
 ]
 },
 "resumen": {
-"vueltas": 170,
+"vueltas": 171,
 "aceptadas": 79,
-"descartadas": 54,
+"descartadas": 55,
 "ejecuciones": 25
 },
 "aceptados": [
@@ -2085,29 +2085,6 @@
 "vueltas": [
 {
 "ejecucion": "2026-12-17_0155",
-"iteracion": 19,
-"decision": "ACEPTADA",
-"masa_kg": 2.0178442863108472,
-"metrica_MPa": 193.23141655695446,
-"max_xyz": [
--14.09,
--56.22,
-31.0
-],
-"analisis": "En la zona alrededor del punto [-15, -59, 26], hay múltiples capas de material con diferentes espesores. La capa más gruesa se encuentra entre -110.1 y -84.4 en la dirección Y, con un espesor de 25.7 mm. Esta zona parece tener un alto potencial para reducir masa sin comprometer significativamente la tensión, ya que el material está presente en capas gruesas y no parece estar en una zona de alta tensión. La estrategia es remover material en esta zona para reducir la masa, manteniendo la integridad estructural.",
-"historial": "it 19: ACEPTADA: masa -1.4 g. Porque de la IA: restar en [-15.0, -100.0, 26.0] (vm medio 60 MPa) | porque: El material en esta zona trabaja a una tensión media baja, lo que permite removerlo sin comprometer la integridad estructural. La operación se ajustó para evitar conflictos con las zonas protegidas. | espera -1.4 g y tension igual. PREDICCION frente a RESULTADO: masa: predijiste -1 g y el cambio real es -1 g; el material que quitas trabajaba a 60 MPa de media (maximo 106 MPa, 18 nodos); tension: esperabas 'igual' y NO ha ido asi ('baja': 202.0 -> 193.2 MPa, maximo en [-14.09, -56.22, 31.0]) Cambios quitados antes de calcular: ajuste automatico: el corte dejaba una cavidad cerrada de 0.7 g, que se rellena | ajuste automatico: el corte dejaba una cavidad cerrada de 0.7 g, que se rellena.",
-"automatico": "",
-"cambios": [
-{
-"tipo": "restar",
-"formas": 1,
-"porque": "Esta zona tiene un espesor considerable de material (25.7 mm) y no parece estar en una zona de alta tensión, lo que sugiere que remover material aquí podría reducir la masa sin comprometer significativamente la tensión.",
-"zona": "[-15.0, -100.0, 26.0] (vm medio 26 MPa)"
-}
-]
-},
-{
-"ejecucion": "2026-12-17_0155",
 "iteracion": 20,
 "decision": "ACEPTADA",
 "masa_kg": 2.016755887589653,
@@ -3522,6 +3499,29 @@
 "zona": "placa de 24 mm con normal Y en (24; -90; 26)"
 }
 ]
+},
+{
+"ejecucion": "2026-12-17_2022",
+"iteracion": 2,
+"decision": "DESCARTADA (Workbench, que es la referencia, da 224 MPa en [24.0, -137.0, 16.02]: suele ser una arista viva entrante que deja el cambio)",
+"masa_kg": 2.017736922376827,
+"metrica_MPa": 188.97649045577015,
+"max_xyz": [
+-13.31,
+-92.63,
+31.29
+],
+"analisis": "La zona en (55, -90, 24) tiene una tensión media muy baja (0 MPa) y es candidata para aligerar. Al observar las mediciones, se puede ver que hay pequeños trozos de material en esta zona, lo que sugiere que se puede remover sin afectar significativamente la estructura. La estrategia es remover material aquí, ya que se encuentra en una zona de baja tensión y no interfiere con la trayectoria de carga.",
+"historial": "it 2: DESCARTADA (Workbench, que es la referencia, da 224 MPa en [24.0, -137.0, 16.02]: suele ser una arista viva entrante que deja el cambio): masa -0.1 g. Porque de la IA: restar en centro (55; -90; 24) vm medio 0 MPa, max 0 MPa; material X 54..57 (3 mm), Y -92..-88 (5 mm), Z 21..27 (6 mm); es una placa de 3 mm de espeso | porque: Esta zona tiene una tensión media muy baja y no interfiere con la trayectoria de carga. Al remover material aquí, se puede reducir la masa sin afectar significativamente la estructura. | espera -0.3 g y tension igual. PREDICCION frente a RESULTADO: masa: predijiste -0 g y el cambio real es -0 g; el material que quitas trabajaba a 0 MPa de media (maximo 0 MPa, 13 nodos); tension: esperabas 'igual' y NO ha ido asi ('sube poco': 184.2 -> 189.0 MPa, maximo en [-13.31, -92.63, 31.29]) Cambios quitados antes de calcular: ajuste automatico: alargar no bastaba; la fo",
+"automatico": "",
+"cambios": [
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "Esta zona tiene una tensión media muy baja y no interfiere con la trayectoria de carga. Al remover material aquí, se puede reducir la masa sin afectar significativamente la estructura.",
+"zona": "centro (55; -90; 24) vm medio 0 MPa, max 0 MPa; material X 54..57 (3 mm), Y -92..-88 (5 mm), Z 21..27 (6 mm); es una pla"
+}
+]
 }
 ],
 "lecciones": [
@@ -3534,6 +3534,6 @@
 "Restar cilindro en (-15, -100, 30) radio 5 altura 10 reduce masa -1.4 g y baja tensión en [-14.09, -56.22, 31.0] de 202.0 MPa a 193.2 MPa (vm medio 60 MPa)",
 "Restar extrusión desde (-15, -121, 26) hacia (0, 1, 0) prof 5 perfil de 10x10 mm reduce masa -0.6 g y mantiene tensión baja (vm medio 26 MPa)",
 "Sumar extrusión desde (-16, -119, 27) hacia (0, 0, 1) prof 10 perfil de 3 puntos de 5x5 mm reduce tensión en [-15.82, -119.1, 26.86] (vm medio 38 MPa, max 204 MPa) a 191.7 MPa",
-"No sumar extrusión en [-14.45, -56.34, 31.3] ya que eleva tensión a 240 MPa (supera el límite de 215 MPa), aunque la predicción esperaba tensión baja"
+"No restar caja en (56, -92, 24) tamaño (3, 5, 3) + envolvente perfil de 54 puntos de 3x4 mm: la tensión subió de 184.2 a 189.0 MPa en [-13.31, -92.63, 31.29] (ruido de malla +-8 MPa)"
 ]
 }
