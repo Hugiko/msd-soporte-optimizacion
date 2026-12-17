@@ -512,6 +512,49 @@ ULTIMOS_FINOS = []          # (espesor, punto, area, punto de la otra cara, dire
 ULTIMO_TECHO_BAJA = None     # aire bajo el techo hasta el material de abajo (para apoyar lo que se suma)
 
 
+CUNA_GIRO = 140.0       # grados de giro de la normal en una arista convexa (angulo interior < 40 grados)
+CUNA_LONG_MIN = 1.0     # mm de arista aguda nueva a partir de los que es un defecto
+
+
+def _cunas(P, T, nrm, nueva, cen):
+    """Aristas convexas muy agudas (giro de la normal > CUNA_GIRO) con algun triangulo de superficie nueva. Devuelve
+    tuplas (espesor 0, punto, longitud, punto interior, direccion hacia dentro, angulo interior) como las laminas."""
+    E = np.vstack([T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]])
+    f = np.tile(np.arange(len(T)), 3)
+    Es = np.sort(E, 1)
+    o = np.lexsort(Es.T[::-1])
+    Es, f, E = Es[o], f[o], E[o]
+    i = np.flatnonzero(np.all(Es[1:] == Es[:-1], 1))
+    if not len(i):
+        return []
+    e, f1, f2 = Es[i], f[i], f[i + 1]
+    sel = (nueva[f1] | nueva[f2])
+    cosd = np.einsum("ij,ij->i", nrm[f1], nrm[f2])
+    sel &= cosd < math.cos(math.radians(CUNA_GIRO))
+    if not sel.any():
+        return []
+    e, f1, f2 = e[sel], f1[sel], f2[sel]
+    mid = P[e].mean(1)
+    # convexa: el centro del triangulo vecino queda detras del plano del primero
+    convexa = np.einsum("ij,ij->i", cen[f2] - mid, nrm[f1]) < 0
+    alto = mid[:, 2] > 0.5
+    out = []
+    for k in np.flatnonzero(convexa & alto):
+        L = float(np.linalg.norm(P[e[k, 0]] - P[e[k, 1]]))
+        if L < 1e-4:
+            continue
+        b = -(nrm[f1[k]] + nrm[f2[k]])
+        nb = np.linalg.norm(b)
+        if nb < 1e-9:
+            continue
+        b /= nb
+        giro = math.degrees(math.acos(max(-1.0, min(1.0, float(np.dot(nrm[f1[k]], nrm[f2[k]]))))))
+        interior = 180.0 - giro
+        prof = ESPESOR_MIN / (2 * max(math.tan(math.radians(interior / 2)), 0.05))
+        out.append((0.0, mid[k], L, mid[k] + b * min(prof, 8.0), b, interior))
+    return out
+
+
 def _validar_superficie_nueva(M, ref, base=None):
     """Restos de menos de ESPESOR_MIN (1,5 mm) y techos >= 45 grados, solo en la superficie NUEVA (la que no estaba en la pieza base:
     asi un defecto heredado de vueltas anteriores no se le achaca al cambio que se esta validando)."""
@@ -592,6 +635,19 @@ def _validar_superficie_nueva(M, ref, base=None):
         err.append(f"queda una lamina de {e:.1f} mm (un resto de menos de {ESPESOR_MIN:.1f} mm que no se puede mallar) "
                    f"en {np.round(p, 1).tolist()}: amplia el hueco en la direccion {dd} hasta pasar de "
                    f"{np.round(q, 1).tolist()} para quitarlo, o alejalo de esa cara")
+    # cunas: aristas vivas muy agudas en la superficie nueva (los "dientes" que quedan donde un corte muerde el borde
+    # de una placa o pasa casi tangente a una cara). Son concentradores de tension: se tratan como una lamina (el ajuste
+    # automatico las quita con una envolvente desde la arista hasta donde la cuna ya tiene ESPESOR_MIN)
+    cunas = _cunas(P, T, nrm, nueva, cen)
+    long_tot = sum(c[2] for c in cunas)
+    if long_tot > CUNA_LONG_MIN:
+        k = max(range(len(cunas)), key=lambda i: cunas[i][2])
+        err.append(f"queda una lamina en cuna (un diente con arista viva de {cunas[k][5]:.0f} grados, {long_tot:.1f} mm de "
+                   f"arista) en {np.round(cunas[k][1], 1).tolist()}: es un concentrador de tension; aleja el corte de ese "
+                   f"borde o amplialo para que se coma el diente entero")
+        if ULTIMA_LAMINA is None:
+            ULTIMA_LAMINA = (0.0, cunas[k][1], cunas[k][3], cunas[k][4])
+        ULTIMOS_FINOS = list(ULTIMOS_FINOS) + [c[:5] for c in cunas]
     return err
 
 

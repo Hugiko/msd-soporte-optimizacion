@@ -85,6 +85,9 @@ material: YOU BRING THE DESIGN IDEAS that a trimming algorithm cannot see.
 NO SHARP CORNERS: everything you subtract is automatically rounded at its corners (radius 3 mm, or the largest that
 fits; hole ceilings end in a 45 degree point so they are printable). What you ADD needs its fillet where it joins the
 piece: add a gusset or a triangular extrusion in the inner corner where the rib grows out of the material.
+No "teeth" either: a cut that bites the edge of a plate or passes almost tangent to a face leaves a knife-like wedge
+(edge sharper than 40 degrees). That is rejected like a thin wall; the program tries to remove the tooth, otherwise
+move the cut clearly away from that edge or make it bigger so it swallows the whole edge.
 Ideas (combine them as you like; there is NO limit of operations per proposal: as many as needed):
 - Reinforce and lighten at the same time: "sumar" a rib, gusset or fillet where the stress is high and, in the SAME
   proposal, "restar" more material elsewhere that now works less. Count the net mass.
@@ -622,7 +625,7 @@ REGLAS_VERSION = 3      # subir cuando cambien las reglas geometricas: las recet
 CONDICIONES_VERSION = 2  # condiciones de calculo; 2 = identicas a Workbench J (SYS-9): las piezas heredadas se recalculan
 
 
-ACABADO_POR_DEFECTO = True    # acabado sin esquinas (suavizado.py) en cada pieza candidata
+ACABADO_POR_DEFECTO = False   # acabado sin esquinas (suavizado.py) en cada pieza candidata
 TECHO_TOL_ACABADO = 20.0   # mm2 de techo casi a 45 grados que se toleran en los acuerdos del acabado (no en los cortes)
 
 

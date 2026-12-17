@@ -1,5 +1,5 @@
 {
-"generado": "2026-12-17T01:46:59",
+"generado": "2026-12-17T01:54:30",
 "limite_MPa": 215.0,
 "J": {
 "masa_kg": 2.187,
@@ -7,11 +7,11 @@
 },
 "estado": {
 "en_marcha": true,
-"iteracion": 1,
+"iteracion": 2,
 "iteraciones": 300,
 "inicio": "2026-12-17_0125",
-"fase": "ESO: calculando con MAPDL",
-"actualizado": "2026-12-17T01:40:11",
+"fase": "calculando con MAPDL",
+"actualizado": "2026-12-17T01:49:17",
 "masa_kg": 2.031258117213315,
 "metrica_MPa": 193.49552345116078,
 "ultima_decision": "DESCARTADA (supera 215 MPa) (ESO)"
@@ -44,9 +44,9 @@
 ]
 },
 "resumen": {
-"vueltas": 91,
+"vueltas": 92,
 "aceptadas": 47,
-"descartadas": 17,
+"descartadas": 18,
 "ejecuciones": 21
 },
 "aceptados": [
@@ -1185,29 +1185,6 @@
 }
 ],
 "vueltas": [
-{
-"ejecucion": "2026-12-15_0307",
-"iteracion": 1,
-"decision": "ACEPTADA",
-"masa_kg": 2.133202062435277,
-"metrica_MPa": 170.8043840756841,
-"max_xyz": [
--13.03,
--92.66,
-31.21
-],
-"analisis": "En la zona de baja tensión en (61, -53, 12), existe un material de 13 mm de espesor. Esta zona no está sometida a tensiones elevadas, por lo que es un buen candidato para aligerar la pieza quitando material. Además, se puede aprovechar el margen de seguridad de 36 MPa para hacer cambios significativos sin comprometer la integridad estructural de la pieza. La estrategia será restar material en esta zona, ya que se encuentra lejos del camino de la carga y no afectará a las zonas de alta tensión.",
-"historial": "it 1: ACEPTADA: masa -2.5 g. Porque de la IA: restar en centro (61; -53; 12) vm medio 0 MPa, max 5 MPa | porque: Esta zona tiene baja tensión y está lejos del camino de la carga, por lo que es adecuado para aligerar la pieza sin afectar su integridad estructural. | espera -13 g y tension baja. PREDICCION frente a RESULTADO: masa: predijiste -13 g y el cambio real es -3 g; el material que quitas trabajaba a 1 MPa de media (maximo 5 MPa, 146 nodos); tension: esperabas 'baja' y ha ido asi ('baja': 178.9 -> 170.8 MPa, maximo en [-13.03, -92.66, 31.21]) Cambios quitados antes de calcular: ajuste automatico: el corte dejaba un trozo suelto de 0.0 g, que se quita tambien | ajuste automatico: queda una lamina de 0.1 mm cerca de [58.4, -49.9, 6.5]; no trabaja, asi que se quita entera (2 zona(s)) | ajuste automatico: queda una lamina de 0.1 mm cerca de [57.8, -55.6, 6.1]; no trabaja, asi .",
-"automatico": "",
-"cambios": [
-{
-"tipo": "restar",
-"formas": 1,
-"porque": "Esta zona tiene baja tensión y está lejos del camino de la carga, por lo que es adecuado para aligerar la pieza sin afectar su integridad estructural.",
-"zona": "centro (61; -53; 12) vm medio 0 MPa, max 5 MPa"
-}
-]
-},
 {
 "ejecucion": "2026-12-15_0307",
 "iteracion": 2,
@@ -2733,6 +2710,29 @@
 "zona": "placa de 7 mm con normal X en (28; -59; 12)"
 }
 ]
+},
+{
+"ejecucion": "2026-12-17_0125",
+"iteracion": 2,
+"decision": "DESCARTADA (supera 215 MPa)",
+"masa_kg": 2.0302276594136237,
+"metrica_MPa": 246.25002627253963,
+"max_xyz": [
+57.31,
+-24.65,
+13.18
+],
+"analisis": "En la zona de baja tensión en (55; -90; 24), se observa que el material tiene un espesor de 3 mm y está ubicado en una placa con normal X. Esta zona es candidata para aligerar, ya que no está sometida a altas tensiones. También se identifican otras zonas con baja tensión, como (24; 14; 5), (23; 14; 6), (11; 12; 14), (54; -49; 2) y (11; 8; 19), que pueden ser aligeradas sin comprometer la integridad estructural. La estrategia es eliminar material en estas zonas para reducir la masa total, siempre garantizando que el esfuerzo no exceda los 215 MPa.",
+"historial": "it 2: DESCARTADA (supera 215 MPa): masa -1.0 g. Porque de la IA: restar en centro (55; -90; 24) vm medio 0 MPa, max 1 MPa; material X 54..57 (3 mm), Y -92..-88 (5 mm), Z 21..27 (6 mm); es una placa de 3 mm de espeso | porque: Esta zona tiene baja tensión y está ubicada en una placa delgada que no está sometida a altas cargas. Al eliminar material aquí, se reduce la masa sin comprometer la integridad estructural. | espera -0.3 g y tension baja. PREDICCION frente a RESULTADO: masa: predijiste -0 g y el cambio real es -1 g; el material que quitas trabajaba a 0 MPa de media (maximo 4 MPa, 77 nodos); tension: esperabas 'baja' y NO ha ido asi ('sube': 193.5 -> 246.3 MPa, maximo en [57.31, -24.65, 13.18]) Cambios quitados antes de calcular: ajuste automatico: el corte dejaba un trozo suelto de 0.0 g, que se quita tambien | ajuste automatico: queda una lamina de 0.1 mm cerca de [53.7, -87.9, 24.",
+"automatico": "",
+"cambios": [
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "Esta zona tiene baja tensión y está ubicada en una placa delgada que no está sometida a altas cargas. Al eliminar material aquí, se reduce la masa sin comprometer la integridad estructural.",
+"zona": "centro (55; -90; 24) vm medio 0 MPa, max 1 MPa; material X 54..57 (3 mm), Y -92..-88 (5 mm), Z 21..27 (6 mm); es una pla"
+}
+]
 }
 ],
 "lecciones": [
@@ -2741,10 +2741,10 @@
 "Restar cilindro en (-19, -157, 2) radio 5 altura 10 reduce masa -4.7 g y baja tensión a 172.4 MPa en [24.0, -137.45, 19.69] (vm medio 186.5 MPa)",
 "Evitar restar material en zonas cercanas a puntos de alta tensión, como en [-13.83, -92.67, 30.91] donde la tensión subió a 180.6 MPa al quitar material que trabajaba a 19 MPa",
 "Restar extrusión desde (-15, -121, 26) hacia (0, 1, 0) prof 5 perfil de 3 puntos de 10x10 mm reduce masa -0.6 g y mantiene tensión baja (vm medio 26 MPa)",
-"Restar extrusion desde (54, -90, 24) hacia (1, 0, 0) prof 2.8 perfil de 3 puntos de 3x3 mm + envolvente perfil de 48 puntos de 3x3 mm + envolvente perfil de 54 puntos de 4x3 mm sube tensión a 215.4 MPa en [54.38, -87.02, 3.47] (vm medio 0 M",
-"Restar extrusion desde (-15, -141, 17) hacia (0, 1, 0) prof 10 perfil de 3 puntos de 10x10 mm sube tensión a 236.8 MPa en [52.0, -27.77, 6.0] (vm medio 15 MPa)",
-"Restar extrusion en (-15, 0, 7) hacia (1, 0, 0) prof 7 perfil 3x7x7 mm reduce masa -0.4 g pero sube tensión a 183.4 MPa en [-14.45, -56.34, 31.3] (vm medio 37 MPa)",
-"Restar extrusion desde (-4, 11, 12) hacia (0, 1, 0) prof 3 perfil 3x15x12 mm sube tensión a 236.1 MPa en [52.0, -27.77, 6.0] (vm medio 15 MPa)",
-"Restar extrusion desde (60, -55, 3) hacia (0, 0, 1) prof 1.5 perfil 3x15x12 mm sube tensión a 236.1 MPa en [52.0, -27.77, 6.0] (vm medio 15 MPa)"
+"Restar caja en (55, -90, 24) tamaño (3, 5, 6) + envolvente perfil de 106 puntos de 5x6 mm + envolvente perfil de 46 puntos de 5x8 mm sube tensión a 246.3 MPa en [57.31, -24.65, 13.18] (vm medio 0 MPa)",
+"Restar extrusión desde (54, -90, 24) hacia (1, 0, 0) prof 2.8 perfil de 3 puntos de 3x3 mm + envolvente perfil de 48 puntos de 3x3 mm + envolvente perfil de 54 puntos de 4x3 mm sube tensión a 215.4 MPa en [54.38, -87.02, 3.47] (vm medio 0 M",
+"Restar extrusión desde (-15, -141, 17) hacia (0, 1, 0) prof 10 perfil de 3 puntos de 10x10 mm sube tensión a 236.8 MPa en [52.0, -27.77, 6.0] (vm medio 15 MPa)",
+"Restar extrusión en (-15, 0, 7) hacia (1, 0, 0) prof 7 perfil 3x7x7 mm reduce masa -0.4 g pero sube tensión a 183.4 MPa en [-14.45, -56.34, 31.3] (vm medio 37 MPa)",
+"Restar extrusión desde (-4, 11, 12) hacia (0, 1, 0) prof 3 perfil 3x15x12 mm sube tensión a 236.1 MPa en [52.0, -27.77, 6.0] (vm medio 15 MPa)"
 ]
 }
