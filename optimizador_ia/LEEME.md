@@ -29,6 +29,13 @@ orientación, o desplaza caras planas. No hay un catálogo cerrado de modificaci
 | `runs\<fecha>\<nnn>\` | Por iteración: `ia*.json` (respuestas de la IA), `vision\` (vistas y descripción), `pieza.stl`, `metricas.json`, `vonmises.png`, `decision.json` |
 | `runs\<fecha>\mejor_pieza.stl`, `mejor_receta.json` | Mejor pieza aceptada y la lista de operaciones que llevan de la J a ella |
 | `validacion\` | Validación del evaluador con la J sin modificar y factores de calibración |
+| `cad_workbench.py`, `pieza_workbench.bat` | Pieza → CAD (`.scdocx`) que Workbench malla y calcula con las condiciones de la J; juez de cada paso (ver «Piezas para Workbench») |
+| `buscar_partida_wb.py` | Último paso de una receta que cumple en Workbench (bisección) → carpeta de partida `runs\<fecha>_wb` |
+| `cad_vivo\` | Estado CAD incremental (herramientas, puntos de control, proyectos de Workbench); fuera de git |
+| `cad_analitico.py` | Formas de la receta como sólidos CAD exactos (OpenCascade) |
+| `exportar_receta_sc.py` | Aplica la receta en SpaceClaim (sin ventana) sobre la J del informe |
+| `verificar_workbench.py` | Proyecto de Workbench por lotes con las condiciones de la J: malla, resuelve y saca la métrica |
+| `runs\<fecha>\mejor_pieza_workbench.scdocx`, `cad_workbench.json` | La mejor pieza en CAD, calculada en Workbench |
 
 ## Qué recibe Qwen en cada vuelta y qué tiene que contestar
 
@@ -356,6 +363,56 @@ Los webhooks están en `discord_webhooks.json` (secreto, fuera de git). Si falta
 
 El bot solo obedece en el canal del proyecto, y solo a tu usuario o a los mensajes del webhook de la app.
 Ejecuta una única optimización a la vez.
+
+## Piezas para Workbench (17/12/2026)
+
+El optimizador trabaja con mallas (STL), y esas mallas no se pueden meter en Workbench. Por eso **Workbench es el
+juez final de cada paso.** Cuando MAPDL acepta un cambio, la pieza se rehace en CAD real y Workbench la calcula con las
+condiciones de la J. Si Workbench da más de 215 MPa, o no puede mallar la pieza, el cambio se descarta y la IA recibe el
+porqué.
+
+Cada pieza aceptada queda así:
+- `runs\<fecha>\mejor_pieza_workbench.scdocx`: la pieza, que se abre y se calcula en Workbench;
+- `runs\<fecha>\cad_workbench.json`: el resultado de Workbench.
+
+Cada comprobación tarda de 5 a 15 min, porque el CAD es incremental: `cad_vivo\` guarda un punto de control cada 10
+operaciones. `--sin-workbench` la desactiva. Para una ejecución ya hecha, `pieza_workbench.bat [runs\<fecha>]`.
+
+**Por qué hace falta (17/12/2026).** La mejor pieza de la noche del 16 al 17 (1,97 kg, 189–200 MPa en MAPDL) da
+**322 MPa en Workbench**. Los picos están en aristas vivas entrantes que dejan algunos cortes y añadidos:
+- ahí Workbench refina la malla alrededor de las caras pequeñas y ve el pico;
+- la malla uniforme del optimizador da 117–177 MPa en los mismos puntos;
+- la geometría es la misma: se comprobó a 0,1 mm.
+
+Con 4,5 mm los picos siguen en el mismo sitio (282 MPa), así que son reales y no elementos defectuosos.
+`buscar_partida_wb.py` busca por bisección el último paso de una receta que cumple en Workbench y prepara una carpeta
+`runs\<fecha>_wb` para que el optimizador siga desde ahí.
+
+1. **Herramientas exactas** (`cad_analitico.py`):
+   - **Formas.** Cada operación de la receta se construye como sólido CAD: cilindros y conos de verdad, cajas con el mismo giro, prismas de caras planas y envolventes de caras planas.
+   - **Redondeo.** Las restas redondeadas usan la misma apertura con la «gota» que el optimizador: arcos en el perfil y punta a 45°. En las cajas no se reproduce la punta, así que quitan algo menos de material.
+   - **Envolventes.** Se inflan 0,1 mm para no dejar pieles de 0,04 mm, se quitan sus planos de menos de 0,5 mm² y se descartan las casi planas, que en el optimizador no quitaban nada.
+   - **Zonas protegidas.** Se restan de cada herramienta, también como sólidos exactos.
+   - **Comprobación.** El volumen de cada herramienta se compara con el de la malla; si no cuadra, se usa la facetada.
+2. **SpaceClaim** (sin ventana) aplica las operaciones en orden sobre la J del informe (`geometria\pieza_J_SYS9.scdocx`, copia de SYS-9).
+   - Si una resta falla, la repite con la herramienta movida 0,02–0,05 mm.
+   - Guarda la pieza cada 10 operaciones como punto de control.
+3. **Workbench** (sin ventana) importa el `.scdocx`, monta las condiciones de la J y malla con Tet10 de 4 mm.
+   - Las condiciones son: carga remota de 42 258 N, apoyos remotos en las arandelas, apoyo cilíndrico en los pernos y solo compresión en la base y las franjas.
+   - Resuelve y saca la métrica con la misma máscara de exclusión que el optimizador.
+4. **Autocorrección.** Las 130 restas encadenadas dejan a veces caras astilla, de centésimas, que Workbench no malla.
+   - Se buscan las caras que fallan y se culpa a la última herramienta que pasa por ellas.
+   - Esa herramienta se mueve unas centésimas y se repite desde el punto de control.
+   - Si nada funciona, se omite esa operación: la pieza queda con algo más de material, y lo que vale es su cálculo en Workbench.
+
+**Validación con la J:** Workbench por lotes da 201,1 MPa con 85 000 nodos, frente a 197,9 del informe con la malla G (+1,6 %).
+
+Cosas que no funcionan y por qué no se usan:
+- Las esferas de influencia de 3 mm, por script, refinan toda la pieza sea cual sea el radio: 145 000 nodos, por encima del límite Student. Por eso la malla va sin esferas.
+- El STEP que exporta SpaceClaim no se malla en Workbench: se usa el `.scdocx` nativo.
+- `.x_t` no tiene licencia en Student.
+- La reparación automática de SpaceClaim (`FixExtraEdges`, `FixSmallFaces`) se come las caras impresas de arandelas y franjas.
+- El mallado Patch Independent se cuelga con esta geometría.
 
 ## Uso
 

@@ -1,0 +1,32 @@
+{
+ "analisis": "La zona con el máximo de tensión von Mises se encuentra en [-15.82, -119.1, 26.86] con un valor de 204 MPa, lo cual está cerca del límite de 215 MPa. Esta zona está ubicada en una placa de 9 mm de espesor con normal X. Dado que esta zona está trabajando cerca del límite admisible, se debe ser cuidadoso al remover material. Sin embargo, hay otras zonas con menor tensión que podrían ser candidatas para aligerar el diseño sin comprometer la seguridad estructural.",
+ "operaciones": [
+  {
+   "tipo": "restar",
+   "formas": [
+    {
+     "forma": "cilindro",
+     "centro": [
+      -20,
+      -120,
+      27
+     ],
+     "eje": [
+      0,
+      0,
+      1
+     ],
+     "radio": 5,
+     "altura": 10
+    }
+   ],
+   "zona": "centro (-20; -116; 28) vm medio 6 MPa, max 204 MPa",
+   "porque": "Esta zona está trabajando cerca del límite de tensión admisible, y al ser una placa de 9 mm de espesor, es posible remover material sin comprometer la integridad estructural. Este cambio permitirá reducir la masa del diseño.",
+   "efecto_esperado": {
+    "masa_g": -4.0,
+    "tension": "igual",
+    "explicacion": "Se espera que la tensión no aumente significativamente al remover material en esta zona, ya que la tensión media es baja y la zona está cerca del límite admisible."
+   }
+  }
+ ]
+}

@@ -88,6 +88,13 @@ piece: add a gusset or a triangular extrusion in the inner corner where the rib 
 No "teeth" either: a cut that bites the edge of a plate or passes almost tangent to a face leaves a knife-like wedge
 (edge sharper than 40 degrees). That is rejected like a thin wall; the program tries to remove the tooth, otherwise
 move the cut clearly away from that edge or make it bigger so it swallows the whole edge.
+FINAL JUDGE = ANSYS WORKBENCH. Every change accepted by the calculation is rebuilt as a real CAD part and computed in
+Workbench with the same conditions; if Workbench gives more than 215 MPa the change is discarded. Workbench sees the
+peak at SHARP RE-ENTRANT (inner, concave) EDGES much more than our mesh does (e.g. 320 MPa where we see 175 MPa).
+Inner sharp edges appear with: blind pockets (floor meets wall), steps that cut only part of a plate thickness,
+added ribs/blocks without a gusset at their root, and two cuts that meet at an inner corner. So prefer cuts that go
+THROUGH the whole plate (their edges on the plate faces are outer edges, harmless), keep inner corners rounded (the
+rounded shapes, or a gusset in the corner of what you add), and keep cuts away from loaded inner corners.
 Ideas (combine them as you like; there is NO limit of operations per proposal: as many as needed):
 - Reinforce and lighten at the same time: "sumar" a rib, gusset or fillet where the stress is high and, in the SAME
   proposal, "restar" more material elsewhere that now works less. Count the net mass.
@@ -1235,6 +1242,27 @@ class Avisos:
 
 
 # ---------------------------------------------------------------- bucle
+def puerta_workbench(pasos, n, log, avisos):
+    """Juez final de un paso aceptado por MAPDL: la pieza en CAD (SpaceClaim, incremental en cad_vivo/) calculada en
+    Workbench con las condiciones de la J. Devuelve el resultado (cumple = metrica de Workbench <= 215 MPa), o None
+    si la comprobacion no se ha podido hacer (error del programa: no se bloquea el optimizador)."""
+    try:
+        import cad_workbench as cw
+        guardar_estado(fase=f"comprobacion en Workbench (it {n})")
+        log(f"  comprobacion en Workbench de la pieza de la it {n} (CAD incremental + malla + calculo, unos 5-15 min)")
+        r = cw.comprobar(pasos, os.path.join(AQUI, "cad_vivo"), os.path.join(AQUI, "cad_vivo", "cad_workbench.log"))
+        if r.get("ok"):
+            log(f"  Workbench: {r['metrica_MPa']:.1f} MPa en {r['max_xyz']}, {r['masa_kg']:.4f} kg -> "
+                f"{'cumple' if r['cumple'] else 'NO cumple'}")
+        else:
+            log("  Workbench no ha podido mallar la pieza en CAD ni moviendo las herramientas: no vale")
+        return r
+    except Exception:
+        log("  ERROR en la comprobacion en Workbench (no se tiene en cuenta):\n" + traceback.format_exc())
+        avisos.alerta("Error en la comprobacion en Workbench (el optimizador sigue)", traceback.format_exc()[-1200:])
+        return None
+
+
 def main():
     if os.name == "nt":
         os.system("")                 # activa los colores ANSI en la consola de Windows
@@ -1265,6 +1293,8 @@ def main():
                     help="sin la ampliacion automatica de los recortes aceptados")
     ap.add_argument("--desde-J", dest="desde_J", action="store_true",
                     help="empezar de la pieza J en vez de continuar desde la mejor pieza de la ejecucion anterior")
+    ap.add_argument("--sin-workbench", dest="cad", action="store_false",
+                    help="no comprobar en Workbench (CAD + calculo) cada paso aceptado")
     a = ap.parse_args()
     global MODELO, CTX
     if a.modelo:
@@ -1691,8 +1721,17 @@ def main():
                     baja_tension = dt_mpa < -RUIDO_MPA and dm_g <= min(G_POR_MPA * -dt_mpa, MAX_MASA_POR_TENSION_G)
                     acepta = m["metrica_MPa"] <= ev.LIMITE and (baja_masa or baja_tension)
                     dm = m["masa_cad_kg"] - m0["masa_cad_kg"]
+                    r_wb, no_wb = None, ""
+                    if acepta and a.cad:
+                        r_wb = puerta_workbench(receta + [dict(ejecucion=fecha, iteracion=n, operaciones=prop["operaciones"],
+                                                               masa_kg=m["masa_cad_kg"], metrica_MPa=m["metrica_MPa"])], n, log, avisos)
+                        if r_wb is not None and not r_wb.get("cumple"):
+                            acepta = False
+                            no_wb = (f" (Workbench, que es la referencia, da {r_wb['metrica_MPa']:.0f} MPa en {r_wb['max_xyz']}: "
+                                     "suele ser una arista viva entrante que deja el cambio)" if r_wb.get("ok") else
+                                     " (la pieza no se puede mallar en Workbench: el cambio deja caras o aristas diminutas)")
                     decision = ("ACEPTADA" if acepta else "DESCARTADA") + (
-                        (" (baja la tension)" if not baja_masa else "") if acepta else
+                        (" (baja la tension)" if not baja_masa else "") if acepta else no_wb or
                         (" (supera 215 MPa)" if m["metrica_MPa"] > ev.LIMITE else " (ni baja la masa ni baja la tension mas que el ruido)"))
                     log(f"  {decision}: {m['masa_cad_kg']:.4f} kg ({dm * 1000:+.1f} g), {m['metrica_MPa']:.1f} MPa")
                     dt = m["metrica_MPa"] - m0["metrica_MPa"]
@@ -1714,6 +1753,10 @@ def main():
                         eso["pausa"] = 0          # pieza nueva, campo de tensiones nuevo: ESO vuelve a mirar
                         shutil.copy(step, os.path.join(base, "mejor_pieza.stl"))
                         receta.append(dict(ejecucion=fecha, iteracion=n, operaciones=prop["operaciones"], masa_kg=m["masa_cad_kg"], metrica_MPa=m["metrica_MPa"]))
+                        if r_wb and r_wb.get("ok"):
+                            receta[-1]["workbench_MPa"] = r_wb["metrica_MPa"]
+                            shutil.copy(r_wb["scdocx"], os.path.join(base, "mejor_pieza_workbench.scdocx"))
+                            json.dump(dict(r_wb, iteracion=n), open(os.path.join(base, "cad_workbench.json"), "w"), indent=1)
                         json.dump(dict(partida="pieza J (Workbench SYS-9)", reglas=REGLAS_VERSION, condiciones=CONDICIONES_VERSION, pasos=receta), open(os.path.join(base, "mejor_receta.json"), "w", encoding="utf-8"),
                                   indent=1, ensure_ascii=False)
                         sin_mejora = 0
