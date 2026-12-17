@@ -1,5 +1,5 @@
 {
-"generado": "2026-12-17T04:27:32",
+"generado": "2026-12-17T04:52:43",
 "limite_MPa": 215.0,
 "J": {
 "masa_kg": 2.187,
@@ -7,45 +7,45 @@
 },
 "estado": {
 "en_marcha": true,
-"iteracion": 16,
+"iteracion": 17,
 "iteraciones": 300,
 "inicio": "2026-12-17_0155",
-"fase": "amplificacion: calculando con MAPDL",
-"actualizado": "2026-12-17T04:24:38",
+"fase": "calculando con MAPDL",
+"actualizado": "2026-12-17T04:48:56",
 "masa_kg": 2.021734373471479,
 "metrica_MPa": 192.80249764276934,
-"ultima_decision": "ACEPTADA"
+"ultima_decision": "DESCARTADA (supera 215 MPa) (amplificacion)"
 },
 "pieza": {
-"id": "2026-12-17_0155/015",
+"id": "2026-12-17_0155/017",
 "ejecucion": "2026-12-17_0155",
-"iteracion": 15,
-"masa_kg": 2.021734373471479,
-"metrica_MPa": 192.80249764276934,
+"iteracion": 17,
+"masa_kg": 2.019232604390531,
+"metrica_MPa": 202.01352889833402,
 "max_xyz": [
--14.09,
--56.22,
-31.0
+-14.45,
+-56.34,
+31.3
 ],
 "tiene_png": true,
-"nv": 15074,
-"nt": 30380,
+"nv": 15430,
+"nt": 31096,
 "caja": [
 [
--41.459999084472656,
+-41.4900016784668,
 -162.86000061035156,
--0.0
+-0.009999999776482582
 ],
 [
 67.30999755859375,
-16.75,
+16.780000686645508,
 64.80000305175781
 ]
 ]
 },
 "resumen": {
-"vueltas": 108,
-"aceptadas": 57,
+"vueltas": 109,
+"aceptadas": 58,
 "descartadas": 22,
 "ejecuciones": 22
 },
@@ -1538,25 +1538,32 @@
 "zona": "zona con vm medio 1 MPa"
 }
 ]
+},
+{
+"ejecucion": "2026-12-17_0155",
+"iteracion": 17,
+"decision": "ACEPTADA",
+"masa_kg": 2.019232604390531,
+"metrica_MPa": 202.01352889833402,
+"max_xyz": [
+-14.45,
+-56.34,
+31.3
+],
+"analisis": "El espesor de la placa en la zona de interés es de 8.8 mm. Para garantizar que el hueco sea imprimible y no deje un techo plano, se debe hacer un hueco vertical pasante con una altura mayor al espesor de la placa. Esto asegurará que el hueco atraviese completamente la placa y evite cualquier problema de impresión. La estrategia es crear un hueco vertical pasante con una altura de 15 mm, lo que garantizará que se cumplan los requisitos de impresión y se reduzca la masa sin comprometer la integridad estructural.",
+"historial": "it 17: ACEPTADA: masa -2.5 g. Porque de la IA: restar en zona con vm medio 92 MPa | porque: Esta zona tiene una tensión media baja y permite la eliminación de material sin comprometer la integridad estructural. Además, el hueco propuesto es vertical y atraviesa la placa, garantizando un techo a 45 grados o más. | espera -4.7 g y tension baja. PREDICCION frente a RESULTADO: masa: predijiste -5 g y el cambio real es -3 g; el material que quitas trabajaba a 15 MPa de media (maximo 40 MPa, 58 nodos); tension: esperabas 'baja' y NO ha ido asi ('sube poco': 192.8 -> 202.0 MPa, maximo en [-14.45, -56.34, 31.3]) Cambios quitados antes de calcular: ajuste automatico: la forma 1 se alarga 4.9 mm en la direccion [0.0, 0.0, 1.0] para abrir hacia arriba un techo plano (quedaban 4.9 mm de material encima) (barrido [[0.0, 0.0, 4.91]]) | ajuste automatico: la forma 1 se alarga 4.9 mm en la direccion [0.",
+"automatico": "",
+"cambios": [
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "Se crea un hueco vertical pasante con una altura mayor al espesor de la placa para garantizar que se cumplan los requisitos de impresión y se reduzca la masa sin comprometer la integridad estructural.",
+"zona": "alrededor de [-14.1, -56.2, 31.0] (vm medio 133 MPa, max 193 MPa)"
+}
+]
 }
 ],
 "vueltas": [
-{
-"ejecucion": "2026-12-16_1331",
-"iteracion": 12,
-"decision": "ACEPTADA",
-"masa_kg": 2.1114716338471258,
-"metrica_MPa": 186.5138591229206,
-"max_xyz": [
--14.53,
--92.69,
-30.6
-],
-"analisis": "",
-"historial": "it 12: ACEPTADA: masa -0.2 g. Porque de la IA: restar en zona con vm medio 34 MPa | porque: quitar material en zona con tension media no afecta la integridad estructural | espera -0.2 g y tension igual. PREDICCION frente a RESULTADO: masa: predijiste -0 g y el cambio real es -0 g; el material que quitas trabajaba a 34 MPa de media (maximo 79 MPa, 16 nodos); tension: esperabas 'igual' y NO ha ido asi ('sube': 174.1 -> 186.5 MPa, maximo en [-14.53, -92.69, 30.6])",
-"automatico": "",
-"cambios": []
-},
 {
 "ejecucion": "2026-12-16_1331",
 "iteracion": 13,
@@ -3203,9 +3210,33 @@
 "zona": "zona con vm medio 4 MPa"
 }
 ]
+},
+{
+"ejecucion": "2026-12-17_0155",
+"iteracion": 17,
+"decision": "ACEPTADA",
+"masa_kg": 2.019232604390531,
+"metrica_MPa": 202.01352889833402,
+"max_xyz": [
+-14.45,
+-56.34,
+31.3
+],
+"analisis": "El espesor de la placa en la zona de interés es de 8.8 mm. Para garantizar que el hueco sea imprimible y no deje un techo plano, se debe hacer un hueco vertical pasante con una altura mayor al espesor de la placa. Esto asegurará que el hueco atraviese completamente la placa y evite cualquier problema de impresión. La estrategia es crear un hueco vertical pasante con una altura de 15 mm, lo que garantizará que se cumplan los requisitos de impresión y se reduzca la masa sin comprometer la integridad estructural.",
+"historial": "it 17: ACEPTADA: masa -2.5 g. Porque de la IA: restar en zona con vm medio 92 MPa | porque: Esta zona tiene una tensión media baja y permite la eliminación de material sin comprometer la integridad estructural. Además, el hueco propuesto es vertical y atraviesa la placa, garantizando un techo a 45 grados o más. | espera -4.7 g y tension baja. PREDICCION frente a RESULTADO: masa: predijiste -5 g y el cambio real es -3 g; el material que quitas trabajaba a 15 MPa de media (maximo 40 MPa, 58 nodos); tension: esperabas 'baja' y NO ha ido asi ('sube poco': 192.8 -> 202.0 MPa, maximo en [-14.45, -56.34, 31.3]) Cambios quitados antes de calcular: ajuste automatico: la forma 1 se alarga 4.9 mm en la direccion [0.0, 0.0, 1.0] para abrir hacia arriba un techo plano (quedaban 4.9 mm de material encima) (barrido [[0.0, 0.0, 4.91]]) | ajuste automatico: la forma 1 se alarga 4.9 mm en la direccion [0.",
+"automatico": "",
+"cambios": [
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "Se crea un hueco vertical pasante con una altura mayor al espesor de la placa para garantizar que se cumplan los requisitos de impresión y se reduzca la masa sin comprometer la integridad estructural.",
+"zona": "alrededor de [-14.1, -56.2, 31.0] (vm medio 133 MPa, max 193 MPa)"
+}
+]
 }
 ],
 "lecciones": [
+"Restar cilindro en (50, -50, 2) radio 2.75 altura 10 reduce masa -2.5 g y sube tensión a 202.0 MPa en [-14.45, -56.34, 31.3] (vm medio 92 MPa)",
 "Restar caja en (62, -36, 3) tamaño (20, 20, 41) reduce masa -26.0 g y mantiene tensión en 184.7 MPa en zona con vm medio 18 MPa",
 "Restar cilindro en (-19, -157, 2) radio 5 altura 10 reduce masa -4.7 g y baja tensión a 172.4 MPa en [24.0, -137.45, 19.69] (vm medio 186.5 MPa)",
 "Sumar extrusión desde (-16, -119, 27) hacia (0, 0, 1) prof 10 perfil de 3 puntos de 5x5 mm reduce tensión en [-15.82, -119.1, 26.86] (vm medio 38 MPa, max 204 MPa) a 191.7 MPa",
@@ -3214,7 +3245,6 @@
 "Restar extrusión desde (-15, -121, 26) hacia (0, 1, 0) prof 5 perfil de 3 puntos de 10x10 mm reduce masa -0.6 g y mantiene tensión baja (vm medio 26 MPa)",
 "Sumar extrusión desde (-20, -46, 26) hacia (0, 0, 1) prof 10 perfil de 3 puntos de 5x5 mm reduce tensión en [-20.46, -45.68, 25.73] (vm medio 56 MPa, max 212 MPa) a 188.7 MPa",
 "Restar cilindro en (54, -94, 2) tamaño (20, 20, 20) reduce masa -5.2 g y sube tensión a 192.8 MPa en [-14.09, -56.22, 31.0] (vm medio 186.2 MPa)",
-"Quitar material en zonas con vm medio 18 MPa puede subir la tensión en otras zonas, como [-18.76, -46.65, 26.51] (188.2 → 192.6 MPa)",
-"Restar cajas muy pequeñas en zonas con vm medio 0 MPa o 1 MPa no es efectivo y puede ser rechazado por el sistema"
+"Quitar material en zonas con vm medio 18 MPa puede subir la tensión en otras zonas, como [-18.76, -46.65, 26.51] (188.2 → 192.6 MPa)"
 ]
 }

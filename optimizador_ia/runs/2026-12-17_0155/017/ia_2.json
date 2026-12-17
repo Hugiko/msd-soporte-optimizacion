@@ -1,0 +1,39 @@
+{
+ "analisis": "El espesor del material en la zona [-14.0, -56.0, 26.0] es de 8.2 mm en la dirección Z. Esto permite la creación de un hueco vertical pasante que atraviese completamente la placa, evitando la formación de láminas delgadas y cumpliendo con los requisitos de imprimibilidad. La estrategia es realizar un corte vertical pasante con una altura suficiente para atravesar todo el espesor del material.",
+ "operaciones": [
+  {
+   "tipo": "restar",
+   "formas": [
+    {
+     "altura": 35,
+     "centro": [
+      -14,
+      -56,
+      26
+     ],
+     "eje": [
+      0,
+      0,
+      1
+     ],
+     "forma": "cilindro",
+     "radio": 5,
+     "barrido": [
+      [
+       0.0,
+       0.0,
+       30.5
+      ]
+     ]
+    }
+   ],
+   "zona": "[-14.0, -56.0, 26.0] (vm medio 133 MPa)",
+   "porque": "El corte vertical pasante eliminará material en una zona con bajo esfuerzo, reduciendo la masa sin comprometer la estructura. El hueco atravesará completamente la placa, evitando láminas delgadas y cumpliendo con los requisitos de imprimibilidad.",
+   "efecto_esperado": {
+    "masa_g": -8.5,
+    "tension": "baja",
+    "explicacion": "Se espera una reducción en la masa y una disminución en el esfuerzo local debido a la eliminación de material en una zona de bajo esfuerzo."
+   }
+  }
+ ]
+}

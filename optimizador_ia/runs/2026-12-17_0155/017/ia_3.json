@@ -1,0 +1,32 @@
+{
+ "analisis": "En la zona cerca de [-14.0, -56.0, 26.0], la tensión media es de 92 MPa y la tensión máxima es de 193 MPa, lo cual está por debajo del límite de 215 MPa. Esto sugiere que es posible reducir la masa en esta zona sin comprometer la integridad estructural. Sin embargo, se debe tener cuidado con la geometría para garantizar que los huecos sean imprimibles (techo a 45 grados o más). Por lo tanto, se propone una operación que elimine material en una zona adyacente con un perfil adecuado para garantizar la impresibilidad.",
+ "operaciones": [
+  {
+   "tipo": "restar",
+   "formas": [
+    {
+     "forma": "cilindro",
+     "centro": [
+      50,
+      -50,
+      2
+     ],
+     "eje": [
+      0,
+      0,
+      1
+     ],
+     "radio": 5,
+     "altura": 10
+    }
+   ],
+   "zona": "zona con vm medio 92 MPa",
+   "porque": "Esta zona tiene una tensión media baja y permite la eliminación de material sin comprometer la integridad estructural. Además, el hueco propuesto es vertical y atraviesa la placa, garantizando un techo a 45 grados o más.",
+   "efecto_esperado": {
+    "masa_g": -4.7,
+    "tension": "baja",
+    "explicacion": "Se espera una reducción de masa de aproximadamente 4.7 g sin incrementar significativamente la tensión en la zona."
+   }
+  }
+ ]
+}
