@@ -1,5 +1,5 @@
 {
-"generado": "2026-12-17T07:22:20",
+"generado": "2026-12-17T07:42:51",
 "limite_MPa": 215.0,
 "J": {
 "masa_kg": 2.187,
@@ -7,45 +7,45 @@
 },
 "estado": {
 "en_marcha": true,
-"iteracion": 39,
+"iteracion": 41,
 "iteraciones": 300,
 "inicio": "2026-12-17_0155",
 "fase": "calculando con MAPDL",
-"actualizado": "2026-12-17T07:18:29",
-"masa_kg": 1.9994026432671061,
-"metrica_MPa": 203.7494906046479,
-"ultima_decision": "DESCARTADA (supera 215 MPa)"
-},
-"pieza": {
-"id": "2026-12-17_0155/039",
-"ejecucion": "2026-12-17_0155",
-"iteracion": 39,
+"actualizado": "2026-12-17T07:38:27",
 "masa_kg": 1.9954359344299186,
 "metrica_MPa": 200.08790718787492,
+"ultima_decision": "ACEPTADA"
+},
+"pieza": {
+"id": "2026-12-17_0155/041",
+"ejecucion": "2026-12-17_0155",
+"iteracion": 41,
+"masa_kg": 1.9952392637610488,
+"metrica_MPa": 185.78032142992674,
 "max_xyz": [
--14.45,
--56.34,
-31.3
+13.47,
+-70.64,
+36.99
 ],
 "tiene_png": true,
-"nv": 15643,
-"nt": 31526,
+"nv": 15339,
+"nt": 30918,
 "caja": [
 [
--41.4900016784668,
+-41.459999084472656,
 -162.86000061035156,
--0.009999999776482582
+-0.0
 ],
 [
 67.30999755859375,
-16.780000686645508,
+16.75,
 64.80000305175781
 ]
 ]
 },
 "resumen": {
-"vueltas": 131,
-"aceptadas": 67,
+"vueltas": 133,
+"aceptadas": 68,
 "descartadas": 33,
 "ejecuciones": 22
 },
@@ -1768,56 +1768,32 @@
 "zona": "[-15.0, -121.0, 26.0], espesor 17.2 mm"
 }
 ]
-}
-],
-"vueltas": [
-{
-"ejecucion": "2026-12-16_2256",
-"iteracion": 0,
-"decision": "BASE",
-"masa_kg": 2.0495852838484256,
-"metrica_MPa": 195.5741155641444,
-"max_xyz": [
--18.61,
--46.29,
-26.59
-],
-"analisis": "",
-"historial": "",
-"automatico": "",
-"cambios": []
 },
 {
-"ejecucion": "2026-12-16_2256",
-"iteracion": 1,
-"decision": "SIN CALCULO",
-"masa_kg": null,
-"metrica_MPa": null,
-"max_xyz": null,
-"analisis": "Optimizacion estructural evolutiva (ESO): se quitan las 3 celdas de 12 mm con menos tension del ultimo calculo (por debajo de 60 MPa en todos sus nodos) con huecos de forma pura que atraviesan la placa por su direccion mas fina. Margen antes del paso: 19 MPa. Ajustes: ajuste automatico: queda una lamina de 0.1 mm cerca de [-14.5, -28.1, 0.2]; no trabaja, asi que se quita entera (4 zona(s)) | ajuste automatico: queda una lamina de 0.1 mm cerca de [-14.5, -28.1, 17.2]; no trabaja, asi que se quita entera (2 zona(s)) | ajuste automatico: queda una lamina de 0.1 mm c",
-"historial": "",
-"automatico": "ESO",
+"ejecucion": "2026-12-17_0155",
+"iteracion": 41,
+"decision": "ACEPTADA",
+"masa_kg": 1.9952392637610488,
+"metrica_MPa": 185.78032142992674,
+"max_xyz": [
+13.47,
+-70.64,
+36.99
+],
+"analisis": "La zona con coordenadas [-14.45, -56.34, 31.3] tiene un espesor de 9.2 mm y una tensión de 200.1 MPa. Para cumplir con las restricciones de impresión 3D y asegurar que el hueco sea imprimible, se propone hacer un hueco vertical pasante con una altura mayor al espesor del material. Esto permitirá reducir la masa sin comprometer la integridad estructural ni violar las restricciones de impresión 3D.",
+"historial": "it 41: ACEPTADA: masa -0.2 g. Porque de la IA: restar en zona con vm medio 60 MPa | porque: esta zona tiene un espesor adecuado y no está en el camino principal de carga, por lo que se puede restar material sin afectar significativamente la tensión | espera -1.4 g y tension baja. PREDICCION frente a RESULTADO: masa: predijiste -1 g y el cambio real es -0 g; el material que quitas trabajaba a 82 MPa de media (maximo 108 MPa, 8 nodos); OJO: dices que la tension no sube, pero el material que quitas trabajaba a 82 MPa de media y 108 MPa de maximo (camino de la carga); tension: esperabas 'baja' y ha ido asi ('baja': 200.1 -> 185.8 MPa, maximo en [13.47, -70.64, 36.99])",
+"automatico": "",
 "cambios": [
 {
 "tipo": "restar",
 "formas": 1,
-"porque": "paso automatico ESO: la celda trabaja a 1 MPa de media y 16 MPa como maximo (limite 215); el material poco cargado apenas lleva carga y se puede quitar",
-"zona": "placa de 8 mm con normal Z en (-1; 10; 4)"
-},
-{
-"tipo": "restar",
-"formas": 1,
-"porque": "paso automatico ESO: la celda trabaja a 2 MPa de media y 19 MPa como maximo (limite 215); el material poco cargado apenas lleva carga y se puede quitar",
-"zona": "placa de 9 mm con normal Z en (36; 9; 4)"
-},
-{
-"tipo": "restar",
-"formas": 9,
-"porque": "paso automatico ESO: la celda trabaja a 2 MPa de media y 21 MPa como maximo (limite 215); el material poco cargado apenas lleva carga y se puede quitar",
-"zona": "placa de 29 mm con normal Z en (-12; -24; 14)"
+"porque": "La zona está sometida a una tensión menor que el límite permitido y tiene suficiente espesor para soportar la carga. Reducir masa aquí no compromete la integridad estructural.",
+"zona": "[-14.45, -56.34, 31.3], tensión 200.1 MPa, espesor 9.2 mm"
 }
 ]
-},
+}
+],
+"vueltas": [
 {
 "ejecucion": "2026-12-16_2329",
 "iteracion": 0,
@@ -3326,6 +3302,48 @@
 "zona": "[-15.0, -121.0, 26.0], espesor 17.2 mm"
 }
 ]
+},
+{
+"ejecucion": "2026-12-17_0155",
+"iteracion": 40,
+"decision": "FALLO DEL CALCULO",
+"masa_kg": null,
+"metrica_MPa": null,
+"max_xyz": null,
+"analisis": "El recorte anterior se acepto con 15 MPa de margen: se prueba el mismo con la seccion 1.3 veces mayor (busqueda en linea, intento 1).",
+"historial": "it 40 (amplificacion): fallo del calculo",
+"automatico": "amplificacion",
+"cambios": [
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "amplificacion automatica: el recorte anterior se acepto con margen; se prueba con la seccion 1.3 veces mayor. Antes: Esta zona tiene un espesor considerable y no está sometida a altas tensiones. Eliminar material aquí reducirá la masa sin comprometer la integridad estructural.",
+"zona": "[-15.0, -121.0, 26.0], espesor 17.2 mm"
+}
+]
+},
+{
+"ejecucion": "2026-12-17_0155",
+"iteracion": 41,
+"decision": "ACEPTADA",
+"masa_kg": 1.9952392637610488,
+"metrica_MPa": 185.78032142992674,
+"max_xyz": [
+13.47,
+-70.64,
+36.99
+],
+"analisis": "La zona con coordenadas [-14.45, -56.34, 31.3] tiene un espesor de 9.2 mm y una tensión de 200.1 MPa. Para cumplir con las restricciones de impresión 3D y asegurar que el hueco sea imprimible, se propone hacer un hueco vertical pasante con una altura mayor al espesor del material. Esto permitirá reducir la masa sin comprometer la integridad estructural ni violar las restricciones de impresión 3D.",
+"historial": "it 41: ACEPTADA: masa -0.2 g. Porque de la IA: restar en zona con vm medio 60 MPa | porque: esta zona tiene un espesor adecuado y no está en el camino principal de carga, por lo que se puede restar material sin afectar significativamente la tensión | espera -1.4 g y tension baja. PREDICCION frente a RESULTADO: masa: predijiste -1 g y el cambio real es -0 g; el material que quitas trabajaba a 82 MPa de media (maximo 108 MPa, 8 nodos); OJO: dices que la tension no sube, pero el material que quitas trabajaba a 82 MPa de media y 108 MPa de maximo (camino de la carga); tension: esperabas 'baja' y ha ido asi ('baja': 200.1 -> 185.8 MPa, maximo en [13.47, -70.64, 36.99])",
+"automatico": "",
+"cambios": [
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "La zona está sometida a una tensión menor que el límite permitido y tiene suficiente espesor para soportar la carga. Reducir masa aquí no compromete la integridad estructural.",
+"zona": "[-14.45, -56.34, 31.3], tensión 200.1 MPa, espesor 9.2 mm"
+}
+]
 }
 ],
 "lecciones": [
@@ -3338,6 +3356,6 @@
 "Restar extrusión desde (-15, -121, 26) hacia (0, 1, 0) prof 5 perfil de 10x10 mm reduce masa -0.6 g y mantiene tensión baja (vm medio 26 MPa)",
 "No restar cilindro en (-14, -56, 31) radio 1.92 altura 10: la tensión subió a 375.5 MPa (máximo en [-15.73, -54.92, 28.35]) y no se cumplió el límite de 215 MPa",
 "Sumar extrusión desde (-16, -119, 27) hacia (0, 0, 1) prof 10 perfil de 3 puntos de 5x5 mm reduce tensión en [-15.82, -119.1, 26.86] (vm medio 38 MPa, max 204 MPa) a 191.7 MPa",
-"Restar caja en (57, -92, 25) tamaño (3, 5, 5) no reduce masa (esperado -2 g, real +16 g) y no afecta significativamente la tensión (vm medio 0 MPa)"
+"Restar cilindro en (-15, -100, 30) radio 5 altura 10 reduce masa -0.2 g (esperado -1.4 g) y no cambia significativamente la tensión (vm medio 60 MPa, max 108 MPa)"
 ]
 }
