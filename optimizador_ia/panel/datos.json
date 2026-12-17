@@ -1,5 +1,5 @@
 {
-"generado": "2026-12-17T18:49:23",
+"generado": "2026-12-17T18:55:36",
 "limite_MPa": 215.0,
 "J": {
 "masa_kg": 2.187,
@@ -7,14 +7,14 @@
 },
 "estado": {
 "en_marcha": true,
-"iteracion": 16,
+"iteracion": 17,
 "iteraciones": 300,
 "inicio": "2026-12-17_1639",
 "fase": "calculando con MAPDL",
-"actualizado": "2026-12-17T18:44:52",
+"actualizado": "2026-12-17T18:52:03",
 "masa_kg": 1.985376990725896,
 "metrica_MPa": 201.41970090173194,
-"ultima_decision": "DESCARTADA (supera 215 MPa) (ESO)"
+"ultima_decision": "DESCARTADA (supera 215 MPa)"
 },
 "pieza": {
 "id": "2026-12-17_1639/008",
@@ -44,9 +44,9 @@
 ]
 },
 "resumen": {
-"vueltas": 164,
+"vueltas": 165,
 "aceptadas": 78,
-"descartadas": 50,
+"descartadas": 51,
 "ejecuciones": 24
 },
 "aceptados": [
@@ -2062,35 +2062,6 @@
 "vueltas": [
 {
 "ejecucion": "2026-12-17_0155",
-"iteracion": 13,
-"decision": "ACEPTADA (baja la tension)",
-"masa_kg": 2.0428846818884825,
-"metrica_MPa": 188.654922598179,
-"max_xyz": [
--14.19,
--55.8,
-29.99
-],
-"analisis": "La zona con el máximo de tensión está en [-20.46, -45.68, 25.73], donde la tensión actual es de 212.3 MPa, muy cerca del límite de 215 MPa. Para reducir la tensión en esta zona, se puede reforzar con una extrusión triangular que distribuya mejor la carga. Además, se puede remover material en una zona de baja tensión para reducir la masa total. La estrategia es reforzar la zona crítica y aligerar una zona no crítica en la misma propuesta.",
-"historial": "it 13: ACEPTADA (baja la tension): masa +3.4 g. Porque de la IA: sumar en [-20.46, -45.68, 25.73], vm medio 56 MPa, max 212 MPa | porque: Reforzar esta zona con una extrusión triangular que distribuya mejor la carga y reduzca la tensión local. | espera 4.3 g y tension baja || restar en [55, -91, 24], vm medio 0 MPa, max 0 MPa | porque: Remover material en una zona de baja tensión para reducir la masa total sin afectar la integridad estructural. | espera -2.5 g y tension igual. PREDICCION frente a RESULTADO: masa: predijiste +2 g y el cambio real es +3 g; el material que quitas trabajaba a 0 MPa de media (maximo 4 MPa, 56 nodos); tension: esperabas 'baja, igual' y ha ido asi ('baja': 212.3 -> 188.7 MPa, maximo en [-14.19, -55.8, 29.99]) Cambios quitados antes de calcular: ajuste automatico: la forma 1 se alarga 2.8 mm en la direccion [-0.71, -0.71, 0.0] para eliminar una lamina de 0.8 mm ",
-"automatico": "",
-"cambios": [
-{
-"tipo": "sumar",
-"formas": 1,
-"porque": "Reforzar esta zona con una extrusión triangular que distribuya mejor la carga y reduzca la tensión local.",
-"zona": "[-20.46, -45.68, 25.73], vm medio 56 MPa, max 212 MPa"
-},
-{
-"tipo": "restar",
-"formas": 1,
-"porque": "Remover material en una zona de baja tensión para reducir la masa total sin afectar la integridad estructural.",
-"zona": "[55, -91, 24], vm medio 0 MPa, max 0 MPa"
-}
-]
-},
-{
-"ejecucion": "2026-12-17_0155",
 "iteracion": 14,
 "decision": "ACEPTADA",
 "masa_kg": 2.026945261828872,
@@ -3533,6 +3504,29 @@
 "zona": "zona con vm medio 60 MPa"
 }
 ]
+},
+{
+"ejecucion": "2026-12-17_1639",
+"iteracion": 17,
+"decision": "DESCARTADA (supera 215 MPa)",
+"masa_kg": 1.9861213386160081,
+"metrica_MPa": 271.54051809448185,
+"max_xyz": [
+-18.81,
+-46.79,
+26.49
+],
+"analisis": "Se identificó una zona cerca de [-18.53, -46.11, 26.63] con un estrés medio de 73 MPa y un máximo de 201 MPa. Dado que esta zona está trabajando a un nivel de estrés moderado, se puede reforzar con una extrusión triangular para distribuir mejor las cargas y reducir la concentración de estrés. Este cambio aumentará ligeramente la masa, pero permitirá una reducción en el estrés máximo en la zona, lo cual es beneficioso para el diseño.",
+"historial": "it 17: DESCARTADA (supera 215 MPa): masa +0.7 g. Porque de la IA: sumar en cerca de [-18.53, -46.11, 26.63] | porque: Esta zona tiene un estrés medio de 73 MPa y un máximo de 201 MPa, lo cual indica que se puede reforzar para mejorar la distribución de las cargas y reducir el estrés local. | espera 0.7 g y tension baja. PREDICCION frente a RESULTADO: masa: predijiste +1 g y el cambio real es +1 g; tension: esperabas 'baja' y NO ha ido asi ('sube': 201.4 -> 271.5 MPa, maximo en [-18.81, -46.79, 26.49])",
+"automatico": "",
+"cambios": [
+{
+"tipo": "sumar",
+"formas": 1,
+"porque": "Esta zona tiene un estrés medio de 73 MPa y un máximo de 201 MPa, lo cual indica que se puede reforzar para mejorar la distribución de las cargas y reducir el estrés local.",
+"zona": "cerca de [-18.53, -46.11, 26.63]"
+}
+]
 }
 ],
 "lecciones": [
@@ -3545,6 +3539,6 @@
 "Restar cilindro en (-15, -100, 30) radio 5 altura 10 reduce masa -1.4 g y baja tensión en [-14.09, -56.22, 31.0] de 202.0 MPa a 193.2 MPa (vm medio 60 MPa)",
 "Restar extrusión desde (-15, -121, 26) hacia (0, 1, 0) prof 5 perfil de 10x10 mm reduce masa -0.6 g y mantiene tensión baja (vm medio 26 MPa)",
 "Sumar extrusión desde (-16, -119, 27) hacia (0, 0, 1) prof 10 perfil de 3 puntos de 5x5 mm reduce tensión en [-15.82, -119.1, 26.86] (vm medio 38 MPa, max 204 MPa) a 191.7 MPa",
-"No restar caja en (-14, -56, 26) tamaño (2, 2, 10): la tensión subió a 315.8 MPa en [-14.84, -55.29, 29.06] y superó el límite de 215 MPa"
+"No sumar extrusión en [-18.53, -46.11, 26.63] ya que eleva tensión de 201.4 MPa a 271.5 MPa, superando el límite de 215 MPa"
 ]
 }
