@@ -1,5 +1,5 @@
 {
-"generado": "2026-12-17T18:28:36",
+"generado": "2026-12-17T18:33:39",
 "limite_MPa": 215.0,
 "J": {
 "masa_kg": 2.187,
@@ -7,14 +7,14 @@
 },
 "estado": {
 "en_marcha": true,
-"iteracion": 13,
+"iteracion": 14,
 "iteraciones": 300,
 "inicio": "2026-12-17_1639",
 "fase": "calculando con MAPDL",
-"actualizado": "2026-12-17T18:24:46",
+"actualizado": "2026-12-17T18:30:08",
 "masa_kg": 1.985376990725896,
 "metrica_MPa": 201.41970090173194,
-"ultima_decision": "DESCARTADA (supera 215 MPa) (ESO)"
+"ultima_decision": "DESCARTADA (supera 215 MPa)"
 },
 "pieza": {
 "id": "2026-12-17_1639/008",
@@ -44,9 +44,9 @@
 ]
 },
 "resumen": {
-"vueltas": 161,
+"vueltas": 162,
 "aceptadas": 78,
-"descartadas": 47,
+"descartadas": 48,
 "ejecuciones": 24
 },
 "aceptados": [
@@ -2062,29 +2062,6 @@
 "vueltas": [
 {
 "ejecucion": "2026-12-17_0155",
-"iteracion": 10,
-"decision": "ACEPTADA",
-"masa_kg": 2.0394605683369904,
-"metrica_MPa": 212.31574542134376,
-"max_xyz": [
--20.46,
--45.68,
-25.73
-],
-"analisis": "En la zona de [-18.6, -46.4, 26.6], la geometría presenta una estructura con múltiples segmentos de material en diferentes direcciones. La zona tiene un espesor considerable (13 mm en Z) y una extensión en X (35.9 mm) y Y (14.8 mm). La tensión en esta zona es alta, por lo que se debe considerar una estrategia que refuerce la estructura sin aumentar demasiado la masa. La reducción de masa en zonas con tensión baja puede ser una opción viable, siempre que no afecte significativamente la tensión en esta zona.",
-"historial": "it 10: ACEPTADA: masa -1.2 g. Porque de la IA: restar en [-18.6, -46.4, 26.6] (vm medio 186.5 MPa, max 204 MPa) | porque: La zona tiene un espesor considerable y una tensión alta. Al reducir masa en esta zona, se puede mejorar la eficiencia estructural sin comprometer la integridad del diseño. | espera -0.3 g y tension sube poco. PREDICCION frente a RESULTADO: masa: predijiste -0 g y el cambio real es -1 g; el material que quitas trabajaba a 71 MPa de media (maximo 200 MPa, 38 nodos); tension: esperabas 'sube poco' y ha ido asi ('sube': 200.1 -> 212.3 MPa, maximo en [-20.46, -45.68, 25.73]) Cambios quitados antes de calcular: ajuste automatico: la forma 1 se alarga 17.3 mm en la direccion [0.0, 0.0, 1.0] para abrir hacia arriba un techo plano (quedaban 17.3 mm de material encima) (barrido [[0.0, 0.0, 17.34]]) | ajuste automatico: queda una lamina de 0.0 mm cerca de [-19.1, -46.4, 26.3]; ",
-"automatico": "",
-"cambios": [
-{
-"tipo": "restar",
-"formas": 1,
-"porque": "La zona tiene un espesor considerable y una tensión alta. Al reducir masa en esta zona, se puede mejorar la eficiencia estructural sin comprometer la integridad del diseño.",
-"zona": "[-18.6, -46.4, 26.6] (vm medio 186.5 MPa, max 204 MPa)"
-}
-]
-},
-{
-"ejecucion": "2026-12-17_0155",
 "iteracion": 11,
 "decision": "SIN CALCULO",
 "masa_kg": null,
@@ -3519,6 +3496,29 @@
 "zona": "[-18.53, -46.11, 26.63], tensión media 80 MPa, máximo 201 MPa"
 }
 ]
+},
+{
+"ejecucion": "2026-12-17_1639",
+"iteracion": 14,
+"decision": "DESCARTADA (supera 215 MPa)",
+"masa_kg": 1.9852285183497649,
+"metrica_MPa": 258.52580401269256,
+"max_xyz": [
+-18.36,
+-45.84,
+24.13
+],
+"analisis": "En la zona mencionada, se observa una tensión media de 12 MPa y una tensión máxima de 201 MPa, lo que indica que esta zona está sometida a esfuerzos significativos. Una estrategia viable para reducir la masa sin afectar la integridad estructural es eliminar material en esta zona, siempre que se respeten las restricciones de diseño y se evite la creación de tensiones excesivas.",
+"historial": "it 14: DESCARTADA (supera 215 MPa): masa -0.1 g. Porque de la IA: restar en placa de 13 mm con normal X en (-12; -37; 25) | porque: Esta zona tiene una tensión media de 12 MPa y una tensión máxima de 201 MPa, lo que indica que está sometida a esfuerzos significativos. Al quitar material aquí, se puede reducir la masa sin afectar la integridad estruct | espera -0.1 g y tension igual. PREDICCION frente a RESULTADO: masa: predijiste -0 g y el cambio real es -0 g; el material que quitas trabajaba a 139 MPa de media (maximo 201 MPa, 5 nodos); OJO: dices que la tension no sube, pero el material que quitas trabajaba a 139 MPa de media y 201 MPa de maximo (camino de la carga); tension: esperabas 'igual' y NO ha ido asi ('sube': 201.4 -> 258.5 MPa, maximo en [-18.36, -45.84, 24.13])",
+"automatico": "",
+"cambios": [
+{
+"tipo": "restar",
+"formas": 1,
+"porque": "Esta zona tiene una tensión media de 12 MPa y una tensión máxima de 201 MPa, lo que indica que está sometida a esfuerzos significativos. Al quitar material aquí, se puede reducir la masa sin afectar la integridad estructural.",
+"zona": "placa de 13 mm con normal X en (-12; -37; 25)"
+}
+]
 }
 ],
 "lecciones": [
@@ -3531,6 +3531,6 @@
 "Restar cilindro en (-15, -100, 30) radio 5 altura 10 reduce masa -1.4 g y baja tensión en [-14.09, -56.22, 31.0] de 202.0 MPa a 193.2 MPa (vm medio 60 MPa)",
 "Restar extrusión desde (-15, -121, 26) hacia (0, 1, 0) prof 5 perfil de 10x10 mm reduce masa -0.6 g y mantiene tensión baja (vm medio 26 MPa)",
 "Sumar extrusión desde (-16, -119, 27) hacia (0, 0, 1) prof 10 perfil de 3 puntos de 5x5 mm reduce tensión en [-15.82, -119.1, 26.86] (vm medio 38 MPa, max 204 MPa) a 191.7 MPa",
-"No sumar extrusión desde (-19, -46, 27) hacia (0, 1, 0) prof 5 perfil de 3 puntos de 5x5 mm: la tensión subió a 558.7 MPa en [-18.53, -46.11, 26.63] y no se cumplió el límite de 215 MPa"
+"No restar caja en (-19, -46, 27) tamaño (5, 5, 5): la tensión subió a 258.5 MPa en [-18.36, -45.84, 24.13] y superó el límite de 215 MPa"
 ]
 }
