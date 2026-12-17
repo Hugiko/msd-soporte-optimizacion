@@ -110,6 +110,7 @@ SESGO = 0.3          # mm: las superficies lisas no se tocan (error de la discre
 RAMPA = 1.5          # mm: transicion suave entre la zona redondeada y la que no se toca
 BANDA = 3.5          # mm: banda alrededor de la superficie donde se calcula la distancia exacta
 MAX_VOX = 24e6       # voxeles como mucho por caja (si no, se engorda el voxel)
+FORZAR = False        # pruebas: reconstruir la caja aunque no cambie nada
 
 
 def _distancia(M, pd, G, n, h):
@@ -256,7 +257,7 @@ def suavizar(M, base, ref=None, r_abrir=R_ABRIR, r_cerrar=R_CERRAR, h=H, log=Non
                     wp = wp * np.clip(np.minimum(g - bbp[kk], bbp[kk + 3] - g) / RAMPA, 0, 1)
                 f = f + wp * (np.minimum(d, fC + SESGO) - d)
         cambio = np.abs(f - d)
-        if cambio.max() < 0.05:
+        if cambio.max() < 0.05 and not FORZAR:
             continue
         # superficie de nivel 0 (capa exterior forzada a aire para que salga cerrada)
         f[0, :, :] = f[-1, :, :] = f[:, 0, :] = f[:, -1, :] = f[:, :, 0] = f[:, :, -1] = 1.0
@@ -276,12 +277,13 @@ def suavizar(M, base, ref=None, r_abrir=R_ABRIR, r_cerrar=R_CERRAR, h=H, log=Non
         B = mf.Manifold.cube(tuple(hi - lo - 4 * hh), False).translate(tuple(lo + 2 * hh))
         antes = R.volume()
         dentro_caja = (R ^ B).volume()
+        R0 = R
         R = (R - B) + (V ^ B)
         dv = R.volume() - antes
+        quitado += (R0 - R).volume()
+        anadido += (R - R0).volume()
         if log:
             log(f"    caja {np.round(lo,1)}..{np.round(hi,1)} h={hh:.2f}: dentro {dentro_caja:.0f} mm3, V {V.volume():.0f}, V^B {(V ^ B).volume():.0f}, cambio {dv:+.1f} mm3")
-        quitado += float(((d < 0) & (f > 0)).sum()) * hh ** 3
-        anadido += float(((d > 0) & (f < 0)).sum()) * hh ** 3
     if go.n_superficies(R) > 1:
         partes = sorted(R.decompose(), key=lambda q: -q.volume())
         R = partes[0]
