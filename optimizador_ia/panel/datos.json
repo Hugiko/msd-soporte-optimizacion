@@ -1,5 +1,5 @@
 {
-"generado": "2026-12-17T05:48:46",
+"generado": "2026-12-17T05:54:06",
 "limite_MPa": 215.0,
 "J": {
 "masa_kg": 2.187,
@@ -7,14 +7,14 @@
 },
 "estado": {
 "en_marcha": true,
-"iteracion": 23,
+"iteracion": 24,
 "iteraciones": 300,
 "inicio": "2026-12-17_0155",
 "fase": "calculando con MAPDL",
-"actualizado": "2026-12-17T05:44:25",
+"actualizado": "2026-12-17T05:50:10",
 "masa_kg": 2.0160344479772907,
 "metrica_MPa": 193.76700709066654,
-"ultima_decision": "DESCARTADA (supera 215 MPa) (ESO)"
+"ultima_decision": "DESCARTADA (supera 215 MPa)"
 },
 "pieza": {
 "id": "2026-12-17_0155/021",
@@ -44,9 +44,9 @@
 ]
 },
 "resumen": {
-"vueltas": 115,
+"vueltas": 116,
 "aceptadas": 61,
-"descartadas": 25,
+"descartadas": 26,
 "ejecuciones": 22
 },
 "aceptados": [
@@ -1633,37 +1633,6 @@
 }
 ],
 "vueltas": [
-{
-"ejecucion": "2026-12-16_2046",
-"iteracion": 1,
-"decision": "FALLO DEL CALCULO",
-"masa_kg": null,
-"metrica_MPa": null,
-"max_xyz": null,
-"analisis": "Optimizacion estructural evolutiva (ESO): se quitan las 3 celdas de 12 mm con menos tension del ultimo calculo (por debajo de 60 MPa en todos sus nodos) con huecos de forma pura que atraviesan la placa por su direccion mas fina. Margen antes del paso: 30 MPa. Ajustes: ajuste automatico: queda una lamina de 0.1 mm cerca de [6.8, 7.6, 9.0]; no trabaja, asi que se quita entera (4 zona(s)) | ajuste automatico: queda una lamina de 0.1 mm cerca de [14.1, 9.2, 15.9]; no trabaja, asi que se quita entera (3 zona(s)) | ajuste automatico: queda una lamina de 0.1 mm cerca de",
-"historial": "it 1 (ESO): fallo del calculo",
-"automatico": "ESO",
-"cambios": [
-{
-"tipo": "restar",
-"formas": 10,
-"porque": "paso automatico ESO: la celda trabaja a 1 MPa de media y 10 MPa como maximo (limite 215); el material poco cargado apenas lleva carga y se puede quitar",
-"zona": "placa de 5 mm con normal X en (12; 7; 13)"
-},
-{
-"tipo": "restar",
-"formas": 1,
-"porque": "paso automatico ESO: la celda trabaja a 1 MPa de media y 10 MPa como maximo (limite 215); el material poco cargado apenas lleva carga y se puede quitar",
-"zona": "placa de 22 mm con normal X en (54; -19; 7)"
-},
-{
-"tipo": "restar",
-"formas": 1,
-"porque": "paso automatico ESO: la celda trabaja a 1 MPa de media y 11 MPa como maximo (limite 215); el material poco cargado apenas lleva carga y se puede quitar",
-"zona": "placa de 20 mm con normal Y en (57; -16; 19)"
-}
-]
-},
 {
 "ejecucion": "2026-12-16_2046",
 "iteracion": 2,
@@ -3298,6 +3267,29 @@
 "zona": "alrededor de [-14.1, -56.2, 31.0] (vm medio 135 MPa, maximo 194 MPa)"
 }
 ]
+},
+{
+"ejecucion": "2026-12-17_0155",
+"iteracion": 24,
+"decision": "DESCARTADA (ni baja la masa ni baja la tension mas que el ruido)",
+"masa_kg": 2.0162265798581975,
+"metrica_MPa": 202.74644736880512,
+"max_xyz": [
+52.0,
+-26.0,
+34.07
+],
+"analisis": "Se ha identificado una zona con alta tensión (194 MPa) que podría beneficiarse de un refuerzo. Al añadir una extrusión en esta zona, se espera reducir la tensión local y mejorar la distribución del esfuerzo. La estrategia es reforzar las zonas con alta tensión para permitir la eliminación de material en otras áreas sin comprometer la integridad estructural.",
+"historial": "it 24: DESCARTADA (ni baja la masa ni baja la tension mas que el ruido): masa +0.2 g. Porque de la IA: sumar en [-14.09, -56.22, 31], tensión media 107 MPa, máximo 194 MPa | porque: Reforzar esta zona con alta tensión puede mejorar la distribución del esfuerzo y permitir la eliminación de material en otras áreas sin comprometer la integridad estructural. | espera 0.2 g y tension baja. PREDICCION frente a RESULTADO: masa: predijiste +0 g y el cambio real es +0 g; tension: esperabas 'baja' y NO ha ido asi ('sube poco': 193.8 -> 202.7 MPa, maximo en [52.0, -26.0, 34.07])",
+"automatico": "",
+"cambios": [
+{
+"tipo": "sumar",
+"formas": 1,
+"porque": "Reforzar esta zona con alta tensión puede mejorar la distribución del esfuerzo y permitir la eliminación de material en otras áreas sin comprometer la integridad estructural.",
+"zona": "[-14.09, -56.22, 31], tensión media 107 MPa, máximo 194 MPa"
+}
+]
 }
 ],
 "lecciones": [
@@ -3310,6 +3302,6 @@
 "Restar extrusión desde (-15, -121, 26) hacia (0, 1, 0) prof 5 perfil de 10x10 mm reduce masa -0.6 g y mantiene tensión baja (vm medio 26 MPa)",
 "Sumar extrusión desde (-20, -46, 26) hacia (0, 0, 1) prof 10 perfil de 3 puntos de 5x5 mm reduce tensión en [-20.46, -45.68, 25.73] (vm medio 56 MPa, max 212 MPa) a 188.7 MPa",
 "Restar cilindro en (-15, -100, 30) radio 5 altura 10 reduce masa -1.4 g y baja tensión en [-14.09, -56.22, 31.0] de 202.0 MPa a 193.2 MPa (vm medio 60 MPa)",
-"Restar cilindro en (-14, -56, 31) radio 1.75 altura 10 no reduce masa (esperado -2.5 g, real -0.4 g) y sube tensión a 379.0 MPa en [-15.33, -54.99, 28.58] (vm medio 135 MPa)"
+"Sumar extrusión desde (-14, -56, 31) hacia (0, 1, 0) prof 5 perfil de 3 puntos de 5x5 mm no reduce masa ni tensión significativamente (vm medio 107 MPa, max 194 MPa)"
 ]
 }
