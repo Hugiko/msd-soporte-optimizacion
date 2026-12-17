@@ -1315,6 +1315,15 @@ def cargar_paso(receta, j, pieza_J, val):
 def main():
     if os.name == "nt":
         os.system("")                 # activa los colores ANSI en la consola de Windows
+        try:                          # sin modo seleccion (QuickEdit): un clic en la ventana congelaba el optimizador
+            import ctypes
+            _k = ctypes.windll.kernel32
+            _h = _k.GetStdHandle(-10)
+            _m = ctypes.c_uint()
+            if _k.GetConsoleMode(_h, ctypes.byref(_m)):
+                _k.SetConsoleMode(_h, (_m.value & ~0x0040) | 0x0080)
+        except Exception:
+            pass
     import signal
     def _ctrl_c(*_):
         # Ctrl+C en la consola se usa a menudo para COPIAR texto: no debe parar una optimizacion de horas

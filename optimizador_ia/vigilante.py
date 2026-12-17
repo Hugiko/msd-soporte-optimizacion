@@ -50,7 +50,23 @@ def _instalar_manejador_cierre():
     return f                                         # hay que conservar la referencia
 
 
+def _quitar_modo_seleccion():
+    """Un clic en la consola de Windows (modo QuickEdit) la pone en 'Seleccionar' y congela cualquier proceso que
+    escriba en ella hasta pulsar Esc: el optimizador se quedaba parado horas. Se desactiva para esta consola."""
+    if os.name != "nt":
+        return
+    try:
+        k = ctypes.windll.kernel32
+        h = k.GetStdHandle(-10)                        # STD_INPUT_HANDLE
+        modo = ctypes.c_uint()
+        if k.GetConsoleMode(h, ctypes.byref(modo)):
+            k.SetConsoleMode(h, (modo.value & ~0x0040) | 0x0080)   # sin ENABLE_QUICK_EDIT_MODE, con EXTENDED_FLAGS
+    except Exception:
+        pass
+
+
 def main():
+    _quitar_modo_seleccion()
     signal.signal(signal.SIGINT, signal.SIG_IGN)      # Ctrl+C (para copiar) no debe matar al vigilante
     _h = _instalar_manejador_cierre()                 # noqa: F841
     args = sys.argv[1:]
