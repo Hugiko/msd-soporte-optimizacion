@@ -2464,3 +2464,55 @@ CAMBIO 1: restar
 - Sumar extrusión desde (-16, -119, 27) hacia (0, 0, 1) prof 10 perfil de 3 puntos de 5x5 mm reduce tensión en [-15.82, -119.1, 26.86] (vm medio 38 MPa, max 204 MPa) a 191.7 MPa
 - No restar caja en (-19, -46, 27) tamaño (5, 5, 5): la tensión subió a 258.5 MPa en [-18.36, -45.84, 24.13] y superó el límite de 215 MPa
 
+[18:33:44]   GitHub: subido (Optimizador IA 2026-12-17_1639, iteracion 14: descartada, 1.9854 kg, 201.4 MPa)
+[18:33:51] === Iteracion 15 (ESO, sin IA): pieza actual 1.9854 kg, 201.4 MPa; 2 recorte(s), -14.5 g
+
+----- PASO AUTOMATICO: ESO --------------------------------------------------
+Optimizacion estructural evolutiva (ESO): se quitan las 2 celdas de 12 mm con menos tension del ultimo calculo (por debajo de 60 MPa en todos sus nodos) con huecos de forma pura que atraviesan la placa por su direccion mas fina. Margen antes del paso: 14 MPa. Ajustes: ajuste automatico: alargar no bastaba; la forma se aleja 6.3 mm en la direccion [-0.71, 0.0, -0.71] de la cara problematica | ajuste automatico: queda una lamina de 0.2 mm cerca de [20.3, -104.7, 17.3]; no trabaja, asi que se quita entera (2 zona(s)) | ajuste automatico: queda una lamina de 0.1 mm c
+- placa de 23 mm con normal Y en (23; -90; 24)
+- placa de 14 mm con normal X en (16; -105; 12)
+
+[18:34:00]   superficie remallada: 33408 triangulos (9 s)
+[18:34:10]   malla h=3.5: 130013 nodos, 71975 tetraedros, 1 superficies (9 s)
+[18:34:10]   130013 nodos > 127970: se engrosan los refinos x1.09 y el tamano general a 3.58 mm
+[18:34:19]   superficie remallada: 32080 triangulos (9 s)
+[18:34:28]   malla h=3.578219347494546: 122507 nodos, 67297 tetraedros, 1 superficies (9 s)
+[18:34:28]   selecciones: BASE 4844, PERNO1 404, ARANDELA1 175, PERNO2 846, ARANDELA2 304, PERNO3 390, ARANDELA3 164, PERNO4 835, ARANDELA4 272, BULON 1464 | asientos z = 7.89, 17.89, 7.88, 17.89
+[18:34:29] Lanzando MAPDL: model.inp (timeout 1800s)
+[18:34:35]   [fase] 3  /PREP7
+[18:34:38]   [fase] 258542  /SOLU
+[18:34:38]   [solver] 258545  EQSLV,SPARSE
+[18:34:38]   [fase] 258552  /POST1
+[18:34:39]   [AVISO] *** WARNING ***                         ELAPSED TIME =       7.636   TIME= 18:34:37
+[18:34:39]   [malla] NUMBER OF ELEMENTS GENERATED=        674
+[18:34:39]   [malla] NUMBER OF ELEMENTS GENERATED=         61
+[18:34:39]   [malla] NUMBER OF ELEMENTS GENERATED=        124
+[18:34:40]   [malla] NUMBER OF ELEMENTS GENERATED=         56
+[18:34:40]   [malla] NUMBER OF ELEMENTS GENERATED=        108
+[18:34:40]   [malla] NUMBER OF ELEMENTS GENERATED=       2064
+[18:34:40]   [fase] ***** ROUTINE COMPLETED *****  ELAPSED TIME =         7.962
+[18:34:40]   [solver] USE SPARSE MATRIX DIRECT SOLVER
+[18:34:40]   [AVISO] *** WARNING ***                         ELAPSED TIME =       8.231   TIME= 18:34:37
+[18:34:40]   [solver] EQUATION SOLVER OPTION. . . . . . . . . . . . .SPARSE
+[18:34:42]   [solver] SPARSE MATRIX DIRECT SOLVER.
+[18:34:44]   [solver] Equation solver memory allocated                     =  2039.951 MB
+[18:34:44]   [solver] Equation solver memory required for in-core mode     =  1954.333 MB
+[18:34:44]   [solver] Equation solver memory required for out-of-core mode =   572.979 MB
+[18:34:44]   [solver] The Sparse Matrix Solver is currently running in the in-core memory
+[18:34:48]   [solver] Sparse solver maximum pivot= 373197554 at node 62183 UX.
+[18:34:48]   [solver] Sparse solver minimum pivot= 95.6437319 at node 15937 UX.
+[18:34:48]   [solver] Sparse solver minimum pivot in absolute value= 95.6437319 at node 15937
+[18:37:05]   [fase] ***** ROUTINE COMPLETED *****  ELAPSED TIME =       155.445
+[18:37:07]   [AVISO] *** WARNING ***                         ELAPSED TIME =     156.596   TIME= 18:37:06
+[18:37:07]   [AVISO] *** WARNING ***                         ELAPSED TIME =     156.612   TIME= 18:37:06
+[18:37:07]   [AVISO] *** WARNING ***                         ELAPSED TIME =     156.627   TIME= 18:37:06
+[18:37:07]   [fase] ***** ROUTINE COMPLETED *****  ELAPSED TIME =       156.817
+[18:37:18]   [fase] Elapsed time spent pre-processing model (/PREP7)  :        0.8 seconds
+[18:37:18]   [solver] Elapsed time in equation solver                :       98.3 seconds
+[18:37:18]   [fase] Elapsed time spent post-processing model (/POST1) :        1.4 seconds
+[18:37:18]   [solver] Equation solver used                              :            Sparse (symmetric)
+[18:37:18]   [solver] Sparse direct equation solver computational rate  :       61.8 Gflops
+[18:37:18] MAPDL termino: estado=ok codigo=0 tiempo=168.9s
+[18:37:19]   masa 1.9709 kg | metrica 223.1 MPa (bruta 229.9) en [21.58, -104.57, 17.13] | u 0.097 mm | 122507 nodos | 207 s
+[18:37:19]   DESCARTADA (supera 215 MPa): 1.9709 kg (-14.5 g), 223.1 MPa (maximo en [21.58, -104.57, 17.13])
+[18:37:19] === Iteracion 16: pieza actual 1.9854 kg, 201.4 MPa
